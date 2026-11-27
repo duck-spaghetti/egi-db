@@ -27,7 +27,7 @@ SELECT pg_temp.expect_error(format('SELECT editorial.read_visitor_draft_result(%
 RESET SESSION AUTHORIZATION;
 SELECT contribution_id AS cid FROM editorial.visitor_drafts WHERE id=:'dr' \gset
 SET LOCAL SESSION AUTHORIZATION egi_m1_editor;
-SELECT pg_temp.assert_true(editorial.read_contribution(:'cid')#>>'{visitor_citations,0,quote}'='10','chosen suggestion retained');
+SELECT pg_temp.assert_true(editorial.read_contribution(:'cid')#>>'{visitor_citations,0,quote}'='10' AND editorial.read_contribution(:'cid')#>>'{visitor_citations,0,source}'='flyer','chosen suggestion and attribution retained');
 SELECT pg_temp.assert_true(editorial.read_contribution(:'cid')#>>'{visitor_evidence,evidence_id}'=:'ev','visible on submitted contribution');
 SELECT pg_temp.assert_true(convert_from(decode(editorial.read_visitor_evidence(:'cid',:'ev')->>'original_base64','base64'),'UTF8')='private flyer','retained proof');
 SAVEPOINT before_closure;

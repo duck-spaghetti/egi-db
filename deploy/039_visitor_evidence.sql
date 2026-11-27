@@ -222,7 +222,7 @@ BEGIN
  result:=editorial.store_visitor_contribution(form->>'kind',(form->>'service')::uuid,form->>'category',form->>'message',
   form->>'contact',coalesce((form->>'contact_consent')::boolean,false),form->'proposals',form->>'trap');
  IF result IN ('closed','trapped','limited') THEN RETURN jsonb_build_object('status',result); END IF;
- INSERT INTO editorial.visitor_citations SELECT result::uuid,(c->>'n')::int,c->'citation' FROM jsonb_array_elements(chosen_citations) c;
+ INSERT INTO editorial.visitor_citations SELECT result::uuid,(c->>'n')::int,(c->'citation')||jsonb_strip_nulls(jsonb_build_object('source',d.input->'source')) FROM jsonb_array_elements(chosen_citations) c;
  DELETE FROM editorial.visitor_analysis WHERE draft_id=d.id;
  IF ev IS NULL THEN DELETE FROM editorial.visitor_evidence WHERE draft_id=d.id;
  ELSE UPDATE editorial.visitor_evidence SET fields=chosen_fields WHERE id=ev; END IF;

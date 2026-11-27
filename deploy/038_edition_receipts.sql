@@ -107,7 +107,8 @@ CREATE FUNCTION preparation.register_edition(wid uuid,delivery_id uuid,manifest 
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE w preparation.workspaces:=preparation.authorize(wid,true); e preparation.editions; actor uuid:=preparation.actor();
  fp text; part jsonb; ix jsonb; rec jsonb; n int:=0; rn int; prev int; lo int; hi int; mid uuid; iid uuid;
- bytes bytea; decoded text; whole jsonb; fragment text; hashes jsonb;
+ bytes bytea; decoded text; whole jsonb; fragment text; hashes jsonb; record_path jsonb; collection jsonb; tagged_text text;
+ tags jsonb; tag_prefix text;
 BEGIN
  PERFORM preparation.closed(manifest,ARRAY['members','scope','source_version','source_date','acquired_at','complete','expires_at','scope_version'],ARRAY['members','scope']);
  IF delivery_id IS NULL OR jsonb_typeof(manifest->'members')<>'array' OR jsonb_typeof(manifest->'scope')<>'object'
@@ -141,6 +142,12 @@ BEGIN
   IF part->>'format'='json' THEN
    IF NOT (ltrim(decoded,chr(65279)) IS JSON WITH UNIQUE KEYS) THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_json_member'; END IF;
    whole:=ltrim(decoded,chr(65279))::jsonb;
+   record_path:=coalesce(ix#>'{settings,record_path}','[]');
+   collection:=preparation.json_at(whole,record_path);
+   IF jsonb_typeof(collection) NOT IN ('object','array') OR collection IS NULL OR
+      jsonb_array_length(ix->'records')<>(CASE WHEN jsonb_typeof(collection)='array' THEN jsonb_array_length(collection) ELSE 1 END) THEN
+    RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='incomplete_json_index'; END IF;
+   tag_prefix:=gen_random_uuid()::text;
   END IF;
   INSERT INTO preparation.edition_members(edition_id,ordinal,member_key,format,encoding,digest,original)
    VALUES(e.id,n,part->>'key',part->>'format',part->>'encoding',part->>'sha256',bytes) RETURNING id INTO mid;
@@ -152,7 +159,8 @@ BEGIN
    fragment:=convert_from(substr(bytes,lo+1,hi-lo),part->>'encoding');
    IF rn=0 AND lo=0 THEN fragment:=ltrim(fragment,chr(65279)); END IF;
    IF part->>'format'='json' THEN
-    IF rec->'path' IS NULL OR preparation.json_at(whole,rec->'path') IS DISTINCT FROM fragment::jsonb THEN
+    IF rec->'path' IS DISTINCT FROM (CASE WHEN jsonb_typeof(collection)='array' THEN record_path||to_jsonb(rn) ELSE record_path END)
+     OR jsonb_typeof(fragment::jsonb) IS DISTINCT FROM 'object' THEN
      RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_record_path'; END IF;
    ELSE
     IF rec ? 'path' OR lo<>prev OR (hi<octet_length(bytes) AND right(fragment,1) NOT IN (chr(10),chr(13))) THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_csv_range'; END IF;
@@ -161,6 +169,18 @@ BEGIN
    INSERT INTO preparation.edition_records VALUES(iid,rn,lo,hi,rec->'path');
    prev:=hi; rn:=rn+1;
   END LOOP;
+  IF part->>'format'='json' THEN
+   -- Replace each indexed byte span once by a fresh numbered token. Resolving those tokens
+   -- in the document proves physical positions even when two objects have identical values.
+   SELECT string_agg(convert_from(substr(bytes,previous_end+1,start_byte-previous_end),part->>'encoding')
+           ||to_jsonb(tag_prefix||record_no)::text,'' ORDER BY record_no),jsonb_agg(tag_prefix||record_no ORDER BY record_no)
+   INTO tagged_text,tags FROM (SELECT r.*,lag(end_byte,1,0) OVER(ORDER BY record_no) AS previous_end
+                              FROM preparation.edition_records r WHERE index_id=iid) positions;
+   tagged_text:=coalesce(tagged_text,'')||convert_from(substr(bytes,prev+1),part->>'encoding');
+   IF preparation.json_at(ltrim(tagged_text,chr(65279))::jsonb,record_path) IS DISTINCT FROM
+      (CASE WHEN jsonb_typeof(collection)='array' THEN coalesce(tags,'[]'::jsonb) ELSE tags->0 END) THEN
+    RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_record_path'; END IF;
+  END IF;
   IF part->>'format'='csv' AND prev<>octet_length(bytes) THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='incomplete_csv_index'; END IF;
   n:=n+1;
  END LOOP;

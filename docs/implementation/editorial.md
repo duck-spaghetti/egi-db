@@ -12,7 +12,7 @@ publication, which the closed contribution then references.
 | --- | --- |
 | `egi_intake` | only `editorial.submit_contribution(...)`; reads nothing |
 | `egi_editorial` | the moderation functions below, as the person of the verified session ([access](access.md)) |
-| `egi_retention` | only `editorial.purge_expired_contributions()` |
+| `egi_retention` | `editorial.purge_expired_contributions()` and `preparation.purge_trash()` |
 
 No login is created by the migration. Per environment the owner creates one
 `LOGIN IN ROLE egi_intake` for the public app and one `LOGIN IN ROLE egi_retention`

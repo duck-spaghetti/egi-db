@@ -21,6 +21,12 @@ SELECT jsonb_build_object('scope','{}'::jsonb,'members',jsonb_build_array(
  jsonb_build_object('parser_version','fixture1','settings','{}'::jsonb,'records',jsonb_build_array(jsonb_build_object('start',1,'end',octet_length(:'js')-1,'path','[0]'::jsonb)))) AS ix \gset
 SELECT preparation.register_edition(:'ws',:'delivery',:'manifest',ARRAY[convert_to(:'csv','UTF8'),convert_to(:'js','UTF8')],:'ix') AS receipt \gset
 SELECT :'receipt'::jsonb->>'edition_id' AS edition, :'receipt'::jsonb#>>'{members,0,index_id}' AS ci, :'receipt'::jsonb#>>'{members,1,index_id}' AS ji, :'receipt'::jsonb#>>'{members,1,member_id}' AS jm \gset
+SELECT '[{"x":1},{"x":1}]' AS twins, jsonb_build_object('members',jsonb_build_array(jsonb_build_object(
+ 'key','twins','format','json','encoding','UTF8','sha256',encode(sha256(convert_to('[{"x":1},{"x":1}]','UTF8')),'hex'))),'scope','{}'::jsonb) AS twin_manifest \gset
+SELECT pg_temp.expect_error(format('SELECT preparation.register_edition(%L,gen_random_uuid(),%L,ARRAY[convert_to(%L,''UTF8'')],%L)',:'ws',:'twin_manifest',:'twins',
+ '[{"parser_version":"1","settings":{},"records":[{"start":9,"end":16,"path":[1]}]}]'),'22023','incomplete_json_index');
+SELECT pg_temp.expect_error(format('SELECT preparation.register_edition(%L,gen_random_uuid(),%L,ARRAY[convert_to(%L,''UTF8'')],%L)',:'ws',:'twin_manifest',:'twins',
+ '[{"parser_version":"1","settings":{"record_path":[1]},"records":[{"start":1,"end":8,"path":[1]}]}]'),'22023','invalid_record_path');
 SELECT pg_temp.assert_true(preparation.list_workspace_editions(:'ws')#>>'{editions,0,edition_id}'=:'edition','reopen workspace');
 SELECT pg_temp.expect_error(format('SELECT preparation.register_edition(%L,gen_random_uuid(),%L,ARRAY[convert_to(%L,''UTF8''),convert_to(%L,''UTF8'')],%L)',:'ws',:'manifest',:'csv',:'js',jsonb_set(:'ix'::jsonb,'{0,records,0,end}','999999')),'22023','invalid_record_range');
 SELECT pg_temp.assert_true(preparation.read_edition_receipt(:'ws',:'delivery')=:'receipt'::jsonb,'durable receipt');

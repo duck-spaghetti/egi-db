@@ -8,7 +8,7 @@
  <key>ProgramArguments</key>
  <array>
   <string>PSQL</string><string>-X</string><string>-q</string><string>-v</string><string>ON_ERROR_STOP=1</string>
-  <string>-c</string><string>SELECT editorial.purge_expired_contributions()</string>
+  <string>-c</string><string>SELECT editorial.purge_expired_contributions(), preparation.purge_trash()</string>
  </array>
  <key>EnvironmentVariables</key><dict><key>PGSERVICE</key><string>egi_retention</string></dict>
  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>30</integer></dict>

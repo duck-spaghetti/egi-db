@@ -7,4 +7,4 @@ Description=EGI contribution retention
 [Service]
 Type=oneshot
 Environment=PGSERVICE=egi_retention
-ExecStart=/usr/bin/psql -X -q -v ON_ERROR_STOP=1 -c "SELECT editorial.purge_expired_contributions()"
+ExecStart=/usr/bin/psql -X -q -v ON_ERROR_STOP=1 -c "SELECT editorial.purge_expired_contributions(), preparation.purge_trash()"
