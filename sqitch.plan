@@ -41,3 +41,4 @@
 037_workbench_workflow [036_workbench_supports] 2026-11-27T18:07:00Z Marco <mfederici@proton.me> # Explicit task selection, all-task lifecycle and attributable abstention (EGI-147/148)
 038_edition_receipts [037_workbench_workflow] 2026-11-28T01:00:00Z Marco <mfederici@proton.me> # Complete private editions, receipts and typed fact locators (EGI-159)
 039_visitor_evidence [038_edition_receipts] 2026-11-28T01:01:00Z Marco <mfederici@proton.me> # Anonymous single-draft evidence and expiry (EGI-159)
+040_worksheet_edits [039_visitor_evidence] 2026-11-28T01:02:00Z Marco <mfederici@proton.me> # Worksheet revisions, mapping, evidence and selected proposals (EGI-163)
