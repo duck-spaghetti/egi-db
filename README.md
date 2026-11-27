@@ -267,3 +267,24 @@ Compose M1 database change 038 before 042. A service keeps its canonical identit
 Before attaching a citation, an authorized workspace editor calls `editorial.disclose_offering_citation(service, locator, start_char, end_char, permit_excerpt, reason)`. Offsets count Unicode characters in the resolved string, starting at zero with an exclusive end. Admission to a workspace allows reading its private input. Retaining a projection for a canonical service requires an explicit disclosure decision with a basis. Use attribution-only when passage reuse is restricted. The DB derives the source, attribution and permitted substring. The durable projection has an opaque locator, no cascading dependency on the private original, and no public table grant. M3 owns the public read.
 
 A keep-distinct, deferred or merge-into decision is part of the exact losing revision. Only its published head activates a merge. The target must be published, cycles fail and the admin can reverse a merge by publishing a separate revision. The earlier decisions and both services remain traceable. `governance.offering_destination(service)` resolves the published identity inside trusted reads. The fixture at `tests/contract/62-offering-facts.sql` uses decoded synthetic projections of Pioppeto and Conteverde, two sources, specific intervals and selective citation expiry. The original KML/HTML capture-to-locator path is an M4 acceptance step.
+
+### Moderazione concorrente e consegna all’admin (043)
+
+La 043 richiede le migrazioni 040 e 042. Una sessione editoriale con accesso
+in scrittura all’edizione lega la riga e la sua versione alla working revision
+dell’offerta con `preparation.bind_offering_review`. L’UUID restituito è la
+versione della revisione editoriale della riga da passare alla decisione
+successiva. `decide_moderation_case` modifica una sola coppia fase/campo.
+Le letture `moderation_rows` e `moderation_selection` includono solo gli
+spazi accessibili e le edizioni ancora disponibili.
+
+`preparation.mark_offering_ready` richiede riga, head, versione editoriale,
+revisione canonica, nota e chiave della richiesta, oltre all’edizione. Blocca
+le modifiche alla riga e all’offerta fino a riapertura. Restituisce un
+handoff_id distinto dal revision_id. La proiezione permanente comprende le
+lacune e il decisore. `preparation.reopen_offering` conserva la pubblicazione
+precedente e registra l’annullamento. L’admin può riaprire per handoff_id
+anche dopo la scadenza dell’edizione con `editorial.reopen_ready_handoff`.
+Il consumatore della consegna deve acquisire `governance.lock_operation()`
+in READ COMMITTED e rileggere `editorial.current_ready` nella stessa
+transazione prima di agire. La fixture 63 esercita il ciclo completo.
