@@ -251,3 +251,5 @@ and after structural revert/redeploy, using two fresh owned clusters. The second
 cluster starts empty for reversion: contract31's committed publication must not
 bypass migration026's real-data protection. Both native SQL and actual Sqitch
 registry checks retain all discovered contracts, with no migration guard changed.
+
+Changes 038–039 provide private edition receipts, indexed CSV/JSON evidence and anonymous single-report evidence. See the [edition and retention contract](docs/implementation/edition-receipts.md).
