@@ -33,12 +33,34 @@ SELECT pg_temp.assert_true(:'jmapped'::jsonb#>>'{rows,0,cells,schedules,value}'=
 SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'jmapped'::jsonb#>>'{rows,0,head}','selected',true)),gen_random_uuid()) AS checked \gset
 SELECT preparation.read_worksheet_draft_source(:'ws',:'jr',(:'checked'::jsonb#>>'{rows,0,head}')::uuid,'schedules') AS slot \gset
 SELECT pg_temp.assert_true(:'slot'::jsonb->>'text'='10','eligible projected original');
-SELECT jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'slot'::jsonb->'head','field','schedules','value','10',
+SELECT jsonb_build_array(jsonb_build_object('row_id',:'jr','head',:'slot'::jsonb->'head','field','schedules')) AS targets,gen_random_uuid() AS qkey \gset
+SELECT pg_temp.assert_true(preparation.enqueue_worksheet_analysis(:'ws',:'qkey',:'targets')->>'status'='queued','durable enqueue');
+SELECT pg_temp.assert_true(preparation.list_worksheet_analyses(:'ws',:'ed')#>>'{jobs,0,request_key}'=:'qkey','can resume without key');
+RESET SESSION AUTHORIZATION;
+SET LOCAL SESSION AUTHORIZATION egi_m1_worker;
+SELECT preparation.claim_worksheet_analysis() AS first_claim \gset
+SELECT pg_temp.assert_true(:'first_claim'::jsonb#>>'{sources,0,text}'='10' AND NOT ((:'first_claim'::jsonb#>'{sources,0}') ? 'row_id'),'private binding stays in DB');
+RESET SESSION AUTHORIZATION;
+UPDATE preparation.worksheet_analysis SET lease_until=clock_timestamp() WHERE id=(:'first_claim'::jsonb->>'job_id')::uuid;
+SET LOCAL SESSION AUTHORIZATION egi_m1_worker;
+SELECT preparation.claim_worksheet_analysis() AS second_claim \gset
+SELECT '{"diagnostics":[],"candidates":[{"field":"schedules","slot":0,"value":{"passage":"10","scope":"service"},"start":0,"end":2,"quote":"10"}]}' AS worker_result \gset
+SELECT pg_temp.assert_true(preparation.finish_worksheet_analysis_job((:'first_claim'::jsonb->>'job_id')::uuid,(:'first_claim'::jsonb->>'lease')::uuid,:'worker_result')->>'status'='superseded','old lease rejected');
+SELECT pg_temp.assert_true(preparation.finish_worksheet_analysis_job((:'second_claim'::jsonb->>'job_id')::uuid,(:'second_claim'::jsonb->>'lease')::uuid,:'worker_result')->>'status'='completed','reclaimed and finished');
+RESET SESSION AUTHORIZATION;
+SET LOCAL SESSION AUTHORIZATION egi_m1_editor;
+SELECT preparation.read_worksheet_analysis(:'ws',:'qkey',:'targets') AS recovered \gset
+SELECT pg_temp.assert_true(:'recovered'::jsonb#>>'{proposals,0,status}'='pending' AND preparation.list_worksheet_analyses(:'ws',:'ed')->'jobs'='[]','collected exactly once');
+SELECT pg_temp.assert_true(preparation.enqueue_worksheet_analysis(:'ws',:'qkey',:'targets')=:'recovered'::jsonb,'whole-request replay');
+SELECT pg_temp.assert_true(preparation.enqueue_worksheet_analysis(:'ws',gen_random_uuid(),jsonb_set(:'targets','{0,field}','"absent"'))->>'abstained'='1','all slots abstained receipt');
+SELECT jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'slot'::jsonb->'head','field','schedules','value',jsonb_build_object('passage','10','scope','service'),'quote','10','start',0,'end',2,
  'locator_id',:'slot'::jsonb->'locator_id','context_heads',:'slot'::jsonb->'context_heads')) AS props,gen_random_uuid() AS pkey \gset
 SELECT preparation.record_worksheet_proposals(:'ws',:'pkey',:'props') AS received \gset
 SELECT :'received'::jsonb#>>'{proposals,0,proposal_id}' AS pid \gset
 SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'slot'::jsonb->'head','cells','{"note":{"value":"unrelated"}}'::jsonb)),gen_random_uuid());
 SELECT pg_temp.assert_true(preparation.apply_worksheet_proposal(:'ws',:'pid',gen_random_uuid())->>'status'='applied','unrelated field permits application');
+SELECT pg_temp.assert_true(preparation.read_worksheet(:'ed')#>>'{rows,1,cells,schedules,conflict}'='false' AND
+ preparation.read_worksheet(:'ed')#>>'{rows,1,cells,schedules,evidence,0,citation,quote}'='10','accepted interpretation retains exact supporting passage');
 SELECT pg_temp.assert_true(preparation.record_worksheet_proposals(:'ws',:'pkey',:'props')=:'received'::jsonb,'proposal recording replay before stale check');
 SELECT preparation.read_worksheet(:'ed') AS page \gset
 SELECT preparation.read_worksheet_draft_source(:'ws',:'jr',(:'page'::jsonb#>>'{rows,1,head}')::uuid,'schedules') AS later \gset

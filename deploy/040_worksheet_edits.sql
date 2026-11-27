@@ -23,7 +23,7 @@ CREATE INDEX worksheet_mapping_latest ON preparation.mapping_versions(edition_id
 CREATE TABLE preparation.worksheet_proposals (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), row_id uuid NOT NULL REFERENCES preparation.worksheet_rows ON DELETE CASCADE,
  expected_head uuid NOT NULL, field text NOT NULL, value jsonb NOT NULL, locator_id uuid NOT NULL REFERENCES preparation.fact_locators ON DELETE CASCADE,
- context_heads jsonb NOT NULL, status text NOT NULL CHECK(status IN ('pending','stale','applied','conflict')),
+ context_heads jsonb NOT NULL, citation jsonb, status text NOT NULL CHECK(status IN ('pending','stale','applied','conflict')),
  FOREIGN KEY(row_id,expected_head) REFERENCES preparation.worksheet_versions(row_id,id) ON DELETE CASCADE
 );
 CREATE INDEX worksheet_proposals_by_row ON preparation.worksheet_proposals(row_id);
@@ -61,7 +61,7 @@ BEGIN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_page'; END IF;
  SELECT * INTO mapping FROM preparation.mapping_versions WHERE edition_id=eid ORDER BY sequence DESC LIMIT 1;
  SELECT coalesce(jsonb_agg(preparation.worksheet_summary(r.head)||jsonb_build_object('proposals',coalesce((
-  SELECT jsonb_agg(jsonb_build_object('proposal_id',p.id,'field',p.field,'value',p.value,'status',p.status,'locator_id',p.locator_id) ORDER BY p.id)
+  SELECT jsonb_agg(jsonb_build_object('proposal_id',p.id,'field',p.field,'value',p.value,'status',p.status,'locator_id',p.locator_id,'citation',p.citation) ORDER BY p.id)
   FROM preparation.worksheet_proposals p WHERE p.row_id=r.id),'[]')) ORDER BY display_order),'[]') INTO rows
  FROM (SELECT * FROM preparation.worksheet_rows WHERE edition_id=eid ORDER BY display_order OFFSET offset_rows LIMIT limit_rows) r;
  RETURN jsonb_build_object('edition_id',eid,'rows',rows,'total',(SELECT count(*) FROM preparation.worksheet_rows WHERE edition_id=eid),
@@ -129,7 +129,7 @@ BEGIN
    evidence:=evidence||jsonb_build_array(jsonb_build_object('locator_id',lid,'value',original)); END IF;
   cell:=cell||jsonb_build_object('locator_id',lid);
  END IF;
- SELECT coalesce(jsonb_agg(e||jsonb_build_object('role',CASE WHEN e->'value'=chosen THEN 'supporting' ELSE 'conflicting' END) ORDER BY n),'[]')
+ SELECT coalesce(jsonb_agg(e||jsonb_build_object('role',CASE WHEN e->'value'=chosen OR (e ? 'accepted_value' AND e->'accepted_value'=chosen) THEN 'supporting' ELSE 'conflicting' END) ORDER BY n),'[]')
  INTO evidence FROM jsonb_array_elements(evidence) WITH ORDINALITY t(e,n);
  IF manual_edit AND (old_cell->'manual' IS DISTINCT FROM 'true'::jsonb OR old_cell->'value' IS DISTINCT FROM chosen
                       OR reason IS NOT NULL AND reason IS DISTINCT FROM old_cell->>'reason') THEN
@@ -290,10 +290,20 @@ BEGIN
  END LOOP;
  RETURN true;
 END $$;
+CREATE FUNCTION preparation.worksheet_valid_quote(passage text,candidate jsonb) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+DECLARE a int; b int;
+BEGIN
+ IF passage IS NULL OR jsonb_typeof(candidate->'quote') IS DISTINCT FROM 'string' OR
+  jsonb_typeof(candidate->'start') IS DISTINCT FROM 'number' OR jsonb_typeof(candidate->'end') IS DISTINCT FROM 'number'
+  OR candidate->>'start' !~ '^[0-9]{1,8}$' OR candidate->>'end' !~ '^[0-9]{1,8}$' THEN RETURN false; END IF;
+ a:=(candidate->>'start')::int; b:=(candidate->>'end')::int;
+ RETURN b>a AND b<=length(passage) AND substr(passage,a+1,b-a)=candidate->>'quote';
+END $$;
 CREATE FUNCTION preparation.record_worksheet_proposals(wid uuid,key uuid,proposals jsonb) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE receipt jsonb; x jsonb; r preparation.worksheet_rows; p preparation.worksheet_proposals; ids jsonb:='[]';
- fact jsonb; baseline preparation.worksheet_versions;
+ fact jsonb; baseline preparation.worksheet_versions; passage text;
 BEGIN
  PERFORM preparation.authorize(wid,true);
  receipt:=preparation.replay(wid,'worksheet_proposals',proposals,key);
@@ -301,15 +311,21 @@ BEGIN
   FOR x IN SELECT value FROM jsonb_array_elements(receipt->'proposals') LOOP PERFORM preparation.worksheet_row(wid,(x->>'row_id')::uuid); END LOOP;
   RETURN receipt;
  END IF;
- IF jsonb_typeof(proposals) IS DISTINCT FROM 'array' OR jsonb_array_length(proposals) NOT BETWEEN 1 AND 100 THEN
+ IF jsonb_typeof(proposals) IS DISTINCT FROM 'array' OR jsonb_array_length(proposals) NOT BETWEEN 1 AND 500 THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_proposals'; END IF;
  FOR x IN SELECT value FROM jsonb_array_elements(proposals) LOOP
-  PERFORM preparation.closed(x,ARRAY['row_id','expected_head','field','value','locator_id','context_heads'],
+  PERFORM preparation.closed(x,ARRAY['row_id','expected_head','field','value','locator_id','context_heads','quote','start','end'],
                                ARRAY['row_id','expected_head','field','value','locator_id','context_heads']);
   r:=preparation.worksheet_row(wid,(x->>'row_id')::uuid);
   p.id:=gen_random_uuid(); p.row_id:=r.id; p.expected_head:=(x->>'expected_head')::uuid; p.locator_id:=(x->>'locator_id')::uuid;
   p.field:=x->>'field'; p.value:=x->'value'; p.context_heads:=x->'context_heads';
   fact:=preparation.read_edition_fact(p.locator_id);
+  p.citation:=NULL;
+  IF x ?| ARRAY['quote','start','end'] THEN
+   passage:=preparation.redact_text(wid,fact->>'original_value')->>'text';
+   IF NOT preparation.worksheet_valid_quote(passage,x) THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='worksheet_citation_mismatch'; END IF;
+   p.citation:=jsonb_build_object('quote',x->'quote','start',x->'start','end',x->'end');
+  END IF;
   SELECT * INTO baseline FROM preparation.worksheet_versions WHERE id=p.expected_head AND row_id=p.row_id;
   IF baseline.id IS NULL OR NOT baseline.selected OR baseline.state='abandoned' OR p.field IS NULL OR p.field !~ '^[a-z][a-z0-9_]{0,63}$'
    OR jsonb_typeof(p.context_heads) IS DISTINCT FROM 'object' OR (fact->>'edition_id')::uuid<>r.edition_id
@@ -341,6 +357,11 @@ BEGIN
   ELSE
    fact:=preparation.read_edition_fact(p.locator_id);
    cell:=preparation.worksheet_cell(cell,p.value,fact,true,'accepted proposal')||jsonb_build_object('proposal_id',pid);
+   -- An accepted interpretation may differ in representation from its literal source.
+   cell:=cell||jsonb_build_object('conflict',false,'evidence',(SELECT jsonb_agg(
+    CASE WHEN entry->>'locator_id'=p.locator_id::text THEN entry||jsonb_build_object('role','supporting','accepted_value',p.value,
+       'proposal_id',p.id,'citation',p.citation) ELSE entry END ORDER BY n)
+    FROM jsonb_array_elements(cell->'evidence') WITH ORDINALITY ev(entry,n)));
    vid:=preparation.worksheet_version(r,jsonb_set(v.cells,ARRAY[p.field],cell),v.selected,v.state);
    outcome:='applied';
   END IF;
@@ -349,9 +370,121 @@ BEGIN
  receipt:=preparation.receipt(wid,'worksheet_apply',body,key,jsonb_build_object('proposal_id',pid,'status',outcome,'versions',jsonb_build_array(vid)));
  RETURN preparation.worksheet_result(wid,receipt);
 END $$;
+-- One durable request per editor and worksheet selection; frozen private input expires with the edition.
+CREATE TABLE preparation.worksheet_analysis (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), edition_id uuid NOT NULL REFERENCES preparation.editions ON DELETE CASCADE,
+ requester uuid NOT NULL REFERENCES governance.actors, request_key uuid NOT NULL, targets jsonb NOT NULL, bindings jsonb NOT NULL,
+ state text NOT NULL CHECK(state IN ('queued','running','completed','failed')), result jsonb, response jsonb,
+ lease uuid, lease_until timestamptz, created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX worksheet_analysis_queue ON preparation.worksheet_analysis(created_at) WHERE state IN ('queued','running');
+CREATE FUNCTION preparation.read_worksheet_analysis(wid uuid,key uuid,targets jsonb) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE receipt jsonb; j preparation.worksheet_analysis; proposals jsonb:='[]'; answer jsonb; c jsonb; slot jsonb;
+BEGIN
+ PERFORM preparation.authorize(wid,true);
+ receipt:=preparation.replay(wid,'worksheet_analysis',targets,key);
+ IF receipt IS NULL THEN RETURN NULL; END IF;
+ SELECT * INTO j FROM preparation.worksheet_analysis WHERE id=(receipt->>'job_id')::uuid FOR UPDATE;
+ PERFORM preparation.authorize_edition(j.edition_id);
+ IF j.response IS NOT NULL THEN RETURN j.response; END IF;
+ IF j.state IN ('queued','running') THEN RETURN jsonb_build_object('status',j.state,'proposals','[]'::jsonb,'diagnostics','[]'::jsonb,'abstained',0); END IF;
+ FOR c IN SELECT value FROM jsonb_array_elements(j.result->'candidates') LOOP
+  slot:=j.bindings->(c->>'slot')::int;
+  proposals:=proposals||jsonb_build_object('row_id',slot->'row_id','expected_head',slot->'head','locator_id',slot->'locator_id',
+   'context_heads',slot->'context_heads','field',c->'field','value',c->'value','quote',c->'quote','start',c->'start','end',c->'end');
+ END LOOP;
+ answer:='{"proposals":[]}';
+ IF proposals<>'[]' THEN answer:=preparation.record_worksheet_proposals(wid,gen_random_uuid(),proposals); END IF;
+ answer:=answer||jsonb_build_object('status',j.state,'diagnostics',j.result->'diagnostics','abstained',jsonb_array_length(targets)-
+ (SELECT count(DISTINCT elem->>'slot') FROM jsonb_array_elements(j.result->'candidates') elem));
+ UPDATE preparation.worksheet_analysis SET response=answer,bindings='[]',result=NULL WHERE id=j.id;
+ RETURN answer;
+END $$;
+CREATE FUNCTION preparation.enqueue_worksheet_analysis(wid uuid,key uuid,targets jsonb) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE prior jsonb; t jsonb; r preparation.worksheet_rows; eid uuid; bindings jsonb:='[]'; slot jsonb; job uuid;
+BEGIN
+ prior:=preparation.read_worksheet_analysis(wid,key,targets);
+ IF prior IS NOT NULL THEN RETURN prior; END IF;
+ IF jsonb_typeof(targets) IS DISTINCT FROM 'array' OR jsonb_array_length(targets) NOT BETWEEN 1 AND 100 OR
+ EXISTS(SELECT FROM jsonb_array_elements(targets) x GROUP BY x->>'row_id',x->>'field' HAVING count(*)>1) THEN
+  RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_selection'; END IF;
+ FOR t IN SELECT value FROM jsonb_array_elements(targets) LOOP
+  PERFORM preparation.closed(t,ARRAY['row_id','head','field'],ARRAY['row_id','head','field']);
+  r:=preparation.worksheet_row(wid,(t->>'row_id')::uuid);
+  IF eid IS NOT NULL AND eid<>r.edition_id THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='worksheet_origin_mismatch'; END IF;
+  eid:=r.edition_id;
+  slot:=preparation.read_worksheet_draft_source(wid,r.id,(t->>'head')::uuid,t->>'field');
+  IF slot IS NOT NULL THEN bindings:=bindings||slot; END IF;
+ END LOOP;
+ INSERT INTO preparation.worksheet_analysis(edition_id,requester,request_key,targets,bindings,state,result)
+ VALUES(eid,preparation.actor(),key,targets,bindings,CASE WHEN bindings='[]' THEN 'completed' ELSE 'queued' END,
+ CASE WHEN bindings='[]' THEN '{"candidates":[],"diagnostics":[]}'::jsonb END) RETURNING id INTO job;
+ PERFORM preparation.receipt(wid,'worksheet_analysis',targets,key,jsonb_build_object('job_id',job));
+ RETURN preparation.read_worksheet_analysis(wid,key,targets);
+END $$;
+CREATE FUNCTION preparation.list_worksheet_analyses(wid uuid,eid uuid) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE e preparation.editions:=preparation.authorize_edition(eid);
+BEGIN
+ IF e.workspace_id<>wid THEN RAISE EXCEPTION USING ERRCODE='P0002',MESSAGE='edition_unavailable'; END IF;
+ RETURN jsonb_build_object('jobs',coalesce((SELECT jsonb_agg(jsonb_build_object('request_key',a.request_key,'targets',a.targets,
+  'status',a.state) ORDER BY a.created_at) FROM preparation.worksheet_analysis a
+  WHERE a.edition_id=eid AND a.requester=preparation.actor() AND a.response IS NULL),'[]'));
+END $$;
+CREATE FUNCTION preparation.claim_worksheet_analysis() RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE j preparation.worksheet_analysis; sources jsonb; refreshed jsonb; wid uuid;
+BEGIN
+ PERFORM preparation.require_worker();
+ SELECT a.* INTO j FROM preparation.worksheet_analysis a JOIN preparation.editions e ON e.id=a.edition_id
+ WHERE (a.state='queued' OR a.state='running' AND a.lease_until<=clock_timestamp())
+ AND (e.expires_at IS NULL OR e.expires_at>clock_timestamp()) AND preparation.requester_authorized(e.workspace_id,a.requester)
+ ORDER BY a.created_at FOR UPDATE OF a SKIP LOCKED LIMIT 1;
+ IF NOT FOUND THEN RETURN NULL; END IF;
+ SELECT workspace_id INTO wid FROM preparation.editions WHERE id=j.edition_id;
+ -- Protection may have changed since enqueue. Reapply it without shifting character offsets.
+ SELECT jsonb_agg(b||jsonb_build_object('text',preparation.redact_text(wid,b->>'text')->'text',
+  'course',preparation.redact_text(wid,b->>'course')->'text') ORDER BY n) INTO refreshed
+ FROM jsonb_array_elements(j.bindings) WITH ORDINALITY t(b,n);
+ SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('text',b->'text','fields',jsonb_build_array(b->'field'),'course',b->'course')) ORDER BY n)
+ INTO sources FROM jsonb_array_elements(refreshed) WITH ORDINALITY t(b,n);
+ UPDATE preparation.worksheet_analysis SET state='running',lease=gen_random_uuid(),lease_until=clock_timestamp()+interval '5 minutes',
+ bindings=refreshed WHERE id=j.id RETURNING * INTO j;
+ RETURN jsonb_build_object('job_id',j.id,'lease',j.lease,'sources',sources);
+END $$;
+CREATE FUNCTION preparation.finish_worksheet_analysis_job(job uuid,token uuid,result jsonb) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE j preparation.worksheet_analysis; c jsonb; slot jsonb; valid jsonb:='[]'; diagnostics jsonb; outcome text;
+BEGIN
+ PERFORM preparation.require_worker();
+ SELECT a.* INTO j FROM preparation.worksheet_analysis a JOIN preparation.editions e ON e.id=a.edition_id
+ WHERE a.id=job AND a.state='running' AND a.lease=token AND a.lease_until>clock_timestamp()
+ AND (e.expires_at IS NULL OR e.expires_at>clock_timestamp()) AND preparation.requester_authorized(e.workspace_id,a.requester) FOR UPDATE OF a;
+ IF NOT FOUND THEN RETURN '{"status":"superseded"}'; END IF;
+ PERFORM preparation.closed(result,ARRAY['candidates','diagnostics'],ARRAY['candidates','diagnostics']);
+ diagnostics:=result->'diagnostics';
+ IF jsonb_typeof(result->'candidates') IS DISTINCT FROM 'array' OR jsonb_array_length(result->'candidates')>500 OR
+ jsonb_typeof(diagnostics) IS DISTINCT FROM 'array' OR jsonb_array_length(diagnostics)>500 OR EXISTS(
+ SELECT FROM jsonb_array_elements(diagnostics) d WHERE jsonb_typeof(d)<>'string' OR d#>>'{}' NOT IN ('invalid_candidate','provider_failure','too_many_candidates')) THEN
+  RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_result'; END IF;
+ FOR c IN SELECT value FROM jsonb_array_elements(result->'candidates') LOOP
+  slot:=NULL;
+  IF jsonb_typeof(c->'slot')='number' AND c->>'slot' ~ '^[0-9]{1,3}$' THEN slot:=j.bindings->(c->>'slot')::int; END IF;
+  IF slot IS NULL OR c->'field' IS DISTINCT FROM slot->'field' OR NOT c ? 'value' OR NOT preparation.worksheet_valid_quote(slot->>'text',c) THEN
+   diagnostics:=diagnostics||to_jsonb('invalid_candidate'::text);
+  ELSE valid:=valid||jsonb_build_object('slot',c->'slot','field',c->'field','value',c->'value','start',c->'start','end',c->'end','quote',c->'quote'); END IF;
+ END LOOP;
+ outcome:=CASE WHEN valid='[]' AND (diagnostics ?| ARRAY['provider_failure','too_many_candidates']) THEN 'failed' ELSE 'completed' END;
+ UPDATE preparation.worksheet_analysis SET state=outcome,lease=NULL,lease_until=NULL,result=jsonb_build_object('candidates',valid,'diagnostics',diagnostics) WHERE id=j.id;
+ RETURN jsonb_build_object('status',outcome);
+END $$;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA preparation FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION preparation.read_worksheet(uuid,integer,integer),preparation.add_worksheet_row(uuid,uuid,integer,uuid),
  preparation.save_worksheet_rows(uuid,jsonb,uuid),preparation.preview_remap(uuid,jsonb,jsonb),preparation.apply_remap(uuid,uuid,jsonb,jsonb,uuid),
  preparation.read_worksheet_draft_source(uuid,uuid,uuid,text),preparation.record_worksheet_proposals(uuid,uuid,jsonb),
  preparation.apply_worksheet_proposal(uuid,uuid,uuid) TO egi_editorial;
+GRANT EXECUTE ON FUNCTION preparation.list_worksheet_analyses(uuid,uuid),preparation.enqueue_worksheet_analysis(uuid,uuid,jsonb),preparation.read_worksheet_analysis(uuid,uuid,jsonb) TO egi_editorial;
+GRANT EXECUTE ON FUNCTION preparation.claim_worksheet_analysis(),preparation.finish_worksheet_analysis_job(uuid,uuid,jsonb) TO egi_preparation_worker;
 COMMIT;
