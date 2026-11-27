@@ -251,3 +251,11 @@ and after structural revert/redeploy, using two fresh owned clusters. The second
 cluster starts empty for reversion: contract31's committed publication must not
 bypass migration026's real-data protection. Both native SQL and actual Sqitch
 registry checks retain all discovered contracts, with no migration guard changed.
+
+### Verified Italian civic positions and shared locations (041)
+
+In a verified editorial transaction, `editorial.verify_position(revision, address_component, precision, method, evidence)` records the moderator's assessment of a current canonical location/address. Use `civic` for a known exact entrance and `approximate` for an estimate. A subsequent assessment updates eligibility and keeps the prior governance verification. The original spelling, actor, method, evidence and coordinates remain attached to their revision. A newer site revision needs its own verification before reuse.
+
+`editorial.lookup_civic(country, municipality, line1)` returns a status and distinct coordinate pairs. Only a unique verified pair for the full Italian key is reusable. Different entrances return ambiguity. The lookup can return a point shared by independent services and grants no service identity match. Callers must supply the resolved municipality. Legacy HTTP cache hits and unverified known points confer no civic verification.
+
+A move changes one service's canonical place association. To correct a shared site, read `editorial.site_impact(site)` and present its working and published service references. Submit that exact selection to `editorial.correct_shared_site(site, expected_work, expected_public, expected_impact, changes, reason)` with a complete replacement address list, coordinates and coordinate state. The resulting site revision is private until release. A verified admin and the same impacted service heads are required at publication. Re-preview and make a fresh decision when the head set changes. Migration 041 depends directly on 037 and can be tested alongside M1 in plan order. The checked paths are in `tests/contract/61-civic-positions.sql`.
