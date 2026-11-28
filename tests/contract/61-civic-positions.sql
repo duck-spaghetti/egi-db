@@ -2,6 +2,14 @@
 BEGIN;
 \ir helpers.sql
 \ir fixtures.sql
+SELECT pg_temp.assert_true(NOT EXISTS(
+ SELECT FROM pg_roles WHERE rolname IN ('egi_reader','egi_editorial','egi_preparation_worker','egi_sync','egi_intake')
+ AND has_function_privilege(rolname,'editorial.lookup_civic_points(text,text,text)','EXECUTE')
+),'application roles cannot call the internal civic lookup');
+SELECT pg_temp.assert_true(
+ NOT has_function_privilege('egi_preparation_worker','editorial.lookup_civic(text,text,text)','EXECUTE')
+ AND NOT has_table_privilege('egi_preparation_worker','editorial.civic_positions','SELECT'),
+ 'worker cannot query an arbitrary civic or read the registry');
 CREATE ROLE egi_probe61 LOGIN IN ROLE egi_editorial;
 SELECT access.bootstrap_admin('geo61','Geography admin',repeat('a',64)) AS admin_account \gset
 SET LOCAL SESSION AUTHORIZATION egi_probe61;

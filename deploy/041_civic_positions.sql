@@ -46,16 +46,24 @@ BEGIN
  RETURN v;
 END $$;
 
+-- Only a validated, privileged caller may supply the lookup key.
+CREATE FUNCTION editorial.lookup_civic_points(country text, municipality text, line1 text) RETURNS jsonb
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+ WITH points AS (
+  SELECT DISTINCT l.latitude,l.longitude FROM editorial.civic_positions c
+  JOIN governance.working_heads h USING(revision_id) JOIN data.location_revisions l USING(revision_id)
+  WHERE upper(country)='IT' AND c.precision='civic' AND c.address_key=editorial.civic_key(municipality,line1)
+ )
+ SELECT jsonb_build_object('status',CASE count(*) WHEN 0 THEN 'missing' WHEN 1 THEN 'verified' ELSE 'ambiguous' END,
+  'points',coalesce(jsonb_agg(to_jsonb(points) ORDER BY latitude,longitude),'[]')) FROM points
+$$;
+REVOKE ALL ON FUNCTION editorial.lookup_civic_points(text,text,text) FROM PUBLIC;
+
 CREATE FUNCTION editorial.lookup_civic(country text, municipality text, line1 text) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE points jsonb;
 BEGIN
  PERFORM preparation.actor();
- SELECT coalesce(jsonb_agg(to_jsonb(p) ORDER BY latitude,longitude),'[]') INTO points
- FROM (SELECT DISTINCT l.latitude,l.longitude FROM editorial.civic_positions c
-  JOIN governance.working_heads h USING(revision_id) JOIN data.location_revisions l USING(revision_id)
-  WHERE upper(country)='IT' AND c.precision='civic' AND c.address_key=editorial.civic_key(municipality,line1)) p;
- RETURN jsonb_build_object('status',CASE jsonb_array_length(points) WHEN 0 THEN 'missing' WHEN 1 THEN 'verified' ELSE 'ambiguous' END,'points',points);
+ RETURN editorial.lookup_civic_points(country,municipality,line1);
 END $$;
 
 -- Include services with a draft move as well as their still-public association.
