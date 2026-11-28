@@ -102,7 +102,7 @@ BEGIN
  WHERE d.submitted_at IS NULL AND d.expires_at>clock_timestamp() AND j.state='queued'
  ORDER BY d.created_at FOR UPDATE OF j SKIP LOCKED LIMIT 1;
  IF NOT FOUND THEN RETURN NULL; END IF;
- UPDATE editorial.visitor_analysis SET state='running',lease=gen_random_uuid(),lease_until=clock_timestamp()+interval '5 minutes'
+ UPDATE editorial.visitor_analysis SET eligible_text=preparation.redact_text(NULL,job.eligible_text)->>'text',state='running',lease=gen_random_uuid(),lease_until=clock_timestamp()+interval '5 minutes'
  WHERE id=job.id RETURNING * INTO job;
  RETURN jsonb_build_object('job_id',job.id,'lease',job.lease,'text',job.eligible_text);
 END $$;

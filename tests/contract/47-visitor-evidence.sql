@@ -10,9 +10,11 @@ SELECT pg_temp.assert_true(editorial.stage_visitor_draft(:'secret',:'req','{"tex
 SELECT pg_temp.expect_error(format('SELECT editorial.read_visitor_draft_result(%L,%L)',:'dr',repeat('b',64)),'P0002');
 SELECT editorial.request_visitor_draft_analysis(:'dr',:'secret',1,gen_random_uuid());
 RESET SESSION AUTHORIZATION;
+\ir fixtures.sql
+SELECT pg_temp.save('organization', '{"name":"Private contact test","contacts":[{"channel_type":"other","value":"Office","is_public":false}]}');
 SET LOCAL SESSION AUTHORIZATION egi_m1_worker;
 SELECT editorial.claim_visitor_analysis() AS work \gset
-SELECT pg_temp.assert_true(:'work'::jsonb->>'text'='Office at 10' AND NOT (:'work'::jsonb ? 'original_base64'),'eligible text only');
+SELECT pg_temp.assert_true(:'work'::jsonb->>'text'=repeat(' ',length('Office'))||' at 10' AND NOT (:'work'::jsonb ? 'original_base64'),'eligible text only');
 SELECT editorial.finish_visitor_analysis((:'work'::jsonb->>'job_id')::uuid,(:'work'::jsonb->>'lease')::uuid,
  '{"candidates":[{"field":"hours","value":"10","start":10,"end":12,"quote":"10"}]}');
 RESET SESSION AUTHORIZATION;
