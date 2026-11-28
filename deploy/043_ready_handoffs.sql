@@ -120,7 +120,7 @@ BEGIN
  END IF;
  IF area='hours' AND action IN ('corroborate','resolved','replace_human') AND
   NOT EXISTS(SELECT FROM data.offering_facts WHERE revision_id=t.revision_id AND kind='interval'
-   AND interval_id::text=field_name AND relation='supporting') THEN
+   AND interval_id::text=field_name AND binding<>'unresolved' AND relation='supporting') THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='hours_evidence_required';
  END IF;
  INSERT INTO preparation.moderation_cases VALUES(rid,area,field_name,action,nullif(btrim(reason),''),actor)
@@ -150,6 +150,9 @@ BEGIN
  IF EXISTS(SELECT FROM preparation.worksheet_versions v CROSS JOIN LATERAL jsonb_each(v.cells) c WHERE v.id=expected_head
   AND c.value->>'conflict'='true' AND NOT EXISTS(SELECT FROM preparation.moderation_cases mc WHERE mc.row_id=rid
    AND mc.stage='conflict' AND mc.field=c.key AND mc.decision IN ('resolved','replace_human'))) OR
+    EXISTS(SELECT FROM data.offering_facts f WHERE f.revision_id=revision AND f.binding='unresolved'
+      AND NOT EXISTS(SELECT FROM preparation.moderation_cases mc WHERE mc.row_id=rid AND mc.stage='hours'
+       AND mc.field=f.interval_id::text AND mc.decision='accept_gap')) OR
     EXISTS(SELECT FROM preparation.worksheet_versions WHERE id=expected_head AND state='abandoned') OR
     EXISTS(SELECT FROM preparation.moderation_cases WHERE row_id=rid AND decision IN ('open','defer','abandon')) THEN
   RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='outstanding_moderation';
@@ -242,10 +245,23 @@ CREATE TRIGGER record_case_decision AFTER INSERT OR UPDATE ON preparation.modera
 CREATE FUNCTION preparation.row_cases(rid uuid,cells jsonb)
 RETURNS TABLE(stage text,field text,decision text,note text,actor_id uuid)
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
- SELECT c.stage,c.field,c.decision,c.note,c.actor_id FROM preparation.moderation_cases c WHERE c.row_id=rid
+ WITH recorded AS (
+  SELECT c.*,base.cells AS previous_cells FROM preparation.moderation_cases c
+  JOIN preparation.offering_reviews t USING(row_id)
+  JOIN preparation.worksheet_versions base ON base.id=t.row_head WHERE c.row_id=rid
+ )
+ SELECT c.stage,c.field,c.decision,c.note,c.actor_id FROM recorded c
+ WHERE c.stage<>'conflict' OR (cells->c.field) IS NOT DISTINCT FROM (c.previous_cells->c.field)
  UNION ALL
  SELECT 'conflict',f.key,'open',NULL,NULL FROM jsonb_each(cells) f WHERE f.value->>'conflict'='true'
- AND NOT EXISTS(SELECT FROM preparation.moderation_cases c WHERE c.row_id=rid AND c.stage='conflict' AND c.field=f.key)
+ AND NOT EXISTS(SELECT FROM recorded c WHERE c.stage='conflict' AND c.field=f.key
+  AND (cells->c.field) IS NOT DISTINCT FROM (c.previous_cells->c.field))
+ UNION ALL
+ SELECT DISTINCT 'hours',f.interval_id::text,'open','Associazione al corso incerta',NULL::uuid
+ FROM preparation.offering_reviews t JOIN data.offering_facts f USING(revision_id)
+ WHERE t.row_id=rid AND f.binding='unresolved' AND NOT EXISTS(
+  SELECT FROM recorded c WHERE c.stage='hours' AND c.field=f.interval_id::text)
+
 $$;
 
 CREATE FUNCTION preparation.review_rows(eid uuid,area text,page_offset integer,page_limit integer,ids uuid[]) RETURNS jsonb

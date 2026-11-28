@@ -38,6 +38,21 @@ BEGIN
  published:=rev;
  rev:=pg_temp.save('service',editorial.revision_body(rev),service,rev,published);
  v:=preparation.bind_offering_review(eid,rid,h,NULL,service,rev);
+ BEGIN
+  earlier:=h;
+  locator:=preparation.resolve_edition_fact(eid,(body->>'index_id')::uuid,0,'{"column":0}');
+  body:=preparation.save_worksheet_rows(ws,jsonb_build_array(jsonb_build_object('row_id',rid,'expected_head',h,'cells',
+   jsonb_build_object('name',jsonb_build_object('value','First','reason','Compared','locator_id',locator->>'locator_id')))),gen_random_uuid());
+  h:=(body#>>'{rows,0,head}')::uuid;
+  v:=preparation.bind_offering_review(eid,rid,h,v,service,rev);
+  v:=preparation.decide_moderation_case(eid,rid,h,v,'conflict','name','resolved','Reviewed the selected passage');
+  PERFORM pg_temp.assert_true(preparation.moderation_rows(eid,'conflict',0,1)='[]','resolved conflict hidden');
+  body:=preparation.save_worksheet_rows(ws,jsonb_build_array(jsonb_build_object('row_id',rid,'expected_head',h,'cells',
+   '{"name":{"value":"Second","reason":"A different correction"}}'::jsonb)),gen_random_uuid());
+  PERFORM pg_temp.assert_true(preparation.moderation_rows(eid,'conflict',0,1)#>>'{0,cases,0,decision}'='open','changed cell invalidates only its prior conflict decision');
+  RAISE EXCEPTION USING ERRCODE='Z0063',MESSAGE='end isolated conflict branch';
+ EXCEPTION WHEN SQLSTATE 'Z0063' THEN h:=earlier; END;
+ v:=preparation.bind_offering_review(eid,rid,h,(preparation.moderation_selection(ARRAY[rid])#>>'{0,review_version}')::uuid,service,rev);
  v:=preparation.decide_moderation_case(eid,rid,h,v,'geography','address','open',NULL);
  earlier:=v;
  v:=preparation.decide_moderation_case(eid,rid,h,v,'missing','course','open',NULL);

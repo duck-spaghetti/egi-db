@@ -47,7 +47,7 @@ CREATE TABLE data.offering_facts (
  FOREIGN KEY(revision_id,adoption_id,term_id) REFERENCES taxonomy.assignments(revision_id,adoption_id,term_id),
  CHECK((kind='interval')=(interval_id IS NOT NULL)),
  CHECK((kind='contextual_category')=(adoption_id IS NOT NULL) AND (adoption_id IS NULL)=(term_id IS NULL)),
- CHECK((kind='interval' AND binding IN ('course','activity','audience','office','unresolved')) OR
+ CHECK((kind='interval' AND binding IN ('service','course','activity','audience','office','unresolved')) OR
        (kind='organization_mention' AND binding='unknown_role') OR
        (kind='contextual_category' AND binding='reviewed_interpretation'))
 );

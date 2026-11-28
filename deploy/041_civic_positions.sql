@@ -129,14 +129,24 @@ DECLARE snapshot jsonb;
 BEGIN
  -- Revisions are linear per entity. Include a restored correction and any unreviewed
  -- correction between the currently public revision and its working descendant.
- SELECT c.preview INTO snapshot FROM governance.entity_revisions next
- JOIN governance.entity_revisions changed ON changed.entity_id=next.entity_id AND changed.revision_number<=next.revision_number
- JOIN editorial.shared_site_corrections c ON c.revision_id=changed.revision_id
- LEFT JOIN governance.published_heads ph ON ph.entity_id=next.entity_id
- LEFT JOIN governance.entity_revisions published ON published.revision_id=ph.revision_id
- WHERE next.revision_id=NEW.revision_id AND
- (changed.revision_number>coalesce(published.revision_number,0) OR next.restored_from_revision_id=changed.revision_id)
- ORDER BY changed.revision_number DESC LIMIT 1;
+ WITH RECURSIVE next AS (
+  SELECT n.revision_number,coalesce(p.revision_number,0) AS public_number FROM governance.entity_revisions n
+  LEFT JOIN governance.published_heads h ON h.entity_id=n.entity_id
+  LEFT JOIN governance.entity_revisions p ON p.revision_id=h.revision_id WHERE n.revision_id=NEW.revision_id
+ ), pending AS (
+  SELECT r.* FROM governance.entity_revisions r,next WHERE r.entity_id=NEW.entity_id
+   AND r.revision_number>next.public_number AND r.revision_number<=next.revision_number
+ ), restored(id,restore_number) AS (
+  SELECT restored_from_revision_id,revision_number FROM pending WHERE restored_from_revision_id IS NOT NULL
+  UNION
+  SELECT parent,restored.restore_number FROM restored JOIN governance.entity_revisions r ON r.revision_id=restored.id
+  CROSS JOIN LATERAL unnest(ARRAY[r.parent_revision_id,r.restored_from_revision_id]) parent WHERE parent IS NOT NULL
+ ), relevant(id,applied_at) AS (
+  SELECT revision_id,revision_number FROM pending UNION ALL SELECT id,restore_number FROM restored
+ ) SELECT c.preview INTO snapshot FROM relevant
+ JOIN editorial.shared_site_corrections c ON c.revision_id=relevant.id
+ JOIN governance.entity_revisions original ON original.revision_id=relevant.id
+ ORDER BY relevant.applied_at DESC,original.revision_number DESC LIMIT 1;
  IF FOUND THEN
   PERFORM access.require_admin();
   IF snapshot IS DISTINCT FROM editorial.site_impact(NEW.entity_id) THEN

@@ -69,11 +69,23 @@ RESET SESSION AUTHORIZATION;
 UPDATE access.accounts SET role='admin' WHERE login_name='geo61';
 SET LOCAL SESSION AUTHORIZATION egi_probe61;
 DO $$ DECLARE corrected uuid:=current_setting('egi.test_corrected')::uuid; lrev uuid:=current_setting('egi.test_prior')::uuid;
- site uuid:=current_setting('egi.test_site')::uuid;
+ site uuid:=current_setting('egi.test_site')::uuid; baseline uuid; restored uuid; renamed uuid;
 BEGIN
  PERFORM pg_temp.publish(corrected,lrev);
  PERFORM pg_temp.assert_true((SELECT latitude=42 FROM governance.published_heads h JOIN data.location_revisions l USING(revision_id)
   WHERE h.entity_id=site),'shared correction on admin publication');
+ baseline:=editorial.correct_shared_site(site,corrected,corrected,editorial.site_impact(site),
+  jsonb_build_object('addresses',editorial.revision_body(corrected)->'addresses','latitude',41,'longitude',12,'coordinate_state','known'),'Later site survey');
+ PERFORM pg_temp.publish(baseline,corrected);
+ restored:=governance.restore_revision(corrected,baseline,baseline,'Restore historical site');
+ renamed:=pg_temp.save('location',editorial.revision_body(restored)||'{"name":"Updated title"}'::jsonb,site,restored,baseline);
+ PERFORM set_config('egi.test_prior',baseline::text,true);
+ PERFORM set_config('egi.test_corrected',renamed::text,true);
 END $$;
+RESET SESSION AUTHORIZATION;
+UPDATE access.accounts SET role='moderator' WHERE login_name='geo61';
+SET LOCAL SESSION AUTHORIZATION egi_probe61;
+SELECT pg_temp.expect_error(format('SELECT pg_temp.publish(%L,%L)',current_setting('egi.test_corrected'),
+ current_setting('egi.test_prior')),'42501','admin_required');
 RESET SESSION AUTHORIZATION;
 ROLLBACK;
