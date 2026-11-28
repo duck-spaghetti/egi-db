@@ -18,7 +18,7 @@ DECLARE src uuid; ws uuid; edition jsonb; eid uuid; ix uuid; loc uuid; citation 
 BEGIN
  src:=(editorial.register_community_source('{"name":"School evidence fixture","source_kind":"directory"}',gen_random_uuid())->>'source_id')::uuid;
  ws:=(preparation.create_workspace(src,'School evidence',gen_random_uuid())->>'id')::uuid;
- bytes:=convert_to(to_jsonb(passages)::text,'UTF8');
+ bytes:=convert_to(jsonb_build_object('passages',passages)::text,'UTF8');
  edition:=preparation.register_edition(ws,gen_random_uuid(),jsonb_build_object('scope','{}'::jsonb,'members',jsonb_build_array(jsonb_build_object(
   'key','school','encoding','UTF8','format','json','sha256',encode(sha256(bytes),'hex')))),ARRAY[bytes],
   jsonb_build_array(jsonb_build_object('parser_version','fixture','settings','{}'::jsonb,'records',jsonb_build_array(
@@ -26,7 +26,7 @@ BEGIN
  eid:=(edition->>'edition_id')::uuid; ix:=(edition#>>'{members,0,index_id}')::uuid;
  src:=(editorial.register_community_source('{"name":"Independent HTML source","source_kind":"directory"}',gen_random_uuid())->>'source_id')::uuid;
  ws:=(preparation.create_workspace(src,'Page evidence',gen_random_uuid())->>'id')::uuid;
- bytes:=convert_to(to_jsonb(passages[2])::text,'UTF8');
+ bytes:=convert_to(jsonb_build_object('passage',passages[2])::text,'UTF8');
  html:=preparation.register_edition(ws,gen_random_uuid(),jsonb_build_object('scope','{}'::jsonb,'members',jsonb_build_array(jsonb_build_object(
   'key','page','encoding','UTF8','format','json','sha256',encode(sha256(bytes),'hex')))),ARRAY[bytes],
   jsonb_build_array(jsonb_build_object('parser_version','fixture','settings','{}'::jsonb,'records',jsonb_build_array(
@@ -51,9 +51,9 @@ BEGIN
  SELECT entity_id INTO first_id FROM governance.entity_revisions WHERE revision_id=first_rev;
  SELECT entity_id INTO other FROM governance.entity_revisions WHERE revision_id=other_rev;
  FOR n IN 1..5 LOOP
-  selection:=preparation.resolve_edition_fact(eid,ix,0,jsonb_build_object('path',jsonb_build_array(n-1)));
+  selection:=preparation.resolve_edition_fact(eid,ix,0,jsonb_build_object('path',jsonb_build_array('passages',n-1)));
   IF n=2 THEN
-   selection:=preparation.resolve_edition_fact((html->>'edition_id')::uuid,(html#>>'{members,0,index_id}')::uuid,0,'{"path":[]}');
+   selection:=preparation.resolve_edition_fact((html->>'edition_id')::uuid,(html#>>'{members,0,index_id}')::uuid,0,'{"path":["passage"]}');
   END IF;
   loc:=(selection->>'locator_id')::uuid;
   citation:=editorial.disclose_offering_citation(first_id,loc,0,length(passages[n]),n<>5,'Fixture disclosure of selected attribution and permitted passage');
