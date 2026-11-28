@@ -160,6 +160,13 @@ SELECT :'offer_props'::jsonb#>>'{proposals,0,proposal_id}' AS p1,:'offer_props':
 SELECT preparation.apply_worksheet_proposal(:'ws',:'p1',:'key1') AS one_course \gset
 SELECT pg_temp.assert_true(:'one_course'::jsonb#>>'{rows,0,cells,schedules,value,course}'='Pre-A1','first acceptance keeps single schedule shape');
 SAVEPOINT one_accepted;
+SELECT preparation.apply_remap(:'ws',(:'course_mapped'::jsonb->>'mapping_version')::uuid,jsonb_build_object(:'rid',:'one_course'::jsonb#>'{rows,0,head}'),
+ jsonb_set(:'course_map','{fields}','{}'),gen_random_uuid()) AS detached \gset
+SELECT pg_temp.assert_true(:'detached'::jsonb#>'{rows,0,cells,schedules,value}'=:'one_course'::jsonb#>'{rows,0,cells,schedules,value}'
+ AND :'detached'::jsonb#>'{rows,0,cells,schedules,evidence}'=:'one_course'::jsonb#>'{rows,0,cells,schedules,evidence}'
+ AND preparation.read_worksheet_draft_source(:'ws',:'rid',(:'detached'::jsonb#>>'{rows,0,head}')::uuid,'schedules') IS NULL
+ AND preparation.apply_worksheet_proposal(:'ws',:'p2',gen_random_uuid())->>'status'='stale','unmapping retains accepted excerpt and retires worker binding');
+ROLLBACK TO SAVEPOINT one_accepted;
 SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'rid','expected_head',:'one_course'::jsonb#>'{rows,0,head}',
  'cells','{"schedules":{"value":"Human schedule","reason":"new confirmation"}}'::jsonb)),gen_random_uuid());
 SELECT pg_temp.assert_true(preparation.apply_worksheet_proposal(:'ws',:'p2',gen_random_uuid())->>'status'='stale','manual schedule edit supersedes sibling');

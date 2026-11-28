@@ -208,8 +208,10 @@ BEGIN
   SELECT * INTO STRICT v FROM preparation.worksheet_versions WHERE id=r.head;
   SELECT * INTO STRICT rec FROM preparation.edition_records WHERE index_id=r.index_id AND record_no=r.record_no;
   -- Rebuild the selected projection. Manual decisions survive even when a selector disappears.
-  SELECT coalesce(jsonb_object_agg(existing.key,existing.value),'{}') INTO cells FROM jsonb_each(v.cells) AS existing(key,value)
-  WHERE value->'manual'='true';
+  -- Preserve editorial evidence but detach the worker binding until the new selector resolves.
+  SELECT coalesce(jsonb_object_agg(existing.key,CASE WHEN existing.value ? 'mapping_locator_id'
+    THEN (existing.value-'mapping_locator_id'-'schedule_basis')||jsonb_build_object('conflict',false) ELSE existing.value END),'{}')
+  INTO cells FROM jsonb_each(v.cells) AS existing(key,value) WHERE existing.value->'manual'='true';
   FOR col IN SELECT * FROM jsonb_each(mapping->'fields') LOOP
    IF col.key !~ '^[a-z][a-z0-9_]{0,63}$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_field'; END IF;
    selector:=col.value;
@@ -228,7 +230,8 @@ BEGIN
     IF SQLERRM<>'fact_not_found' THEN RAISE; END IF;
     CONTINUE;
    END;
-   cells:=jsonb_set(cells,ARRAY[col.key],preparation.worksheet_cell(v.cells->col.key,fact->'original_value',fact,false,NULL));
+   cells:=jsonb_set(cells,ARRAY[col.key],preparation.worksheet_cell(v.cells->col.key,fact->'original_value',fact,false,NULL)
+                    ||jsonb_build_object('mapping_locator_id',fact->'locator_id'));
   END LOOP;
   IF preview THEN rows:=rows||jsonb_build_array(preparation.worksheet_summary(r.head)||jsonb_build_object('cells',cells));
   ELSE vid:=preparation.worksheet_version(r,cells,v.selected,v.state); versions:=versions||to_jsonb(vid); END IF;
@@ -259,8 +262,8 @@ BEGIN
  SELECT * INTO STRICT v FROM preparation.worksheet_versions WHERE id=r.head;
  IF r.head IS DISTINCT FROM expected_head OR NOT v.selected OR v.state='abandoned' THEN RETURN NULL; END IF;
  cell:=v.cells->field;
- IF cell->>'locator_id' IS NULL THEN RETURN NULL; END IF;
- fact:=preparation.read_edition_fact((cell->>'locator_id')::uuid);
+ IF cell->>'mapping_locator_id' IS NULL THEN RETURN NULL; END IF;
+ fact:=preparation.read_edition_fact((cell->>'mapping_locator_id')::uuid);
  IF jsonb_typeof(fact->'original_value')<>'string' THEN RETURN NULL; END IF;
  passage:=preparation.redact_text(wid,fact->>'original_value')->>'text';
  IF btrim(passage)='' THEN RETURN NULL; END IF;
@@ -270,7 +273,7 @@ BEGIN
   END IF;
   deps:=jsonb_build_object(r.id,jsonb_build_object('head',v.id,'fields',jsonb_build_array('course')));
  END IF;
- RETURN jsonb_build_object('row_id',r.id,'head',r.head,'field',field,'locator_id',cell->'locator_id','text',passage,
+ RETURN jsonb_build_object('row_id',r.id,'head',r.head,'field',field,'locator_id',cell->'mapping_locator_id','text',passage,
  'course',course,'context_heads',deps);
 END $$;
 CREATE FUNCTION preparation.worksheet_proposal_current(wid uuid,p preparation.worksheet_proposals) RETURNS boolean
@@ -346,7 +349,7 @@ BEGIN
   SELECT * INTO baseline FROM preparation.worksheet_versions WHERE id=p.expected_head AND row_id=p.row_id;
   IF baseline.id IS NULL OR NOT baseline.selected OR baseline.state='abandoned' OR p.field IS NULL OR p.field !~ '^[a-z][a-z0-9_]{0,63}$'
    OR jsonb_typeof(p.context_heads) IS DISTINCT FROM 'object' OR (fact->>'edition_id')::uuid<>r.edition_id
-   OR baseline.cells#>>ARRAY[p.field,'locator_id'] IS DISTINCT FROM p.locator_id::text
+   OR baseline.cells#>>ARRAY[p.field,'mapping_locator_id'] IS DISTINCT FROM p.locator_id::text
    OR (p.field='schedules' AND NOT coalesce(p.context_heads#>ARRAY[r.id::text,'fields'] ? 'course',false)) THEN
    RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='worksheet_proposal_origin_mismatch'; END IF;
   p.status:=CASE WHEN preparation.worksheet_proposal_current(wid,p) THEN 'pending' ELSE 'stale' END;
