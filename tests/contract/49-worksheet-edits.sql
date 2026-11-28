@@ -33,6 +33,16 @@ SELECT pg_temp.assert_true(:'jmapped'::jsonb#>>'{rows,0,cells,schedules,value}'=
 SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'jmapped'::jsonb#>>'{rows,0,head}','selected',true)),gen_random_uuid()) AS checked \gset
 SELECT preparation.read_worksheet_draft_source(:'ws',:'jr',(:'checked'::jsonb#>>'{rows,0,head}')::uuid,'schedules') AS slot \gset
 SELECT pg_temp.assert_true(:'slot'::jsonb->>'text'='10','eligible projected original');
+SELECT jsonb_build_array(jsonb_build_object('row_id',:'cr','head',:'conflict'::jsonb#>>'{rows,0,head}','field','name')) AS simple_targets,gen_random_uuid() AS simple_key \gset
+SELECT preparation.enqueue_worksheet_analysis(:'ws',:'simple_key',:'simple_targets');
+RESET SESSION AUTHORIZATION;
+SET LOCAL SESSION AUTHORIZATION egi_m1_worker;
+SELECT preparation.claim_worksheet_analysis() AS single_claim \gset
+SELECT pg_temp.assert_true(:'single_claim'::jsonb#>>'{sources,0,text}'='1' AND NOT (:'single_claim'::jsonb#>'{sources,0}' ? 'course'),'generic source without course');
+SELECT preparation.finish_worksheet_analysis_job((:'single_claim'::jsonb->>'job_id')::uuid,(:'single_claim'::jsonb->>'lease')::uuid,'{"diagnostics":[],"candidates":[]}');
+RESET SESSION AUTHORIZATION;
+SET LOCAL SESSION AUTHORIZATION egi_m1_editor;
+SELECT preparation.read_worksheet_analysis(:'ws',:'simple_key',:'simple_targets');
 SELECT jsonb_build_array(jsonb_build_object('row_id',:'jr','head',:'slot'::jsonb->'head','field','schedules')) AS targets,gen_random_uuid() AS qkey \gset
 SELECT pg_temp.assert_true(preparation.enqueue_worksheet_analysis(:'ws',:'qkey',:'targets')->>'status'='queued','durable enqueue');
 SELECT pg_temp.assert_true(preparation.list_worksheet_analyses(:'ws',:'ed')#>>'{jobs,0,request_key}'=:'qkey','can resume without key');

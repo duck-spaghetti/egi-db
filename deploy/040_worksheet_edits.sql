@@ -255,7 +255,9 @@ BEGIN
  passage:=preparation.redact_text(wid,fact->>'original_value')->>'text';
  IF btrim(passage)='' THEN RETURN NULL; END IF;
  IF field='schedules' THEN
-  course:=preparation.redact_text(wid,v.cells#>>'{course,value}')->>'text';
+  IF v.cells#>>'{course,value}' IS NOT NULL THEN
+   course:=preparation.redact_text(wid,v.cells#>>'{course,value}')->>'text';
+  END IF;
   deps:=jsonb_build_object(r.id,jsonb_build_object('head',v.id,'fields',jsonb_build_array('course')));
  END IF;
  RETURN jsonb_build_object('row_id',r.id,'head',r.head,'field',field,'locator_id',cell->'locator_id','text',passage,
@@ -446,7 +448,7 @@ BEGIN
  SELECT workspace_id INTO wid FROM preparation.editions WHERE id=j.edition_id;
  -- Protection may have changed since enqueue. Reapply it without shifting character offsets.
  SELECT jsonb_agg(b||jsonb_build_object('text',preparation.redact_text(wid,b->>'text')->'text',
-  'course',preparation.redact_text(wid,b->>'course')->'text') ORDER BY n) INTO refreshed
+  'course',CASE WHEN b->>'course' IS NOT NULL THEN preparation.redact_text(wid,b->>'course')->'text' END) ORDER BY n) INTO refreshed
  FROM jsonb_array_elements(j.bindings) WITH ORDINALITY t(b,n);
  SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('text',b->'text','fields',jsonb_build_array(b->'field'),'course',b->'course')) ORDER BY n)
  INTO sources FROM jsonb_array_elements(refreshed) WITH ORDINALITY t(b,n);
