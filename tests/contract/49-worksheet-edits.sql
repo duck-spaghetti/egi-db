@@ -62,6 +62,23 @@ SET LOCAL SESSION AUTHORIZATION egi_m1_editor;
 SELECT preparation.read_worksheet_analysis(:'ws',:'qkey',:'targets') AS recovered \gset
 SELECT pg_temp.assert_true(:'recovered'::jsonb#>>'{proposals,0,status}'='pending' AND preparation.list_worksheet_analyses(:'ws',:'ed')->'jobs'='[]','collected exactly once');
 SELECT pg_temp.assert_true(preparation.enqueue_worksheet_analysis(:'ws',:'qkey',:'targets')=:'recovered'::jsonb,'whole-request replay');
+SAVEPOINT policy_changed;
+SELECT :'targets'::jsonb||:'simple_targets'::jsonb AS mixed_targets,gen_random_uuid() AS mixed_key \gset
+SELECT preparation.enqueue_worksheet_analysis(:'ws',:'mixed_key',:'mixed_targets');
+RESET SESSION AUTHORIZATION;
+SET LOCAL SESSION AUTHORIZATION egi_m1_worker;
+SELECT preparation.claim_worksheet_analysis() AS mixed_job \gset
+SELECT preparation.finish_worksheet_analysis_job((:'mixed_job'::jsonb->>'job_id')::uuid,(:'mixed_job'::jsonb->>'lease')::uuid,
+ jsonb_set(:'worker_result','{candidates}',(:'worker_result'::jsonb->'candidates')||'{"slot":1,"field":"name","value":"1","quote":"1","start":0,"end":1}'::jsonb));
+RESET SESSION AUTHORIZATION;
+\ir fixtures.sql
+SELECT pg_temp.save('organization','{"name":"Private after worker","contacts":[{"channel_type":"other","value":"10","is_public":false}]}');
+SET LOCAL SESSION AUTHORIZATION egi_m1_editor;
+SELECT preparation.read_worksheet_analysis(:'ws',:'mixed_key',:'mixed_targets') AS mixed_response \gset
+SELECT pg_temp.assert_true(:'mixed_response'::jsonb#>>'{proposals,0,field}'='name' AND :'mixed_response'::jsonb->>'abstained'='1'
+ AND :'mixed_response'::jsonb#>>'{diagnostics,0}'='invalid_candidate' AND
+ preparation.read_worksheet_analysis(:'ws',:'mixed_key',:'mixed_targets')=:'mixed_response'::jsonb,'protection changed after finish, sibling and replay retained');
+ROLLBACK TO SAVEPOINT policy_changed;
 SELECT pg_temp.assert_true(preparation.enqueue_worksheet_analysis(:'ws',gen_random_uuid(),jsonb_set(:'targets','{0,field}','"absent"'))->>'abstained'='1','all slots abstained receipt');
 SELECT jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'slot'::jsonb->'head','field','schedules','value',jsonb_build_object('passage','10','scope','service'),'quote','10','start',0,'end',2,
  'locator_id',:'slot'::jsonb->'locator_id','context_heads',:'slot'::jsonb->'context_heads')) AS props,gen_random_uuid() AS pkey \gset

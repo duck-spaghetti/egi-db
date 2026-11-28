@@ -382,7 +382,8 @@ CREATE TABLE preparation.worksheet_analysis (
 CREATE INDEX worksheet_analysis_queue ON preparation.worksheet_analysis(created_at) WHERE state IN ('queued','running');
 CREATE FUNCTION preparation.read_worksheet_analysis(wid uuid,key uuid,targets jsonb) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE receipt jsonb; j preparation.worksheet_analysis; proposals jsonb:='[]'; answer jsonb; c jsonb; slot jsonb;
+DECLARE receipt jsonb; j preparation.worksheet_analysis; proposals jsonb:='[]'; answer jsonb; c jsonb; slot jsonb; item jsonb; saved jsonb;
+ diagnostics jsonb; accepted_slots jsonb:='{}';
 BEGIN
  PERFORM preparation.authorize(wid,true);
  receipt:=preparation.replay(wid,'worksheet_analysis',targets,key);
@@ -391,15 +392,22 @@ BEGIN
  PERFORM preparation.authorize_edition(j.edition_id);
  IF j.response IS NOT NULL THEN RETURN j.response; END IF;
  IF j.state IN ('queued','running') THEN RETURN jsonb_build_object('status',j.state,'proposals','[]'::jsonb,'diagnostics','[]'::jsonb,'abstained',0); END IF;
+ diagnostics:=j.result->'diagnostics';
  FOR c IN SELECT value FROM jsonb_array_elements(j.result->'candidates') LOOP
   slot:=j.bindings->(c->>'slot')::int;
-  proposals:=proposals||jsonb_build_object('row_id',slot->'row_id','expected_head',slot->'head','locator_id',slot->'locator_id',
+  item:=jsonb_build_object('row_id',slot->'row_id','expected_head',slot->'head','locator_id',slot->'locator_id',
    'context_heads',slot->'context_heads','field',c->'field','value',c->'value','quote',c->'quote','start',c->'start','end',c->'end');
+  BEGIN
+   saved:=preparation.record_worksheet_proposals(wid,gen_random_uuid(),jsonb_build_array(item));
+   proposals:=proposals||(saved->'proposals');
+   accepted_slots:=accepted_slots||jsonb_build_object(c->>'slot',true);
+  EXCEPTION WHEN invalid_parameter_value THEN
+   IF SQLERRM<>'worksheet_citation_mismatch' THEN RAISE; END IF;
+   diagnostics:=diagnostics||to_jsonb('invalid_candidate'::text);
+  END;
  END LOOP;
- answer:='{"proposals":[]}';
- IF proposals<>'[]' THEN answer:=preparation.record_worksheet_proposals(wid,gen_random_uuid(),proposals); END IF;
- answer:=answer||jsonb_build_object('status',j.state,'diagnostics',j.result->'diagnostics','abstained',jsonb_array_length(targets)-
- (SELECT count(DISTINCT elem->>'slot') FROM jsonb_array_elements(j.result->'candidates') elem));
+ answer:=jsonb_build_object('proposals',proposals,'status',j.state,'diagnostics',diagnostics,
+  'abstained',jsonb_array_length(targets)-(SELECT count(*) FROM jsonb_object_keys(accepted_slots)));
  UPDATE preparation.worksheet_analysis SET response=answer,bindings='[]',result=NULL WHERE id=j.id;
  RETURN answer;
 END $$;
