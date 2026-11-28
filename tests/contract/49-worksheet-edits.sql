@@ -30,6 +30,41 @@ SELECT pg_temp.expect_error(format('SELECT preparation.save_worksheet_rows(%L,%L
 SELECT jsonb_build_object('edition_id',:'ed','index_id',:'json_index','fields','{"schedules":{"relative_path":["courses",0,"hours"]}}'::jsonb) AS jmapp \gset
 SELECT preparation.apply_remap(:'ws',(:'conflict'::jsonb->>'mapping_version')::uuid,jsonb_build_object(:'jr',:'jh'),:'jmapp',gen_random_uuid()) AS jmapped \gset
 SELECT pg_temp.assert_true(:'jmapped'::jsonb#>>'{rows,0,cells,schedules,value}'='10','nested mapping');
+-- Start with one generated field and a manual field citing the same original.
+SAVEPOINT withdrawal_cases;
+SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object(
+ 'row_id',:'jr','expected_head',:'jmapped'::jsonb#>>'{rows,0,head}','cells',jsonb_build_object(
+ 'note',jsonb_build_object('value','checked by editor','reason','confirmed','locator_id',:'jmapped'::jsonb#>>'{rows,0,cells,schedules,locator_id}')))),gen_random_uuid()) AS edited \gset
+SELECT jsonb_build_object(:'jr',:'edited'::jsonb#>>'{rows,0,head}') AS jselection,
+ :'edited'::jsonb#>'{rows,0,cells,note}' AS manual_note,gen_random_uuid() AS removal_key \gset
+SAVEPOINT mapped_before_withdrawal;
+-- A missing path withdraws the generated assertion. A JSON null is still a source assertion.
+SELECT jsonb_set(:'jmapp','{fields}','{"schedules":{"relative_path":["missing"]},"note":{"relative_path":["missing"]},"present_null":{"relative_path":["extra"]}}') AS missing_map \gset
+SELECT preparation.preview_remap(:'ws',:'missing_map',:'jselection')#>'{rows,0,cells}' AS missing_preview \gset
+SELECT pg_temp.assert_true(NOT (:'missing_preview'::jsonb ? 'schedules') AND :'missing_preview'::jsonb->'note'=:'manual_note'::jsonb
+ AND :'missing_preview'::jsonb#>'{present_null,value}'='null'::jsonb,'missing path withdraws only generated value; explicit null remains');
+SELECT pg_temp.assert_true(preparation.read_worksheet(:'ed')#>>'{rows,1,head}'=:'edited'::jsonb#>>'{rows,0,head}','preview keeps prior head');
+SELECT preparation.apply_remap(:'ws',(:'jmapped'::jsonb->>'mapping_version')::uuid,:'jselection',:'missing_map',:'removal_key') AS withdrawn \gset
+SELECT pg_temp.assert_true(:'withdrawn'::jsonb#>'{rows,0,cells}'=:'missing_preview'::jsonb
+ AND preparation.read_worksheet(:'ed')#>'{rows,1,cells}'=:'missing_preview'::jsonb,'apply and reopen match missing-path preview');
+SELECT pg_temp.assert_true(preparation.apply_remap(:'ws',(:'jmapped'::jsonb->>'mapping_version')::uuid,:'jselection',:'missing_map',:'removal_key')=:'withdrawn'::jsonb,'withdrawal replays exact receipt');
+RESET SESSION AUTHORIZATION;
+SELECT pg_temp.assert_true((SELECT cells FROM preparation.worksheet_versions WHERE id=(:'edited'::jsonb#>>'{rows,0,head}')::uuid)
+ =:'edited'::jsonb#>'{rows,0,cells}','previous revision keeps original assertion and evidence');
+ROLLBACK TO SAVEPOINT mapped_before_withdrawal;
+-- Disable a single field, then disable all columns. Only the selected row changes.
+SELECT jsonb_set(:'jmapp','{fields}','{"present_null":{"relative_path":["extra"]}}') AS reduced_map \gset
+SELECT preparation.preview_remap(:'ws',:'reduced_map',:'jselection')#>'{rows,0,cells}' AS reduced_preview \gset
+SELECT preparation.apply_remap(:'ws',(:'jmapped'::jsonb->>'mapping_version')::uuid,:'jselection',:'reduced_map',gen_random_uuid()) AS reduced \gset
+SELECT pg_temp.assert_true(NOT (:'reduced_preview'::jsonb ? 'schedules') AND :'reduced_preview'::jsonb->'note'=:'manual_note'::jsonb
+ AND :'reduced'::jsonb#>'{rows,0,cells}'=:'reduced_preview'::jsonb AND preparation.read_worksheet(:'ed')#>'{rows,1,cells}'=:'reduced_preview'::jsonb,'removed mapping withdraws generated field');
+SELECT jsonb_build_object(:'jr',:'reduced'::jsonb#>>'{rows,0,head}') AS reduced_sel,jsonb_set(:'jmapp','{fields}','{}') AS empty_map \gset
+SELECT preparation.preview_remap(:'ws',:'empty_map',:'reduced_sel')#>'{rows,0,cells}' AS empty_preview \gset
+SELECT preparation.apply_remap(:'ws',(:'reduced'::jsonb->>'mapping_version')::uuid,:'reduced_sel',:'empty_map',gen_random_uuid()) AS emptied \gset
+SELECT pg_temp.assert_true(:'empty_preview'::jsonb=jsonb_build_object('note',:'manual_note'::jsonb) AND :'emptied'::jsonb#>'{rows,0,cells}'=:'empty_preview'::jsonb
+ AND preparation.read_worksheet(:'ed')#>'{rows,1,cells}'=:'empty_preview'::jsonb AND preparation.read_worksheet(:'ed')#>>'{rows,0,head}'=:'conflict'::jsonb#>>'{rows,0,head}',
+ 'empty mapping keeps only manual values on selected rows');
+ROLLBACK TO SAVEPOINT withdrawal_cases;
 SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'jr','expected_head',:'jmapped'::jsonb#>>'{rows,0,head}','selected',true)),gen_random_uuid()) AS checked \gset
 SELECT preparation.read_worksheet_draft_source(:'ws',:'jr',(:'checked'::jsonb#>>'{rows,0,head}')::uuid,'schedules') AS slot \gset
 SELECT pg_temp.assert_true(:'slot'::jsonb->>'text'='10','eligible projected original');

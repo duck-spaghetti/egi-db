@@ -194,7 +194,7 @@ BEGIN
  SELECT * INTO current_map FROM preparation.mapping_versions WHERE edition_id=e.id ORDER BY sequence DESC LIMIT 1;
  IF NOT preview AND current_map.id IS DISTINCT FROM expected THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='worksheet_mapping_conflict'; END IF;
  IF jsonb_typeof(heads) IS DISTINCT FROM 'object' OR heads='{}' OR jsonb_typeof(mapping->'fields') IS DISTINCT FROM 'object'
- OR mapping->'fields'='{}' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_selection'; END IF;
+ THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_selection'; END IF;
  FOR item IN SELECT * FROM jsonb_each_text(heads) LOOP
   r:=preparation.worksheet_row(wid,item.key::uuid);
   IF r.edition_id<>e.id OR r.index_id IS DISTINCT FROM (mapping->>'index_id')::uuid THEN
@@ -202,13 +202,18 @@ BEGIN
   IF r.head IS DISTINCT FROM item.value::uuid THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='worksheet_head_conflict'; END IF;
   SELECT * INTO STRICT v FROM preparation.worksheet_versions WHERE id=r.head;
   SELECT * INTO STRICT rec FROM preparation.edition_records WHERE index_id=r.index_id AND record_no=r.record_no;
-  cells:=v.cells;
+  -- Rebuild the selected projection. Manual decisions survive even when a selector disappears.
+  SELECT coalesce(jsonb_object_agg(existing.key,existing.value),'{}') INTO cells FROM jsonb_each(v.cells) AS existing(key,value)
+  WHERE value->'manual'='true';
   FOR col IN SELECT * FROM jsonb_each(mapping->'fields') LOOP
    IF col.key !~ '^[a-z][a-z0-9_]{0,63}$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_worksheet_field'; END IF;
    selector:=col.value;
    IF rec.path IS NOT NULL THEN
     PERFORM preparation.closed(selector,ARRAY['relative_path'],ARRAY['relative_path']);
-    IF jsonb_typeof(selector->'relative_path') IS DISTINCT FROM 'array' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_json_path'; END IF;
+    IF jsonb_typeof(selector->'relative_path') IS DISTINCT FROM 'array' OR EXISTS(
+     SELECT FROM jsonb_array_elements(selector->'relative_path') component
+     WHERE jsonb_typeof(component)<>'string' AND NOT (jsonb_typeof(component)='number' AND component::text ~ '^(0|[1-9][0-9]{0,8})$')) THEN
+     RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_json_path'; END IF;
     selector:=jsonb_build_object('path',rec.path||(selector->'relative_path'));
    END IF;
    BEGIN
@@ -218,7 +223,7 @@ BEGIN
     IF SQLERRM<>'fact_not_found' THEN RAISE; END IF;
     CONTINUE;
    END;
-   cells:=jsonb_set(cells,ARRAY[col.key],preparation.worksheet_cell(cells->col.key,fact->'original_value',fact,false,NULL));
+   cells:=jsonb_set(cells,ARRAY[col.key],preparation.worksheet_cell(v.cells->col.key,fact->'original_value',fact,false,NULL));
   END LOOP;
   IF preview THEN rows:=rows||jsonb_build_array(preparation.worksheet_summary(r.head)||jsonb_build_object('cells',cells));
   ELSE vid:=preparation.worksheet_version(r,cells,v.selected,v.state); versions:=versions||to_jsonb(vid); END IF;
