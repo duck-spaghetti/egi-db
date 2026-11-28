@@ -134,6 +134,59 @@ SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_objec
 SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'added'::jsonb->'row_id','expected_head',:'added'::jsonb->'head',
  'cells',jsonb_build_object('name',jsonb_build_object('value','1','locator_id',:'cl')))),gen_random_uuid()) AS supported \gset
 SELECT pg_temp.assert_true(:'supported'::jsonb#>>'{rows,0,cells,name,original_locator_id}'=:'cl','fact from abandoned row supports omitted offer');
+-- Two different courses can cite separate passages of a single source cell.
+SAVEPOINT course_offers;
+SELECT 'Pre-A1 mar/gio 18-20' AS pre_a1,'A1 lun/mer 18-20' AS a1 \gset
+SELECT :'pre_a1'||' | '||:'a1' AS course_text \gset
+SELECT preparation.register_edition(:'ws',gen_random_uuid(),
+ jsonb_build_object('members',jsonb_build_array(jsonb_build_object('key','courses','encoding','UTF8','format','csv',
+ 'sha256',encode(sha256(convert_to(:'course_text','UTF8')),'hex'))),'scope','{}'::jsonb),ARRAY[convert_to(:'course_text','UTF8')],
+ jsonb_build_array(jsonb_build_object('parser_version','courses','settings','{"delimiter":";","header":false}'::jsonb,
+ 'records',jsonb_build_array(jsonb_build_object('start',0,'end',octet_length(:'course_text')))))) AS courses_receipt \gset
+SELECT :'courses_receipt'::jsonb->>'edition_id' AS course_ed \gset
+SELECT preparation.read_worksheet(:'course_ed')#>'{rows,0}' AS course_row \gset
+SELECT jsonb_build_object('edition_id',:'course_ed','index_id',:'course_row'::jsonb->'index_id','fields','{"schedules":{"column":0}}'::jsonb) AS course_map,
+ :'course_row'::jsonb->>'row_id' AS rid \gset
+SELECT preparation.apply_remap(:'ws',NULL,jsonb_build_object(:'rid',:'course_row'::jsonb->'head'),:'course_map',gen_random_uuid()) AS course_mapped \gset
+SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'rid','expected_head',:'course_mapped'::jsonb#>'{rows,0,head}','selected',true)),gen_random_uuid()) AS sel \gset
+SELECT preparation.read_worksheet_draft_source(:'ws',:'rid',(:'sel'::jsonb#>>'{rows,0,head}')::uuid,'schedules') AS source \gset
+SELECT jsonb_agg(jsonb_build_object('row_id',:'rid','expected_head',:'source'::jsonb->'head','field','schedules',
+ 'context_heads',:'source'::jsonb->'context_heads','locator_id',:'source'::jsonb->'locator_id',
+ 'value',jsonb_build_object('course',course,'scope','course','passage',passage),'quote',passage,'start',start_at,'end',start_at+length(passage)) ORDER BY start_at) AS course_props
+ FROM (VALUES ('Pre-A1',:'pre_a1',0),('A1',:'a1',length(:'pre_a1')+3)) t(course,passage,start_at) \gset
+SELECT preparation.record_worksheet_proposals(:'ws',gen_random_uuid(),:'course_props') AS offer_props \gset
+SELECT :'offer_props'::jsonb#>>'{proposals,0,proposal_id}' AS p1,:'offer_props'::jsonb#>>'{proposals,1,proposal_id}' AS p2,
+ gen_random_uuid() AS key1,gen_random_uuid() AS key2 \gset
+SELECT preparation.apply_worksheet_proposal(:'ws',:'p1',:'key1') AS one_course \gset
+SELECT pg_temp.assert_true(:'one_course'::jsonb#>>'{rows,0,cells,schedules,value,course}'='Pre-A1','first acceptance keeps single schedule shape');
+SAVEPOINT one_accepted;
+SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'rid','expected_head',:'one_course'::jsonb#>'{rows,0,head}',
+ 'cells','{"schedules":{"value":"Human schedule","reason":"new confirmation"}}'::jsonb)),gen_random_uuid());
+SELECT pg_temp.assert_true(preparation.apply_worksheet_proposal(:'ws',:'p2',gen_random_uuid())->>'status'='stale','manual schedule edit supersedes sibling');
+ROLLBACK TO SAVEPOINT one_accepted;
+SELECT preparation.save_worksheet_rows(:'ws',jsonb_build_array(jsonb_build_object('row_id',:'rid','expected_head',:'one_course'::jsonb#>'{rows,0,head}',
+ 'cells','{"course":{"value":"another course"}}'::jsonb)),gen_random_uuid());
+SELECT pg_temp.assert_true(preparation.apply_worksheet_proposal(:'ws',:'p2',gen_random_uuid())->>'status'='stale','course change supersedes sibling');
+ROLLBACK TO SAVEPOINT one_accepted;
+SELECT preparation.apply_worksheet_proposal(:'ws',:'p2',:'key2') AS both_courses \gset
+SELECT preparation.read_worksheet(:'course_ed')#>'{rows,0,cells,schedules}' AS combined \gset
+SELECT pg_temp.assert_true(:'both_courses'::jsonb->>'status'='applied' AND :'combined'::jsonb#>>'{value,0,course}'='Pre-A1'
+ AND :'combined'::jsonb#>>'{value,1,course}'='A1' AND :'combined'::jsonb->>'conflict'='false','both course intervals survive reopening');
+SELECT pg_temp.assert_true(jsonb_array_length(:'combined'::jsonb->'evidence')=2 AND bool_and(
+ entry->'accepted_value'=proposal->'value' AND entry->>'proposal_id'=id AND entry->>'role'='supporting'
+ AND entry->'locator_id'=proposal->'locator_id' AND entry->'citation'=jsonb_build_object('quote',proposal->'quote','start',proposal->'start','end',proposal->'end')),
+ 'each course keeps its own cited span on the shared locator') FROM (VALUES
+ (:'combined'::jsonb#>'{evidence,0}',:'course_props'::jsonb->0,:'p1'),(:'combined'::jsonb#>'{evidence,1}',:'course_props'::jsonb->1,:'p2')) t(entry,proposal,id);
+SELECT pg_temp.assert_true(preparation.apply_worksheet_proposal(:'ws',:'p1',:'key1')=:'one_course'::jsonb
+ AND preparation.apply_worksheet_proposal(:'ws',:'p2',:'key2')=:'both_courses'::jsonb AND
+ preparation.read_worksheet(:'course_ed')#>'{rows,0,cells,schedules}'=:'combined'::jsonb,'replay neither duplicates nor reverts an acceptance');
+SELECT pg_temp.assert_true(preparation.apply_remap(:'ws',(:'course_mapped'::jsonb->>'mapping_version')::uuid,
+ jsonb_build_object(:'rid',:'both_courses'::jsonb#>'{rows,0,head}'),:'course_map',gen_random_uuid())#>'{rows,0,head}'=:'both_courses'::jsonb#>'{rows,0,head}',
+ 'identical source and mapping keep both cited schedules unchanged');
+SELECT preparation.record_worksheet_proposals(:'ws',gen_random_uuid(),jsonb_build_array(:'course_props'::jsonb->0)) AS repeated_span \gset
+SELECT pg_temp.assert_true(preparation.apply_worksheet_proposal(:'ws',(:'repeated_span'::jsonb#>>'{proposals,0,proposal_id}')::uuid,gen_random_uuid())->>'status'='conflict'
+ AND preparation.read_worksheet(:'course_ed')#>'{rows,0,cells,schedules}'=:'combined'::jsonb,'new interpretation of an accepted span requires reconciliation');
+ROLLBACK TO SAVEPOINT course_offers;
 SELECT preparation.read_worksheet(:'ed') AS final_page \gset
 SELECT pg_temp.expect_error(format('SELECT preparation.save_worksheet_rows(%L,%L,gen_random_uuid())',:'ws',jsonb_build_array(
  jsonb_build_object('row_id',:'cr','expected_head',:'final_page'::jsonb#>>'{rows,0,head}','selected',false),

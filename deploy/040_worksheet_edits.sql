@@ -129,14 +129,19 @@ BEGIN
    evidence:=evidence||jsonb_build_array(jsonb_build_object('locator_id',lid,'value',original)); END IF;
   cell:=cell||jsonb_build_object('locator_id',lid);
  END IF;
- SELECT coalesce(jsonb_agg(e||jsonb_build_object('role',CASE WHEN e->'value'=chosen OR (e ? 'accepted_value' AND e->'accepted_value'=chosen) THEN 'supporting' ELSE 'conflicting' END) ORDER BY n),'[]')
+ SELECT coalesce(jsonb_agg(e||jsonb_build_object('role',CASE WHEN e->'value'=chosen OR (e ? 'accepted_value' AND (e->'accepted_value'=chosen OR
+   (old_cell ? 'schedule_basis' AND EXISTS(SELECT FROM jsonb_array_elements(CASE WHEN jsonb_typeof(chosen)='array' THEN chosen ELSE '[]' END) member
+                                    WHERE member=e->'accepted_value')))) THEN 'supporting' ELSE 'conflicting' END) ORDER BY n),'[]')
  INTO evidence FROM jsonb_array_elements(evidence) WITH ORDINALITY t(e,n);
  IF manual_edit AND (old_cell->'manual' IS DISTINCT FROM 'true'::jsonb OR old_cell->'value' IS DISTINCT FROM chosen
                       OR reason IS NOT NULL AND reason IS DISTINCT FROM old_cell->>'reason') THEN
   cell:=cell||jsonb_build_object('author',preparation.actor(),'reason',reason);
  END IF;
- RETURN cell||jsonb_build_object('value',chosen,'manual',is_manual,'evidence',evidence,'conflict',
+ cell:=cell||jsonb_build_object('value',chosen,'manual',is_manual,'evidence',evidence,'conflict',
     is_manual AND EXISTS(SELECT FROM jsonb_array_elements(evidence) e WHERE e->'locator_id'=cell->'locator_id' AND e->>'role'='conflicting'));
+ -- Only accepted sibling schedules may extend the same frozen interpretation.
+ IF cell IS DISTINCT FROM old_cell THEN cell:=cell-'schedule_basis'; END IF;
+ RETURN cell;
 END $$;
 CREATE FUNCTION preparation.save_worksheet_rows(wid uuid,changes jsonb,key uuid) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
@@ -276,8 +281,13 @@ DECLARE r preparation.worksheet_rows:=preparation.worksheet_row(wid,p.row_id); b
 BEGIN
  SELECT * INTO before FROM preparation.worksheet_versions WHERE id=p.expected_head AND row_id=r.id;
  SELECT * INTO STRICT now_v FROM preparation.worksheet_versions WHERE id=r.head;
- IF before.id IS NULL OR NOT now_v.selected OR now_v.state='abandoned' OR before.cells->p.field IS DISTINCT FROM now_v.cells->p.field
- THEN RETURN false; END IF;
+ IF before.id IS NULL OR NOT now_v.selected OR now_v.state='abandoned' THEN RETURN false; END IF;
+ IF before.cells->p.field IS DISTINCT FROM now_v.cells->p.field THEN
+  IF p.field<>'schedules' OR NOT coalesce(now_v.cells->p.field ? 'schedule_basis',false)
+   OR now_v.cells#>>'{schedules,schedule_basis}' IS DISTINCT FROM coalesce(before.cells#>>'{schedules,schedule_basis}',
+                                                                          preparation.digest(before.cells->p.field))
+  THEN RETURN false; END IF;
+ END IF;
  FOR dep IN SELECT * FROM jsonb_each(p.context_heads) LOOP
   ctx:=preparation.worksheet_row(wid,dep.key::uuid);
   IF ctx.edition_id<>r.edition_id OR ctx.id<>r.id THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='worksheet_context_unbound'; END IF;
@@ -349,6 +359,7 @@ CREATE FUNCTION preparation.apply_worksheet_proposal(wid uuid,pid uuid,key uuid)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE p preparation.worksheet_proposals; receipt jsonb; r preparation.worksheet_rows; v preparation.worksheet_versions;
  body jsonb:=to_jsonb(pid); cell jsonb; fact jsonb; outcome text; vid uuid;
+ series text; appending boolean; interpreted jsonb; support jsonb;
 BEGIN
  PERFORM preparation.authorize(wid,true);
  SELECT * INTO p FROM preparation.worksheet_proposals WHERE id=pid;
@@ -359,16 +370,32 @@ BEGIN
  vid:=r.head; outcome:=p.status;
  IF outcome='pending' THEN
   cell:=v.cells->p.field;
+  series:=cell->>'schedule_basis';
+  appending:=p.field='schedules' AND series IS NOT NULL;
   IF NOT preparation.worksheet_proposal_current(wid,p) THEN outcome:='stale';
-  ELSIF cell->'manual'='true' AND cell->'value' IS DISTINCT FROM p.value THEN outcome:='conflict';
+  ELSIF appending AND (p.citation IS NULL OR jsonb_typeof(p.value)<>'object' OR EXISTS(
+    SELECT FROM jsonb_array_elements(cell->'evidence') entry
+    WHERE entry ? 'proposal_id' AND entry->>'locator_id'=p.locator_id::text AND
+     (entry->'citation' IS NULL OR entry->'citation'='null'::jsonb OR
+      (entry#>'{citation,start}'=p.citation->'start' AND entry#>'{citation,end}'=p.citation->'end')))) THEN outcome:='conflict';
+  ELSIF NOT appending AND cell->'manual'='true' AND cell->'value' IS DISTINCT FROM p.value THEN outcome:='conflict';
   ELSE
    fact:=preparation.read_edition_fact(p.locator_id);
-   cell:=preparation.worksheet_cell(cell,p.value,fact,true,'accepted proposal')||jsonb_build_object('proposal_id',pid);
-   -- An accepted interpretation may differ in representation from its literal source.
-   cell:=cell||jsonb_build_object('conflict',false,'evidence',(SELECT jsonb_agg(
-    CASE WHEN entry->>'locator_id'=p.locator_id::text THEN entry||jsonb_build_object('role','supporting','accepted_value',p.value,
-       'proposal_id',p.id,'citation',p.citation) ELSE entry END ORDER BY n)
-    FROM jsonb_array_elements(cell->'evidence') WITH ORDINALITY ev(entry,n)));
+   interpreted:=p.value;
+   IF appending THEN
+    interpreted:=(CASE WHEN jsonb_typeof(cell->'value')='array' THEN cell->'value' ELSE jsonb_build_array(cell->'value') END)
+                 ||jsonb_build_array(p.value);
+   ELSIF p.field='schedules' AND p.citation IS NOT NULL AND jsonb_typeof(p.value)='object' AND cell->'manual'='false' THEN
+    series:=preparation.digest(cell);
+   END IF;
+   cell:=preparation.worksheet_cell(cell,interpreted,fact,true,'accepted proposal')||jsonb_build_object('proposal_id',pid);
+   IF series IS NOT NULL THEN cell:=cell||jsonb_build_object('schedule_basis',series); END IF;
+   -- Several independent excerpts of one original can support different accepted schedules.
+   support:=jsonb_build_object('locator_id',p.locator_id,'value',fact->'original_value','role','supporting',
+                              'accepted_value',p.value,'proposal_id',pid,'citation',p.citation);
+   cell:=cell||jsonb_build_object('conflict',false,'evidence',(SELECT coalesce(jsonb_agg(entry ORDER BY n),'[]')||jsonb_build_array(support)
+    FROM jsonb_array_elements(cell->'evidence') WITH ORDINALITY ev(entry,n)
+    WHERE entry->>'locator_id'<>p.locator_id::text OR (appending AND entry ? 'proposal_id')));
    vid:=preparation.worksheet_version(r,jsonb_set(v.cells,ARRAY[p.field],cell),v.selected,v.state);
    outcome:='applied';
   END IF;
