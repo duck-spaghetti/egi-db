@@ -12,7 +12,7 @@ SELECT access.accept_invitation(repeat('4',64),'oidc',NULL,'issuer','admin63',NU
 SELECT access.open_session(:'admin_acct',repeat('6',64),'oidc',true);
 SELECT access.verify_session(repeat('5',64));
 DO $$
-DECLARE src uuid; ws uuid; eid uuid; rid uuid; h uuid; v uuid; earlier uuid;
+DECLARE src uuid; ws uuid; eid uuid; rid uuid; h uuid; v uuid; earlier uuid; locator jsonb;
  published uuid; rev uuid; service uuid; key uuid; receipt jsonb; reopened jsonb; body jsonb;
 BEGIN
  src:=(editorial.register_community_source('{"name":"Readiness fixture","source_kind":"directory"}',gen_random_uuid())->>'source_id')::uuid;
@@ -22,6 +22,16 @@ BEGIN
   '[{"parser_version":"fixture","settings":{"delimiter":",","header":false},"records":[{"start":0,"end":5}]}]')->>'edition_id')::uuid;
  body:=preparation.read_worksheet(eid,0,1)#>'{rows,0}';
  rid:=(body->>'row_id')::uuid; h:=(body->>'head')::uuid;
+ -- A real correction against the original 040 value is immediately visible in both queues, before binding.
+ BEGIN
+  locator:=preparation.resolve_edition_fact(eid,(body->>'index_id')::uuid,0,'{"column":0}');
+  PERFORM preparation.save_worksheet_rows(ws,jsonb_build_array(jsonb_build_object('row_id',rid,'expected_head',h,
+   'cells',jsonb_build_object('name',jsonb_build_object('value','Changed','locator_id',locator->>'locator_id','reason','Correction')))),
+   gen_random_uuid());
+  PERFORM pg_temp.assert_true(preparation.moderation_rows(eid,'conflict',0,10)#>>'{0,cases,0,field}'='name'
+   AND preparation.moderation_rows(NULL,'conflict',0,10)#>>'{0,row_id}'=rid::text,'worksheet conflict in both stage queues');
+  RAISE EXCEPTION USING ERRCODE='Z0063',MESSAGE='end isolated worksheet branch';
+ EXCEPTION WHEN SQLSTATE 'Z0063' THEN NULL; END;
  rev:=pg_temp.save('service','{"name":"Independent service","description":"Advice","delivery_mode":"telephone","contacts":[{"channel_type":"phone","value":"06 000"}]}');
  SELECT entity_id INTO service FROM governance.entity_revisions WHERE revision_id=rev;
  PERFORM pg_temp.publish(rev);
@@ -49,6 +59,19 @@ BEGIN
  PERFORM pg_temp.assert_true(preparation.reopen_offering(eid,rid,(receipt->>'handoff_id')::uuid,'Review source again',key)=reopened,'reopen replay');
  PERFORM pg_temp.assert_true((SELECT revision_id=published FROM governance.published_heads WHERE entity_id=service),'reopen preserves prior public head');
  PERFORM set_config('egi.test_ready_handoff',receipt->>'handoff_id',true);
+ -- Reopening with a substantive worksheet edit requires a different canonical revision.
+ BEGIN
+  earlier:=h;
+  body:=preparation.save_worksheet_rows(ws,jsonb_build_array(jsonb_build_object('row_id',rid,'expected_head',h,
+   'cells','{"name":{"value":"Changed after reopening","reason":"Verification"}}'::jsonb)),gen_random_uuid());
+  h:=(body#>>'{rows,0,head}')::uuid;
+  v:=preparation.bind_offering_review(eid,rid,h,(reopened->>'review_version')::uuid,service,rev);
+  v:=preparation.decide_moderation_case(eid,rid,h,v,'geography','address','resolved','Reviewed');
+  v:=preparation.decide_moderation_case(eid,rid,h,v,'missing','course','accept_gap',NULL);
+  PERFORM pg_temp.expect_error(format('SELECT preparation.mark_offering_ready(%L,%L,%L,%L,%L,NULL,gen_random_uuid())',eid,rid,h,v,rev),
+   '40001','updated_revision_required');
+  RAISE EXCEPTION USING ERRCODE='Z0063',MESSAGE='end isolated worksheet branch';
+ EXCEPTION WHEN SQLSTATE 'Z0063' THEN h:=earlier; END;
  receipt:=preparation.mark_offering_ready(eid,rid,h,(reopened->>'review_version')::uuid,rev,'Second handoff',gen_random_uuid());
  PERFORM set_config('egi.test_second_ready',receipt->>'handoff_id',true);
  PERFORM set_config('egi.test_ready_edition',eid::text,true);

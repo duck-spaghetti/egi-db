@@ -48,11 +48,14 @@ BEGIN
   jsonb_set(editorial.revision_body(first_rev),'{place}',jsonb_build_object('location_id',other_site,'evidence','[]'::jsonb)),'Move only one');
  PERFORM pg_temp.assert_true((SELECT location_id=other_site FROM data.service_places WHERE revision_id=moved)
   AND (SELECT location_id=site FROM data.service_places WHERE revision_id=second_offer),'independent association');
- patch:=jsonb_build_object('addresses',body->'addresses','latitude',42,'longitude',12.6,'coordinate_state','known');
+ patch:=jsonb_build_object('addresses',editorial.revision_body(lrev)->'addresses','latitude',42,'longitude',12.6,'coordinate_state','known');
  PERFORM pg_temp.expect_error(format('SELECT editorial.correct_shared_site(%L,%L,%L,%L,%L,%L)',site,lrev,lrev,preview,patch,'Correction'),'40001','site_impact_changed');
  preview:=editorial.site_impact(site);
  corrected:=editorial.correct_shared_site(site,lrev,lrev,preview,patch,'Surveyed pin for this site');
  PERFORM pg_temp.assert_true((SELECT revision_id=lrev FROM governance.published_heads WHERE entity_id=site),'draft leaves public site intact');
+ PERFORM pg_temp.assert_true(editorial.revision_body(corrected)->'addresses'=editorial.revision_body(lrev)->'addresses',
+  'point-only correction preserves each address and evidence');
+ corrected:=governance.restore_revision(corrected,corrected,lrev,'Retain shared correction in a derived revision');
  PERFORM set_config('egi.test_corrected',corrected::text,true);
  PERFORM set_config('egi.test_prior',lrev::text,true);
  PERFORM set_config('egi.test_site',site::text,true);

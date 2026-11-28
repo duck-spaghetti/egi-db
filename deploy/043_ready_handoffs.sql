@@ -49,6 +49,21 @@ BEGIN
  RETURN r;
 END $$;
 
+-- Multirow callers take every workspace lock before entering the canonical operation.
+CREATE FUNCTION preparation.lock_review_selection(write_editions uuid[],read_editions uuid[]) RETURNS void
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE chosen uuid[]:=array_cat(write_editions,read_editions); eid uuid; wid uuid; e preparation.editions;
+BEGIN
+ IF cardinality(chosen) NOT BETWEEN 1 AND 100 OR array_position(chosen,NULL) IS NOT NULL THEN
+  RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_moderation_page'; END IF;
+ FOREACH eid IN ARRAY chosen LOOP PERFORM preparation.authorize_edition(eid); END LOOP;
+ FOR wid IN SELECT DISTINCT workspace_id FROM preparation.editions WHERE id=ANY(chosen) ORDER BY workspace_id LOOP
+  PERFORM 1 FROM preparation.workspaces WHERE id=wid FOR UPDATE;
+ END LOOP;
+ FOREACH eid IN ARRAY chosen LOOP e:=preparation.authorize_edition(eid,eid=ANY(write_editions)); END LOOP;
+ PERFORM governance.lock_operation();
+END $$;
+
 CREATE FUNCTION preparation.check_review_version(rid uuid,expected uuid)
 RETURNS preparation.offering_reviews LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE t preparation.offering_reviews;
@@ -98,6 +113,8 @@ BEGIN
  IF action IN ('abandon','replace_human') AND nullif(btrim(reason),'') IS NULL THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='decision_reason_required';
  END IF;
+ IF area='conflict' AND action NOT IN ('open','defer','abandon','replace_human','resolved') THEN
+  RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='resolve_blocker_first'; END IF;
  IF action='accept_gap' AND area NOT IN ('missing','hours','classification','geography') THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='resolve_blocker_first';
  END IF;
@@ -137,6 +154,11 @@ BEGIN
     EXISTS(SELECT FROM preparation.moderation_cases WHERE row_id=rid AND decision IN ('open','defer','abandon')) THEN
   RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='outstanding_moderation';
  END IF;
+ IF EXISTS(SELECT FROM editorial.ready_handoffs prior
+  JOIN preparation.worksheet_versions old ON old.id=prior.row_head
+  JOIN preparation.worksheet_versions current ON current.id=expected_head
+  WHERE prior.row_id=rid AND prior.revision_id=revision AND (old.cells,old.state) IS DISTINCT FROM (current.cells,current.state)) THEN
+  RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='updated_revision_required'; END IF;
  IF EXISTS(SELECT FROM governance.published_heads WHERE entity_id=t.service_id AND revision_id=revision) THEN
   RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='update_draft_required'; END IF;
  SELECT coalesce(jsonb_agg(to_jsonb(g) ORDER BY g.code,g.field),'[]') INTO gaps FROM (
@@ -217,6 +239,15 @@ END $$;
 CREATE TRIGGER record_case_decision AFTER INSERT OR UPDATE ON preparation.moderation_cases
  FOR EACH ROW EXECUTE FUNCTION preparation.record_moderation_decision();
 
+CREATE FUNCTION preparation.row_cases(rid uuid,cells jsonb)
+RETURNS TABLE(stage text,field text,decision text,note text,actor_id uuid)
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+ SELECT c.stage,c.field,c.decision,c.note,c.actor_id FROM preparation.moderation_cases c WHERE c.row_id=rid
+ UNION ALL
+ SELECT 'conflict',f.key,'open',NULL,NULL FROM jsonb_each(cells) f WHERE f.value->>'conflict'='true'
+ AND NOT EXISTS(SELECT FROM preparation.moderation_cases c WHERE c.row_id=rid AND c.stage='conflict' AND c.field=f.key)
+$$;
+
 CREATE FUNCTION preparation.review_rows(eid uuid,area text,page_offset integer,page_limit integer,ids uuid[]) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE actor uuid:=preparation.actor(); rows jsonb;
@@ -235,12 +266,12 @@ BEGIN
   LEFT JOIN i18n.content_units title ON title.content_id=service.name_content_id
   LEFT JOIN editorial.current_ready h ON h.row_id=r.id WHERE (eid IS NULL OR e.id=eid) AND (ids IS NULL OR r.id=ANY(ids))
   AND (e.expires_at IS NULL OR e.expires_at>clock_timestamp())
-  AND (area IS NULL OR EXISTS(SELECT FROM preparation.moderation_cases c WHERE c.row_id=r.id AND c.stage=area AND c.decision IN ('open','defer')))
+  AND (area IS NULL OR EXISTS(SELECT FROM preparation.row_cases(r.id,w.cells) c WHERE c.stage=area AND c.decision IN ('open','defer','abandon')))
   ORDER BY r.display_order OFFSET page_offset LIMIT page_limit)
  SELECT coalesce(jsonb_agg(to_jsonb(s)||jsonb_build_object('diagnostics',
   coalesce((SELECT jsonb_agg(to_jsonb(d) ORDER BY code,field) FROM governance.publication_diagnostics(s.revision_id) d
   WHERE s.revision_id IS NOT NULL),'[]'),'cases',coalesce((
-  SELECT jsonb_agg(to_jsonb(c)-'row_id' ORDER BY stage,field) FROM preparation.moderation_cases c WHERE c.row_id=s.row_id),'[]'))
+  SELECT jsonb_agg(to_jsonb(c) ORDER BY stage,field) FROM preparation.row_cases(s.row_id,s.cells) c),'[]'))
   ORDER BY r.display_order),'[]') INTO rows FROM selected s JOIN preparation.worksheet_rows r ON r.id=s.row_id;
  RETURN rows;
 END $$;
@@ -269,14 +300,14 @@ BEGIN
  RETURN result;
 END $$;
 
-REVOKE ALL ON FUNCTION preparation.review_rows(uuid,text,integer,integer,uuid[]),preparation.moderation_selection(uuid[]),preparation.lock_review_row(uuid,uuid,uuid),preparation.check_review_version(uuid,uuid),
+REVOKE ALL ON FUNCTION preparation.lock_review_selection(uuid[],uuid[]),preparation.row_cases(uuid,jsonb),preparation.review_rows(uuid,text,integer,integer,uuid[]),preparation.moderation_selection(uuid[]),preparation.lock_review_row(uuid,uuid,uuid),preparation.check_review_version(uuid,uuid),
  preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid),
  preparation.decide_moderation_case(uuid,uuid,uuid,uuid,text,text,text,text),
  preparation.mark_offering_ready(uuid,uuid,uuid,uuid,uuid,text,uuid),
  preparation.reopen_offering(uuid,uuid,uuid,text,uuid),preparation.guard_ready_row(),preparation.guard_ready_revision(),
  preparation.record_moderation_decision(),preparation.moderation_rows(uuid,text,integer,integer),
  editorial.list_ready_handoffs(integer,integer),editorial.reopen_ready_handoff(uuid,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION preparation.moderation_selection(uuid[]),preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid),
+GRANT EXECUTE ON FUNCTION preparation.lock_review_selection(uuid[],uuid[]),preparation.moderation_selection(uuid[]),preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid),
  preparation.decide_moderation_case(uuid,uuid,uuid,uuid,text,text,text,text),
  preparation.mark_offering_ready(uuid,uuid,uuid,uuid,uuid,text,uuid),
  preparation.reopen_offering(uuid,uuid,uuid,text,uuid),preparation.moderation_rows(uuid,text,integer,integer),

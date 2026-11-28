@@ -86,6 +86,7 @@ CREATE FUNCTION editorial.correct_shared_site(site uuid, expected_work uuid, exp
  expected_impact jsonb, changes jsonb, reason text) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE body jsonb; revision uuid; observation jsonb; point_support jsonb; address_support jsonb;
+ addresses jsonb:='[]'; address jsonb; prior jsonb;
 BEGIN
  PERFORM preparation.actor();
  PERFORM governance.lock_expected(site,expected_work,expected_public);
@@ -103,9 +104,17 @@ BEGIN
  observation:=editorial.record_observation('location',changes,'other',reason);
  point_support:=jsonb_build_array(jsonb_build_object('assertion_id',observation->'latitude'),
                                   jsonb_build_object('assertion_id',observation->'longitude'));
- address_support:=jsonb_build_array(jsonb_build_object('assertion_id',observation->'addresses'));
- body:=body||changes||jsonb_build_object('addresses',(SELECT jsonb_agg(a||jsonb_build_object('evidence',address_support) ORDER BY n)
-  FROM jsonb_array_elements(changes->'addresses') WITH ORDINALITY address(a,n)));
+ FOR address IN SELECT value FROM jsonb_array_elements(changes->'addresses') LOOP
+  SELECT value INTO prior FROM jsonb_array_elements(body->'addresses') WHERE value->>'component_id'=address->>'component_id';
+  IF prior IS NOT NULL AND prior-'evidence'=address-'evidence' THEN
+   addresses:=addresses||jsonb_build_array(prior);
+  ELSE
+   address_support:=editorial.record_observation('location',jsonb_build_object('address',address-'evidence'),'other',reason);
+   addresses:=addresses||jsonb_build_array(address||jsonb_build_object('evidence',
+    jsonb_build_array(jsonb_build_object('assertion_id',address_support->'address'))));
+  END IF;
+ END LOOP;
+ body:=body||changes||jsonb_build_object('addresses',addresses);
  body:=jsonb_set(body,'{evidence}',(body->'evidence')||jsonb_build_object(
   'latitude',point_support,'longitude',point_support,'coordinates',point_support,'coordinate_state',
   jsonb_build_array(jsonb_build_object('assertion_id',observation->'coordinate_state'))));
@@ -118,7 +127,16 @@ CREATE FUNCTION editorial.check_site_publication() RETURNS trigger
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE snapshot jsonb;
 BEGIN
- SELECT preview INTO snapshot FROM editorial.shared_site_corrections WHERE revision_id=NEW.revision_id;
+ -- Revisions are linear per entity. Include a restored correction and any unreviewed
+ -- correction between the currently public revision and its working descendant.
+ SELECT c.preview INTO snapshot FROM governance.entity_revisions next
+ JOIN governance.entity_revisions changed ON changed.entity_id=next.entity_id AND changed.revision_number<=next.revision_number
+ JOIN editorial.shared_site_corrections c ON c.revision_id=changed.revision_id
+ LEFT JOIN governance.published_heads ph ON ph.entity_id=next.entity_id
+ LEFT JOIN governance.entity_revisions published ON published.revision_id=ph.revision_id
+ WHERE next.revision_id=NEW.revision_id AND
+ (changed.revision_number>coalesce(published.revision_number,0) OR next.restored_from_revision_id=changed.revision_id)
+ ORDER BY changed.revision_number DESC LIMIT 1;
  IF FOUND THEN
   PERFORM access.require_admin();
   IF snapshot IS DISTINCT FROM editorial.site_impact(NEW.entity_id) THEN
