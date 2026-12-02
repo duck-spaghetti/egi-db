@@ -43,6 +43,15 @@ Importer/sources and current product feature integration stay outside this scope
 
 # EGI canonical database
 
+## Rome ANNCSU address catalogue
+
+The separately approved autocomplete milestone adds versioned public reference
+data, without changing canonical service locations or enabling external geocoding.
+See the [catalogue writer/read contract](docs/implementation/address-catalogue.md)
+for source evidence, roles, atomic activation, coordinate reference and checks.
+Migration 080 provides the restricted sync writer; its deployment is confined to
+owned disposable verification until a retained-target grant is explicitly given.
+
 PostgreSQL/PostGIS is EGI's authoritative database. Sqitch manages structure;
 real-data population will use a separate bootstrap. Future SQLite files are
 read-only offline distributions of approved canonical information.
