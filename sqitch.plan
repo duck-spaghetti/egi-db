@@ -42,3 +42,6 @@
 038_edition_receipts [037_workbench_workflow] 2026-11-28T01:00:00Z Marco <mfederici@proton.me> # Complete private editions, receipts and typed fact locators (EGI-159)
 039_visitor_evidence [038_edition_receipts] 2026-11-28T01:01:00Z Marco <mfederici@proton.me> # Anonymous single-draft evidence and expiry (EGI-159)
 040_worksheet_edits [039_visitor_evidence] 2026-11-28T01:02:00Z Marco <mfederici@proton.me> # Worksheet revisions, mapping, evidence and selected proposals (EGI-163)
+041_civic_positions [037_workbench_workflow] 2026-11-28T08:41:00Z Marco <mfederici@proton.me> # Verified civic lookup and scoped shared-site corrections (EGI-166)
+042_offering_facts [038_edition_receipts 041_civic_positions] 2026-11-28T08:42:00Z Marco <mfederici@proton.me> # Scoped offering evidence and reversible identity (EGI-168)
+043_ready_handoffs [040_worksheet_edits 042_offering_facts] 2026-11-28T08:43:00Z Marco <mfederici@proton.me> # Concurrent review and exact revision handoff (EGI-169)

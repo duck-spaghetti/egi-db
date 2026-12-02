@@ -255,3 +255,35 @@ registry checks retain all discovered contracts, with no migration guard changed
 Changes 038–039 provide private edition receipts, indexed CSV/JSON evidence and anonymous single-report evidence. See the [edition and retention contract](docs/implementation/edition-receipts.md).
 
 Change 040 adds [worksheet revisions, remapping and selected proposals](docs/implementation/worksheet-edits.md).
+### Verified Italian civic positions and shared locations (041)
+
+In a verified editorial transaction, `editorial.verify_position(revision, address_component, precision, method, evidence)` records the moderator's assessment of a current canonical location/address. Use `civic` for a known exact entrance and `approximate` for an estimate. A subsequent assessment updates eligibility and keeps the prior governance verification. The original spelling, actor, method, evidence and coordinates remain attached to their revision. A newer site revision needs its own verification before reuse.
+
+`editorial.lookup_civic(country, municipality, line1)` returns a status and distinct coordinate pairs. Only a unique verified pair for the full Italian key is reusable. Different entrances return ambiguity. The lookup can return a point shared by independent services and grants no service identity match. Callers must supply the resolved municipality. Legacy HTTP cache hits and unverified known points confer no civic verification. The internal function `editorial.lookup_civic_points(country, municipality, line1)` supports a separately authorized worker entry point that binds the address to its assigned record. The worker role has no direct execute privilege on either lookup.
+
+A move changes one service's canonical place association. To correct a shared site, read `editorial.site_impact(site)` and present its working and published service references. Submit that exact selection to `editorial.correct_shared_site(site, expected_work, expected_public, expected_impact, changes, reason)` with a complete replacement address list, coordinates and coordinate state. The resulting site revision is private until release. A verified admin and the same impacted service heads are required at publication. Re-preview and make a fresh decision when the head set changes. Migration 041 depends directly on 037 and can be tested alongside M1 in plan order. The checked paths are in `tests/contract/61-civic-positions.sql`.
+
+### Offering identity and interval-level source bindings (042)
+
+Compose M1 database change 038 before 042. A service keeps its canonical identity and editable revision at a shared site. The normal revision body accepts two optional arrays, `offering_facts` and `offering_matches`. Both round-trip through the editorial reader and restoration. Each fact carries a stable UUID, kind, label, binding, evidence relation and a citation scoped to this service. An interval fact must reference its own revision's actual interval. Supported bindings distinguish course, audience, activity, office and unresolved associations. An organization mention may have an unknown role. A reviewed contextual category must name an assignment on this revision. Distinct sources may support or dispute different labels for the same interval. A retained label alone does not establish an editorial equivalence.
+
+Before attaching a citation, an authorized workspace editor calls `editorial.disclose_offering_citation(service, locator, start_char, end_char, permit_excerpt, reason)`. Offsets count Unicode characters in the resolved string, starting at zero with an exclusive end. Admission to a workspace allows reading its private input. Retaining a projection for a canonical service requires an explicit disclosure decision with a basis. Use attribution-only when passage reuse is restricted. The DB derives the source, attribution and permitted substring. The durable projection has an opaque locator, no cascading dependency on the private original, and no public table grant. M3 owns the public read.
+
+A keep-distinct, deferred or merge-into decision is part of the exact losing revision. Only its published head activates a merge. The target must be published, cycles fail and the admin can reverse a merge by publishing a separate revision. The earlier decisions and both services remain traceable. `governance.offering_destination(service)` resolves the published identity inside trusted reads. The fixture at `tests/contract/62-offering-facts.sql` uses decoded synthetic projections of Pioppeto and Conteverde, two sources, specific intervals and selective citation expiry. The original KML/HTML capture-to-locator path is an M4 acceptance step.
+
+### Concurrent moderation and admin handoff (043)
+
+Apply 040 and 042 before this migration. An editorial session with write access
+calls `preparation.bind_offering_review` with the worksheet row and its head
+and the offering’s current working revision. The returned review version guards
+the next decision. `decide_moderation_case` changes one stage and field.
+`moderation_rows` and `moderation_selection` restrict reads to accessible
+workspaces and retained editions.
+
+`preparation.mark_offering_ready` takes the edition, row, head, review version,
+canonical revision, note and request key. Its receipt identifies both the immutable
+handoff and the canonical revision. Reopening supersedes the handoff and preserves
+the previously published revision. The admin can use
+`editorial.reopen_ready_handoff(handoff_id,reason)` after edition expiry.
+Consumers must acquire `governance.lock_operation()` in READ COMMITTED, then
+reread `editorial.current_ready` in the same transaction. See contract 63.
