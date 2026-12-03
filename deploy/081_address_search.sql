@@ -138,7 +138,8 @@ END $$;
 CREATE FUNCTION address_catalog.street_candidates(identifier uuid, query text)
 RETURNS TABLE(street_id text,tier integer,score real)
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp SET pg_trgm.word_similarity_threshold='0.5' AS $$
- WITH keys AS (
+ -- Materialize tiny normalized keys once, rather than evaluating regexes per street.
+ WITH keys AS MATERIALIZED (
   SELECT DISTINCT address_catalog.search_key(value) AS key FROM unnest(ARRAY[query,
     (address_catalog.split_civic(query))[1]]) value
   WHERE value IS NOT NULL AND length(address_catalog.search_key(value))>=3

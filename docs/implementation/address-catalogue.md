@@ -125,3 +125,7 @@ deploy/verify/revert/redeploy on owned disposable clusters. Structural reversal
 refuses any retained catalogue history. Cluster-wide NOLOGIN roles are kept on
 revert because other databases may use them; catalogue grants disappear with its
 schema. Do not apply a fixture's lifecycle to a retained target.
+
+Search materializes the small set of normalized query keys once per request; this
+avoids re-running normalization for each street while preserving ranking tiers.
+The full Rome installed-HTTP benchmark is owned by the app catalogue check.
