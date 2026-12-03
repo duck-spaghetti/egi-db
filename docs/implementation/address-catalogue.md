@@ -129,3 +129,10 @@ schema. Do not apply a fixture's lifecycle to a retained target.
 Search materializes the small set of normalized query keys once per request; this
 avoids re-running normalization for each street while preserving ranking tiers.
 The full Rome installed-HTTP benchmark is owned by the app catalogue check.
+
+The two street trigram GIN indexes use `fastupdate=off`: monthly bulk inserts
+update the searchable index directly instead of leaving a large pending list.
+On the full Rome fixture, cleaning 450/109 pending pages changed the equivalent
+full-address candidate query from roughly 90 ms to 2 ms with identical results and
+ordering. The app acceptance check measures a freshly loaded, analyzed catalogue
+without a manual GIN cleanup, so immediate post-import performance is exercised.

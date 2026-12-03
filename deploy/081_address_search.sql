@@ -32,8 +32,9 @@ ALTER TABLE address_catalog.accesses ADD COLUMN civic_number bigint GENERATED AL
  CASE WHEN civic ~ '^[0-9]{1,5}$' AND exponent='' AND specificity='' AND metric='' AND snc='' THEN civic::bigint END) STORED;
 CREATE INDEX catalog_street_name ON address_catalog.streets(snapshot_id,search_name text_pattern_ops);
 CREATE INDEX catalog_street_body ON address_catalog.streets(snapshot_id,search_body text_pattern_ops);
-CREATE INDEX catalog_street_name_trgm ON address_catalog.streets USING gin(search_name public.gin_trgm_ops);
-CREATE INDEX catalog_street_body_trgm ON address_catalog.streets USING gin(search_body public.gin_trgm_ops);
+-- Monthly bulk refreshes must expose ready-to-search indexes without a pending-list vacuum.
+CREATE INDEX catalog_street_name_trgm ON address_catalog.streets USING gin(search_name public.gin_trgm_ops) WITH (fastupdate=off);
+CREATE INDEX catalog_street_body_trgm ON address_catalog.streets USING gin(search_body public.gin_trgm_ops) WITH (fastupdate=off);
 CREATE INDEX catalog_civic_match ON address_catalog.accesses(snapshot_id,street_id,match_key text_pattern_ops);
 CREATE INDEX catalog_civic_anchor ON address_catalog.accesses(snapshot_id,street_id,(civic_number % 2),civic_number)
  WHERE point_m IS NOT NULL AND civic_number IS NOT NULL;
