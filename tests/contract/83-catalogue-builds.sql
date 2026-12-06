@@ -37,6 +37,8 @@ SELECT pg_temp.expect_error(format('SELECT address_catalog.begin_build(%L,%L,%L,
  FROM address_catalog.snapshots WHERE snapshot_id=:'derived';
 SELECT pg_temp.expect_error(format('SELECT address_catalog.address(%L,NULL,%L)', '1',:'legacy'),'40001','snapshot_changed');
 SELECT pg_temp.assert_true(address_catalog.status()->>'normalization_version'='italian/1','active metadata exposed');
+SELECT pg_temp.assert_true(EXISTS(SELECT FROM jsonb_array_elements(address_catalog.suggest('via')->'suggestions') r
+ WHERE r->>'kind'='street_type' AND r->>'display_label'='Via'),'street types reuse prepared display spelling');
 SET LOCAL ROLE egi_catalog_reader;
 SELECT pg_temp.assert_true(address_catalog.map_address('1','2',:'derived')->'point'->>'crs'='EPSG:6706',
  'original CRS preserved');
