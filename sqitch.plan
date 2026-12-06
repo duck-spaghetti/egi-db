@@ -47,3 +47,8 @@
 043_ready_handoffs [040_worksheet_edits 042_offering_facts] 2026-11-28T08:43:00Z Marco <mfederici@proton.me> # Concurrent review and exact revision handoff (EGI-169)
 080_address_catalogue [043_ready_handoffs] 2026-12-03T00:00:00Z Marco <mfederici@proton.me> # Attributable Rome ANNCSU releases and atomic sync activation (EGI-217)
 081_address_search [080_address_catalogue] 2026-12-03T00:01:00Z Marco <mfederici@proton.me> # Indexed anonymous address reads and opt-in local estimates (EGI-218)
+082_catalogue_builds [081_address_search] 2026-12-06T17:00:00Z Marco <mfederici@proton.me> # Immutable derived builds and readable display names (EGI-224)
+083_catalogue_map_point [082_catalogue_builds] 2026-12-06T17:01:00Z Marco <mfederici@proton.me> # Attributed map projection (EGI-225)
+084_catalogue_type_display [083_catalogue_map_point] 2026-12-06T17:02:00Z Marco <mfederici@proton.me> # Read street-type display from prepared names (EGI-224)
+085_catalogue_iso_identity [084_catalogue_type_display] 2026-12-06T17:03:00Z Marco <mfederici@proton.me> # Locale-independent ISO build identity (EGI-224)
+086_catalogue_canonical_keys [085_catalogue_iso_identity] 2026-12-06T17:04:00Z Marco <mfederici@proton.me> # Preserve canonical identities on non-ISO upgrades (EGI-224)
