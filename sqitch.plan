@@ -51,3 +51,4 @@
 083_catalogue_map_point [082_catalogue_builds] 2026-12-06T17:01:00Z Marco <mfederici@proton.me> # Attributed map projection (EGI-225)
 084_catalogue_type_display [083_catalogue_map_point] 2026-12-06T17:02:00Z Marco <mfederici@proton.me> # Read street-type display from prepared names (EGI-224)
 085_catalogue_iso_identity [084_catalogue_type_display] 2026-12-06T17:03:00Z Marco <mfederici@proton.me> # Locale-independent ISO build identity (EGI-224)
+086_catalogue_canonical_keys [085_catalogue_iso_identity] 2026-12-06T17:04:00Z Marco <mfederici@proton.me> # Preserve canonical identities on non-ISO upgrades (EGI-224)
