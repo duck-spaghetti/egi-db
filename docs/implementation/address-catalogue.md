@@ -1,5 +1,34 @@
 # Rome ANNCSU reference catalogue
 
+## Derived builds and map projection — EGI-224/225
+
+082 separates publication identity from mapping/typography builds. `begin_build`
+extends the legacy five source/count arguments with mapping, normalization and
+the streets/accesses output SHA-256 object. Identity hashes the UTF-8 compact JSON
+array `[release_date, street_zip_sha256, access_zip_sha256, mapping, normalization]`.
+Matching identity with different outputs/counts is refused. New builds retain
+source dates/receipts/values, and CAS activation keeps prior results on failure.
+Historical sealed builds are returned for evaluation, never silently reactivated.
+`begin_snapshot` remains the legacy/source-only writer, even after a derived build
+for that date exists. Existing sealed rows receive legacy metadata only.
+
+Street `name` remains the source spelling; `display_name` is a prepared value with
+its snapshot's normalization version. Address reads add `display_label` and
+`display_address`, leaving original label/address/point fields unchanged. Status
+reports the active build key, transformation versions and source/output hashes.
+Derived typography is importer-owned; database search normalization is unchanged.
+
+083 grants only the catalogue reader `map_address(street,civic,snapshot,allow_estimate)`.
+It resolves one pinned address and explicitly projects its original EPSG:6706
+longitude/X, latitude/Y to EPSG:4326 in the same transaction. The additive
+`map_point` has named latitude/longitude, crs and source_crs; the original point,
+kind, method and membership remain intact. Missing points stay null. SQL errors
+remain errors. No arbitrary projection input or direct table grant is provided.
+
+Reverting 082 refuses retained derived builds; migration lifecycle checks use
+owned disposable targets only. Persistent rollout is a separate approved local
+operation against egi_anncsu, never startup behavior of the app.
+
 Changes 080 (EGI-217) and 081 (EGI-218) implement the approved Rome
 autocomplete specification r0.1. This catalogue is public reference evidence,
 separate from canonical locations, editorial verification and geocoder caches.
