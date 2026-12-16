@@ -297,3 +297,27 @@ the previously published revision. The admin can use
 `editorial.reopen_ready_handoff(handoff_id,reason)` after edition expiry.
 Consumers must acquire `governance.lock_operation()` in READ COMMITTED, then
 reread `editorial.current_ready` in the same transaction. See contract 63.
+
+### Community catalogue
+
+Deploy and verify 082–085 on an isolated database. Use a local operator with
+propose, approve, publish and verify capabilities. Change 082 stores private
+archives and versioned drafts. Only unambiguous general schedules, service
+contacts and costs project into the core. Scoped occurrences stay in the draft.
+The queue selects actionable findings from one run. Change 083 creates separate
+locations and geocoding jobs on address changes. Change 084 delegates publication
+to governance. Only published heads enter api.published_catalogue_versions.
+
+Use psql -v ON_ERROR_STOP=1 for tests/contract/cm-history.sql before creating
+the operator and tests/contract/cm-pilot.sql after import. Both roll back.
+Reverting to 081_address_search drops the archives. Use an empty disposable
+database or first create and restore-test a full backup.
+
+Change 085 allows an explicit unknown delivery mode. For the isolated 084
+pilot only, restore browser drafts first, then run
+`psql -1 -v ON_ERROR_STOP=1 -f scripts/community/repair_delivery_mode.sql`.
+This appends corrected unpublished heads without rewriting history or changing
+the draft payload. Run it before any further operator changes. Replay corrects
+zero rows. The schema revert is safe before uptake. Once unknown values exist
+the old constraint deliberately rejects the revert. Restore the pre-change
+backup for a full rollback rather than rewriting retained facts.
