@@ -329,3 +329,6 @@ the draft payload. Run it before any further operator changes. Replay corrects
 zero rows. The schema revert is safe before uptake. Once unknown values exist
 the old constraint deliberately rejects the revert. Restore the pre-change
 backup for a full rollback rather than rewriting retained facts.
+
+Preparation derivation and the private geographic bridge are described in
+[preparation-derivation](docs/implementation/preparation-derivation.md).

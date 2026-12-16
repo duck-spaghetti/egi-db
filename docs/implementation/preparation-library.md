@@ -5,6 +5,8 @@ It references the retained CM cards without copying their originals, canonical
 services or revision history. It is not the partial-markup/source-exchange intake.
 Application routing, local browser sessions, initial bindings and derivation are
 separate consumer/provider tasks; deployment here does not activate a live library.
+Change102 now provides [independent derivation](preparation-derivation.md), extending
+the same read/identity facade and supplying the private geographic bridge to A091.
 
 ## Identity and authority
 
