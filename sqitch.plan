@@ -56,3 +56,4 @@
 084_catalogue_type_display [083_catalogue_map_point] 2026-12-06T17:02:00Z Marco <mfederici@proton.me> # Read street-type display from prepared names (EGI-224)
 085_catalogue_iso_identity [084_catalogue_type_display] 2026-12-06T17:03:00Z Marco <mfederici@proton.me> # Locale-independent ISO build identity (EGI-224)
 086_catalogue_canonical_keys [085_catalogue_iso_identity] 2026-12-06T17:04:00Z Marco <mfederici@proton.me> # Preserve canonical identities on non-ISO upgrades (EGI-224)
+090_geographic_reviews [085_unknown_delivery_mode 086_catalogue_canonical_keys] 2026-12-16T22:00:00Z Marco <mfederici@proton.me> # Durable geographical searches and decisions (A-GEO-T02)

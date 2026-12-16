@@ -265,6 +265,13 @@ registry checks retain all discovered contracts, with no migration guard changed
 Changes 038–039 provide private edition receipts, indexed CSV/JSON evidence and anonymous single-report evidence. See the [edition and retention contract](docs/implementation/edition-receipts.md).
 
 Change 040 adds [worksheet revisions, remapping and selected proposals](docs/implementation/worksheet-edits.md).
+### Geographic evidence and decisions (090)
+
+Change 090 provides the [durable Geocoder journal](docs/implementation/geographic-reviews.md),
+explicit choices, shared-site impact checks and revision-bound factual projections.
+Its writer consumes the authorized library item resolver from change 100; it does
+not create a second session system or publication policy.
+
 ### Verified Italian civic positions and shared locations (041)
 
 In a verified editorial transaction, `editorial.verify_position(revision, address_component, precision, method, evidence)` records the moderator's assessment of a current canonical location/address. Use `civic` for a known exact entrance and `approximate` for an estimate. A subsequent assessment updates eligibility and keeps the prior governance verification. The original spelling, actor, method, evidence and coordinates remain attached to their revision. A newer site revision needs its own verification before reuse.

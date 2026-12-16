@@ -1,0 +1,7 @@
+BEGIN;
+DROP FUNCTION editorial.read_item_geography,editorial.geographic_projection,
+ editorial.read_geographic_review,editorial.decide_geographic_review,editorial.record_geographic_observation,
+ editorial.start_geographic_review,editorial.geographic_heads;
+DROP FUNCTION editorial.geographic_rekey;
+DROP TABLE editorial.geographic_decisions,editorial.geographic_observations,editorial.geographic_reviews;
+COMMIT;
