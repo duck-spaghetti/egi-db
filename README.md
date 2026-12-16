@@ -303,3 +303,7 @@ Change 082 retains the input archives and original captures separately from
 versioned service drafts. The queue projects actionable findings of the selected
 review run. Run tests/contract/cm-history.sql with psql and ON_ERROR_STOP on
 an isolated deployment to check archive collisions and stale decisions.
+
+Changes 083 and 084 attach geocoding to the new location and delegate exact
+approval and publication to governance. Run tests/contract/cm-pilot.sql on
+the isolated imported copy only. Its transaction always rolls back.

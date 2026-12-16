@@ -48,3 +48,5 @@
 080_address_catalogue [043_ready_handoffs] 2026-12-03T00:00:00Z Marco <mfederici@proton.me> # Attributable Rome ANNCSU releases and atomic sync activation (EGI-217)
 081_address_search [080_address_catalogue] 2026-12-03T00:01:00Z Marco <mfederici@proton.me> # Indexed anonymous address reads and opt-in local estimates (EGI-218)
 082_community_catalogue [081_address_search] 2026-12-16T18:00:00Z Marco <mfederici@proton.me> # Retained reviewer history and service revisions (EGI-256)
+083_catalogue_positions [082_community_catalogue] 2026-12-16T18:01:00Z Marco <mfederici@proton.me> # Per-service address jobs (EGI-257)
+084_catalogue_publication [083_catalogue_positions] 2026-12-16T18:02:00Z Marco <mfederici@proton.me> # Exact publication (EGI-258)
