@@ -297,3 +297,9 @@ the previously published revision. The admin can use
 `editorial.reopen_ready_handoff(handoff_id,reason)` after edition expiry.
 Consumers must acquire `governance.lock_operation()` in READ COMMITTED, then
 reread `editorial.current_ready` in the same transaction. See contract 63.
+
+### Community catalogue
+Change 082 retains the input archives and original captures separately from
+versioned service drafts. The queue projects actionable findings of the selected
+review run. Run tests/contract/cm-history.sql with psql and ON_ERROR_STOP on
+an isolated deployment to check archive collisions and stale decisions.
