@@ -1,5 +1,50 @@
 # Geographic evidence and decisions
 
+## Private derived items (091)
+
+The separately approved `091_geographic_item_reviews` extends the same journal.
+The composition order is B100, B102 `102_preparation_derivation`, then A091.
+Structural deployment can precede the runtime bridge, but derived operations fail
+closed until B102 exists. Original canonical/root behavior delegates to the 090
+writer; the parent source key is never used as a derived item's writable identity.
+
+The same start signature accepts `service=NULL, location=NULL` for derived items.
+`expected_heads` is exactly `{"item_version_id": "<private version UUID>"}`.
+B's resolver supplies `target_kind=derived`, `canonical_write_allowed=false`,
+the private geographical body and address fingerprint. The journal stores those
+immutable dependencies. Candidate observations retain the same validation and
+receipt semantics as root searches.
+
+After validating a choice, A inserts the immutable decision and calls the private
+`editorial.write_preparation_geography(pid,item,expected_version,changes,rkey)`
+bridge in the same transaction. B saves a private work version, verifies its own
+capabilities/version/address fingerprint, and returns an attributed receipt.
+A re-resolves the actual new head and compares decision, coordinates, state,
+actor and address fingerprint before recording the immutable application receipt.
+Failure at the final A step rolls back both journals/receipts and B's private head.
+
+The flat bridge payload contains `schema_version`, `decision_id`, `review_id`,
+`state`, `latitude`, `longitude`, `precision`, `method`, `directions`, `banner`,
+`useful`, `verification_intent`, and `reason`. Provider proof remains solely in A;
+no raw dossier is copied into B's geographic field. Neither application roles nor
+the browser can call the B bridge directly. A's application connects input version,
+output version and receipt without updating the decision.
+
+A verification flag is only documented intent in a derived item. No canonical
+service/location revision, publication, parent version or civic register entry is
+written. Inherited points start as `to_verify`; they are not adopted by deriving.
+Changing the private item/address invalidates a prior version's acceptance. A
+`shared` choice is staged for this private item only; canonical impacts need a
+fresh explicit preview/confirmation at M2b, as do the new canonical dependencies.
+
+The private integration contract is
+`tests/integration/geographic-derived-reviews.sql`. It uses B's actual union and
+writer functions, checks parent/other-item isolation, stale versions, retries,
+forged parent targets, application rollback and civic/public invariants. Empty
+091 deployments can revert/redeploy. Reversion with retained derived history
+refuses with `geographic_derived_history_present`, preserving evidence rather than
+deleting it to restore NOT NULL constraints.
+
 `090_geographic_reviews` implements the approved Geocoder journal. Its structural
 dependencies are the current Community catalogue and ANNCSU build changes. Mutating
 and reading the journal additionally requires the real library resolver from
@@ -85,3 +130,15 @@ retries, rejected changed intent, adoption without verification, explicit civic
 verification, approximation consent, stale-head rejection, rollback, single/shared
 site behavior, projection, denied direct access and immutable history. Sqitch verify
 checks structural/privilege invariants independently of retained user data.
+
+The authorized `geographic_civic_evidence(preparation,item,country,municipality,line1)`
+read retains the existing civic-eligibility rule while returning the actual
+location/address/verification IDs seen with each point. Points and evidence share
+one SQL snapshot. Search journals can retain these structured references without
+copying original-response cache entries or guessing a verification after it changes.
+
+`list_geographic_reviews(preparation,item,offset=0,limit=50)` supplies bounded
+history summaries (maximum 200 per request and 512 KiB per response), with total,
+receipt references and observation counts. Only the preview text is shortened to
+512 characters and labelled `question_truncated`; the full question/evidence is
+retained in the research detail. This is separate from original-response storage.
