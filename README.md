@@ -1,3 +1,11 @@
+# Preparation library — M1
+
+`100_preparation_library` provides independent library identities, explicit named
+capabilities, operator-selected CM/archive bindings and scoped identity reads.
+See [the provider contract](docs/implementation/preparation-library.md) for role,
+version, geographic-consumer and lifecycle requirements. This migration does not
+populate a retained target or enable a browser application.
+
 # Development CI — EGI-138
 
 See [owning CI verification](docs/implementation/development-ci.md) for the PR-to-dev workflow, required-check

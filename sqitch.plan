@@ -51,3 +51,4 @@
 083_catalogue_positions [082_community_catalogue] 2026-12-16T18:01:00Z Marco <mfederici@proton.me> # Per-service address jobs (EGI-257)
 084_catalogue_publication [083_catalogue_positions] 2026-12-16T18:02:00Z Marco <mfederici@proton.me> # Exact publication (EGI-258)
 085_unknown_delivery_mode [084_catalogue_publication] 2026-12-16T18:03:00Z Marco <mfederici@proton.me> # Preserve unverified delivery modes (EGI-260)
+100_preparation_library [085_unknown_delivery_mode] 2026-12-16T21:00:00Z Marco <mfederici@proton.me> # Independent preparation identities, named capabilities and bounded CM reads (M1-P01)
