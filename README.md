@@ -299,28 +299,25 @@ Consumers must acquire `governance.lock_operation()` in READ COMMITTED, then
 reread `editorial.current_ready` in the same transaction. See contract 63.
 
 ### Community catalogue
-Change 082 retains the input archives and original captures separately from
-versioned service drafts. The queue projects actionable findings of the selected
-review run. Run tests/contract/cm-history.sql with psql and ON_ERROR_STOP on
-an isolated deployment to check archive collisions and stale decisions.
 
-Changes 083 and 084 attach geocoding to the new location and delegate exact
-approval and publication to governance. Run tests/contract/cm-pilot.sql on
-the isolated imported copy only. Its transaction always rolls back.
+Deploy and verify 082–084 on an isolated database. Use a local operator with
+propose, approve, publish and verify capabilities. Change 082 stores private
+archives and versioned drafts. Only unambiguous general schedules, service
+contacts and costs project into the core. Scoped occurrences stay in the draft.
+The queue selects actionable findings from one run. Change 083 creates separate
+locations and geocoding jobs on address changes. Change 084 delegates publication
+to governance. Only published heads enter api.published_catalogue_versions.
 
-### Community locale · 082–084
+Use psql -v ON_ERROR_STOP=1 for tests/contract/cm-history.sql before creating
+the operator and tests/contract/cm-pilot.sql after import. Both roll back.
+Reverting to 081_address_search drops the archives. Use an empty disposable
+database or first create and restore-test a full backup.
 
-Su un database isolato con le migrazioni precedenti, usare Sqitch deploy con
-verifica e un operatore locale con capacità propose, approve, publish e verify.
-082 conserva archivi e versioni e proietta i contatti del servizio, il costo
-non ambiguo e le fasce settimanali generali compatibili. Le erogazioni specifiche
-restano nella scheda versionata. 083 assegna una sede distinta e un lavoro di
-geocoding al solo servizio modificato. 084 pubblica la revisione confermata.
-Le tabelle editoriali e le copie delle fonti sono private. La vista
-api.published_catalogue_versions seleziona solo revisioni pubblicate.
-
-Eseguire tests/contract/cm-history.sql sul database vuoto prima di creare
-l’operatore e tests/contract/cm-pilot.sql dopo l’importazione di prova con
-psql -v ON_ERROR_STOP=1. Entrambi annullano le scritture. Il revert a
-081_address_search rimuove gli archivi editoriali. Usarlo solo su database
-di prova vuoto. Su una copia popolata conservare e provare prima un dump completo.
+Change 085 allows an explicit unknown delivery mode. For the isolated 084
+pilot only, restore browser drafts first, then run
+`psql -1 -v ON_ERROR_STOP=1 -f scripts/community/repair_delivery_mode.sql`.
+This appends corrected unpublished heads without rewriting history or changing
+the draft payload. Run it before any further operator changes. Replay corrects
+zero rows. The schema revert is safe before uptake. Once unknown values exist
+the old constraint deliberately rejects the revert. Restore the pre-change
+backup for a full rollback rather than rewriting retained facts.
