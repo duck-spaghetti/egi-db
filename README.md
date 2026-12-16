@@ -300,7 +300,7 @@ reread `editorial.current_ready` in the same transaction. See contract 63.
 
 ### Community catalogue
 
-Deploy and verify 082–084 on an isolated database. Use a local operator with
+Deploy and verify 082–085 on an isolated database. Use a local operator with
 propose, approve, publish and verify capabilities. Change 082 stores private
 archives and versioned drafts. Only unambiguous general schedules, service
 contacts and costs project into the core. Scoped occurrences stay in the draft.
