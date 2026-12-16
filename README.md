@@ -307,3 +307,20 @@ an isolated deployment to check archive collisions and stale decisions.
 Changes 083 and 084 attach geocoding to the new location and delegate exact
 approval and publication to governance. Run tests/contract/cm-pilot.sql on
 the isolated imported copy only. Its transaction always rolls back.
+
+### Community locale · 082–084
+
+Su un database isolato con le migrazioni precedenti, usare Sqitch deploy con
+verifica e un operatore locale con capacità propose, approve, publish e verify.
+082 conserva archivi e versioni e proietta i contatti del servizio, il costo
+non ambiguo e le fasce settimanali generali compatibili. Le erogazioni specifiche
+restano nella scheda versionata. 083 assegna una sede distinta e un lavoro di
+geocoding al solo servizio modificato. 084 pubblica la revisione confermata.
+Le tabelle editoriali e le copie delle fonti sono private. La vista
+api.published_catalogue_versions seleziona solo revisioni pubblicate.
+
+Eseguire tests/contract/cm-history.sql sul database vuoto prima di creare
+l’operatore e tests/contract/cm-pilot.sql dopo l’importazione di prova con
+psql -v ON_ERROR_STOP=1. Entrambi annullano le scritture. Il revert a
+081_address_search rimuove gli archivi editoriali. Usarlo solo su database
+di prova vuoto. Su una copia popolata conservare e provare prima un dump completo.

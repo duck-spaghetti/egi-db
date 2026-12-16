@@ -37,7 +37,7 @@ BEGIN
   WHERE h.source_key=j.source_key AND p.location_id=j.location_id) THEN RAISE EXCEPTION 'obsolete or unverified position'; END IF;
  SELECT revision_id INTO STRICT rev FROM governance.working_heads WHERE entity_id=j.location_id;
  body:=editorial.revision_body(rev)||jsonb_build_object('latitude',lat,'longitude',lon,'coordinate_state','known');
- rev:=governance.save_revision('location',j.location_id,rev,NULL,body,evidence);
+ rev:=governance.save_revision('location',j.location_id,rev,(SELECT revision_id FROM governance.published_heads WHERE entity_id=j.location_id),body,evidence);
  UPDATE editorial.catalogue_jobs SET stage='resolved',completed_at=now() WHERE job=token;
  RETURN rev;
 END $$;

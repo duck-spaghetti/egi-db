@@ -66,4 +66,28 @@ BEGIN
  RETURN head+1;
 END $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_record FROM PUBLIC;
+-- Only project unambiguous service facts into core. Keep scoped occurrences in the version.
+CREATE FUNCTION editorial.catalogue_fields(detail jsonb) RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+ SELECT jsonb_build_object(
+ 'contacts',coalesce((SELECT jsonb_agg(jsonb_build_object('channel_type',
+   CASE c->>'channel' WHEN 'website' THEN 'web' WHEN 'phone' THEN 'phone' WHEN 'email' THEN 'email' ELSE 'other' END,
+   'value',c->>'value','sort_order',n) ORDER BY n)
+   FROM jsonb_array_elements(detail->'contacts') WITH ORDINALITY t(c,n)
+   WHERE c->>'owner'='service' AND btrim(c->>'value')<>''),'[]'),
+ 'cost_state',CASE WHEN jsonb_array_length(detail->'costs')=1 AND detail#>>'{costs,0,scope}'='service'
+   AND detail#>>'{costs,0,state}' IN ('paid','free','variable') THEN detail#>>'{costs,0,state}' ELSE 'unknown' END,
+ 'schedules',coalesce((SELECT jsonb_agg(jsonb_build_object('timezone',coalesce(s->>'timezone','Europe/Rome'),
+   'scope','service','days',days,'valid_from',s->>'valid_from','valid_until',s->>'valid_to'))
+   FROM jsonb_array_elements(detail->'schedules') s
+   CROSS JOIN LATERAL (SELECT jsonb_agg(jsonb_build_object('weekday',weekday_key,'state','intervals','intervals',slots)) days
+    FROM (SELECT i->>'weekday' AS weekday_key,jsonb_agg(jsonb_build_object('opens',i->>'start','closes',i->>'end',
+     'end_day_offset',CASE WHEN (i->>'overnight')::boolean THEN 1 ELSE 0 END)) slots
+     FROM jsonb_array_elements(s->'intervals') i GROUP BY 1) grouped) week
+   WHERE days IS NOT NULL AND s->>'scope'='service' AND s->>'review_state' IS NULL
+   AND s->>'calendar_state' IS NULL AND NOT coalesce((s->>'appointment_required')::boolean,false)
+   AND NOT EXISTS(SELECT FROM jsonb_array_elements(s->'intervals') i WHERE i->>'end'='24:00'
+    OR ((i->>'end') <= (i->>'start')) IS DISTINCT FROM coalesce((i->>'overnight')::boolean,false))),'[]'))
+$$;
+REVOKE ALL ON FUNCTION editorial.catalogue_fields FROM PUBLIC;
 COMMIT;
