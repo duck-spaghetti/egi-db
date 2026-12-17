@@ -142,3 +142,37 @@ history summaries (maximum 200 per request and 512 KiB per response), with total
 receipt references and observation counts. Only the preview text is shortened to
 512 characters and labelled `question_truncated`; the full question/evidence is
 retained in the research detail. This is separate from original-response storage.
+
+## Explicit reaffirmation and declared doubt (092)
+
+A review may declare `purpose=missing|doubt|comparison|address_changed`. Existing
+reviews keep `legacy`, without inventing retrospective intent or causal order.
+Opening a comparison leaves acceptance unchanged; an explicit doubt suspends only
+current readiness for its exact service/location heads or private item version.
+Already published manifests remain their captured snapshots.
+
+An explicit `keep` freezes the actual current point and compatible retained
+classification/proof in a new immutable decision. With no compatible proof, the
+operator must document precision and method. Approximate choices still require
+usefulness and directions. Reaffirmation never creates a civic verification unless
+verification is explicitly requested and its separate constraints pass. Root keep
+creates no canonical revision; private keep creates a B-owned private version and
+A application receipt atomically. Address changes prevent reuse of incompatible
+private evidence; origin/parent geography is never an implicit adoption.
+
+New reviews and decisions share a private causal sequence. Current projections
+include `declared_doubt_pending` and `geographic_activity_order` for B's dependency
+digest. A later relevant doubt or choice invalidates older outstanding confirmation
+even when coordinates and canonical heads are unchanged. Committed receipt retries
+remain exact and make no new decision. Clock timestamps remain evidence, rather
+than an ordering authority. Legacy rows retain null sequence values.
+
+`match_geographic_candidates(preparation,item,country,municipality,line1,candidates)`
+provides item-authorized address comparison to the verified local factory without
+granting the private civic-key helper. A registry transaction must use B101's local
+session verification; the existing editorial session path remains supported.
+
+Empty migration rollback restores the previous interfaces. Rollback refuses when
+092 has retained reviews/decisions: it never drops their purpose, causal order or
+proof. Native regression coverage lives in the app's
+`tests.test_geographic_reaffirmation_native`, composed with real B100/B102 providers.
