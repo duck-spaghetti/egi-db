@@ -1,3 +1,10 @@
+# Permanent publication contributors — M2a
+
+`111_publication_contributors` adds explicit permanent contributor references and
+a deduplicated filter over actual published services. See the
+[lineage bridge and reader contract](docs/implementation/publication-contributors.md).
+It creates no publications or source acquisitions.
+
 # Local catalogue readers — M2a
 
 `110_catalogue_reads` adds bounded trial/published reads with coherent RR snapshots,

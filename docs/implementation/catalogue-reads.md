@@ -4,7 +4,8 @@
 It neither publishes data nor creates source bindings. The M2a branch explicitly
 starts from the available M1 providers 100/101/102. Source archives remain in the
 library; they are not map contexts. Publication contributor filtering belongs to
-M2a-P02 and is explicitly unavailable in this initial reader.
+M2a-P02; migration111 supplies that extension without changing110.
+See [publication contributors](publication-contributors.md).
 
 ## Transaction and identity boundary
 

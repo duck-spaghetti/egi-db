@@ -91,7 +91,8 @@ class CatalogueReaderTests(unittest.TestCase):
 
     def assert_stale(self, token):
         """All secondary readers reject the same superseded snapshot."""
-        prefix = f"'trial','{PID}',"
+        pid = literal(token["preparation_id"]) if token["preparation_id"] else "NULL"
+        prefix = f"{literal(token['mode'])},{pid},"
         calls = [f'catalogue_page({prefix}{literal(token)}::jsonb)',
                  f'catalogue_facets({prefix}{literal(token)}::jsonb)',
                  f'catalogue_taxonomy({prefix}{literal(token)}::jsonb)',
@@ -242,10 +243,39 @@ class CatalogueReaderTests(unittest.TestCase):
     def test_07_redeployment_does_not_reuse_revision(self):
         """A fresh revision epoch prevents ABA after a supported B110 reversion."""
         old = self.snapshot()
+        if (ROOT / 'revert/111_publication_contributors.sql').exists():
+            self.file('revert/111_publication_contributors.sql')
         self.file('revert/110_catalogue_reads.sql')
         self.file('deploy/110_catalogue_reads.sql')
         self.file('verify/110_catalogue_reads.sql')
+        if (ROOT / 'deploy/111_publication_contributors.sql').exists():
+            self.file('deploy/111_publication_contributors.sql')
+            self.file('verify/111_publication_contributors.sql')
         self.assert_stale(old)
+
+    def test_08_public_contributor_scope_and_stale_reads(self):
+        """Existing publication proof enables the permanent filter without publishing."""
+        old = self.snapshot('published', PID)
+        public_before = self.page(self.snapshot('published', None))['items']
+        self.assertEqual(self.page(old)['items'], [])
+        write = f"SELECT editorial.record_publication_contributor('{PID}','{ITEM}',h.revision_id,h.publication_id,NULL,'99200000-0000-0000-0000-000000000001') FROM governance.published_heads h JOIN editorial.catalogue_cards c ON c.service_id=h.entity_id WHERE c.source_key='preview-placed';"
+        result = self.run_sql(write, commit=True).stdout
+        current = self.snapshot('published', PID)
+        self.assert_stale(old)
+        self.assertEqual(len(self.page(current)['items']), 1)
+        self.assertEqual(self.run_sql(write, commit=True).stdout, result)
+        self.assertEqual(self.snapshot('published', PID), current)
+        self.assertEqual(self.page(self.snapshot('published', None))['items'], public_before)
+        service = self.page(current)['items'][0]['service_id']
+        rows = json.loads(self.run_sql(f"SELECT editorial.catalogue_contributors('{PID}','{service}',{literal(current)}::jsonb);", rr=True).stdout)
+        self.assertEqual(rows['coverage']['total'], 1)
+        self.assertNotIn('assertion_id', rows['contributors'][0])
+        self.assertNotIn('original_digest', rows['contributors'][0])
+        self.assert_error(f"SELECT editorial.catalogue_snapshot('published','{OTHER}');", 'P0002', 'preparation_not_found', rr=True, role='egi_lane_b_preview_reader')
+        result = subprocess.run([PG / 'psql', '-Xq', '-v', 'ON_ERROR_STOP=1', '-f', ROOT / 'revert/111_publication_contributors.sql'], env=self.env, cwd=ROOT, text=True, capture_output=True, timeout=30)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('publication_lineage_not_empty', result.stderr)
+        self.assertEqual(self.snapshot('published', PID), current)
 
 
 if __name__ == '__main__':
