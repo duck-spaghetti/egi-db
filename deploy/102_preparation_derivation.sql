@@ -399,6 +399,8 @@ BEGIN
  IF cap<>'read' AND expected_version IS NULL THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='preparation_item_version_required'; END IF;
  snapshot:=editorial.read_preparation_item(pid,item,NULL);
+ IF cap<>'read' AND snapshot->>'item_state'<>'active' THEN
+  RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='preparation_item_read_only'; END IF;
  IF expected_version IS NOT NULL AND (snapshot->>'item_version_id')::uuid IS DISTINCT FROM expected_version THEN
   RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='preparation_item_version_conflict'; END IF;
  address:=coalesce(snapshot#>>'{draft,edits,address}',snapshot#>>'{original,place,address}','');

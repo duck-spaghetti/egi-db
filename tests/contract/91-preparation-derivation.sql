@@ -100,6 +100,9 @@ BEGIN
   'Private duplicate decision; canonical targets still require explicit acceptance',gen_random_uuid());
  PERFORM pg_temp.assert_true(result->'canonical_identity_resolved'='false','different canonical targets never silently merged');
  PERFORM pg_temp.assert_true(editorial.read_preparation_item(child,other,NULL)->>'item_state'='retired','retired copy kept in history');
+ snapshot:=editorial.read_preparation_item(child,other,NULL);
+ PERFORM pg_temp.expect_error(format('SELECT editorial.resolve_preparation_item(%L,%L,%L,%L)',
+  child,other,snapshot->>'item_version_id','edit'),'55000','preparation_item_read_only');
  PERFORM pg_temp.assert_true(editorial.preparation_descriptor(child)#>>'{counts,active_items}'='1','active item count after private deduplication');
  PERFORM pg_temp.assert_true((SELECT count(*)=2 FROM data.services),'no canonical service copied');
  PERFORM pg_temp.assert_true((SELECT count(*)=3 FROM editorial.catalogue_versions),'no source versions rewritten by derivation');

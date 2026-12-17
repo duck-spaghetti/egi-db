@@ -59,6 +59,7 @@ Root results add `target_kind=root`, `canonical_write_allowed=true`. Derived res
 add `target_kind=derived`, `canonical_write_allowed=false`, `binding_kind=derived`,
 `canonical_target_id` (read-only reference), `geographical_body`. Canonical service,
 source_key, location and canonical revision fields are NULL for a derived target.
+Retired items remain readable but the resolver refuses all mutation capabilities.
 Item_version_id is strict for the same item; unrelated item/global revision changes
 do not replace this precondition. `geographical_body` contains flat latitude and
 longitude plus address/address_fingerprint. Inherited points are unaccepted
