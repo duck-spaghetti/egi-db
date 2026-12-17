@@ -115,6 +115,8 @@ class CatalogueReaderTests(unittest.TestCase):
         self.assertEqual(page['coverage']['next_offset'], 2)
         self.assertFalse(token['geography_available'])
         self.assertIsNone(page['items'][0]['geography'])
+        self.assertIn(page['items'][0]['display_fields']['delivery_mode'], ('in_person','telephone'))
+        self.assertNotIn('private_note', page['items'][0]['display_fields'])
         missing = self.page(token, {'has_point': False})
         self.assertEqual(len(missing['items']), 2)
         self.assertTrue(all(row['place']['geometry'] is None for row in missing['items']))
@@ -188,6 +190,8 @@ class CatalogueReaderTests(unittest.TestCase):
         self.run_sql("SELECT pg_temp.publish(revision_id) FROM governance.working_heads JOIN data.location_revisions USING(revision_id); SELECT pg_temp.publish(revision_id) FROM governance.working_heads JOIN data.service_revisions USING(revision_id) WHERE data.service_revisions.entity_id IN(SELECT service_id FROM editorial.catalogue_cards WHERE source_key IN('preview-placed','preview-shared','preview-remote'));", helpers=True, commit=True)
         published = self.snapshot('published', None)
         page = self.page(published)
+        taxonomy = json.loads(self.run_sql(f"SELECT editorial.catalogue_taxonomy('published',NULL,{literal(published)}::jsonb);", rr=True).stdout)
+        self.assertIsInstance(taxonomy['vocabulary']['categories'], list)
         self.assertEqual(len(page['items']), 3)
         self.assertEqual(page['result_counts']['services_without_point'], 1)
         self.assertTrue(all(row['name'].startswith('Published baseline') for row in page['items']))
@@ -243,6 +247,8 @@ class CatalogueReaderTests(unittest.TestCase):
     def test_07_redeployment_does_not_reuse_revision(self):
         """A fresh revision epoch prevents ABA after a supported B110 reversion."""
         old = self.snapshot()
+        if (ROOT / 'revert/112_catalogue_display_fields.sql').exists():
+            self.file('revert/112_catalogue_display_fields.sql')
         if (ROOT / 'revert/111_publication_contributors.sql').exists():
             self.file('revert/111_publication_contributors.sql')
         self.file('revert/110_catalogue_reads.sql')
@@ -251,6 +257,9 @@ class CatalogueReaderTests(unittest.TestCase):
         if (ROOT / 'deploy/111_publication_contributors.sql').exists():
             self.file('deploy/111_publication_contributors.sql')
             self.file('verify/111_publication_contributors.sql')
+        if (ROOT / 'deploy/112_catalogue_display_fields.sql').exists():
+            self.file('deploy/112_catalogue_display_fields.sql')
+            self.file('verify/112_catalogue_display_fields.sql')
         self.assert_stale(old)
 
     def test_08_public_contributor_scope_and_stale_reads(self):
