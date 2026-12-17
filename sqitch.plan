@@ -59,3 +59,4 @@
 090_geographic_reviews [085_unknown_delivery_mode 086_catalogue_canonical_keys] 2026-12-16T22:00:00Z Marco <mfederici@proton.me> # Durable geographical searches and decisions (A-GEO-T02)
 091_geographic_item_reviews [090_geographic_reviews] 2026-12-16T22:01:00Z Marco <mfederici@proton.me> # Staged geography for private derived preparation items (A-GEO-T02)
 092_geographic_reaffirmation [091_geographic_item_reviews] 2026-12-16T22:02:00Z Marco <mfederici@proton.me> # Explicit reaffirmation, declared doubt and current-readiness gate (A-GEO-T02)
+093_geographic_item_details [092_geographic_reaffirmation] 2026-12-16T22:03:00Z Marco <mfederici@proton.me> # Item-scoped geographic details for the verified local factory (A-GEO-T06)

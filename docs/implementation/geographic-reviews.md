@@ -176,3 +176,26 @@ Empty migration rollback restores the previous interfaces. Rollback refuses when
 092 has retained reviews/decisions: it never drops their purpose, causal order or
 proof. Native regression coverage lives in the app's
 `tests.test_geographic_reaffirmation_native`, composed with real B100/B102 providers.
+
+## Restricted local detail (093)
+
+`read_geographic_item_details(preparation,item,version=NULL)` authorizes through
+B's item resolver and exact-version reader. It returns typed addresses, canonical
+places and public points with their revision IDs, without granting application
+roles table SELECT. Derived versions return no canonical subject or parent public
+points. Unknown/foreign membership or versions fail closed. Results are limited to
+512 KiB. No database or session identity is accepted from a browser.
+
+`source_places` is a separate allowlisted projection of the retained original's
+`preview_places`, labelled `source_only=true`. These source keys/coordinates are
+neither owned location IDs nor a permit to modify a bootstrap canonical place.
+`selection_required` is true for multiple source or owned places; the consumer
+shows them separately, hides any inferred principal and suspends new research or
+choice until a reviewed explicit binding contract exists. The current canonical
+`service_places` primary key permits one place per service revision; 093 does not
+alter that schema. Private derivations preserve their own frozen source evidence.
+
+The migration adds only this read function. Revert drops it without changing
+journal history. Native B101 composition tests verify scope/version denial,
+private isolation, revocation, actual SQL cancellation, real HTTP decisions and
+multiple retained source sites carried through B's actual union operation.
