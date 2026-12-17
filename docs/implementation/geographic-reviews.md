@@ -235,3 +235,70 @@ item version/heads, RR snapshots, sequence gaps and reversed commit order,
 concurrent writer rollback, populated lifecycle and session revocation. B110 still
 owns stale-token rejection for each of its secondary read endpoints and must test
 that consumption against this delivered provider.
+
+## Explicit owned sites (095)
+
+095 consumes B115 `115_preparation_sites` at runtime after094, without a structural
+plan cycle. The verified native composition freezes B commit
+`04a6e599e032de39c46525f4fce13309296053bc`. B owns bindings, site snapshots,
+specific facts and canonical/private writers; A owns research, proof, explicit
+decisions and geographic applicability. No publication operation is introduced.
+
+New reviews carry binding_id, binding_version_id, site_id and site_version_id,
+in addition to the item version. Existing reviews retain NULL site identities;
+no historical binding or primary site is invented. Root area-only bindings need
+an owned physical location before this point writer can be used. Source claims
+are neither owned bindings nor permission to create a location implicitly.
+
+The internal APIs are:
+
+- `read_geographic_site(preparation,item,binding)` returns authorized context,
+  expected_heads and current geography for that explicit binding.
+- `start_geographic_site_review(context,expected_heads,question,plan,key)` freezes
+  all six B UUIDs, mode and purpose. It performs no provider calls.
+- `read_geographic_site_review(review,skip,limit)` and
+  `list_geographic_site_reviews(preparation,item,binding,skip,limit)` retain bounded
+  per-binding evidence, including removed bindings' readable history.
+- `decide_geographic_site_review(review,expected_heads,full_impact,decision,key)`
+  rechecks the complete B impact in the same transaction. The response exposes
+  the full `site_impact` separately from the historical decision-table impact
+  array, which remains compatible with existing readers.
+
+The browser never supplies candidate facts for adoption: an adopted candidate
+must belong to a succeeded observation of this review. A manual point is explicit.
+Keep requires compatible retained classification or a documented new one.
+Approximation requires useful-point consent, directions and its precision banner.
+The existing trusted observation writer retains completion after a head change;
+confirmation then requires a new review, not another automatic provider call.
+
+Canonical/manual adoption and private decisions use B's private site writer.
+Root keep/defer/no_match remain journal-only, preserving canonical and item heads.
+Private decisions create only a private version. A restores the selected B target
+after a shared writer visits siblings, validates the resulting point/address and
+retains B's exact application receipt with the full expected impact. Root explicit
+verification uses the selected typed address and B's address_id_map after a fork.
+Private verification remains intent. No other verification is manufactured.
+
+The immutable site receipt matches stable binding, physical site/version, address
+fingerprint and point. It therefore preserves compatible evidence when another
+site changes the service/item version. A later relevant doubt invalidates an older
+confirmation even when the point/head stayed unchanged. Current civic verification
+references remain separate from the latest decision's verification_id: keep can
+retain an existing proof without registering a new verification. Derived snapshots
+never acquire a parent's civic verification by copying a point.
+
+All ordinary APIs recheck B membership/capability. Receipt retries additionally
+recheck current edit and active state for every affected item, without old-head
+CAS. Legacy new searches/decisions with zero/multiple owned sites cannot enter the
+historical single-place writer; a site review cannot use that decision function.
+The new receipt is private and immutable. Decision/review inserts advance A094 in
+the same transaction; no independent mutable applicability flag is stored.
+
+Empty095 deploy/verify/revert/redeploy is supported. A populated revert refuses
+55000 before dropping anything; retained reviews/receipts are never purged.
+The app's `tests.test_geocoder_sites_native` suite uses a lightweight owned A55118
+cluster, frozen B sources, real PostgreSQL/Sqitch and actual B101 context/limited
+role. It covers shared/private/sibling isolation, both approximation banners,
+explicit civic verification, retained proof, session revocation, causal conflicts,
+two-session retry/CAS, rollback and protected lifecycle. API/view/Map integration,
+AC06 browser acceptance, corpus capacity and M2b remain separate evidence.

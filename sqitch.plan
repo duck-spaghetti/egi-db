@@ -61,3 +61,4 @@
 092_geographic_reaffirmation [091_geographic_item_reviews] 2026-12-16T22:02:00Z Marco <mfederici@proton.me> # Explicit reaffirmation, declared doubt and current-readiness gate (A-GEO-T02)
 093_geographic_item_details [092_geographic_reaffirmation] 2026-12-16T22:03:00Z Marco <mfederici@proton.me> # Item-scoped geographic details for the verified local factory (A-GEO-T06)
 094_geographic_catalogue_revision [093_geographic_item_details] 2026-12-17T10:00:00Z Marco <mfederici@proton.me> # Transactional opaque geographic revision for B110 (A-GEO-T06)
+095_geographic_site_reviews [094_geographic_catalogue_revision] 2026-12-17T18:01:00Z Marco <mfederici@proton.me> # Explicit owned-site evidence and decisions; runtime B115 provider (A-GEO-T06)
