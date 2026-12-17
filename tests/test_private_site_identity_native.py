@@ -76,9 +76,12 @@ END $test$;
  EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
 END $test$;""")
             if T.run_sql("SELECT to_regprocedure('editorial.commit_sites_before_owned_identity(uuid,uuid,uuid,jsonb,jsonb,text,uuid)') IS NOT NULL;").stdout.strip()=='t':
+                history=T.run_sql("SELECT to_regprocedure('editorial.read_sites_before_history(uuid,uuid,uuid)') IS NOT NULL;").stdout.strip()=='t'
+                if history:T.file('revert/104_preparation_history.sql')
                 T.file('verify/117_private_site_identity.sql');T.file('revert/117_private_site_identity.sql')
                 T.run_sql("DO $test$ DECLARE f record; BEGIN SELECT * INTO f FROM public.private_identity_fixture;IF editorial.read_preparation_sites(f.pid,f.item)->'sites' IS DISTINCT FROM f.before_sites THEN RAISE EXCEPTION 'revert changed retained IDs';END IF;END $test$;")
                 T.file('deploy/117_private_site_identity.sql');T.file('verify/117_private_site_identity.sql')
+                if history:T.file('deploy/104_preparation_history.sql');T.file('verify/104_preparation_history.sql')
             self.assertEqual(before,T.run_sql('SELECT to_jsonb(f) FROM public.private_identity_fixture f;').stdout)
         finally:
             T.doClassCleanups()
