@@ -79,3 +79,28 @@ site/sibling guards, version conflicts, retries and protected rollback. Sqitch
 registry lifecycle is a distinct check. A095 composition, HTTP/Map consumers,
 B104 recovery, B113 public multisite projection and publication acceptance remain
 separate work; this provider does not close any whole-set milestone.
+
+
+## New private binding identity — 117
+
+A fresh private site created by B115 previously lacked owner_item_id and was
+reinterpreted as an inherited origin on read, changing the caller-selected binding
+UUID. Reproduced through the real union/add/read path and the A095 AC12 seed.
+
+117 adds a private normalization function and wraps the existing private commit.
+Only a fresh derived site without an origin or point receives its authorized item
+owner; foreign owners and unowned existing points are rejected. Inherited sites
+still pass through B115's original namespace conversion. Public signatures,
+permissions, canonical/root writes and retained versions are unchanged; there is
+no data repair or new table. Revert removes only the helper/wrapper and preserves
+all owned snapshots, including ownership metadata already committed.
+
+Run `EGI_PRIVATE_SITE_IDENTITY_NATIVE=1 python -m unittest discover -s tests -p
+"test_private_site_identity_native.py"`. An explicit EGI_PRIVATE_SITE_TEST_SOURCE
+can select an immutable composed source for verification. The contract checks
+selected UUID retention, rereads, one version/retry, CAS, invalid ownership/point,
+parent/public isolation and populated revert/redeploy. Existing14B115 cases also
+pass with117, including two sessions and protected history rollback.
+
+B104's uncommitted writer replacement needs its own explicit117 integration;
+standalone117 proof does not claim that pending integration or B104 completion.

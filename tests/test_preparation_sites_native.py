@@ -165,9 +165,13 @@ END $test$;
 """,helpers=True)
     report['cases'].append('Unshared location keeps its stable identity when its point changes')
     # Revert must preserve the previous cardinality when no new owned history exists.
+    identity_fix=T.run_sql("SELECT to_regprocedure('editorial.normalise_private_sites(uuid,jsonb)') IS NOT NULL;").stdout.strip()=='t'
+    if identity_fix:T.file('revert/117_private_site_identity.sql')
     T.file('revert/115_preparation_sites.sql')
     T.file('deploy/115_preparation_sites.sql')
     T.file('verify/115_preparation_sites.sql')
+    if identity_fix:
+        T.file('deploy/117_private_site_identity.sql');T.file('verify/117_private_site_identity.sql')
     report['cases'].append('Empty lifecycle revert/deploy/verify on populated legacy fixture')
     T.run_sql(f"""
 DO $test$ DECLARE ctx jsonb; target jsonb; denied boolean:=false; impact jsonb; extra uuid; body jsonb;
