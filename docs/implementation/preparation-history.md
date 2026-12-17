@@ -37,3 +37,35 @@ HTTP/UI consumer and final milestone review are tracked independently.
 Revert is allowed only with an empty recovery history; populated previews/origins
 refuse with55000 rather than delete editorial acts. Reverting104 restores the B117
 normalizing wrapper. B117 remains a prerequisite, not embedded migration content.
+
+
+## Explicit root detachment (118)
+
+Change118 preserves104 and replaces only its prepare/read-preview/confirm
+functions. A private helper freezes the single selected binding, relevant location
+work/public heads, selected service public head and an opaque scoped membership
+fingerprint in the existing immutable preview dependencies. The preview digest
+includes those dependencies. A root address recovery or an equal-coordinate
+recovery explicitly describes the new work site before confirmation. Restoring
+an absent historical binding uses the exact authorized source version.
+
+The confirmation rechecks that context under the existing canonical operation
+lock before the sole writer; a relevant change requires a new preview (40001).
+Unrelated services do not invalidate this scope. Peer edit permission is never
+required for a single-binding detachment. Names of unchanged peers are included
+only with current read permission, and reading a retained preview filters them
+again after revocation. Private impact records and hidden peer identifiers are
+not transported. Governance proposal capability remains a separate prerequisite
+of the canonical writer; this does not grant editorial access to peers.
+
+Older committed receipts replay before the new context check. Older uncommitted
+root geographic previews without this context cannot create a new act. Existing
+nongeographic and derived behavior is preserved. Revert restores104 definitions
+only while no118 detachment dependencies are retained; otherwise it raises55000
+and leaves the history readable. No purge or data repair is performed.
+
+The focused native run covers ten groups including real104 receipts, a current
+legacy preview, changed location head and shared membership, an unrelated service,
+selected-only permissions, peer-read revocation/redaction and populated revert.
+Empty deploy/verify/revert/redeploy is included. Independent A checks and the
+application/browser consumer remain separate acceptance evidence.
