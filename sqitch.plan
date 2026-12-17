@@ -60,3 +60,4 @@
 091_geographic_item_reviews [090_geographic_reviews] 2026-12-16T22:01:00Z Marco <mfederici@proton.me> # Staged geography for private derived preparation items (A-GEO-T02)
 092_geographic_reaffirmation [091_geographic_item_reviews] 2026-12-16T22:02:00Z Marco <mfederici@proton.me> # Explicit reaffirmation, declared doubt and current-readiness gate (A-GEO-T02)
 093_geographic_item_details [092_geographic_reaffirmation] 2026-12-16T22:03:00Z Marco <mfederici@proton.me> # Item-scoped geographic details for the verified local factory (A-GEO-T06)
+094_geographic_catalogue_revision [093_geographic_item_details] 2026-12-17T10:00:00Z Marco <mfederici@proton.me> # Transactional opaque geographic revision for B110 (A-GEO-T06)

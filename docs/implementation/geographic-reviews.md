@@ -199,3 +199,39 @@ The migration adds only this read function. Revert drops it without changing
 journal history. Native B101 composition tests verify scope/version denial,
 private isolation, revocation, actual SQL cancellation, real HTTP decisions and
 multiple retained source sites carried through B's actual union operation.
+
+## Transactional catalogue revision (094)
+
+`editorial.geographic_catalogue_revision() RETURNS text` is the only new reader
+for B110. Call it in the same verified B101 Repeatable Read transaction as the
+requested `read_item_geography` projections. Compare the opaque value for equality
+only; do not parse/order it or replace it with an activity-sequence maximum. It
+contains no review, actor, note or proof identifiers. There is no HTTP endpoint,
+publication operation, or caller access to the private clock/journals.
+
+The reader rechecks the configured local operator and an actual current B101
+transaction context, matching session actor, instance, epoch and expiry. It adds
+no login. Missing B101 fails closed with SQLSTATE55000; an absent/revoked context
+is refused with42501. EXECUTE is restricted to the existing writer role; the clock
+and trigger helper receive no client grants. Catalogue, library and geography are
+the existing permitted B101 context purposes.
+
+A singleton private row holds an opaque revision. Statement triggers on geographic
+reviews, decisions, private applications and civic positions update it in the
+same transaction. This deliberately conservative global identity can invalidate
+unrelated geographic pages and no-op write statements. Observations alone are not
+current geographic projections and do not advance it. B's own revision covers
+canonical/private heads, metadata, ACL and vocabulary; this reader does not replace
+that coverage. Writers serialize on the clock row. Rollback restores its prior
+value, and Repeatable Read observes the same snapshot as the projections even
+when sequence reservations commit in a different order. No published head changes.
+
+094 is independently deployable after093; B101 is checked at runtime without a
+structural A→B→A plan cycle. Revert removes only its helper, triggers and clock,
+preserving all geographic records; redeploy gives a new identity, invalidating
+older catalogue tokens. The light native acceptance uses B10172e1800 and covers
+missing provider, scoped identity/no direct grants, doubt and keep with unchanged
+item version/heads, RR snapshots, sequence gaps and reversed commit order,
+concurrent writer rollback, populated lifecycle and session revocation. B110 still
+owns stale-token rejection for each of its secondary read endpoints and must test
+that consumption against this delivered provider.
