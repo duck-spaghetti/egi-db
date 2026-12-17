@@ -64,3 +64,4 @@
 117_private_site_identity [115_preparation_sites] 2026-12-17T18:03:00Z Marco <mfederici@proton.me> # Preserve newly created private binding ownership without remapping IDs
 104_preparation_history [115_preparation_sites 117_private_site_identity] 2026-12-17T18:01:00Z Marco <mfederici@proton.me> # Advanced owned item version history and selective recovery (approved B104C)
 118_recovery_detachment [104_preparation_history] 2026-12-17T22:00:00Z duck-spaghetti <mfederici@proton.me> # Explicit single-item root recovery detachment and current impact
+119_private_report_management [114_private_item_reports 104_preparation_history] 2026-12-17T22:24:21Z duck-spaghetti <mfederici@proton.me> # Private append-only report classification and editorial management
