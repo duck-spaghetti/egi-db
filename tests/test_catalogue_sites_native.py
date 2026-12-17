@@ -79,6 +79,8 @@ class CatalogueSiteReadTests(unittest.TestCase):
             assert 'source_key' not in json.dumps(detail['details'])
             if T.run_sql("SELECT to_regprocedure('editorial.read_sites_before_history(uuid,uuid,uuid)') IS NOT NULL").stdout.strip()=='t':
                 T.file('revert/104_preparation_history.sql')
+            if T.run_sql("SELECT to_regprocedure('editorial.catalogue_released_alias(text,text,text,text)') IS NOT NULL").stdout.strip()=='t':
+                T.file('revert/116_published_site_facts.sql')
             T.file('revert/113_catalogue_site_reads.sql')
             T.file('deploy/113_catalogue_site_reads.sql');T.file('verify/113_catalogue_site_reads.sql')
             report.update(passed=True,published_multisite_detail_verified=True,cross_site_false_positive_verified=True,cases=['Initial service counts','Two binding service is one row','Shared site is one marker','No first site','Site prestation filtering','Same-site conjunction rejects missing X','Trial detail','Empty reader lifecycle'])

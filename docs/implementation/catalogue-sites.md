@@ -31,3 +31,31 @@ versus P+X together), populated synthetic publication, multi-place detail and
 revert/redeploy. Whole-set acceptance still needs consumer/browser integration,
 full vocabulary/filter transitions, published site-specific facts and capacity
 measurements. This checkpoint does not close B113 or authorize M2b.
+
+
+## Published binding facts — 116
+
+`116_published_site_facts` follows113 and extends only the private catalogue
+reader. It adds no stored table or public write route. Published binding specifics
+come from the exact published service revision; later working changes stay hidden.
+Contacts pass the existing009 protection predicate before reaching the app.
+Explicit empty arrays remain present and clear inherited common values.
+
+Released presentation codes, term UUIDs and explicit `original_codes` provide
+semantic identity. Labels never establish an equivalence; missing mappings remain
+namespaced and ambiguous mappings fail closed. Nested `site_filters.access`,
+prestations and conditions must match the same binding. Matching geometry counts
+and markers use the same binding subset; every site stays consultable in detail.
+
+The app projects protected canonical common fields plus safe specifics into
+`site_context`. Weekly schedules retain timezone/validity/overnight and uncertainty;
+they do not replace the canonical current-opening calculation. Published geography
+remains the existing published projection, without live editorial readiness or
+private journal references. Publication manifests and restore remain M2b work.
+
+Run the explicit owned test with `EGI_PUBLISHED_SITES_NATIVE=1`,
+`EGI_APP_SOURCE=<selected app checkout>` and the selected devtools source:
+`python -m unittest discover -s tests -p test_published_sites_native.py`.
+It covers populated publication, aliases/unmapped labels, cross-site negatives,
+working/public isolation, protected contacts, actual B101 HTTP projection and
+populated revert/redeploy. Browser transitions and capacity are separate evidence.

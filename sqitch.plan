@@ -60,3 +60,4 @@
 114_private_item_reports [101_preparation_bindings 102_preparation_derivation] 2026-12-17T17:00:00Z Marco <mfederici@proton.me> # Explicit private append-only reports, separate from work versions (M2a regression6)
 115_preparation_sites [112_catalogue_display_fields 102_preparation_derivation 101_preparation_bindings] 2026-12-17T18:00:00Z Marco <mfederici@proton.me> # Explicit owned multisite bindings and versioned site-specific fields
 113_catalogue_site_reads [115_preparation_sites] 2026-12-17T12:00:00Z Marco <marco@local> # Site-aware private catalogue reads
+116_published_site_facts [113_catalogue_site_reads] 2026-12-17T18:02:00Z Marco <mfederici@proton.me> # Published site specifics and explicit released vocabulary mappings (B113)
