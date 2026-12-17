@@ -1,3 +1,10 @@
+# Local catalogue readers — M2a
+
+`110_catalogue_reads` adds bounded trial/published reads with coherent RR snapshots,
+explicit coverage and unavailable geographic/readiness providers. See the
+[reader contract and acceptance boundary](docs/implementation/catalogue-reads.md).
+No publication writer or retained-target deployment is enabled.
+
 # Preparation library — M1
 
 `100_preparation_library` provides independent library identities, explicit named
