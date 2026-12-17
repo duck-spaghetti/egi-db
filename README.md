@@ -349,3 +349,8 @@ Preparation derivation and the private geographic bridge are described in
 
 The approved local operator bridge and its narrow geographic scope are documented
 in [local-preparation-sessions](docs/implementation/local-preparation-sessions.md).
+
+Private preparation error reports use the separate append-only
+[B114 queue](docs/implementation/private-item-reports.md); reporting never edits a
+work version or publishes anything. Its populated revert preserves the journal
+by refusing the operation before any drop.

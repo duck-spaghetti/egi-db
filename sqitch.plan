@@ -57,3 +57,4 @@
 110_catalogue_reads [101_preparation_bindings 102_preparation_derivation] 2026-12-17T10:00:00Z Marco <mfederici@proton.me> # Scoped live trial/published readers and coherent local snapshots (M2a-P01)
 111_publication_contributors [110_catalogue_reads] 2026-12-17T14:00:00Z Marco <mfederici@proton.me> # M2a-P02 permanent contributor references
 112_catalogue_display_fields [111_publication_contributors] 2026-12-17T14:30:00Z Marco <mfederici@proton.me> # M2a-P01 compact fields for the existing map filter adapter
+114_private_item_reports [101_preparation_bindings 102_preparation_derivation] 2026-12-17T17:00:00Z Marco <mfederici@proton.me> # Explicit private append-only reports, separate from work versions (M2a regression6)
