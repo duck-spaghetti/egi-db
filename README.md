@@ -332,3 +332,6 @@ backup for a full rollback rather than rewriting retained facts.
 
 Preparation derivation and the private geographic bridge are described in
 [preparation-derivation](docs/implementation/preparation-derivation.md).
+
+The approved local operator bridge and its narrow geographic scope are documented
+in [local-preparation-sessions](docs/implementation/local-preparation-sessions.md).
