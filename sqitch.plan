@@ -58,3 +58,4 @@
 111_publication_contributors [110_catalogue_reads] 2026-12-17T14:00:00Z Marco <mfederici@proton.me> # M2a-P02 permanent contributor references
 112_catalogue_display_fields [111_publication_contributors] 2026-12-17T14:30:00Z Marco <mfederici@proton.me> # M2a-P01 compact fields for the existing map filter adapter
 114_private_item_reports [101_preparation_bindings 102_preparation_derivation] 2026-12-17T17:00:00Z Marco <mfederici@proton.me> # Explicit private append-only reports, separate from work versions (M2a regression6)
+115_preparation_sites [112_catalogue_display_fields 102_preparation_derivation 101_preparation_bindings] 2026-12-17T18:00:00Z Marco <mfederici@proton.me> # Explicit owned multisite bindings and versioned site-specific fields

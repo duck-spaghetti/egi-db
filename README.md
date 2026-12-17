@@ -354,3 +354,7 @@ Private preparation error reports use the separate append-only
 [B114 queue](docs/implementation/private-item-reports.md); reporting never edits a
 work version or publishes anything. Its populated revert preserves the journal
 by refusing the operation before any drop.
+
+Owned multisite preparation bindings and their isolated contract are documented in
+[preparation-sites](docs/implementation/preparation-sites.md). B115 is a local provider;
+its availability does not establish A095 integration or close M1/M2a.
