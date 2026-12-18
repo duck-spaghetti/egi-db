@@ -75,6 +75,16 @@ class PublishedSiteReadTests(unittest.TestCase):
             page=json.loads(T.run_sql("SELECT editorial.catalogue_page('published',NULL,"+literal(token)+"::jsonb);",rr=True).stdout)
             assert page['result_counts']['services_total']==2 and page['result_counts']['markers']==1
             root=next(row for row in page['items'] if row['site_count']==2)
+            map_rows=json.loads(T.run_sql("SELECT jsonb_agg(r) FROM editorial.catalogue_map_rows('published',NULL,"+literal(token)+"::jsonb) r;",rr=True).stdout)
+            map_root=next(row for row in map_rows if row['id']==root['id'])
+            assert map_root['refinement']['costs'][0]['state']=='paid'
+            assert len(map_root['sites'])==2
+            school=next(site for site in map_root['sites'] if site['address']=='School published 241/g')
+            assert school['refinement']['costs'][0]['state']=='free'
+            assert school['refinement']['schedules'][0]['intervals'][0]['start']=='10:00'
+            cleared=next(site for site in map_root['sites'] if site['address']!='School published 241/g')
+            assert cleared['refinement']['schedules']==[] and 'canonical_hours' not in cleared['refinement']
+
             detail=json.loads(T.run_sql("SELECT editorial.catalogue_detail('published',NULL,"+literal(root['id'])+","+literal(token)+"::jsonb);",rr=True).stdout)
             assert len(detail['published_site_specifics'])==2
             terms=json.loads(T.run_sql("SELECT coalesce(jsonb_agg(jsonb_build_object('term_id',term_id,'axis_code',axis_code,'presentation',presentation_metadata,'name',api.resolve_text(name_content_id,'it'))),'[]') FROM api.public_taxonomy;").stdout)
