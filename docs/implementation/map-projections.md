@@ -78,3 +78,29 @@ and display equality in addition to every site/fact/geography oracle, remote tri
 and released common offers, empty and reversible lifecycle. Minimum free63.620GiB,
 owned resources closed. Performance and independent review remain to be rerun on
 this new pin; the earlier A/Sqitch/capacity observations are not reattributed to it.
+
+
+## Ordered aggregate and zero-site offers candidate
+
+The full10k r20 diagnostic on f879 completed its first cold cache in3.758s before
+browser rendering, outside the unchanged3s budget. A same-fixture warm profile
+showed external merge sorts of full output documents (15896KiB) and site aggregates
+(4760KiB), plus repeated membership/display lookup for561 zero-site rows. JSON
+decoding and encoding were only72/68ms for10000 rows. These are separate diagnostic
+executions, not an additive partition or p95. The retained real1785 r21 then passed
+all65 UI samples and exact source/domain audits on the same f879 provider; it does
+not establish10k acceptance.
+
+The next candidate replaces the separate site aggregate/final document sort with
+one ordered relational group aggregate. Name and UUID-text ordering remain explicit.
+Root zero-site common offers use the same draft-or-summary contract array and the
+same code/label/need mapping as the ordinary display reader, from the already joined
+root rows; no per-item membership/display query remains. Pointed roots still use
+per-site facts and zero-site rows still retain common offers. No work_mem, timeout,
+limit, privilege, state policy or public/derived branch is changed.
+
+Fourteen native ordinary-reader/root/private/area/zero-site/empty/lifecycle oracle
+groups passed4.004s on this candidate, resources closed and minimum61.593GiB. The
+initial invocation lacked fixture environment inputs and stopped before setup; its
+log is retained. The corrected invocation uses the explicit A095/provider paths
+and owned B55124. New10k timing and independent current-pin review are still pending.

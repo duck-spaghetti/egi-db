@@ -58,6 +58,11 @@ BEGIN
   editorial.catalogue_categories(c.summary,h.draft) categories,
   jsonb_build_object('delivery_mode',sr.delivery_mode,'primary_category_code',c.summary#>'{category,code}',
    'organization',c.summary->'organization','source_names',c.summary->'sources') display,
+  -- Preserve zero-site common offers without a per-item membership/display lookup.
+  CASE WHEN NOT EXISTS(SELECT FROM data.service_places p WHERE p.revision_id=h.revision_id) THEN
+   (SELECT coalesce(jsonb_agg(jsonb_build_object('code',offer->>'code','label',offer->>'label','need',offer->>'category')),'[]')
+    FROM jsonb_array_elements(coalesce(h.draft#>'{edits,prestations}',c.summary#>'{contract,service,prestations}','[]')) offer
+    WHERE offer->>'code' IS NOT NULL) END common_offers,
   -- Project before materialization: retained text/search/evidence never enter the root store.
   editorial.catalogue_compact_places(jsonb_build_array(jsonb_build_object('filter_facts',jsonb_build_object(
    'prestations',coalesce(h.draft#>'{edits,prestations}',c.original#>'{r2_detail,prestations}','[]'),
@@ -86,24 +91,26 @@ BEGIN
   editorial.geographic_site_projection(pid,b.item_id,b.component_id,b.site_id,b.site_version,
    jsonb_build_object('latitude',b.latitude,'longitude',b.longitude,'address',b.address,
     'address_fingerprint',preparation.digest(jsonb_build_object('address',b.address)))),false) geo
-  FROM bindings b),
- sites AS MATERIALIZED(SELECT item_id,jsonb_agg(jsonb_build_object('binding_id',component_id,'binding_version_id',revision_id,
-  'site_id',site_id,'site_version_id',site_version,'site_namespace','canonical','label',label,'address',address,
-  'geometry',CASE WHEN geo->>'latitude' IS NOT NULL AND geo->>'longitude' IS NOT NULL THEN
-   jsonb_build_object('type','Point','coordinates',jsonb_build_array(geo->'longitude',geo->'latitude')) END,
-  'geography',geo,'filter_facts',facts||jsonb_build_object('access',
-   (SELECT coalesce(jsonb_agg(jsonb_build_object('code','cm-condition/'||(condition->>'type'),
-    'label',CASE condition->>'type' WHEN 'appointment' THEN 'Su appuntamento' WHEN 'documents' THEN 'Documenti richiesti' ELSE condition->>'type' END)),'[]')
-    FROM jsonb_array_elements(facts->'conditions') condition WHERE condition->>'type' IS NOT NULL))) ORDER BY component_id) value
-  FROM projected GROUP BY item_id)
+  FROM bindings b)
+ -- Aggregate only once, in final name/UUID order: sort the relational group input,
+ -- not already constructed full output documents and then their site aggregate.
  SELECT jsonb_build_object('id',r.item_id,'item_version_id',r.revision_id,'service_id',r.canonical_service_id,
   'service_revision_id',r.revision_id,'publication_id',NULL,'name',r.name,'status',r.status,'categories',r.categories,
-  'address',CASE WHEN jsonb_array_length(coalesce(s.value,'[]'))=1 THEN s.value#>'{0,address}' ELSE to_jsonb(''::text) END,
+  'address',CASE WHEN count(b.component_id)=1 THEN to_jsonb(min(b.address)) ELSE to_jsonb(''::text) END,
   'active_proposals',r.proposals,
-  'display_fields',CASE WHEN s.value IS NULL THEN editorial.catalogue_display_fields(jsonb_build_object(
-   'item_id',r.item_id,'item_version_id',r.revision_id,'service_revision_id',r.revision_id)) ELSE r.display END,
-  'sites',coalesce(s.value,'[]'))
- FROM roots r LEFT JOIN sites s ON s.item_id=r.item_id ORDER BY r.name,r.item_id::text;
+  'display_fields',CASE WHEN count(b.component_id)=0 THEN r.display||jsonb_build_object('offers',r.common_offers) ELSE r.display END,
+  'sites',coalesce(jsonb_agg(jsonb_build_object('binding_id',b.component_id,'binding_version_id',b.revision_id,
+   'site_id',b.site_id,'site_version_id',b.site_version,'site_namespace','canonical','label',b.label,'address',b.address,
+   'geometry',CASE WHEN b.geo->>'latitude' IS NOT NULL AND b.geo->>'longitude' IS NOT NULL THEN
+    jsonb_build_object('type','Point','coordinates',jsonb_build_array(b.geo->'longitude',b.geo->'latitude')) END,
+   'geography',b.geo,'filter_facts',b.facts||jsonb_build_object('access',
+    (SELECT coalesce(jsonb_agg(jsonb_build_object('code','cm-condition/'||(condition->>'type'),
+     'label',CASE condition->>'type' WHEN 'appointment' THEN 'Su appuntamento' WHEN 'documents' THEN 'Documenti richiesti' ELSE condition->>'type' END)),'[]')
+     FROM jsonb_array_elements(b.facts->'conditions') condition WHERE condition->>'type' IS NOT NULL)))
+   ORDER BY b.component_id) FILTER(WHERE b.component_id IS NOT NULL),'[]'))
+ FROM roots r LEFT JOIN projected b ON b.item_id=r.item_id
+ GROUP BY r.name,r.item_id::text,r.item_id,r.revision_id,r.canonical_service_id,r.status,r.categories,r.proposals,r.display,r.common_offers
+ ORDER BY r.name,r.item_id::text;
 END $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_map_root_rows(uuid) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
 
