@@ -9,38 +9,6 @@ LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
 $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_map_geography(jsonb,boolean) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
 
-CREATE FUNCTION editorial.catalogue_map_root_sites(pid uuid,raw jsonb) RETURNS jsonb
-LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE item uuid:=(raw->>'entry_id')::uuid;revision uuid:=(raw->>'item_version_id')::uuid;
- site jsonb;geo jsonb;point jsonb;result jsonb:='[]';location record;
-BEGIN
- PERFORM editorial.library_authorize(pid);
- IF NOT EXISTS(SELECT FROM editorial.preparation_members m JOIN editorial.catalogue_heads h USING(source_key)
-  WHERE m.preparation_id=pid AND m.item_id=item AND h.revision_id=revision) THEN
-  RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
- IF to_regprocedure('editorial.geographic_site_projection(uuid,uuid,uuid,uuid,uuid,jsonb)') IS NULL THEN
-  RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='geographic_site_projection_unavailable'; END IF;
- FOR site IN SELECT v FROM jsonb_array_elements(raw->'places') t(v) LOOP
-  SELECT coalesce(l.revision_id,p.revision_id) site_version,coalesce(n.original_text,site->>'address','') label
-  INTO STRICT location FROM data.service_places p LEFT JOIN data.service_place_details d USING(revision_id,component_id)
-  LEFT JOIN governance.working_heads h ON h.entity_id=p.location_id
-  LEFT JOIN data.location_revisions l ON l.revision_id=coalesce(d.location_revision_id,h.revision_id)
-  LEFT JOIN i18n.content_units n ON n.content_id=l.name_content_id
-  WHERE p.revision_id=revision AND p.component_id=(site->>'binding_id')::uuid;
-  -- Same owned B115 body/fence, A095 decides state. No current civic certainty is inferred.
-  geo:=editorial.geographic_site_projection(pid,item,(site->>'binding_id')::uuid,(site->>'site_id')::uuid,location.site_version,
-   jsonb_build_object('latitude',site#>'{geometry,coordinates,1}','longitude',site#>'{geometry,coordinates,0}',
-    'address',site->'address','address_fingerprint',preparation.digest(jsonb_build_object('address',site->'address'))));
-  geo:=editorial.catalogue_map_geography(geo,false);
-  point:=CASE WHEN geo->>'latitude' IS NOT NULL AND geo->>'longitude' IS NOT NULL THEN
-   jsonb_build_object('type','Point','coordinates',jsonb_build_array(geo->'longitude',geo->'latitude')) END;
-  result:=result||jsonb_build_array(site||jsonb_build_object('binding_version_id',revision,
-   'site_version_id',location.site_version,'label',location.label,'geography',geo,'geometry',point));
- END LOOP;
- RETURN result;
-END $$;
-REVOKE ALL ON FUNCTION editorial.catalogue_map_root_sites(uuid,jsonb) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
-
 -- Revalidate without granting the old private comparator to database readers.
 CREATE FUNCTION editorial.catalogue_map_check(mode text,pid uuid,expected jsonb) RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
@@ -70,6 +38,75 @@ END $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_map_header(text,uuid,jsonb,text) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
 GRANT EXECUTE ON FUNCTION editorial.catalogue_map_header(text,uuid,jsonb,text) TO egi_writer;
 
+-- Read root identity/metadata/site facts once. Only A owns geographic decisions.
+CREATE FUNCTION editorial.catalogue_map_root_rows(pid uuid) RETURNS SETOF jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE entry editorial.preparation_library;
+BEGIN
+ entry:=editorial.library_authorize(pid);
+ IF NOT editorial.catalogue_plain_root(pid) THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
+ IF EXISTS(SELECT FROM editorial.preparation_members m JOIN editorial.catalogue_heads h USING(source_key)
+  JOIN data.service_places p ON p.revision_id=h.revision_id WHERE m.preparation_id=pid
+  GROUP BY m.item_id HAVING count(*)>200) THEN
+  RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='invalid_owned_site_snapshot'; END IF;
+ IF to_regprocedure('editorial.geographic_site_projection(uuid,uuid,uuid,uuid,uuid,jsonb)') IS NULL THEN
+  RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='geographic_site_projection_unavailable'; END IF;
+ RETURN QUERY
+ WITH roots AS MATERIALIZED(SELECT m.item_id,m.source_key,m.canonical_service_id,h.revision_id,
+  coalesce(h.draft#>>'{edits,name}',c.summary->>'name','') name,
+  coalesce(h.draft#>>'{edits,operational_status}',c.summary->>'status','unknown') status,
+  editorial.catalogue_categories(c.summary,h.draft) categories,
+  jsonb_build_object('delivery_mode',sr.delivery_mode,'primary_category_code',c.summary#>'{category,code}',
+   'organization',c.summary->'organization','source_names',c.summary->'sources') display,
+  -- Project before materialization: retained text/search/evidence never enter the root store.
+  editorial.catalogue_compact_places(jsonb_build_array(jsonb_build_object('filter_facts',jsonb_build_object(
+   'prestations',coalesce(h.draft#>'{edits,prestations}',c.original#>'{r2_detail,prestations}','[]'),
+   'conditions',coalesce(h.draft#>'{edits,conditions}',c.original#>'{r2_detail,conditions}','[]')))))#>'{0,filter_facts}' facts,
+  CASE WHEN entry.active_archive IS NULL THEN 0 ELSE editorial.catalogue_active_proposals(pid,m.source_key) END proposals
+  FROM editorial.preparation_members m JOIN editorial.catalogue_cards c USING(source_key)
+  JOIN editorial.catalogue_heads h USING(source_key) JOIN data.service_revisions sr ON sr.revision_id=h.revision_id
+  WHERE m.preparation_id=pid),
+ bindings AS MATERIALIZED(SELECT r.item_id,r.revision_id,p.component_id,
+  coalesce(p.location_id,p.component_id) site_id,coalesce(l.revision_id,p.revision_id) site_version,
+  coalesce(n.original_text,a.formatted,area.original_text,'') label,coalesce(a.formatted,area.original_text,'') address,
+  l.latitude,l.longitude,
+  CASE WHEN coalesce(d.specific,'{}') ?| ARRAY['prestations','conditions'] THEN
+   editorial.catalogue_compact_places(jsonb_build_array(jsonb_build_object('filter_facts',jsonb_build_object(
+    'prestations',coalesce(d.specific->'prestations',r.facts->'prestations'),
+    'conditions',coalesce(d.specific->'conditions',r.facts->'conditions')))))#>'{0,filter_facts}'
+  ELSE r.facts END facts
+  FROM roots r JOIN data.service_places p ON p.revision_id=r.revision_id
+  LEFT JOIN data.service_place_details d ON d.revision_id=p.revision_id AND d.component_id=p.component_id
+  LEFT JOIN governance.working_heads h ON h.entity_id=p.location_id
+  LEFT JOIN data.location_revisions l ON l.revision_id=coalesce(d.location_revision_id,h.revision_id)
+  LEFT JOIN i18n.content_units n ON n.content_id=l.name_content_id
+  LEFT JOIN i18n.content_units area ON area.content_id=p.area_description_content_id
+  LEFT JOIN LATERAL(SELECT formatted FROM data.addresses WHERE revision_id=l.revision_id ORDER BY component_id LIMIT 1) a ON true),
+ projected AS MATERIALIZED(SELECT b.*,editorial.catalogue_map_geography(
+  editorial.geographic_site_projection(pid,b.item_id,b.component_id,b.site_id,b.site_version,
+   jsonb_build_object('latitude',b.latitude,'longitude',b.longitude,'address',b.address,
+    'address_fingerprint',preparation.digest(jsonb_build_object('address',b.address)))),false) geo
+  FROM bindings b),
+ sites AS MATERIALIZED(SELECT item_id,jsonb_agg(jsonb_build_object('binding_id',component_id,'binding_version_id',revision_id,
+  'site_id',site_id,'site_version_id',site_version,'site_namespace','canonical','label',label,'address',address,
+  'geometry',CASE WHEN geo->>'latitude' IS NOT NULL AND geo->>'longitude' IS NOT NULL THEN
+   jsonb_build_object('type','Point','coordinates',jsonb_build_array(geo->'longitude',geo->'latitude')) END,
+  'geography',geo,'filter_facts',facts||jsonb_build_object('access',
+   (SELECT coalesce(jsonb_agg(jsonb_build_object('code','cm-condition/'||(condition->>'type'),
+    'label',CASE condition->>'type' WHEN 'appointment' THEN 'Su appuntamento' WHEN 'documents' THEN 'Documenti richiesti' ELSE condition->>'type' END)),'[]')
+    FROM jsonb_array_elements(facts->'conditions') condition WHERE condition->>'type' IS NOT NULL))) ORDER BY component_id) value
+  FROM projected GROUP BY item_id)
+ SELECT jsonb_build_object('id',r.item_id,'item_version_id',r.revision_id,'service_id',r.canonical_service_id,
+  'service_revision_id',r.revision_id,'publication_id',NULL,'name',r.name,'status',r.status,'categories',r.categories,
+  'address',CASE WHEN jsonb_array_length(coalesce(s.value,'[]'))=1 THEN s.value#>'{0,address}' ELSE to_jsonb(''::text) END,
+  'active_proposals',r.proposals,
+  'display_fields',CASE WHEN s.value IS NULL THEN editorial.catalogue_display_fields(jsonb_build_object(
+   'item_id',r.item_id,'item_version_id',r.revision_id,'service_revision_id',r.revision_id)) ELSE r.display END,
+  'sites',coalesce(s.value,'[]'))
+ FROM roots r LEFT JOIN sites s ON s.item_id=r.item_id ORDER BY r.name,r.item_id::text;
+END $$;
+REVOKE ALL ON FUNCTION editorial.catalogue_map_root_rows(uuid) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
+
 CREATE FUNCTION editorial.catalogue_map_rows(mode text,pid uuid,expected jsonb,language text DEFAULT 'it') RETURNS SETOF jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE snapshot jsonb;raw jsonb;sites jsonb;site jsonb;envelope jsonb;geo jsonb;point jsonb;namespace text;display jsonb;plain boolean:=false;
@@ -77,10 +114,12 @@ BEGIN
  snapshot:=editorial.catalogue_snapshot(mode,pid);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
  IF language IS NULL OR language !~ '^[a-z]{2}(-[A-Z]{2})?$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_language'; END IF;
  IF mode='trial' THEN plain:=editorial.catalogue_plain_root(pid); END IF;
+ IF plain THEN
+  RETURN QUERY SELECT v FROM editorial.catalogue_map_root_rows(pid) v;
+  RETURN;
+ END IF;
  FOR raw IN SELECT v FROM editorial.catalogue_filter_documents(mode,pid,language) v ORDER BY v->>'name',v->>'entry_id' LOOP
-  IF plain THEN
-   sites:=editorial.catalogue_map_root_sites(pid,raw);
-  ELSIF mode='trial' THEN
+  IF mode='trial' THEN
    -- Private ownership normalization remains exclusively B115, never parent/source IDs.
    envelope:=editorial.read_preparation_sites(pid,(raw->>'entry_id')::uuid,(raw->>'item_version_id')::uuid);
    sites:='[]';namespace:=CASE WHEN envelope->>'target_kind'='derived' THEN 'item/'||(raw->>'entry_id') ELSE 'canonical' END;

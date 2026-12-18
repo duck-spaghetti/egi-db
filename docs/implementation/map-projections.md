@@ -54,3 +54,27 @@ SECURITY DEFINER rather than granting that comparator to reader roles. Actual
 role93 HTTP preparation initially exposed this distinction; no edit capability or
 journal privilege is added. The14 native groups passed again3.905s with this wrapper;
 HTTP role coverage is rerun against the following frozen SQL checkpoint.
+
+
+## Set-oriented root build candidate
+
+The1000-row profile on c676 measured498.7ms SQL: per-item root-site calls198.1ms,
+per-item display calls155.9ms, filter projection117.5ms and A095943bound projections
+only13.3ms (nested inclusive times are not summed). This is a reduced diagnostic,
+not a10k extrapolation or acceptance. A10k worker build failed503 before serving
+blocks; the exact SQLSTATE was not retained, so timeout remains a hypothesis.
+
+The next private root path reads authorized identities/common metadata once, compacts
+common facts before materialization, joins owned pinned sites in one set and calls
+the unchanged A095 bound projection per site. It does not duplicate A's journal rule,
+add a batch journal API/grant, increase timeout or change the wire contract. A private
+root-sites helper is replaced by this one root aggregate path. Display lookup remains
+only for zero-site common offers; derived/published branches retain their old readers.
+The existing200-site B115 limit is explicitly checked. Missing/incomplete results
+cannot be adopted because the header count and identity/ordered digests must match.
+
+Fourteen native groups passed3.849s on this changed candidate with stricter address
+and display equality in addition to every site/fact/geography oracle, remote trial
+and released common offers, empty and reversible lifecycle. Minimum free63.620GiB,
+owned resources closed. Performance and independent review remain to be rerun on
+this new pin; the earlier A/Sqitch/capacity observations are not reattributed to it.
