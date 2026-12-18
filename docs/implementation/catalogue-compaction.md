@@ -97,3 +97,27 @@ sources when the scoped library consists entirely of roots. A shared private gat
 retains normal fallback for derived/mixed/work-head cases and refuses missing current
 heads. Default and general root output remain equivalent, including an empty owned
 library. No source-specific authorization, ordering or normalization is guessed.
+
+
+## Indexed detail and text candidates
+
+The existing inner detail reader specializes plain-root trial lookup by exact member
+ID before presentation/site enrichment. The published-specific wrapper, complete
+six-field detail, contact protection and derived/mixed fallback remain unchanged.
+A transaction-local copy of the historical detail reader supplies the full JSON
+oracle for every root/derived fixture item in Italian and English; absent IDs fail.
+
+For plain-root text searches, a private candidate pass reads only current names and
+ordered pinned site addresses before constructing semantic facts for matching IDs.
+The ordinary predicate still checks the final documents. Global text semantics,
+cross-field name/address matching, zero-site handling, order and total/filtered counts
+remain unchanged. Empty queries and derived contexts retain their existing paths.
+The helper is not executable by writer roles and creates no public contract/cache.
+
+Twelve native groups passed3.742s on the changed candidate, including complete detail
+JSON equality and text pushdown versus the unpruned predicate for root/private/empty
+libraries, empty/no-match/name/address queries. Resources closed; minimum free space
+63.848GiB. Early new-test attempts omitted the RR/B101 catalogue context; they were
+corrected in the test harness without changing product permissions or assertions.
+New performance diagnostics and integrated lifecycle remain required; native equality
+does not establish a timing budget.

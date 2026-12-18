@@ -96,13 +96,31 @@ BEGIN
  RETURN snapshot||jsonb_build_object('facets',result);
 END $$;
 
+CREATE OR REPLACE FUNCTION editorial.catalogue_detail_before_published_sites(mode text,preparation uuid,entry uuid,expected jsonb,language text DEFAULT 'it') RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE snapshot jsonb; row_value jsonb; details jsonb; fields jsonb; value jsonb;
+BEGIN
+ snapshot:=editorial.catalogue_snapshot(mode,preparation);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
+ IF language IS NULL OR language !~ '^[a-z]{2}(-[A-Z]{2})?$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_language'; END IF;
+ SELECT editorial.catalogue_row_document(to_jsonb(r),mode,preparation,language) INTO row_value FROM editorial.catalogue_rows(mode,preparation,language) r WHERE r.entry_id=entry;
+ IF row_value IS NULL THEN RAISE EXCEPTION USING ERRCODE='P0002',MESSAGE='catalogue_entry_not_found'; END IF;
+ IF mode='trial' THEN
+  value:=editorial.read_preparation_item(preparation,entry,(row_value->>'item_version_id')::uuid);
+  fields:=coalesce(value#>'{original,r2_detail}','{}')||coalesce(value#>'{draft,edits}','{}');
+  SELECT coalesce(jsonb_object_agg(k,v),'{}') INTO details FROM jsonb_each(fields) t(k,v)
+   WHERE k IN ('description','contacts','conditions','costs','schedules','prestations');
+ ELSE details:=editorial.catalogue_canonical_detail(entry,language); END IF;
+ RETURN snapshot||jsonb_build_object('item',editorial.catalogue_summary(row_value,snapshot),'details',details);
+END $$;
+
 DROP FUNCTION editorial.catalogue_root_unfiltered(uuid,jsonb,integer,integer,text);
 DROP FUNCTION editorial.catalogue_binding_matches(jsonb,jsonb);
-DROP FUNCTION editorial.catalogue_filter_documents(text,uuid,text);
+DROP FUNCTION editorial.catalogue_filter_documents(text,uuid,text,text);
 DROP FUNCTION editorial.catalogue_plain_root(uuid);
 DROP FUNCTION editorial.catalogue_filter_document(jsonb,text,uuid,text);
 DROP FUNCTION editorial.catalogue_root_filter_places(uuid,uuid,uuid);
-DROP FUNCTION editorial.catalogue_root_filter_site_rows(uuid,uuid);
+DROP FUNCTION editorial.catalogue_root_filter_site_rows(uuid,uuid,uuid[]);
+DROP FUNCTION editorial.catalogue_root_query_ids(uuid,text);
 DROP FUNCTION editorial.catalogue_compact_places(jsonb);
 UPDATE editorial.catalogue_read_revisions SET data_revision=data_revision+1;
 COMMIT;
