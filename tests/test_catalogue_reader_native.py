@@ -37,14 +37,21 @@ class CatalogueReaderTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Build only an owned lightweight fixture with the actual current plan."""
+        """Exercise the standalone reader before installing the optional geographic provider.
+
+        Test 06 installs its own absent, working and failing provider variants.
+        Contract 93 separately checks the complete plan with a verified session.
+        """
         cls.cluster = OwnedCluster(ROOT, PG, 55129, 'egi_lane_b_preview')
         cls.cluster.__enter__()
         cls.addClassCleanup(cls.cluster.__exit__, None, None, None)
         cls.env = cls.cluster.environment
         for line in (ROOT / 'sqitch.plan').read_text().splitlines():
             if re.match(r'^\d{3}_', line):
-                cls.file('deploy/' + line.split()[0] + '.sql')
+                change = line.split()[0]
+                if re.fullmatch(r'09[0-5]_geographic_.*', change):
+                    continue
+                cls.file('deploy/' + change + '.sql')
         cls.file('verify/110_catalogue_reads.sql')
         cls.file('tests/contract/catalogue-preview-fixture.sql')
         cls.helpers = (ROOT / 'tests/contract/fixtures.sql').read_text().split('CREATE FUNCTION pg_temp.body', 1)[1]
