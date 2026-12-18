@@ -1,5 +1,7 @@
 # EGI database
 
+[Italiano](README.it.md) | **English**
+
 EGI's canonical database keeps attributed service information, editorial work and
 controlled publication in PostgreSQL/PostGIS. Sqitch manages its structure.
 It is the persistent-data component of EGI; the application owns Map and Community,
