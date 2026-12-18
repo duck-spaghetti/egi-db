@@ -32,3 +32,16 @@ revert/redeploy. Populated published-site verification exercises the real Map st
 and existing B101 HTTP projection. See `test_map_refinement_native.py` and the
 extended published-site contract test. Native full-suite prerequisites remain
 explicit; a configured or mocked check is not a passing native integration result.
+
+With `EGI_APP_SOURCE` selected, the refinement native fixture also consumes the
+actual protected Map job through the app's B101 sessions/CSRF and chunk transport,
+checks specific populated/empty facts and confirms the same ordinary-catalogue
+identities. Same-context refinement preferences pass through the real transition
+route. All data and session writes remain inside the owned socket-only fixture.
+
+Published refinement also retains the stable operational state and all service
+schedule identities, timezone, validity and completeness, including schedules without
+day rows. This prevents a consumer from treating two eligible schedules as one or
+ignoring a declared operational closure. Site schedule overrides clear the inherited
+canonical schedule metadata as well as hours/events. Canonical conflict, advisory and
+uninterpreted-calendar semantics remain unknown rather than arbitrary event order.

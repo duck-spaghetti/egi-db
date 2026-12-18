@@ -37,6 +37,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
   FROM taxonomy.assignments a JOIN api.public_taxonomy p ON p.term_id=a.term_id AND p.release_id=a.release_id WHERE a.revision_id=s.revision_id AND p.axis_code='audience'),'[]'),
  'costs',jsonb_build_array(jsonb_build_object('state',s.cost_state,'scope','service')),
  'canonical_hours',coalesce((SELECT jsonb_agg(to_jsonb(w)-'entity_id'-'revision_id' ORDER BY w.schedule_id,w.iso_weekday,w.opens_at) FROM api.weekly_hours w WHERE w.revision_id=s.revision_id),'[]'),
+ 'operational_status',s.operational_status,
+ 'canonical_schedules',coalesce((SELECT jsonb_agg(jsonb_build_object('schedule_id',q.component_id,'scope_code',q.scope_code,'timezone_name',q.timezone_name,'valid_from',q.valid_from,'valid_until',q.valid_until,'completeness',q.completeness)) FROM data.schedules q WHERE q.revision_id=s.revision_id AND q.scope_code='service'),'[]'),
  'canonical_opening',api.opening(s.entity_id,statement_timestamp()),
  'calendar_events',coalesce((SELECT jsonb_agg(jsonb_build_object('schedule_id',link.schedule_id,'date_from',event.date_from,'date_until',event.date_until,'event_kind',event.event_kind,
   'effect_kind',effect.effect_kind,'intervals',coalesce((SELECT jsonb_agg(jsonb_build_object('opens',i.opens_at,'closes',i.closes_at,'end_day_offset',i.end_day_offset)) FROM data.exception_intervals i WHERE i.revision_id=effect.revision_id AND i.effect_id=effect.component_id),'[]')))
@@ -165,7 +167,7 @@ BEGIN
    -- Released public geometry and protected specifics remain in the existing reader.
    common_refinement:=editorial.catalogue_published_refinement((raw->>'service_revision_id')::uuid,language);
    SELECT coalesce(jsonb_agg(place||jsonb_build_object('refinement',
-    CASE WHEN coalesce(specific,'{}') ? 'schedules' THEN common_refinement-'canonical_hours'-'canonical_opening'-'calendar_events' ELSE common_refinement END
+    CASE WHEN coalesce(specific,'{}') ? 'schedules' THEN common_refinement-'canonical_hours'-'canonical_schedules'-'canonical_opening'-'calendar_events' ELSE common_refinement END
     ||editorial.catalogue_map_refinement(coalesce(specific,'{}')))),'[]') INTO sites
     FROM jsonb_array_elements(editorial.catalogue_compact_places(raw->'places')) place
     LEFT JOIN data.service_place_details d ON d.revision_id=(raw->>'service_revision_id')::uuid AND d.component_id=(place->>'binding_id')::uuid;
