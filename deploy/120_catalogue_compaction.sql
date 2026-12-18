@@ -69,6 +69,30 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_filter_document(jsonb,text,uuid,text) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
 
+
+-- A page's geographic constraints and semantic site criteria refer to one binding.
+CREATE FUNCTION editorial.catalogue_binding_matches(site jsonb,filters jsonb) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+ SELECT editorial.catalogue_site_matches(site,coalesce(filters->'site_filters','{}'))
+ AND (filters->>'has_point' IS NULL OR coalesce(site->'geometry'<>'null',false)=(filters->>'has_point')::boolean)
+ AND (filters->>'bounds' IS NULL OR (
+  (site#>>'{geometry,coordinates,0}')::float8 BETWEEN (filters#>>'{bounds,0}')::float8 AND (filters#>>'{bounds,2}')::float8
+  AND (site#>>'{geometry,coordinates,1}')::float8 BETWEEN (filters#>>'{bounds,1}')::float8 AND (filters#>>'{bounds,3}')::float8))
+$$;
+REVOKE ALL ON FUNCTION editorial.catalogue_binding_matches(jsonb,jsonb) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
+
+CREATE OR REPLACE FUNCTION editorial.catalogue_matches(row_value jsonb,filters jsonb) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+ SELECT editorial.catalogue_matches_before_sites(row_value,filters-ARRAY['query','has_point','bounds','site_filters'])
+ AND (coalesce(filters->>'query','')='' OR position(lower(filters->>'query') IN lower(coalesce(row_value->>'name','')||' '||coalesce((SELECT string_agg(p->>'address',' ') FROM jsonb_array_elements(row_value->'places') p),'')))>0)
+ AND (filters->>'has_point' IS NULL OR CASE WHEN (filters->>'has_point')::boolean THEN
+  EXISTS(SELECT FROM jsonb_array_elements(row_value->'places') p WHERE editorial.catalogue_binding_matches(p,filters))
+ ELSE NOT EXISTS(SELECT FROM jsonb_array_elements(row_value->'places') p
+  WHERE editorial.catalogue_site_matches(p,coalesce(filters->'site_filters','{}')) AND p->'geometry'<>'null') END)
+ AND ((filters->>'bounds' IS NULL AND (NOT filters ? 'site_filters' OR filters->'site_filters'='{}')) OR EXISTS(
+  SELECT FROM jsonb_array_elements(row_value->'places') p WHERE editorial.catalogue_binding_matches(p,filters)))
+$$;
+
 CREATE OR REPLACE FUNCTION editorial.catalogue_page(mode text,preparation uuid,expected jsonb,filters jsonb DEFAULT '{}',skip integer DEFAULT 0,lim integer DEFAULT 50,language text DEFAULT 'it') RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE snapshot jsonb; counts jsonb; rows jsonb; total bigint; docs jsonb; scope_count bigint;
@@ -79,7 +103,7 @@ BEGIN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_page'; END IF;
  SELECT coalesce(jsonb_agg(editorial.catalogue_filter_document(to_jsonb(r),mode,preparation,language)),'[]') INTO docs FROM editorial.catalogue_rows(mode,preparation,language) r;
  scope_count:=jsonb_array_length(docs);
- SELECT coalesce(jsonb_agg(v||jsonb_build_object('matching_binding_ids',(SELECT coalesce(jsonb_agg(p->'binding_id'),'[]') FROM jsonb_array_elements(v->'places') p WHERE editorial.catalogue_site_matches(p,coalesce(filters->'site_filters','{}'))))),'[]') INTO docs FROM jsonb_array_elements(docs) t(v);
+ SELECT coalesce(jsonb_agg(v||jsonb_build_object('matching_binding_ids',(SELECT coalesce(jsonb_agg(p->'binding_id'),'[]') FROM jsonb_array_elements(v->'places') p WHERE editorial.catalogue_binding_matches(p,filters)))),'[]') INTO docs FROM jsonb_array_elements(docs) t(v);
  WITH selected AS MATERIALIZED(SELECT v FROM jsonb_array_elements(docs) t(v) WHERE editorial.catalogue_matches(v,filters))
  SELECT count(*),jsonb_build_object('services_total',scope_count,'services_filtered',count(*),
   'services_with_point',count(*) FILTER(WHERE EXISTS(SELECT FROM jsonb_array_elements(v->'places') p WHERE p->'geometry'<>'null' AND (v->'matching_binding_ids') ? (p->>'binding_id'))),

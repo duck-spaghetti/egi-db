@@ -41,6 +41,20 @@ BEGIN
   'offset',skip,'limit',lim,'total',total,'returned',jsonb_array_length(rows),'next_offset',CASE WHEN skip+lim<total THEN skip+lim END,'complete',skip+lim>=total,'bounds',filters->'bounds'));
 END $$;
 
+CREATE OR REPLACE FUNCTION editorial.catalogue_matches(row_value jsonb,filters jsonb) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+ SELECT editorial.catalogue_matches_before_sites(row_value,filters-ARRAY['query','has_point','bounds','site_filters'])
+ AND (coalesce(filters->>'query','')='' OR position(lower(filters->>'query') IN lower(coalesce(row_value->>'name','')||' '||coalesce((SELECT string_agg(p->>'address',' ') FROM jsonb_array_elements(row_value->'places') p),'')))>0)
+ AND (filters->>'has_point' IS NULL OR EXISTS(SELECT FROM jsonb_array_elements(row_value->'places') p WHERE p->'geometry'<>'null')=(filters->>'has_point')::boolean)
+ AND (filters->>'bounds' IS NULL OR EXISTS(SELECT FROM jsonb_array_elements(row_value->'places') p
+  WHERE (p#>>'{geometry,coordinates,0}')::float8 BETWEEN (filters#>>'{bounds,0}')::float8 AND (filters#>>'{bounds,2}')::float8
+   AND (p#>>'{geometry,coordinates,1}')::float8 BETWEEN (filters#>>'{bounds,1}')::float8 AND (filters#>>'{bounds,3}')::float8))
+ AND (NOT filters ? 'site_filters' OR filters->'site_filters'='{}'::jsonb OR EXISTS(
+  SELECT FROM jsonb_array_elements(row_value->'places') p WHERE editorial.catalogue_site_matches(p,filters->'site_filters')))
+$$;
+
+
+DROP FUNCTION editorial.catalogue_binding_matches(jsonb,jsonb);
 DROP FUNCTION editorial.catalogue_filter_document(jsonb,text,uuid,text);
 DROP FUNCTION editorial.catalogue_compact_places(jsonb);
 UPDATE editorial.catalogue_read_revisions SET data_revision=data_revision+1;

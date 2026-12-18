@@ -28,13 +28,29 @@ Only geometric `has_point`/bounds/count tests use the light facts. This optimiza
 must not be reused to infer verification, publication readiness or review-state
 filters. All matching remains per site; positive criteria cannot combine two sites.
 
+## Same-site geometry semantics
+
+`has_point=true`, viewport bounds and semantic site criteria must be satisfied by
+the same binding. Matching binding IDs and marker counts use that same predicate.
+`has_point=false` means none of the semantically matching bindings has a point;
+a point on an unrelated sibling does not satisfy or defeat those site criteria.
+With no site criteria, a mixed point/no-point service is therefore not a service
+without points. A service with no sites matches an unfiltered or false-point query,
+but cannot match true-point, bounds or a specific site criterion. False-point plus
+bounds cannot match because bounds require a point. Text query semantics are unchanged.
+
 ## Evidence and remaining checks
 
-The output/page checkpoint passed three native groups with deploy/verify/revert,
-old-snapshot refusal, identical IDs/counts/full detail and protected helper ACL.
-A heavy row decreased from19723 to2353 bytes. The separate1785 diagnostic reached
-one SQL page profile (1070ms, not a p95) before continuous disk protection stopped
-its resource; no HTTP p95 or10000 acceptance was established. The final reduction
-of duplicate current-version reads/intermediate facts requires its prepared native
-rerun and subsequent isolated capacity measurements. A committed checkpoint is
-not a performance-acceptance claim. No Rome resource is involved.
+Six native groups passed on a new disposable PostgreSQL fixture (3.328s, minimum
+free63.955GiB). Output compaction, identical identities/counts/full detail, protected
+helpers, snapshot refusal and empty revert/redeploy pass. The inherited cross-site
+geometry bug is reproduced before120 and refused after; actual page false-point and
+bounds counts/markers agree with emitted matching bindings. The heavy row decreases
+from19723 to2353 bytes. Historical migrations113/116 remain unchanged;120 revert
+restores their exact implementations.
+
+A previous1785 diagnostic reached one SQL profile (1070ms, not a p95) before disk
+protection stopped its resource. No HTTP p95 or10000 acceptance was established.
+The current corrected pin still requires integrated Sqitch lifecycle and isolated
+capacity/browser measurements, including a separate exact retained1785 corpus.
+No Rome resource is involved.
