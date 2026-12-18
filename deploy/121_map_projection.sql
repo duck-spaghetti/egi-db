@@ -45,9 +45,13 @@ DECLARE entry editorial.preparation_library;
 BEGIN
  entry:=editorial.library_authorize(pid);
  IF NOT editorial.catalogue_plain_root(pid) THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
- IF EXISTS(SELECT FROM editorial.preparation_members m JOIN editorial.catalogue_heads h USING(source_key)
-  JOIN data.service_places p ON p.revision_id=h.revision_id WHERE m.preparation_id=pid
-  GROUP BY m.item_id HAVING count(*)>200) THEN
+ -- Materialize the owned revision set before EXISTS applies its early-row goal;
+ -- otherwise a missing >200 match can cause repeated scans of every catalogue head.
+ IF EXISTS(WITH owned AS MATERIALIZED(
+  SELECT m.item_id,h.revision_id FROM editorial.preparation_members m
+  JOIN editorial.catalogue_heads h USING(source_key) WHERE m.preparation_id=pid)
+  SELECT FROM owned o JOIN data.service_places p ON p.revision_id=o.revision_id
+  GROUP BY o.item_id HAVING count(*)>200) THEN
   RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='invalid_owned_site_snapshot'; END IF;
  IF to_regprocedure('editorial.geographic_site_projection(uuid,uuid,uuid,uuid,uuid,jsonb)') IS NULL THEN
   RAISE EXCEPTION USING ERRCODE='55000',MESSAGE='geographic_site_projection_unavailable'; END IF;

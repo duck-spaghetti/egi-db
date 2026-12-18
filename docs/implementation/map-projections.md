@@ -104,3 +104,25 @@ groups passed4.004s on this candidate, resources closed and minimum61.593GiB. Th
 initial invocation lacked fixture environment inputs and stopped before setup; its
 log is retained. The corrected invocation uses the explicit A095/provider paths
 and owned B55124. New10k timing and independent current-pin review are still pending.
+
+
+## Owned-site bound guard
+
+Nested auto_explain on the isolated e86910k fixture exposed a separate early-row
+EXISTS plan in the unchanged >200-sites guard:10000 members repeatedly scanned a
+materialized10000-head relation (about50 million comparisons). Its instrumented
+2211ms preceded the1602ms ordered aggregate, explaining the wrapper/inner gap. The
+installed PostgreSQL diagnostic module was loaded on one disposable connection
+only, with LOCAL settings and SQL/auth excluded from retained plans. No dependency
+was installed and no global parameter changed.
+
+The guard now first materializes the authorized owned revision set, then checks the
+same GROUP BY/HAVING count(*)>200. Fifteen native oracle groups passed9.558s,
+including the real canonical writer refusing201 sites and the real projection
+returning exactly200 sites for a valid new revision. The boundary fixture uses RC
+for its synthetic writer then separate verified RR reads, with no sealed-revision
+mutation or constraint bypass. Resources closed/minimum61.555GiB. Early harness
+failures (sealed seed, writer limit, insertion anchor and RC read) are retained and
+do not establish product regressions. The >200 reader corruption guard retains
+its exact threshold; invalid201 input is already refused by the canonical writer.
+Current-pin10k timing and independent checks remain pending.
