@@ -85,13 +85,11 @@ BEGIN
     proof:=atom->'proof';source_value:=NULL;
     -- Resolve only explicit retained identities, or an unambiguous original source name.
     IF proof->>'source_id' IS NOT NULL THEN
-     SELECT a.payload#>ARRAY['evidence_sources',proof->>'source_id'] INTO source_value
-      FROM editorial.catalogue_archives a
-      WHERE a.payload#>ARRAY['evidence_sources',proof->>'source_id'] IS NOT NULL
-      GROUP BY a.payload#>ARRAY['evidence_sources',proof->>'source_id'] HAVING count(*)>=1 LIMIT 1;
-     -- Different metadata for the same key is ambiguous and cannot cross archive scopes.
-     IF (SELECT count(DISTINCT a.payload#>ARRAY['evidence_sources',proof->>'source_id']) FROM editorial.catalogue_archives a
-       WHERE a.payload#>ARRAY['evidence_sources',proof->>'source_id'] IS NOT NULL)<>1 THEN CONTINUE; END IF;
+     -- Item-retained source identities are the authorization boundary. A globally
+     -- unique key in another archive is not permission to read that archive.
+     SELECT count(*),jsonb_agg(v)->0 INTO matches,source_value FROM jsonb_array_elements(sources_value) v
+      WHERE coalesce(v->>'source_id',v->>'id')=proof->>'source_id';
+     IF matches<>1 THEN CONTINUE; END IF;
     ELSE
      SELECT count(*),jsonb_agg(v)->0 INTO matches,source_value FROM jsonb_array_elements(sources_value) v
       WHERE v->>'name'=proof->>'source';
@@ -114,17 +112,28 @@ BEGIN
  ELSE
   IF binding IS NOT NULL THEN specific:=coalesce(detail#>ARRAY['published_site_specifics',binding::text],'{}'); END IF;
   -- Published associations may identify a source without authorizing its raw assertion text.
-  FOR r IN SELECT d.field_code,d.component_id,e.assertion_id,e.evidence_role,s.source_id,s.name,s.homepage,c.retrieved_at
+  FOR r IN SELECT d.value_decision_id,d.field_code,d.component_id,e.assertion_id,e.evidence_role,s.source_id,s.name,s.homepage,c.retrieved_at,classification.axis AS classification_axis
    FROM governance.value_decisions d JOIN governance.value_evidence e USING(value_decision_id)
    JOIN sources.assertions a USING(assertion_id) JOIN sources.normalized_subjects n USING(subject_id)
    JOIN sources.processing_runs p USING(run_id) JOIN sources.captures c ON c.capture_id=p.capture_id
    JOIN sources.datasets ds USING(dataset_id) JOIN sources.registry s USING(source_id)
+   LEFT JOIN LATERAL (SELECT v->>'axis' AS axis FROM taxonomy.assignments assigned
+    JOIN jsonb_array_elements(detail#>'{details,classifications}') v ON v->>'term_id'=assigned.term_id::text
+    WHERE assigned.revision_id=viewed AND assigned.value_decision_id=d.value_decision_id LIMIT 1) classification ON true
    WHERE d.revision_id=viewed ORDER BY d.field_code,d.component_id,e.assertion_id,e.evidence_role LOOP
-   field:=CASE r.field_code WHEN 'contact' THEN 'contacts' WHEN 'condition' THEN 'conditions' WHEN 'schedule' THEN 'schedules' ELSE r.field_code END;
+   field:=CASE r.field_code WHEN 'contact' THEN 'contacts' WHEN 'condition' THEN 'conditions' WHEN 'schedule' THEN 'schedules' WHEN 'hours' THEN 'schedules' WHEN 'hours_interval' THEN 'schedules'
+    WHEN 'organization_role' THEN 'organizations' WHEN 'classification' THEN CASE r.classification_axis WHEN 'offer' THEN 'prestations' WHEN 'audience' THEN 'conditions' WHEN 'access' THEN 'conditions' WHEN 'need' THEN 'categories' END
+    WHEN 'classifications' THEN CASE r.classification_axis WHEN 'offer' THEN 'prestations' WHEN 'audience' THEN 'conditions' WHEN 'access' THEN 'conditions' WHEN 'need' THEN 'categories' END
+    WHEN 'cost' THEN 'costs' WHEN 'cost_state' THEN 'costs' WHEN 'cost_note' THEN 'costs' ELSE r.field_code END;
    IF specific ? field THEN CONTINUE; END IF;
-   IF field NOT IN ('name','description','contacts','conditions','schedules','cost','organizations','classifications') THEN CONTINUE; END IF;
+   IF field IS NULL OR field NOT IN ('name','description','contacts','conditions','schedules','costs','organizations','prestations','categories') THEN CONTINUE; END IF;
    IF field='contacts' AND NOT EXISTS(SELECT FROM jsonb_array_elements(detail#>'{details,contacts}') c WHERE c->>'component_id'=r.component_id::text) THEN CONTINUE; END IF;
-   ref_id:=preparation.digest(jsonb_build_array(viewed,binding,r.field_code,r.component_id,r.assertion_id,r.evidence_role));
+   IF field='organizations' AND NOT EXISTS(SELECT FROM data.service_organizations o JOIN governance.published_heads h ON h.entity_id=o.organization_id
+     WHERE o.revision_id=viewed AND o.component_id=r.component_id) THEN CONTINUE; END IF;
+   IF field='schedules' AND r.field_code IN ('hours','hours_interval') AND NOT EXISTS(
+    SELECT FROM jsonb_array_elements(detail#>'{details,weekly_hours}') w WHERE w->>'schedule_id'=CASE WHEN r.field_code='hours' THEN r.component_id::text
+     ELSE (SELECT i.schedule_id::text FROM data.schedule_intervals i WHERE i.revision_id=viewed AND i.component_id=r.component_id) END) THEN CONTINUE; END IF;
+   ref_id:=preparation.digest(jsonb_build_array(viewed,binding,r.value_decision_id,r.field_code,r.component_id,r.assertion_id,r.evidence_role));
    refs:=refs||jsonb_build_array(jsonb_build_object('id',ref_id,'field_key','common/'||field,'field',field,
     'component_id',r.component_id,'source_id',r.source_id,'source_name',left(r.name,300),
     'source_url',CASE WHEN r.homepage~'^https?://' THEN left(r.homepage,2000) END,'date',r.retrieved_at,
@@ -134,7 +143,7 @@ BEGIN
   FOR r IN SELECT f.fact_id,f.kind,f.relation,c.citation_id,c.source_id,c.attribution,c.excerpt,c.created_at,c.locator_id,c.start_char,c.end_char,s.homepage
    FROM data.offering_facts f JOIN editorial.offering_citations c USING(citation_id)
    JOIN sources.registry s ON s.source_id=c.source_id WHERE f.revision_id=viewed ORDER BY f.fact_id LOOP
-   field:=CASE r.kind WHEN 'interval' THEN 'schedules' WHEN 'organization_mention' THEN 'organizations' ELSE 'classifications' END;
+   field:=CASE r.kind WHEN 'interval' THEN 'schedules' WHEN 'organization_mention' THEN 'organizations' ELSE 'prestations' END;
    IF specific ? field THEN CONTINUE; END IF;
    ref_id:=preparation.digest(jsonb_build_array(viewed,binding,r.fact_id,r.citation_id));
    refs:=refs||jsonb_build_array(jsonb_build_object('id',ref_id,'field_key','common/'||field,'field',field,

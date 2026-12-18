@@ -31,7 +31,8 @@ Changing a value cannot carry forward an unrelated citation; duplicate equal row
 are deliberately ambiguous. An explicit site value, including [], blocks common
 citations for that field. Specific facts without their own recorded field-level
 association acquire no invented reference. Source names resolve only through one
-original source, or explicit retained source keys with unambiguous metadata.
+original source or an explicit source identity in that item’s retained sources.
+Keys from unrelated archives are never resolved globally, even when unique.
 
 Published associations identify only sources connected to the exact published
 revision's value decisions and visible fields; protected contacts are excluded.
@@ -48,3 +49,12 @@ The native test `EGI_MAP_FIELD_EVIDENCE_NATIVE=1 python -m unittest discover -s 
 -p test_map_field_evidence_native.py -v` creates its own socket-only PostgreSQL
 fixture. Consumer transport and browser acceptance belong to C02/C06. Desktop and
 fixture checks do not imply installation on the retained Rome clone.
+
+Published associations normalize actual writer codes (hours/intervals, organization roles,
+classifications and cost fields) before applying explicit site overrides. Referenced
+components must remain visible in the selected public projection.
+
+Classification decisions retain their public taxonomy axis: offer → prestations,
+audience/access → conditions, need → categories. Unmapped axes are not relabeled
+as prestations. Their exact decision identity keeps reference IDs distinct even
+when multiple assignments share the same source assertion.
