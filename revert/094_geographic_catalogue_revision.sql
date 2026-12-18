@@ -1,0 +1,9 @@
+BEGIN;
+DROP FUNCTION editorial.geographic_catalogue_revision();
+DROP TRIGGER civic_positions_catalogue_revision ON editorial.civic_positions;
+DROP TRIGGER geographic_applications_catalogue_revision ON editorial.geographic_applications;
+DROP TRIGGER geographic_decisions_catalogue_revision ON editorial.geographic_decisions;
+DROP TRIGGER geographic_reviews_catalogue_revision ON editorial.geographic_reviews;
+DROP FUNCTION editorial.advance_geographic_catalogue_revision();
+DROP TABLE editorial.geographic_catalogue_clock;
+COMMIT;
