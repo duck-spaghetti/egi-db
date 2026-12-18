@@ -51,3 +51,30 @@
 083_catalogue_positions [082_community_catalogue] 2026-12-16T18:01:00Z Marco <mfederici@proton.me> # Per-service address jobs (EGI-257)
 084_catalogue_publication [083_catalogue_positions] 2026-12-16T18:02:00Z Marco <mfederici@proton.me> # Exact publication (EGI-258)
 085_unknown_delivery_mode [084_catalogue_publication] 2026-12-16T18:03:00Z Marco <mfederici@proton.me> # Preserve unverified delivery modes (EGI-260)
+082_catalogue_builds [081_address_search] 2026-12-06T17:00:00Z Marco <mfederici@proton.me> # Immutable derived builds and readable display names (EGI-224)
+083_catalogue_map_point [082_catalogue_builds] 2026-12-06T17:01:00Z Marco <mfederici@proton.me> # Attributed map projection (EGI-225)
+084_catalogue_type_display [083_catalogue_map_point] 2026-12-06T17:02:00Z Marco <mfederici@proton.me> # Read street-type display from prepared names (EGI-224)
+085_catalogue_iso_identity [084_catalogue_type_display] 2026-12-06T17:03:00Z Marco <mfederici@proton.me> # Locale-independent ISO build identity (EGI-224)
+086_catalogue_canonical_keys [085_catalogue_iso_identity] 2026-12-06T17:04:00Z Marco <mfederici@proton.me> # Preserve canonical identities on non-ISO upgrades (EGI-224)
+090_geographic_reviews [085_unknown_delivery_mode 086_catalogue_canonical_keys] 2026-12-16T22:00:00Z Marco <mfederici@proton.me> # Durable geographical searches and decisions (A-GEO-T02)
+091_geographic_item_reviews [090_geographic_reviews] 2026-12-16T22:01:00Z Marco <mfederici@proton.me> # Staged geography for private derived preparation items (A-GEO-T02)
+092_geographic_reaffirmation [091_geographic_item_reviews] 2026-12-16T22:02:00Z Marco <mfederici@proton.me> # Explicit reaffirmation, declared doubt and current-readiness gate (A-GEO-T02)
+093_geographic_item_details [092_geographic_reaffirmation] 2026-12-16T22:03:00Z Marco <mfederici@proton.me> # Item-scoped geographic details for the verified local factory (A-GEO-T06)
+094_geographic_catalogue_revision [093_geographic_item_details] 2026-12-17T10:00:00Z Marco <mfederici@proton.me> # Transactional opaque geographic revision for B110 (A-GEO-T06)
+095_geographic_site_reviews [094_geographic_catalogue_revision] 2026-12-17T18:01:00Z Marco <mfederici@proton.me> # Explicit owned-site evidence and decisions; runtime B115 provider (A-GEO-T06)
+100_preparation_library [085_unknown_delivery_mode] 2026-12-16T21:00:00Z Marco <mfederici@proton.me> # Independent preparation identities, named capabilities and bounded CM reads (M1-P01)
+101_preparation_bindings [100_preparation_library] 2026-12-17T00:00:00Z Marco <mfederici@proton.me> # Verified local operator sessions and narrow civic helper bridge (M1-P04)
+102_preparation_derivation [100_preparation_library] 2026-12-17T00:01:00Z Marco <mfederici@proton.me> # Frozen preparation origins, independent private versions and staged geographic writer (M1-P03)
+110_catalogue_reads [101_preparation_bindings 102_preparation_derivation] 2026-12-17T10:00:00Z Marco <mfederici@proton.me> # Scoped live trial/published readers and coherent local snapshots (M2a-P01)
+111_publication_contributors [110_catalogue_reads] 2026-12-17T14:00:00Z Marco <mfederici@proton.me> # M2a-P02 permanent contributor references
+112_catalogue_display_fields [111_publication_contributors] 2026-12-17T14:30:00Z Marco <mfederici@proton.me> # M2a-P01 compact fields for the existing map filter adapter
+114_private_item_reports [101_preparation_bindings 102_preparation_derivation] 2026-12-17T17:00:00Z Marco <mfederici@proton.me> # Explicit private append-only reports, separate from work versions (M2a regression6)
+115_preparation_sites [112_catalogue_display_fields 102_preparation_derivation 101_preparation_bindings] 2026-12-17T18:00:00Z Marco <mfederici@proton.me> # Explicit owned multisite bindings and versioned site-specific fields
+113_catalogue_site_reads [115_preparation_sites] 2026-12-17T12:00:00Z Marco <marco@local> # Site-aware private catalogue reads
+116_published_site_facts [113_catalogue_site_reads] 2026-12-17T18:02:00Z Marco <mfederici@proton.me> # Published site specifics and explicit released vocabulary mappings (B113)
+117_private_site_identity [115_preparation_sites] 2026-12-17T18:03:00Z Marco <mfederici@proton.me> # Preserve newly created private binding ownership without remapping IDs
+104_preparation_history [115_preparation_sites 117_private_site_identity] 2026-12-17T18:01:00Z Marco <mfederici@proton.me> # Advanced owned item version history and selective recovery (approved B104C)
+118_recovery_detachment [104_preparation_history] 2026-12-17T22:00:00Z duck-spaghetti <mfederici@proton.me> # Explicit single-item root recovery detachment and current impact
+119_private_report_management [114_private_item_reports 104_preparation_history] 2026-12-17T22:24:21Z duck-spaghetti <mfederici@proton.me> # Private append-only report classification and editorial management
+120_catalogue_compaction [116_published_site_facts] 2026-12-17T22:44:37Z duck-spaghetti <mfederici@proton.me> # Compact only output filter facts; preserve full detail and internal predicates
+121_map_projection [120_catalogue_compaction] 2026-12-18T10:45:00Z Marco <mfederici@proton.me> # Bounded private Map projection; existing catalogue/detail readers unchanged

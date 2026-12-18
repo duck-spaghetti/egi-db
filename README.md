@@ -1,3 +1,25 @@
+# Permanent publication contributors — M2a
+
+`111_publication_contributors` adds explicit permanent contributor references and
+a deduplicated filter over actual published services. See the
+[lineage bridge and reader contract](docs/implementation/publication-contributors.md).
+It creates no publications or source acquisitions.
+
+# Local catalogue readers — M2a
+
+`110_catalogue_reads` adds bounded trial/published reads with coherent RR snapshots,
+explicit coverage and unavailable geographic/readiness providers. See the
+[reader contract and acceptance boundary](docs/implementation/catalogue-reads.md).
+No publication writer or retained-target deployment is enabled.
+
+# Preparation library — M1
+
+`100_preparation_library` provides independent library identities, explicit named
+capabilities, operator-selected CM/archive bindings and scoped identity reads.
+See [the provider contract](docs/implementation/preparation-library.md) for role,
+version, geographic-consumer and lifecycle requirements. This migration does not
+populate a retained target or enable a browser application.
+
 # Development CI — EGI-138
 
 See [owning CI verification](docs/implementation/development-ci.md) for the PR-to-dev workflow, required-check
@@ -265,6 +287,13 @@ registry checks retain all discovered contracts, with no migration guard changed
 Changes 038–039 provide private edition receipts, indexed CSV/JSON evidence and anonymous single-report evidence. See the [edition and retention contract](docs/implementation/edition-receipts.md).
 
 Change 040 adds [worksheet revisions, remapping and selected proposals](docs/implementation/worksheet-edits.md).
+### Geographic evidence and decisions (090)
+
+Change 090 provides the [durable Geocoder journal](docs/implementation/geographic-reviews.md),
+explicit choices, shared-site impact checks and revision-bound factual projections.
+Its writer consumes the authorized library item resolver from change 100; it does
+not create a second session system or publication policy.
+
 ### Verified Italian civic positions and shared locations (041)
 
 In a verified editorial transaction, `editorial.verify_position(revision, address_component, precision, method, evidence)` records the moderator's assessment of a current canonical location/address. Use `civic` for a known exact entrance and `approximate` for an estimate. A subsequent assessment updates eligibility and keeps the prior governance verification. The original spelling, actor, method, evidence and coordinates remain attached to their revision. A newer site revision needs its own verification before reuse.
@@ -321,3 +350,18 @@ the draft payload. Run it before any further operator changes. Replay corrects
 zero rows. The schema revert is safe before uptake. Once unknown values exist
 the old constraint deliberately rejects the revert. Restore the pre-change
 backup for a full rollback rather than rewriting retained facts.
+
+Preparation derivation and the private geographic bridge are described in
+[preparation-derivation](docs/implementation/preparation-derivation.md).
+
+The approved local operator bridge and its narrow geographic scope are documented
+in [local-preparation-sessions](docs/implementation/local-preparation-sessions.md).
+
+Private preparation error reports use the separate append-only
+[B114 queue](docs/implementation/private-item-reports.md); reporting never edits a
+work version or publishes anything. Its populated revert preserves the journal
+by refusing the operation before any drop.
+
+Owned multisite preparation bindings and their isolated contract are documented in
+[preparation-sites](docs/implementation/preparation-sites.md). B115 is a local provider;
+its availability does not establish A095 integration or close M1/M2a.
