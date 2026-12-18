@@ -46,3 +46,11 @@ All original assertions remain; resources closed/minimum63.835GiB.
 This is correctness evidence for the SQL candidate, not full HTTP/browser acceptance
 or a3s claim. Independent A095 geography/revocation cases, integrated Sqitch lifecycle,
 full gateway/browser checks and exact retained1785/realistic10000 D08 remain pending.
+
+
+`catalogue_map_check(mode,pid,expected)` is the narrow authorized snapshot recheck
+for the application gateway. It invokes the existing private comparator behind
+SECURITY DEFINER rather than granting that comparator to reader roles. Actual
+role93 HTTP preparation initially exposed this distinction; no edit capability or
+journal privilege is added. The14 native groups passed again3.905s with this wrapper;
+HTTP role coverage is rerun against the following frozen SQL checkpoint.

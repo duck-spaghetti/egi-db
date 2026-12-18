@@ -41,6 +41,17 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_map_root_sites(uuid,jsonb) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
 
+-- Revalidate without granting the old private comparator to database readers.
+CREATE FUNCTION editorial.catalogue_map_check(mode text,pid uuid,expected jsonb) RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE snapshot jsonb;
+BEGIN
+ snapshot:=editorial.catalogue_snapshot(mode,pid);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
+ RETURN snapshot;
+END $$;
+REVOKE ALL ON FUNCTION editorial.catalogue_map_check(text,uuid,jsonb) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
+GRANT EXECUTE ON FUNCTION editorial.catalogue_map_check(text,uuid,jsonb) TO egi_writer;
+
 CREATE FUNCTION editorial.catalogue_map_header(mode text,pid uuid,expected jsonb,language text DEFAULT 'it') RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE snapshot jsonb;total bigint;vocabulary jsonb;
