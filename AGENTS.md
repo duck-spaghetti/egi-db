@@ -1,56 +1,56 @@
 # EGI database instructions
 
-EGI's canonical database is being designed here. PostgreSQL is authoritative,
-PostGIS supports spatial operations, `psql` is the database client, and Sqitch
-will manage structure/deployment. A separate data bootstrap will follow once
-source data and its contracts are ready. Future SQLite files are derived offline
-distributions of the same canonical dataset.
+This repository owns EGI's canonical PostgreSQL/PostGIS data and controlled SQL
+contracts. Sqitch owns structure; source loading, editorial decisions and publication
+have separate contracts and grants. Future SQLite/HSDS distributions do not become
+independent authoritative datasets.
 
-## Current state
+This checkout adopts **EGI-DOCS-1** locally. Read the
+[adoption record](docs/agents/baseline.md) for its pinned source and database
+specializations. The instructions below and their local guides suffice without a
+workspace parent or installed personal skill library.
 
-Issues #1–#10 (specification v1.1, plan r0.2) are delivered: `dev` integrated them
-and PR #2 promoted them to `master`. New work follows the workspace development
-cycle, is tracked in Linear (`repo/database`) and branches from the fetched
-`origin/dev`; promoting `dev` to `master` needs the user's authorization. Preserve
-existing `master` and `dev` history and original app/source references.
+## Authority and scope
 
-The #1–#10 execution agreement (grouped stepwise; Sqitch, SQL/DDL and synthetic
-checks on a dedicated disposable PostgreSQL 18.3/PostGIS target) is historical;
-its record is the action plan. New work needs its own approved scope.
+Use the assignment's approved specification, task mapping, execution mode and
+delivery grant. Preserve unrelated work, source evidence and retained environments.
+Within scope, implement internal details, verify and correct issues, and update
+affected documentation. Return new dependencies, architecture/public API/schema
+changes, expanded scope and weaker acceptance criteria to the user for a decision.
+Reuse decisions already given for the same scope.
 
-Follow the shared workspace [AGENTS.md](../AGENTS.md) for autonomy, execution
-approval, whole-set/stepwise mode, completion and external Git/delivery boundaries.
-This repository remains in that shared workspace; local rules specialize the
-database component. Keep shared rules authoritative in the parent entrypoint.
-When the parent entrypoint is absent in a worktree/clone, read the
-[worktree baseline](docs/agents/worktree-baseline.md).
+Feature work follows the [development cycle](docs/agents/workflow.md). Each phase
+ends at a user gate; completing a phase does not authorize the next. Choose mode
+once per milestone when its tickets are approved: whole-set with one final in-depth
+review by default, stepwise for large or risky sets. Preserve existing agreements.
+
+Push, PR/MR publication, merge, deployment and destructive operations require
+explicit authorization for this assignment. Keep delivery separate from
+implementation approval. Ordinary local commits use Conventional Commits;
+checks establish readiness, not a local pre-deploy commit gate. Use the user's Git
+identity without AI co-author trailers or generated-by attribution.
 
 ## Read when relevant
 
-- Before domain discussion or schema design, read [context](docs/agents/context.md),
-  [GLOSSARY.md](GLOSSARY.md), and [canonical database design](docs/design/canonical-database.md) and
-  [concrete schema proposal](docs/design/schema-proposal.md).
-  Read relevant ADRs under `docs/adr/` when evaluating an architectural alternative.
-- Before adapting an application contract, read [API and data inventory](docs/design/api-and-data-inventory.md).
-  The original clone's `origin/wip` is evidence, not an approved schema or public contract.
-- Before proposing checks, writing/reviewing future SQL or bootstrap code, read
-  [database standards](docs/agents/standards.md).
-- Before changing planning artifacts, starting a change session, reviewing readiness
-  or preparing delivery, read [workflow](docs/agents/workflow.md) and
+- Before domain/schema discussion, read [architecture](docs/architecture.md),
+  [glossary](GLOSSARY.md), relevant [contracts](docs/contracts/README.md) and local ADRs.
+- Before entering a cycle phase, verifying completion or preparing delivery, read
+  [workflow](docs/agents/workflow.md).
+- Before the first edit, resuming or coordinating work, read
   [planning and collaboration](docs/agents/planning-and-collaboration.md).
+- Before designing or reviewing SQL/code, read [standards](docs/agents/standards.md)
+  and the human conventions it identifies.
+- Before tracker writes, read [tracker conventions](docs/agents/issue-tracker.md).
+- Before moving or maintaining documentation, read
+  [documentation ownership](docs/agents/documentation.md).
+- Before selecting a verification/operational target, read
+  [development](docs/development.md) and [structural recovery](docs/operations/structural-recovery.md).
+  Retained targets require their own explicit scope.
 
-Use English for database identifiers and maintained documentation. Record explicit
-user decisions separately from research findings and recommendations. Track open
-questions in the design; use ordinary chat questions for this interview so the user
-can answer every round. Confirm shared understanding before treating the design as
-review-ready. Linear is the tracker for new work; GitHub issues #1–#10 and their
-task mapping in the action plan are historical. Before specification/task planning read
-[specification](docs/design/specification.md), [action plan](docs/design/implementation-plan.md)
-and [tracker conventions](docs/agents/issue-tracker.md). Do not infer implementation
-scope from document creation.
+## Completion
 
-## Commit attribution
-
-No AI attribution in commits, pull requests or issues (no `Co-Authored-By` trailer for
-Claude, Codex or another assistant, no "Generated with …" line); see the workspace
-[AGENTS.md](../AGENTS.md#commit-attribution).
+Establish acceptance evidence on the actual changed state, run pertinent configured
+checks and update affected documentation. Report missing checks, open decisions and
+limitations. Configuration is not proof of success. Agent-policy changes and the
+contract fidelity of this documentation assignment receive independent review
+before user acceptance. Preserve retained history and immutable released migrations.

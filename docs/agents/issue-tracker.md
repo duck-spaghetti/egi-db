@@ -1,48 +1,32 @@
-# Database issue tracker
+# Tracker conventions
 
-New database work is tracked in Linear (team EGI, `repo/database`) since 2026-11-25;
-follow the workspace [tracker guide](../../../docs/agents/issue-tracker.md). The
-GitHub Issues selection of 2026-10-05 and issues #1–#10 below are historical: they
-were delivered to `master` through PR #2.
+Linear, team EGI in Aquaradja, is the tracker for new work. It holds specifications,
+tickets and live state. Repositories hold code documentation, contracts, glossaries
+and ADRs. Explicit local/chat-only assignments remain local until publication is
+requested; local identifiers are never fabricated Linear issue identities.
 
-## GitHub issues #1–#10 (historical)
+| Object | Convention |
+| --- | --- |
+| Project | One outcome and its specification document. |
+| Milestone | Demonstrable checkpoint, one ticket set and final review; record branch, mode, delivery grant and spec link. |
+| Issue | One repository, session-sized outcome, acceptance criteria and justified blocking dependencies. |
+| Description | Current outcome, scope, acceptance, blockers and state; history/evidence belong in comments. |
+| States | Backlog, Todo, In Progress, In Review, Done; Duplicate/Canceled close without work. |
 
-2026-11-19: the user deleted `egi-database` and created the public `duck-spaghetti/egi-db`;
-`dev` and `master` were pushed there (default `master`). The issue links below point to the
-deleted repository and are historical.
+Use the existing single-select label groups when publishing approved tickets:
+`type` (feature, bug, refactor, decision, spike), `executor` (for agent, for human),
+`repo` (app, importer, database, sources, reviewer, workspace). Decisions/grilling are
+for human; prototypes are spikes. A backlog item spanning repositories is split at
+ticketing. Project/milestone provide grouping; parent issues are not used as epics.
 
-The user created [duck-spaghetti/egi-database](https://github.com/duck-spaghetti/egi-database)
-and explicitly authorized configuring it as origin and running to-tickets on the
-approved plan on 2026-10-05. Read-only GitHub inspection confirms a private repository
-with default branch main. Issues #1–#10 are now published. Local origin is configured to that repository.
-Local documents remain uncommitted/unpushed; the local branch is still unborn master.
-No commit/push or implementation is authorized by this ticketing request.
-The user approved the 10-ticket breakdown (“va benissimo”) on 2026-10-05.
-All issues are open; exact bodies and native blocking relationships were verified.
-Actual task references are maintained in the action plan’s published task mapping. No label or project board was created.
+Search before creation or retry. Approval of a breakdown normally authorizes issue
+creation, except when the user explicitly withholds publication, as in this
+assignment. Within an approved published set, update its states and evidence as the
+[workflow](workflow.md) prescribes. Other writes need the user's request.
 
-Specification and planning currently use local documents in the existing design
-directory. These documents are not substitutes for created GitHub issue identities.
-
-## Artifacts
-
-- [Specification v1.1](../design/specification.md): behavior and acceptance contracts.
-- [Action plan r0.2](../design/implementation-plan.md): proposed implementation units,
-  dependencies, decisions and approval state.
-- [Schema proposal v0.2](../design/schema-proposal.md): structural detail.
-
-## Publication rules used for #1–#10 (historical)
-
-The initial breakdown and publication scope were approved. For additional issues
-or a material change to the approved task set, obtain the applicable scope decision. Preserve executor access by including
-relevant approved-plan context and acceptance contracts in each issue while the
-source documents remain unpublished. Use the approved specification and action-plan revision;
-record actual issue URLs/numbers only after successful creation. Preserve dependency
-links and scoped acceptance evidence; do not invent placeholder issue numbers.
-
-No labels or board conventions are selected; do not require a ready-for-agent label.
-Repository creation, push, issue publication, PR creation and implementation are
-separate scopes. Selecting GitHub or approving a plan does not itself authorize them.
-
-Once task mapping exists, link its actual identifiers from the plan's execution
-record rather than creating a parallel local issue tracker or duplicate status system.
+Earlier compact plans and historical GitHub issue sets retain their identities and
+approved revisions. Preserve their decision/checkpoint history; resolve stale
+summaries against dated execution and explicit user decisions. Do not duplicate
+completed work or replace old issue identities with invented ones. A textual closing
+reference does not prove actual tracker closure. No tracker action is performed by
+reading or adopting this guide.
