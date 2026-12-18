@@ -54,8 +54,51 @@ LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
 $$;
 
 
+CREATE OR REPLACE FUNCTION editorial.catalogue_taxonomy(mode text,preparation uuid,expected jsonb,language text DEFAULT 'it') RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE snapshot jsonb; value jsonb;
+BEGIN
+ IF mode='trial' THEN
+  value:=editorial.catalogue_taxonomy_before_sites(mode,preparation,expected,language);
+  SELECT jsonb_set(value,'{vocabulary,access}',coalesce(jsonb_agg(jsonb_build_object('code','cm-condition/'||kind,'axis','access','label',CASE kind WHEN 'appointment' THEN 'Su appuntamento' WHEN 'documents' THEN 'Documenti richiesti' ELSE kind END)),'[]')) INTO value
+  FROM(SELECT DISTINCT condition->>'type' AS kind FROM editorial.catalogue_rows(mode,preparation,language) r
+   CROSS JOIN LATERAL jsonb_array_elements(editorial.catalogue_owned_sites(mode,preparation,r.entry_id,r.item_version_id,language)) site
+   CROSS JOIN LATERAL jsonb_array_elements(coalesce(site#>'{filter_facts,conditions}','[]')) condition WHERE condition->>'type' IS NOT NULL) kinds;
+  RETURN value;
+ END IF;
+ snapshot:=editorial.catalogue_snapshot(mode,preparation);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
+ IF language IS NULL OR language !~ '^[a-z]{2}(-[A-Z]{2})?$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_language'; END IF;
+ WITH terms AS MATERIALIZED(SELECT DISTINCT term_id,axis_code,presentation_metadata AS meta,
+  api.resolve_text(name_content_id,language)->>'text' AS label FROM api.public_taxonomy)
+ SELECT jsonb_build_object('categories',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('code',coalesce(meta->>'code',term_id::text),
+  'term_id',term_id,'axis','need','label',label)) FROM terms WHERE axis_code='need'),'[]'),
+  'concepts',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('key',coalesce(meta->>'code',term_id::text),
+   'code',coalesce(meta->>'code',term_id::text),'term_id',term_id,'axis','offer','label',label,'category',meta->'need')) FROM terms WHERE axis_code='offer'),'[]'),
+  'access',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='access'),'[]'),
+  'audiences',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='audience'),'[]'),
+  'meal_times',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='meal'),'[]'),
+  'course_levels',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='level'),'[]')) INTO value;
+ RETURN snapshot||jsonb_build_object('vocabulary',value);
+END $$;
+CREATE OR REPLACE FUNCTION editorial.catalogue_facets(mode text,preparation uuid,expected jsonb,filters jsonb DEFAULT '{}',language text DEFAULT 'it') RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE snapshot jsonb; result jsonb;
+BEGIN
+ snapshot:=editorial.catalogue_snapshot(mode,preparation);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
+ IF language IS NULL OR language !~ '^[a-z]{2}(-[A-Z]{2})?$' THEN
+  RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_language'; END IF;
+ filters:=editorial.catalogue_filter(filters);
+ WITH selected AS MATERIALIZED(SELECT r.* FROM editorial.catalogue_rows(mode,preparation,language) r
+  WHERE editorial.catalogue_matches(editorial.catalogue_row_document(to_jsonb(r),mode,preparation,language),filters))
+ SELECT jsonb_build_object('statuses',coalesce((SELECT jsonb_agg(jsonb_build_object('value',status,'count',n) ORDER BY status) FROM (SELECT status,count(*) n FROM selected GROUP BY status) s),'[]'),
+  'categories',coalesce((SELECT jsonb_agg(jsonb_build_object('value',category,'count',n) ORDER BY category) FROM (SELECT category,count(*) n FROM selected CROSS JOIN LATERAL unnest(categories) category GROUP BY category) c),'[]'))
+ INTO result;
+ RETURN snapshot||jsonb_build_object('facets',result);
+END $$;
+
 DROP FUNCTION editorial.catalogue_binding_matches(jsonb,jsonb);
 DROP FUNCTION editorial.catalogue_filter_document(jsonb,text,uuid,text);
+DROP FUNCTION editorial.catalogue_root_filter_places(uuid,uuid,uuid);
 DROP FUNCTION editorial.catalogue_compact_places(jsonb);
 UPDATE editorial.catalogue_read_revisions SET data_revision=data_revision+1;
 COMMIT;

@@ -46,11 +46,50 @@ END $$;
 -- Filter/count coordinates are geometric facts from the same authorized B115
 -- snapshot. Editorial state/proof is obtained through A095 only for returned rows.
 -- No fallback from resolver errors, source places, or a first site is permitted.
+
+-- Root-only facts are projected from the same authorized pinned aggregate as B115.
+-- Derived normalization/history remains exclusively in read_preparation_sites.
+CREATE FUNCTION editorial.catalogue_root_filter_places(pid uuid,item uuid,target_revision uuid) RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE source text;original jsonb;draft jsonb;current_version uuid;result jsonb;
+BEGIN
+ PERFORM editorial.library_authorize(pid);
+ SELECT source_key INTO source FROM editorial.preparation_members WHERE preparation_id=pid AND item_id=item;
+ IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE='P0002',MESSAGE='preparation_item_not_found'; END IF;
+ IF source IS NULL THEN RETURN NULL; END IF;
+ SELECT c.original,v.draft,h.revision_id INTO original,draft,current_version
+ FROM editorial.catalogue_cards c JOIN editorial.catalogue_heads h USING(source_key)
+ JOIN editorial.catalogue_versions v ON v.source_key=c.source_key AND v.revision_id=target_revision WHERE c.source_key=source;
+ IF NOT FOUND OR current_version IS DISTINCT FROM target_revision THEN
+  RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
+ SELECT coalesce(jsonb_agg(jsonb_build_object('site_namespace','canonical','site_id',coalesce(p.location_id,p.component_id),
+  'binding_id',p.component_id,'address',coalesce(a.formatted,area.original_text,''),
+  'geometry',CASE WHEN l.latitude IS NOT NULL AND l.longitude IS NOT NULL THEN
+   jsonb_build_object('type','Point','coordinates',jsonb_build_array(l.longitude,l.latitude)) END,
+  'filter_facts',jsonb_build_object('prestations',coalesce(d.specific->'prestations',draft#>'{edits,prestations}',original#>'{r2_detail,prestations}','[]'),
+   'conditions',facts.conditions,'access',access_values.tags)) ORDER BY p.component_id),'[]') INTO result
+ FROM data.service_places p LEFT JOIN data.service_place_details d USING(revision_id,component_id)
+ LEFT JOIN governance.working_heads h ON h.entity_id=p.location_id
+ LEFT JOIN data.location_revisions l ON l.revision_id=coalesce(d.location_revision_id,h.revision_id)
+ LEFT JOIN i18n.content_units area ON area.content_id=p.area_description_content_id
+ LEFT JOIN LATERAL(SELECT formatted FROM data.addresses WHERE revision_id=l.revision_id ORDER BY component_id LIMIT 1) a ON true
+ CROSS JOIN LATERAL(SELECT coalesce(d.specific->'conditions',draft#>'{edits,conditions}',original#>'{r2_detail,conditions}','[]') conditions) facts
+ CROSS JOIN LATERAL(SELECT coalesce(jsonb_agg(jsonb_build_object('code','cm-condition/'||(c->>'type'),
+  'label',CASE c->>'type' WHEN 'appointment' THEN 'Su appuntamento' WHEN 'documents' THEN 'Documenti richiesti' ELSE c->>'type' END)),'[]') tags
+  FROM jsonb_array_elements(facts.conditions) c WHERE c->>'type' IS NOT NULL) access_values
+ WHERE p.revision_id=target_revision;
+ RETURN result;
+END $$;
+REVOKE ALL ON FUNCTION editorial.catalogue_root_filter_places(uuid,uuid,uuid) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
+
 CREATE FUNCTION editorial.catalogue_filter_document(row_value jsonb,mode text,pid uuid,language text DEFAULT 'it') RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE envelope jsonb;site jsonb;places jsonb:='[]';point jsonb;namespace text;conditions jsonb;access_values jsonb;
 BEGIN
  IF mode<>'trial' THEN RETURN editorial.catalogue_row_document(row_value,mode,pid,language); END IF;
+ places:=editorial.catalogue_root_filter_places(pid,(row_value->>'entry_id')::uuid,(row_value->>'item_version_id')::uuid);
+ IF places IS NOT NULL THEN RETURN row_value||jsonb_build_object('places',editorial.catalogue_compact_places(places)); END IF;
+ places:='[]';
  envelope:=editorial.read_preparation_sites(pid,(row_value->>'entry_id')::uuid,NULL);
  IF envelope->>'item_version_id' IS DISTINCT FROM row_value->>'item_version_id' THEN
   RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
@@ -118,6 +157,48 @@ BEGIN
  IF octet_length(rows::text)>512*1024*greatest(1,(lim+49)/50) THEN RAISE EXCEPTION USING ERRCODE='54000',MESSAGE='catalogue_page_too_large'; END IF;
  RETURN snapshot||jsonb_build_object('items',rows,'result_counts',counts,'coverage',jsonb_build_object('kind',CASE WHEN filters->>'bounds' IS NULL THEN 'page' ELSE 'viewport_page' END,
   'offset',skip,'limit',lim,'total',total,'returned',jsonb_array_length(rows),'next_offset',CASE WHEN skip+lim<total THEN skip+lim END,'complete',skip+lim>=total,'bounds',filters->'bounds'));
+END $$;
+
+CREATE OR REPLACE FUNCTION editorial.catalogue_taxonomy(mode text,preparation uuid,expected jsonb,language text DEFAULT 'it') RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE snapshot jsonb; value jsonb;
+BEGIN
+ IF mode='trial' THEN
+  value:=editorial.catalogue_taxonomy_before_sites(mode,preparation,expected,language);
+  SELECT jsonb_set(value,'{vocabulary,access}',coalesce(jsonb_agg(jsonb_build_object('code','cm-condition/'||kind,'axis','access','label',CASE kind WHEN 'appointment' THEN 'Su appuntamento' WHEN 'documents' THEN 'Documenti richiesti' ELSE kind END)),'[]')) INTO value
+  FROM(SELECT DISTINCT condition->>'type' AS kind FROM editorial.catalogue_rows(mode,preparation,language) r
+   CROSS JOIN LATERAL jsonb_array_elements(editorial.catalogue_filter_document(to_jsonb(r),mode,preparation,language)->'places') site
+   CROSS JOIN LATERAL jsonb_array_elements(coalesce(site#>'{filter_facts,conditions}','[]')) condition WHERE condition->>'type' IS NOT NULL) kinds;
+  RETURN value;
+ END IF;
+ snapshot:=editorial.catalogue_snapshot(mode,preparation);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
+ IF language IS NULL OR language !~ '^[a-z]{2}(-[A-Z]{2})?$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_language'; END IF;
+ WITH terms AS MATERIALIZED(SELECT DISTINCT term_id,axis_code,presentation_metadata AS meta,
+  api.resolve_text(name_content_id,language)->>'text' AS label FROM api.public_taxonomy)
+ SELECT jsonb_build_object('categories',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('code',coalesce(meta->>'code',term_id::text),
+  'term_id',term_id,'axis','need','label',label)) FROM terms WHERE axis_code='need'),'[]'),
+  'concepts',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('key',coalesce(meta->>'code',term_id::text),
+   'code',coalesce(meta->>'code',term_id::text),'term_id',term_id,'axis','offer','label',label,'category',meta->'need')) FROM terms WHERE axis_code='offer'),'[]'),
+  'access',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='access'),'[]'),
+  'audiences',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='audience'),'[]'),
+  'meal_times',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='meal'),'[]'),
+  'course_levels',coalesce((SELECT jsonb_agg(meta||jsonb_build_object('term_id',term_id,'label',label)) FROM terms WHERE axis_code='level'),'[]')) INTO value;
+ RETURN snapshot||jsonb_build_object('vocabulary',value);
+END $$;
+CREATE OR REPLACE FUNCTION editorial.catalogue_facets(mode text,preparation uuid,expected jsonb,filters jsonb DEFAULT '{}',language text DEFAULT 'it') RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE snapshot jsonb; result jsonb;
+BEGIN
+ snapshot:=editorial.catalogue_snapshot(mode,preparation);PERFORM editorial.check_catalogue_snapshot(expected,snapshot);
+ IF language IS NULL OR language !~ '^[a-z]{2}(-[A-Z]{2})?$' THEN
+  RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_language'; END IF;
+ filters:=editorial.catalogue_filter(filters);
+ WITH selected AS MATERIALIZED(SELECT r.* FROM editorial.catalogue_rows(mode,preparation,language) r
+  WHERE editorial.catalogue_matches(editorial.catalogue_filter_document(to_jsonb(r),mode,preparation,language),filters))
+ SELECT jsonb_build_object('statuses',coalesce((SELECT jsonb_agg(jsonb_build_object('value',status,'count',n) ORDER BY status) FROM (SELECT status,count(*) n FROM selected GROUP BY status) s),'[]'),
+  'categories',coalesce((SELECT jsonb_agg(jsonb_build_object('value',category,'count',n) ORDER BY category) FROM (SELECT category,count(*) n FROM selected CROSS JOIN LATERAL unnest(categories) category GROUP BY category) c),'[]'))
+ INTO result;
+ RETURN snapshot||jsonb_build_object('facets',result);
 END $$;
 
 UPDATE editorial.catalogue_read_revisions SET data_revision=data_revision+1;
