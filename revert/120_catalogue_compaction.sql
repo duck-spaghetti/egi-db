@@ -99,6 +99,7 @@ END $$;
 DROP FUNCTION editorial.catalogue_root_unfiltered(uuid,jsonb,integer,integer,text);
 DROP FUNCTION editorial.catalogue_binding_matches(jsonb,jsonb);
 DROP FUNCTION editorial.catalogue_filter_documents(text,uuid,text);
+DROP FUNCTION editorial.catalogue_plain_root(uuid);
 DROP FUNCTION editorial.catalogue_filter_document(jsonb,text,uuid,text);
 DROP FUNCTION editorial.catalogue_root_filter_places(uuid,uuid,uuid);
 DROP FUNCTION editorial.catalogue_root_filter_site_rows(uuid,uuid);

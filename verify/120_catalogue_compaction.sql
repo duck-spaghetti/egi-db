@@ -13,4 +13,6 @@ SELECT 'editorial.catalogue_filter_documents(text,uuid,text)'::regprocedure;
 SELECT 'editorial.catalogue_root_filter_site_rows(uuid,uuid)'::regprocedure;
 SELECT 1 / (NOT has_function_privilege('egi_writer','editorial.catalogue_filter_documents(text,uuid,text)','EXECUTE'))::integer;
 SELECT 1 / (NOT has_function_privilege('egi_writer','editorial.catalogue_root_filter_site_rows(uuid,uuid)','EXECUTE'))::integer;
+SELECT 'editorial.catalogue_plain_root(uuid)'::regprocedure;
+SELECT 1 / (NOT has_function_privilege('egi_writer','editorial.catalogue_plain_root(uuid)','EXECUTE'))::integer;
 ROLLBACK;

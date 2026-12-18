@@ -123,11 +123,41 @@ END $$;
 REVOKE ALL ON FUNCTION editorial.catalogue_filter_document(jsonb,text,uuid,text) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
 
 
+CREATE FUNCTION editorial.catalogue_plain_root(pid uuid) RETURNS boolean
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE entry editorial.preparation_library;
+BEGIN
+ entry:=editorial.library_authorize(pid);
+ IF entry.binding_kind<>'cm_catalogue' OR EXISTS(SELECT FROM editorial.preparation_members m
+  LEFT JOIN editorial.preparation_work_heads h USING(item_id) WHERE m.preparation_id=pid AND (m.source_key IS NULL OR h.item_id IS NOT NULL)) THEN RETURN false; END IF;
+ IF EXISTS(SELECT FROM editorial.preparation_members m LEFT JOIN editorial.catalogue_heads h USING(source_key)
+  WHERE m.preparation_id=pid AND h.revision_id IS NULL) THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
+ RETURN true;
+END $$;
+REVOKE ALL ON FUNCTION editorial.catalogue_plain_root(uuid) FROM PUBLIC,egi_writer,egi_editorial,egi_library_operator;
+
 CREATE FUNCTION editorial.catalogue_filter_documents(mode text,pid uuid,language text DEFAULT 'it') RETURNS SETOF jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE entry editorial.preparation_library;
 BEGIN
  IF mode<>'trial' THEN
   RETURN QUERY SELECT editorial.catalogue_row_document(to_jsonb(r),mode,pid,language) FROM editorial.catalogue_rows(mode,pid,language) r;
+  RETURN;
+ END IF;
+ IF editorial.catalogue_plain_root(pid) THEN
+  entry:=editorial.library_authorize(pid);
+  RETURN QUERY WITH roots AS MATERIALIZED(SELECT * FROM editorial.catalogue_root_filter_site_rows(pid,NULL))
+  SELECT jsonb_build_object('entry_id',m.item_id,'item_id',m.item_id,'service_id',m.canonical_service_id,
+   'item_version_id',h.revision_id,'service_revision_id',h.revision_id,'publication_id',NULL,
+   'name',coalesce(h.draft#>>'{edits,name}',c.summary->>'name',''),
+   'address',coalesce(h.draft#>>'{edits,address}',c.summary->>'address',''),
+   'status',coalesce(h.draft#>>'{edits,operational_status}',c.summary->>'status','unknown'),
+   'categories',editorial.catalogue_categories(c.summary,h.draft),'longitude',NULL,'latitude',NULL,'place_key',NULL,
+   'proposal_count',CASE WHEN entry.active_archive IS NULL THEN 0 ELSE editorial.catalogue_active_proposals(pid,m.source_key) END,
+   'places',editorial.catalogue_compact_places(roots.places))
+  FROM editorial.preparation_members m JOIN editorial.catalogue_cards c USING(source_key)
+  JOIN editorial.catalogue_heads h USING(source_key) JOIN roots ON roots.entry_id=m.item_id AND roots.item_revision=h.revision_id
+  WHERE m.preparation_id=pid;
   RETURN;
  END IF;
  RETURN QUERY WITH roots AS MATERIALIZED(SELECT * FROM editorial.catalogue_root_filter_site_rows(pid,NULL))
@@ -167,10 +197,7 @@ LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $
 DECLARE entry editorial.preparation_library;total bigint;with_point bigint;markers bigint;proposals jsonb:='{}';active_count bigint:=0;active_services bigint:=0;counts jsonb;rows jsonb;
 BEGIN
  entry:=editorial.library_authorize(pid);
- IF entry.binding_kind<>'cm_catalogue' OR EXISTS(SELECT FROM editorial.preparation_members m
-  LEFT JOIN editorial.preparation_work_heads h USING(item_id) WHERE m.preparation_id=pid AND (m.source_key IS NULL OR h.item_id IS NOT NULL)) THEN RETURN NULL; END IF;
- IF EXISTS(SELECT FROM editorial.preparation_members m LEFT JOIN editorial.catalogue_heads h USING(source_key)
-  WHERE m.preparation_id=pid AND h.revision_id IS NULL) THEN RAISE EXCEPTION USING ERRCODE='40001',MESSAGE='catalogue_item_changed'; END IF;
+ IF NOT editorial.catalogue_plain_root(pid) THEN RETURN NULL; END IF;
  WITH members AS MATERIALIZED(SELECT m.item_id,h.revision_id FROM editorial.preparation_members m
   JOIN editorial.catalogue_heads h USING(source_key) WHERE m.preparation_id=pid),
  places AS MATERIALIZED(SELECT m.item_id,coalesce(p.location_id,p.component_id) site_id,l.latitude,l.longitude

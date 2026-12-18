@@ -74,7 +74,7 @@ filtered pages, vocabulary and facets. Derived normalization is never reconstruc
 General predicates run once, and only selected documents are aggregated. There is no
 new cache, table, public/private transport signature or journal grant.
 
-Nine native groups passed3.482s on the current candidate: default pages equal the
+Ten native groups passed on the current checkpoint ; default pages equal the
 general reader byte-for-value as JSON for root/private, offsets0/1/999, limits1/200,
 and Italian/English. Counts/order/items/coverage, original B115/A095 oracle, pinned
 locations, areas/zero-sites/[] and foreign/stale guards remain covered, as do protected
@@ -90,3 +90,10 @@ and all valid samples remain retained. The new default/set-oriented candidate re
 new isolated API/browser timing and integrated Sqitch lifecycle. No thresholds, output
 budgets or acceptance criteria were reduced. Historical113/116 stay unchanged and
 Rome runtime/database remain untouched.
+
+
+The set-oriented root metadata path also avoids the legacy union of root/private
+sources when the scoped library consists entirely of roots. A shared private gate
+retains normal fallback for derived/mixed/work-head cases and refuses missing current
+heads. Default and general root output remain equivalent, including an empty owned
+library. No source-specific authorization, ordering or normalization is guessed.
