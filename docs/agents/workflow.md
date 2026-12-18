@@ -1,40 +1,94 @@
-# Database planning workflow
+# Development cycle
 
-Follow the [shared development cycle](../../../docs/agents/workflow.md) for new work,
-execution mode, evidence and delivery. The steps below record how the canonical
-database design was produced (2026-10-05).
+Feature work follows this cycle. Judge options and reviews against the
+[design principles](../contributing.md#design-principles).
 
-1. Inspect local repositories, API/model drafts and representative source data.
-2. Verify relevant HSDS and tool facts with authoritative documentation.
-3. Interview in rounds: ask prerequisite-independent decisions in ordinary chat,
-   give recommendations, and wait for answers. Record user decisions and recompute
-   the next round. Investigate discoverable facts rather than asking the user for them.
-4. Refine the single [design](../design/canonical-database.md), its HSDS mapping,
-   entity relationships, provenance, spatial/export boundaries and acceptance scenarios.
-5. Confirm shared understanding with the user, then review the specification when
-   stable. Record findings and unresolved correctness decisions.
-6. Convert the reviewed specification into an implementation action plan and tasks
-   only when requested. Choose the tracker, map tasks to records and obtain plan
-   approval plus whole-set/stepwise mode before implementation.
+| Phase | Result | User gate |
+| --- | --- | --- |
+| Exploration | Viable approaches with trade-offs | Direction selected |
+| Grilling | Settled constraints and decisions | Shared understanding confirmed; no blocking decision open |
+| Specification | Specification and implementation decisions | Specification approved |
+| Tickets | Repository-scoped tasks, dependencies, mode and delivery | Breakdown, mode and delivery approved |
+| Implementation | Verified tasks and affected documentation | Tasks ready for final review |
+| Final review | Whole-set findings and acceptance evidence | User accepts; delivery stays within its grant |
+| Optional retrospective | Lessons and process proposals | User decides any rule changes |
 
-This phase produces no DDL, Sqitch scripts, bootstrap or export implementation.
-The named `repo-context`, `design-change` and `review-spec` skills from the supplied
-brief were not found in the current skill library. The equivalent investigation,
-design and review procedures can be performed with available tools/skills; never
-report an unavailable skill as run. `init-agent-docs`, `grilling`, `domain-modeling`
-and `writing-for-agents` support the current documentation/interview work.
+Each phase closes at a user gate and does not open the next by itself. A small,
+already specified fix enters at tickets as one isolated issue. Existing approved
+compact records and earlier execution agreements remain valid for their scopes.
 
-Keep readiness explicit in the design: interview in progress, proposed design,
-review-ready, reviewed, approved for implementation. Suggested implementation
-phases are not approved tickets or an execution plan.
+## Exploration and specification
 
-## #1–#10 execution agreement (historical)
+Describe desired behavior and two or three viable approaches, with trade-offs.
+Performance claims include measurements or an explicit estimate and its basis.
+Disposable prototypes retain their lessons and reach product code only through an
+approved specification and task set. Record decisions and deferred questions with
+what they block. Reuse settled terms and consequential trade-offs in the glossary
+and ADRs; a historical decision is not evidence that it is installed.
 
-The user authorized execute-reviewed-task in grouped stepwise mode: #1–#4, #5–#9,
-then #10. All three groups were accepted, integrated into `dev` and promoted to
-`master` through PR #2; the action plan holds their evidence. New work develops from
-`origin/dev`, and promotion to `master` needs the user's authorization.
+A specification states behavior, acceptance, implementation decisions and
+interventions per repository, including provider/consumer contracts. Linear project
+documents are the normal representation for new work; an explicit local/chat-only
+assignment stays in that approved representation. Publication needs authorization.
+The implementation decisions are the cycle's action plan. An additional planning
+interview is used when requested for a large effort, not as a routine extra gate.
 
-If the shared parent guides are absent in a standalone clone/worktree, use the
-[worktree baseline](worktree-baseline.md) and the Linear milestone record (the action plan
-for #1–#10).
+## Tickets and execution mode
+
+Each issue owns exactly one repository. Split cross-repository behavior in contract
+order, normally database then importer then app. The final consumer carries the
+end-to-end acceptance criterion. Exploration and workspace agent documentation use
+the workspace ownership label. One milestone is one task set and reviewable branch;
+split an oversized milestone before ticketing.
+
+At approval, record the specification, task mapping, branch/worktree, mode and
+delivery grant. Whole-set is the default with one final in-depth review; stepwise
+pauses at the agreed task boundary. In whole-set mode continue through the approved
+sequence, stopping for a user-reserved decision or an unfixable failure. Material
+scope or acceptance changes require a new decision. An assignment can authorize
+several milestones while requiring user acceptance between them.
+
+For each ticket: implement within scope, run pertinent checks, correct issues,
+update affected documentation, and make authorized coherent commits. In an approved
+Linear set, maintain task states and add one evidence comment when ready for review.
+For a local-only set, keep its existing execution record instead of writing Linear.
+
+## Commits before deployment
+
+Local checkpoint commits are permitted during approved work. Use Conventional
+Commits, such as `fix(map): restore the saved lists entry`. Issue references may
+appear in the body/footer. Apply the format prospectively; preserve existing history.
+The author's identity is the user's; omit AI co-author and generated-by attribution.
+Check results establish readiness, not a local pre-deploy commit gate. CI/CD release
+readiness remains a separate scope (EGI-223); installed guards may still implement
+older title rules and are not changed by documenting this policy.
+
+## Final review and evidence
+
+Review the whole milestone against standards and specification. Cross-repository
+contracts must hold on the integrated target; the end-to-end criterion must pass.
+Measure changed performance paths against the base and quote numbers when applicable.
+A documentation-only change uses document/link/diff checks, not product suites or
+benchmarks. Documentation must match the changed behavior.
+
+Establish evidence on the actual final state before claiming completion. Resolve
+findings or report their disposition and limitations. Agent-policy and contract
+fidelity in this documentation assignment receive independent review. After user
+acceptance, perform only explicitly authorized delivery and verify actual issue
+closure rather than assuming a textual reference closed it.
+
+## Branches, records and delivery
+
+Develop from fetched `origin/dev`. Milestones use `ms/<milestone-slug>` across their
+repositories; isolated issues use `egi-<n>-<short-slug>`. Preserve existing assigned
+branch names and work on resume. Follow [workspace establishment](planning-and-collaboration.md#workspace-establishment).
+Each repository reaches dev through its own authorized PR. Promotion to main
+(database: master) needs separate authority. The importer's primary checkout runs
+installed transport jobs and is preserved on main.
+
+Report planned, in progress, blocked, partial and verified-complete states with the
+actual target and evidence. Reuse evidence only while relevant inputs and environment
+remain unchanged. Keep commits and agreed tracker comments as change history;
+per-task ZIP backups and code hash inventories are not routinely required. Retain
+source captures, receipts, provenance, fixture integrity and necessary runtime backups.
+On resume preserve the agreement and start at the first unfinished task.

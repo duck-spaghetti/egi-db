@@ -1,4 +1,4 @@
 # Project instructions
 
 Before working in this repository, read and follow [AGENTS.md](AGENTS.md).
-Read the documents it references when their task conditions apply.
+Read its task-specific documents when their stated conditions apply.

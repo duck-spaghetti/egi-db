@@ -61,11 +61,11 @@ in which EGI presents it or any separately stated geographic access requirement.
 _Avoid_: Map territory
 
 **Service**:
-A distinct offer at a delivery place or area, with its own identity, operating
-information and revision history. Similar offers at different places are distinct
-services; organizations and classifications can connect them. Non-geographic offers
-such as telephone services need not have a physical location.
-_Avoid_: Organization, facility, universal multi-location offering
+A distinct offer with its own identity, operating information and revision history.
+It may have no physical site, one delivery place or explicit multiple delivery-site
+bindings. Similar offers at different places do not automatically share identity;
+location and organization identity remain separate.
+_Avoid_: Organization, facility, automatically merged offers at a shared address
 
 **Location**:
 A physical delivery place that may host multiple services, including services from
@@ -90,3 +90,10 @@ The maintained record of editorial restrictions on contact publication, includin
 unresolved telephone restrictions and their explicit release decisions. Active
 restrictions persist independently of source updates or restored content.
 _Avoid_: Source contact list, current revision visibility, public contact directory
+
+## Model evolution
+
+The Service definition reflects the approved owned-site extension. The initial
+[per-place definition](docs/archive/initial-database/glossary.md) is retained as
+history; see [architecture](docs/architecture.md#evolution-and-compatibility) and
+[owned sites](docs/contracts/preparation-sites.md) for the current boundaries.
