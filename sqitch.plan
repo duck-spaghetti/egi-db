@@ -78,3 +78,7 @@
 119_private_report_management [114_private_item_reports 104_preparation_history] 2026-12-17T22:24:21Z duck-spaghetti <mfederici@proton.me> # Private append-only report classification and editorial management
 120_catalogue_compaction [116_published_site_facts] 2026-12-17T22:44:37Z duck-spaghetti <mfederici@proton.me> # Compact only output filter facts; preserve full detail and internal predicates
 121_map_projection [120_catalogue_compaction] 2026-12-18T10:45:00Z Marco <mfederici@proton.me> # Bounded private Map projection; existing catalogue/detail readers unchanged
+130_object_archive [121_map_projection 101_preparation_bindings] 2026-12-18T18:00:00Z Marco <mfederici@proton.me> # Stable original and extraction identities (OS-DB01)
+131_archive_writes [130_object_archive] 2026-12-18T18:01:00Z Marco <mfederici@proton.me> # Authorized durable intents and receipts (OS-DB02)
+132_archive_retention [131_archive_writes] 2026-12-18T18:02:00Z Marco <mfederici@proton.me> # Explicit uses, holds and retention dry-run (OS-DB03)
+133_archive_backups [132_archive_retention] 2026-12-18T18:03:00Z Marco <mfederici@proton.me> # Snapshot backup protection and restore gate (OS-DB04)

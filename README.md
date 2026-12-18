@@ -1,5 +1,7 @@
 # Permanent publication contributors — M2a
 
+Optional local storage work: [object archive and backup SQL contract](docs/contracts/object-archive.md).
+
 `111_publication_contributors` adds explicit permanent contributor references and
 a deduplicated filter over actual published services. See the
 [lineage bridge and reader contract](docs/implementation/publication-contributors.md).
