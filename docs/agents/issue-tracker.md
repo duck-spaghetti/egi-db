@@ -2,7 +2,9 @@
 
 User decision, 2026-12-18: GitHub Issues holds new work and live state in the single
 private [Project EGI](https://github.com/users/duck-spaghetti/projects/2).
-Linear EGI in Aquaradja is retained historical evidence. Repositories hold code
+Linear EGI in Aquaradja supplies legacy references only; retained exports and the
+private GitHub archive preserve history independently of its future availability.
+Post no further instructions, notices or comments to Linear. Repositories hold code
 documentation, contracts, glossaries and ADRs. Explicit local/chat-only assignments
 remain local until publication is authorized; local handles are not issue identities.
 
@@ -58,8 +60,10 @@ Migrated issue titles retain `[EGI-nnn]`, source URLs/UUIDs, original authored
 comments with their dates, state timelines and checkpoint agreements. The Project
 Legacy ID / Legacy URL fields and private archive map old to new issue URLs.
 Native GitHub author and creation dates describe the migration, not the original
-authorship. Original Linear records remain accessible; future operational updates
-belong on the mapped GitHub issue. Linear backlinks are migration records, not task
+authorship. Source descriptions, authored comments, state timelines and required
+linked content are exported outside Linear; original URLs retain their historical
+identity even if the source is removed. Future operational updates belong on the
+mapped GitHub issue. Existing Linear backlinks are migration records, not task
 closure. Pauses, deferred work and existing acceptance/delivery grants survive.
 
 Match exact `egi-linear-origin:<UUID>` and comment markers before retrying migration
