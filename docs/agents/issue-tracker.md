@@ -1,48 +1,79 @@
-# Database issue tracker
+# Tracker conventions
 
-New database work is tracked in Linear (team EGI, `repo/database`) since 2026-11-25;
-follow the workspace [tracker guide](../../../docs/agents/issue-tracker.md). The
-GitHub Issues selection of 2026-10-05 and issues #1–#10 below are historical: they
-were delivered to `master` through PR #2.
+User decision, 2026-12-18: GitHub Issues holds new work and live state in the single
+private [Project EGI](https://github.com/users/duck-spaghetti/projects/2).
+Linear EGI in Aquaradja supplies legacy references only; retained exports and the
+private GitHub archive preserve history independently of its future availability.
+Post no further instructions, notices or comments to Linear. Repositories hold code
+documentation, contracts, glossaries and ADRs. Explicit local/chat-only assignments
+remain local until publication is authorized; local handles are not issue identities.
 
-## GitHub issues #1–#10 (historical)
+## Ownership and grouping
 
-2026-11-19: the user deleted `egi-database` and created the public `duck-spaghetti/egi-db`;
-`dev` and `master` were pushed there (default `master`). The issue links below point to the
-deleted repository and are historical.
+| Object | Convention |
+| --- | --- |
+| Project EGI | One cross-repository board; do not create a Project for each outcome. |
+| Area | Outcome and its linked specification; migrated values retain the former Linear project name. |
+| Milestone / Traguardo | Demonstrable checkpoint, one ticket set and final review; retain branch, mode, delivery grant and spec link. Repository milestones group owned issues; Traguardo joins the checkpoint across repositories. |
+| Issue | One component-owned, session-sized outcome, acceptance criteria and justified blocking dependencies. |
+| Description | Current outcome, scope, acceptance, blockers and state; dated history/evidence belong in comments. |
+| Status | Backlog, Todo, In Progress, In Review, Done. Native open/closed state is separate; human acceptance is still required before Done. |
 
-The user created [duck-spaghetti/egi-database](https://github.com/duck-spaghetti/egi-database)
-and explicitly authorized configuring it as origin and running to-tickets on the
-approved plan on 2026-10-05. Read-only GitHub inspection confirms a private repository
-with default branch main. Issues #1–#10 are now published. Local origin is configured to that repository.
-Local documents remain uncommitted/unpushed; the local branch is still unborn master.
-No commit/push or implementation is authorized by this ticketing request.
-The user approved the 10-ticket breakdown (“va benissimo”) on 2026-10-05.
-All issues are open; exact bodies and native blocking relationships were verified.
-Actual task references are maintained in the action plan’s published task mapping. No label or project board was created.
+Use the responsible component repository: `egi-app`, `egi-db`, `egi-importer`,
+`egi-sources-roma` or `egi-reviewer` under `duck-spaghetti`. Workspace planning,
+private specifications and issues whose evidence must remain private use
+[egi-planning](https://github.com/duck-spaghetti/egi-planning), a private repository.
+The Project's Componente field and repository label identify the code owner even
+when private evidence requires egi-planning. Split new cross-component backlog
+items at ticketing; migration preserves existing task scope and historical grouping.
 
-Specification and planning currently use local documents in the existing design
-directory. These documents are not substitutes for created GitHub issue identities.
+Retain classification labels: type (`feature`, `bug`, `refactor`, `decision`,
+`spike`), executor (`for agent`, `for human`) and component (`app`, `database`,
+`importer`, `sources`, `reviewer`, `workspace`). GitHub labels are flat; keep one
+applicable value from each category. Decisions/grilling are for human; prototypes
+are spikes. Use native issue dependencies for real blockers. Milestones and Area
+provide grouping; parent issues are not used as epics.
 
-## Artifacts
+## Publishing and updating
 
-- [Specification v1.1](../design/specification.md): behavior and acceptance contracts.
-- [Action plan r0.2](../design/implementation-plan.md): proposed implementation units,
-  dependencies, decisions and approval state.
-- [Schema proposal v0.2](../design/schema-proposal.md): structural detail.
+Search the destination repository and Project before creation or retry. Approval
+of a breakdown normally authorizes issue creation unless publication is explicitly
+withheld. Within an approved published set maintain states and one evidence comment
+when ready for review, following [workflow](workflow.md). Other writes require the
+user's request. Project visibility does not make a public repository issue private:
+classify the full description, comments and linked evidence before publication.
 
-## Publication rules used for #1–#10 (historical)
+Specifications and ticket-set agreements live in linked repository documentation
+or issues; private planning documents use egi-planning. Keep one current owning
+record and link it from the checkpoint and issues. Tracker publication never grants
+implementation, push, PR, merge, deployment, paid calls or retained-data writes.
 
-The initial breakdown and publication scope were approved. For additional issues
-or a material change to the approved task set, obtain the applicable scope decision. Preserve executor access by including
-relevant approved-plan context and acceptance contracts in each issue while the
-source documents remain unpublished. Use the approved specification and action-plan revision;
-record actual issue URLs/numbers only after successful creation. Preserve dependency
-links and scoped acceptance evidence; do not invent placeholder issue numbers.
+Duplicate or canceled issues close without work and without marking them Done.
+Record the reason and, for duplicates, the canonical issue link. Use native
+not-planned closure for canceled work. A canceled task is not accepted implementation.
 
-No labels or board conventions are selected; do not require a ready-for-agent label.
-Repository creation, push, issue publication, PR creation and implementation are
-separate scopes. Selecting GitHub or approving a plan does not itself authorize them.
+## Migration and history
 
-Once task mapping exists, link its actual identifiers from the plan's execution
-record rather than creating a parallel local issue tracker or duplicate status system.
+Only open Linear issues were selected for migration. Existing closed/canceled work,
+earlier GitHub issue sets and compact records retain their original identities.
+Migrated issue titles retain `[EGI-nnn]`, source URLs/UUIDs, original authored
+comments with their dates, state timelines and checkpoint agreements. The Project
+Legacy ID / Legacy URL fields and private archive map old to new issue URLs.
+Native GitHub author and creation dates describe the migration, not the original
+authorship. Source descriptions, authored comments, state timelines and required
+linked content are exported outside Linear; original URLs retain their historical
+identity even if the source is removed. Future operational updates belong on the
+mapped GitHub issue. Existing Linear backlinks are migration records, not task
+closure. Pauses, deferred work and existing acceptance/delivery grants survive.
+
+Match exact `egi-linear-origin:<UUID>` and comment markers before retrying migration
+writes. Preserve dated approvals and original references; resolve stale summaries
+against current execution evidence and explicit user decisions. Do not copy closed
+tasks or create another issue for an already mapped identity. A textual closing
+reference does not prove actual tracker closure. Reading this guide performs no
+tracker action or automatic synchronization of another checkout's instructions.
+
+## Earlier database tracker record
+
+The [original tracker guide](archive/issue-tracker-before-github-20261218.md) preserves
+#1–#10 history and the superseded Linear decision; it is historical, not operational.

@@ -10,7 +10,7 @@ distributions of the same canonical dataset.
 
 Issues #1–#10 (specification v1.1, plan r0.2) are delivered: `dev` integrated them
 and PR #2 promoted them to `master`. New work follows the workspace development
-cycle, is tracked in Linear (`repo/database`) and branches from the fetched
+cycle, is tracked in GitHub Issues / Project EGI (`database`) and branches from the fetched
 `origin/dev`; promoting `dev` to `master` needs the user's authorization. Preserve
 existing `master` and `dev` history and original app/source references.
 
@@ -43,7 +43,9 @@ Use English for database identifiers and maintained documentation. Record explic
 user decisions separately from research findings and recommendations. Track open
 questions in the design; use ordinary chat questions for this interview so the user
 can answer every round. Confirm shared understanding before treating the design as
-review-ready. Linear is the tracker for new work; GitHub issues #1–#10 and their
+review-ready. GitHub Issues and the single private Project EGI track new work;
+Linear references are historical only and no further Linear writes are permitted.
+GitHub issues #1–#10 and their
 task mapping in the action plan are historical. Before specification/task planning read
 [specification](docs/design/specification.md), [action plan](docs/design/implementation-plan.md)
 and [tracker conventions](docs/agents/issue-tracker.md). Do not infer implementation

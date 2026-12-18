@@ -3,7 +3,13 @@
 Read the [shared planning and collaboration guide](../../../docs/agents/planning-and-collaboration.md)
 for task records, workspace establishment, resume and contributor coordination.
 
-## Current state (2026-11-25)
+## Current tracker (2026-12-18)
+
+Use GitHub Issues and Project EGI under the [local tracker guide](issue-tracker.md).
+Preserve the existing Map scope, branch, acceptance and local-commit-only grant.
+The dated records below retain their original decisions.
+
+## Historical state (2026-11-25)
 
 Issues #1–#10 are delivered: `dev` integrated them and PR #2 promoted them to
 `master`. New work follows the workspace development cycle, is tracked in Linear
@@ -58,7 +64,7 @@ Implementation delivery and final merge require verified reviewable results; the
 current bootstrap push is specifically authorized. Do not advance past checkpoint #4.
 
 If the shared parent guides are absent in a standalone clone/worktree, use the
-[worktree baseline](worktree-baseline.md) and the Linear milestone record (the action plan
+[worktree baseline](worktree-baseline.md) and the mapped GitHub milestone/issue record (the action plan
 for #1–#10).
 
 ## Group continuation (historical)

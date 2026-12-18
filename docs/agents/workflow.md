@@ -36,5 +36,5 @@ then #10. All three groups were accepted, integrated into `dev` and promoted to
 `origin/dev`, and promotion to `master` needs the user's authorization.
 
 If the shared parent guides are absent in a standalone clone/worktree, use the
-[worktree baseline](worktree-baseline.md) and the Linear milestone record (the action plan
+[worktree baseline](worktree-baseline.md) and the mapped GitHub milestone/issue record (the action plan
 for #1–#10).
