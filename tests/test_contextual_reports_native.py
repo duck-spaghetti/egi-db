@@ -129,6 +129,22 @@ END $test$;SELECT '{{}}'::jsonb;
         finally:
             target.doClassCleanups()
 
+    @unittest.skipUnless(os.getenv('EGI_APP_SOURCE'), 'requires the selected app consumer checkout')
+    def test_http_consumer(self):
+        """Compose the real app only on this owned disposable provider fixture."""
+        import sys
+        from pathlib import Path
+        import psycopg
+        app=Path(os.environ['EGI_APP_SOURCE']).resolve()
+        sys.path[:0]=[str(app),str(app/'tests')]
+        from test_contextual_reports_http_native import exercise_contextual_reports
+        target=fixtures.CatalogueReaderTests
+        try:
+            target.setUpClass()
+            dsn=' '.join(f'{"dbname" if key=="PGDATABASE" else key[2:].lower()}={value}' for key,value in target.env.items() if key in ('PGHOST','PGPORT','PGDATABASE','PGUSER'))
+            exercise_contextual_reports(self,lambda:psycopg.connect(dsn))
+        finally:target.doClassCleanups()
+
     def call(self, sql, writing=False, commit=False, role=None, ok=True, item=ITEM):
         """Open a native verified B101 item transaction for exactly this operation."""
         bound = f"DO $auth$ BEGIN PERFORM editorial.verify_local_session('{INSTANCE}','{self.session_hash}','library','{PID}','{item}',{'true' if writing else 'false'}); END $auth$;"
