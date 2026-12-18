@@ -92,6 +92,8 @@ SELECT jsonb_build_object('service',s.entity_id,'version',s.revision_id) FROM go
             self.assertTrue(citations['references'])
             self.assertTrue(all('quote' not in row for row in citations['references']))
             self.assertNotIn('Literal source fragment', json.dumps(citations))
+            if os.getenv('EGI_APP_SOURCE'):
+                self.http_boundary(target)
             target.file('revert/123_map_field_evidence.sql')
             target.file('deploy/123_map_field_evidence.sql')
             target.file('verify/123_map_field_evidence.sql')
@@ -109,3 +111,14 @@ SELECT jsonb_build_object('service',s.entity_id,'version',s.revision_id) FROM go
         nullable = lambda value: literal(value) if value is not None else 'NULL'
         result = target.run_sql(f"SELECT editorial.catalogue_field_evidence('trial','{PID}','{ITEM}',{literal(version)},{nullable(binding)},{literal(snapshot)}::jsonb,'it',{nullable(reference)});", rr=True, role=role, ok=ok)
         return json.loads(result.stdout) if ok else result
+
+    def http_boundary(self, target):
+        """Run the owning consumer's actual B101/HTTP assertions on this isolated target."""
+        import sys
+        from pathlib import Path
+        app = Path(os.environ['EGI_APP_SOURCE']).resolve()
+        sys.path[:0] = [str(app), str(app/'tests')]
+        import psycopg
+        from test_map_field_evidence_http_native import exercise_field_evidence
+        dsn = ' '.join(f'{"dbname" if key=="PGDATABASE" else key[2:].lower()}={value}' for key, value in target.env.items() if key in ('PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER'))
+        exercise_field_evidence(self, lambda: psycopg.connect(dsn))
