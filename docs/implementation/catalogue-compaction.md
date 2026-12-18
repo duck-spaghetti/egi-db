@@ -60,14 +60,33 @@ The earlier pinned-head scenario first failed because the new test fixture assig
 coordinates with `coordinate_state=unknown`; the fixture was corrected to a valid
 explicit known-point revision, without changing SQL or assertions.
 
+## Default pages and set-oriented facts
+
+A private default-page specialization applies only to CM root preparations with no
+private members/work heads. It counts exact owned identities and pinned geometries
+relationally, preserving zero-site services and shared marker identity. Only the ordered
+50/200 selected IDs receive categories, presentation fields and full A095 enrichment.
+Other contexts use the general reader. Membership/ACL, RR snapshot, current version,
+order, limits and payload guard remain authoritative.
+
+Root filter facts have one scoped set-oriented source, reused by singleton oracles,
+filtered pages, vocabulary and facets. Derived normalization is never reconstructed.
+General predicates run once, and only selected documents are aggregated. There is no
+new cache, table, public/private transport signature or journal grant.
+
+Nine native groups passed3.482s on the current candidate: default pages equal the
+general reader byte-for-value as JSON for root/private, offsets0/1/999, limits1/200,
+and Italian/English. Counts/order/items/coverage, original B115/A095 oracle, pinned
+locations, areas/zero-sites/[] and foreign/stale guards remain covered, as do protected
+helper ACL and empty revert/redeploy. Native correctness is not a p95 claim.
+
 ## Evidence and remaining checks
 
-The previous202fd checkpoint passed integrated Sqitch75→74→75 and full exact1785
-API/browser runs with preserved identities/originals/actors/publication. That browser
-failed its3s cold-opening and switching budgets (p956936ms and8503ms), despite search
-and detail passing. A10000 baseline returned a50-row page in7055ms and was stopped
-without repeating a known severely slow series. Raw failures are retained.
-The current candidate requires newly frozen API/browser measurements and integrated
-Sqitch lifecycle. No performance acceptance follows from its native correctness.
-Historical113/116 and API/ACL/payload budgets remain unchanged. No Rome resource is
-used or modified; the exact1785 benchmark is a separately restored owned copy.
+The202fd checkpoint passed exact1785 API/browser checks with preserved source identity,
+originals/actors/publication, but cold opening/switch p956936/8503ms failed3s. Its10000
+page50 diagnostic was7055ms. Thef219 owned-facts candidate reduced that diagnostic to
+5639ms, still severely outside budget; repeated slow series were not run. Raw failures
+and all valid samples remain retained. The new default/set-oriented candidate requires
+new isolated API/browser timing and integrated Sqitch lifecycle. No thresholds, output
+budgets or acceptance criteria were reduced. Historical113/116 stay unchanged and
+Rome runtime/database remain untouched.
