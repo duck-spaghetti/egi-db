@@ -9,6 +9,8 @@ DO $$ DECLARE
  future_revision uuid;
  actor uuid:='10000000-0000-0000-0000-000000000001'; counts jsonb;
 BEGIN
+ PERFORM set_config('egi.test.initial_public_count',
+  (SELECT count(*)::text FROM editorial.catalogue_rows('published',NULL)),true);
  PERFORM pg_temp.publish(revision_id) FROM governance.working_heads JOIN data.location_revisions USING(revision_id);
  PERFORM pg_temp.publish(revision_id) FROM governance.working_heads JOIN data.service_revisions USING(revision_id)
   WHERE data.service_revisions.entity_id IN(SELECT service_id FROM editorial.catalogue_cards
@@ -66,7 +68,7 @@ END $$;
 -- in native stateful tests. Here the SQL contract checks private primitives directly.
 DO $$ DECLARE child uuid:=current_setting('egi.test.lineage_child')::uuid; BEGIN
  PERFORM pg_temp.assert_true((SELECT count(*) FROM editorial.catalogue_rows('published',child))=1,'EXISTS deduplicates two contributors');
- PERFORM pg_temp.assert_true((SELECT count(*) FROM editorial.catalogue_rows('published',NULL))=3,'global public catalogue unchanged');
+ PERFORM pg_temp.assert_true((SELECT count(*) FROM editorial.catalogue_rows('published',NULL))=current_setting('egi.test.initial_public_count')::bigint+3,'exactly three additional services in the global public catalogue');
  PERFORM pg_temp.assert_true((SELECT count(*) FROM editorial.catalogue_rows('published','99000000-0000-0000-0000-000000000001'))=1,'root historical CM contributor');
  PERFORM pg_temp.assert_true((SELECT count(*) FROM editorial.catalogue_rows('published','99000000-0000-0000-0000-000000000002'))=0,'unrelated preparation excluded');
 END $$;

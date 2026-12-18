@@ -87,7 +87,7 @@ DECLARE body jsonb; sites jsonb;
 BEGIN
  body:=editorial.revision_body_before_sites(revision);
  IF EXISTS(SELECT FROM data.service_revisions WHERE revision_id=revision) AND
-  ((SELECT count(*) FROM data.service_places WHERE revision_id=revision)<>1 OR EXISTS(SELECT FROM data.service_place_details WHERE revision_id=revision)) THEN
+  ((SELECT count(*) FROM data.service_places WHERE revision_id=revision)>1 OR EXISTS(SELECT FROM data.service_place_details WHERE revision_id=revision)) THEN
   SELECT coalesce(jsonb_agg(editorial.present(jsonb_build_object('component_id',p.component_id,'location_id',p.location_id,
     'location_revision_id',d.location_revision_id,'territory_id',p.territory_id,'area_description',c.original_text,
     'specific',coalesce(d.specific,'{}'),'evidence',coalesce((SELECT jsonb_agg(jsonb_build_object('assertion_id',e.assertion_id,'role',e.evidence_role))

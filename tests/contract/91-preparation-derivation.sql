@@ -13,6 +13,10 @@ DECLARE parent_a uuid:='93000000-0000-0000-0000-000000000001'; parent_b uuid:='9
  item_a uuid:='94000000-0000-0000-0000-000000000001'; item_b uuid:='94000000-0000-0000-0000-000000000002';
  rev_a uuid; rev_b uuid; service_a uuid; service_b uuid; parents jsonb; attempt jsonb; confirmed jsonb;
  rollback_attempt jsonb; child uuid; item uuid; other uuid; old uuid; newer uuid; result jsonb; canonical_before jsonb; private_before jsonb;
+ -- Other contract fixtures can retain canonical rows in the same disposable database.
+ initial_services bigint := (SELECT count(*) FROM data.services);
+ initial_versions bigint := (SELECT count(*) FROM editorial.catalogue_versions);
+ initial_publications bigint := (SELECT count(*) FROM governance.published_heads);
  geo jsonb; key uuid; snapshot jsonb; failed jsonb;
 BEGIN
  rev_a:=pg_temp.save('service','{"name":"Root A","delivery_mode":"telephone"}');
@@ -104,9 +108,9 @@ BEGIN
  PERFORM pg_temp.expect_error(format('SELECT editorial.resolve_preparation_item(%L,%L,%L,%L)',
   child,other,snapshot->>'item_version_id','edit'),'55000','preparation_item_read_only');
  PERFORM pg_temp.assert_true(editorial.preparation_descriptor(child)#>>'{counts,active_items}'='1','active item count after private deduplication');
- PERFORM pg_temp.assert_true((SELECT count(*)=2 FROM data.services),'no canonical service copied');
- PERFORM pg_temp.assert_true((SELECT count(*)=3 FROM editorial.catalogue_versions),'no source versions rewritten by derivation');
- PERFORM pg_temp.assert_true((SELECT count(*)=0 FROM governance.published_heads),'no publication');
+ PERFORM pg_temp.assert_true((SELECT count(*)=initial_services+2 FROM data.services),'no canonical service copied');
+ PERFORM pg_temp.assert_true((SELECT count(*)=initial_versions+3 FROM editorial.catalogue_versions),'no source versions rewritten by derivation');
+ PERFORM pg_temp.assert_true((SELECT count(*)=initial_publications FROM governance.published_heads),'no publication');
  PERFORM pg_temp.assert_true(editorial.read_preparation_item(parent_a,item_a,NULL)#>>'{draft,edits,name}'='Later A','parent work retained');
  attempt:=editorial.prepare_preparation_union(jsonb_build_array(
   jsonb_build_object('preparation_id',parent_a,'expected_metadata_revision',2),
