@@ -17,3 +17,7 @@ editorial.submit_visitor_draft(draft,secret,expected_version,key,form,selected) 
 Submission may send selected.fields without an attachment. For each selected field, the stored suggestion must match a submitted proposal. The moderator receives only matching candidate excerpts in visitor_citations. They follow contribution-text retention, including removal 30 days after closure.
 
 When reading JSON, registration verifies record count and the physical identity of every selected byte range against the document-relative path, including equal-valued objects in different positions. A selected visitor citation retains its declared source together with its authorized passage. The scheduled retention templates invoke both contribution expiry and worksheet/edition purge on the retention login.
+
+## Storage flow integration · SGF
+
+Archived edition registration follows successful parsing of a committed acquisition. The [archive flow contract](../contracts/archive-flows.md) describes authorized original reads and durable delivery receipts. Change 137 preserves structured records and legacy receipt semantics.

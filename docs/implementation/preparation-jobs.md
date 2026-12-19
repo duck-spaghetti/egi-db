@@ -155,3 +155,7 @@ adds explicit interpretation_version configuration, matching result validation a
 stable private fact materialization. Existing jobs/configurations default to1;
 source facts survive v2/manual refresh and older v1 results. The persistent job,
 one-dispatch lease, budget, redaction and candidate-selection operations are reused.
+
+## Storage flow integration · SGF
+
+Change 136 adds [archived input eligibility](../contracts/archive-flows.md). The caller supplies transient verified bytes; existing redaction and attestation rules construct the payload. Worker dispatch rechecks the policy digest and refuses stale eligibility.

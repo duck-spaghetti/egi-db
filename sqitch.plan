@@ -82,3 +82,9 @@
 131_archive_writes [130_object_archive] 2026-12-18T18:01:00Z Marco <mfederici@proton.me> # Authorized durable intents and receipts (OS-DB02)
 132_archive_retention [131_archive_writes] 2026-12-18T18:02:00Z Marco <mfederici@proton.me> # Explicit uses, holds and retention dry-run (OS-DB03)
 133_archive_backups [132_archive_retention] 2026-12-18T18:03:00Z Marco <mfederici@proton.me> # Snapshot backup protection and restore gate (OS-DB04)
+134_separate_archive_flows [133_archive_backups] 2026-12-19T12:00:00Z Marco <marco@local> # Separate acquisition and extraction intents
+135_workspace_archive [134_separate_archive_flows] 2026-12-19T12:01:00Z Marco <marco@local> # Typed workspace archive links
+136_archived_job_eligibility [135_workspace_archive] 2026-12-19T12:02:00Z Marco <marco@local> # Verify transient archived inputs against current redaction policy
+137_archived_editions [136_archived_job_eligibility] 2026-12-19T12:03:00Z Marco <marco@local> # Validate archived edition indexes without retained original blobs
+138_workspace_recovery [137_archived_editions] 2026-12-19T12:04:00Z Marco <marco@local> # Versioned workspace recovery registry and manifest
+139_archived_citations [138_workspace_recovery] 2026-12-19T12:05:00Z Marco <marco@local> # Verify transient bytes for archived citations

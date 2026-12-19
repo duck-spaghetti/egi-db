@@ -155,3 +155,7 @@ The additive [v2 source-fact contract](preparation-source-facts.md) documents li
 organization/category preservation, stable private fact identities, evidence,
 v1 compatibility, guarded undo/downgrade and selective snapshot retention. It reuses
 these preparation operations; no new canonical writer or public projection exists.
+
+## Storage flow integration · SGF
+
+Workspace acquisitions and explicit extraction retries use the [archive flow contract](../contracts/archive-flows.md), changes 135 and 137. Legacy inputs retain their original backend. Archived citation validation receives transient verified bytes under change 139; no duplicate original is retained.
