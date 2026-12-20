@@ -45,6 +45,7 @@ for structural versus editorial operations.
 ## Library and independent work
 
 - [Preparation library and canonical identity](preparation-library.md)
+- [Scoped library manual intake and native Foglio](library-intake.md)
 - [Independent derived preparations](preparation-derivation.md)
 - [Verified local preparation sessions](local-preparation-sessions.md)
 - [Owned service sites](preparation-sites.md)

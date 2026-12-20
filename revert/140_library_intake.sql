@@ -1,0 +1,16 @@
+BEGIN;
+DO $$ BEGIN IF EXISTS(SELECT FROM editorial.library_workspaces) THEN RAISE EXCEPTION 'Retained intake workspaces prevent rollback'; END IF; END $$;
+DROP FUNCTION editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb);
+DROP FUNCTION editorial.preparation_descriptor(uuid);
+ALTER FUNCTION editorial.preparation_descriptor_before_intake(uuid) RENAME TO preparation_descriptor;
+GRANT EXECUTE ON FUNCTION editorial.preparation_descriptor(uuid) TO egi_writer;
+DROP FUNCTION preparation.authorize(uuid,boolean,boolean);
+ALTER FUNCTION preparation.authorize_before_library_intake(uuid,boolean,boolean) RENAME TO authorize;
+DROP FUNCTION preparation.actor();
+ALTER FUNCTION preparation.actor_before_library_intake() RENAME TO actor;
+DROP FUNCTION editorial.intake_actor(uuid,boolean);
+DROP TABLE editorial.library_intake_context,editorial.library_workspaces;
+DROP TRIGGER library_creator ON editorial.preparation_library;
+DROP FUNCTION editorial.library_creator();
+ALTER TABLE editorial.preparation_library DROP COLUMN created_by;
+COMMIT;

@@ -91,3 +91,4 @@
 137_archived_editions [136_archived_job_eligibility] 2026-12-19T12:03:00Z Marco <marco@local> # Validate archived edition indexes without retained original blobs
 138_workspace_recovery [137_archived_editions] 2026-12-19T12:04:00Z Marco <marco@local> # Versioned workspace recovery registry and manifest
 139_archived_citations [138_workspace_recovery] 2026-12-19T12:05:00Z Marco <marco@local> # Verify transient bytes for archived citations
+140_library_intake [139_archived_citations 100_preparation_library 101_preparation_bindings 040_worksheet_edits] 2026-12-20T22:00:00Z Marco <mfederici@proton.me> # Scoped Community manual intake and edition-backed worksheet gateway
