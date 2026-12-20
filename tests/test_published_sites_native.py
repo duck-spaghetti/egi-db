@@ -24,13 +24,13 @@ class PublishedSiteReadTests(unittest.TestCase):
             T.setUpClass();T.file('verify/116_published_site_facts.sql')
             T.run_sql(f"""
         DO $test$ DECLARE ctx jsonb; old uuid; binding uuid:=gen_random_uuid(); first jsonb; result jsonb;
-         t uuid; territory uuid; vr uuid; vocabulary uuid; ax_need uuid; ax_offer uuid; ax_access uuid; terms jsonb:='[]'; axes jsonb;
-         need uuid; offer uuid; access uuid; release uuid; adoption uuid; service uuid; rev uuid; body jsonb; member record; loc uuid;
+         t uuid; territory uuid; vr uuid; vocabulary uuid; ax_need uuid; ax_offer uuid; ax_access uuid; ax_audience uuid; terms jsonb:='[]'; axes jsonb;
+         need uuid; offer uuid; access uuid; audience uuid; release uuid; adoption uuid; service uuid; rev uuid; body jsonb; member record; loc uuid;
         BEGIN
          ctx:=editorial.read_preparation_sites('{PID}','{ITEM}');old:=(ctx->>'item_version_id')::uuid;first:=ctx#>'{{sites,0}}';
          result:=editorial.save_preparation_sites('{PID}','{ITEM}',old,jsonb_build_array(
           jsonb_build_object('op','update','binding_id',first->'binding_id','binding_version_id',first->'binding_version_id','site_version_id',first->'site_version_id',
-           'specific',jsonb_build_object('prestations','[]'::jsonb,'contacts','[]'::jsonb,'schedules','[]'::jsonb)),
+           'specific',jsonb_build_object('prestations','[]'::jsonb,'contacts','[]'::jsonb,'schedules','[]'::jsonb,'conditions','[]'::jsonb)),
           jsonb_build_object('op','add','binding_id',binding,'address','School published 241/g','specific',jsonb_build_object(
            'prestations',jsonb_build_array(jsonb_build_object('category','source-health','code','source-P','label','P source occurrence')),
            'conditions','[]'::jsonb,'contacts',jsonb_build_array(jsonb_build_object('owner','service','channel','phone','value','+390612340000','display','Published school phone')),'directions','School side entrance',
@@ -40,7 +40,7 @@ class PublishedSiteReadTests(unittest.TestCase):
          SELECT entity_id INTO territory FROM governance.entity_revisions WHERE revision_id=t;
          vr:=pg_temp.save('taxonomy_vocabulary','{{"code":"b116-vocab","name":"Published vocabulary fixture"}}');PERFORM pg_temp.publish(vr);
          SELECT entity_id INTO vocabulary FROM governance.entity_revisions WHERE revision_id=vr;
-         ax_need:=governance.create_taxonomy_axis(vocabulary,'need');ax_offer:=governance.create_taxonomy_axis(vocabulary,'offer');ax_access:=governance.create_taxonomy_axis(vocabulary,'access');
+         ax_need:=governance.create_taxonomy_axis(vocabulary,'need');ax_offer:=governance.create_taxonomy_axis(vocabulary,'offer');ax_access:=governance.create_taxonomy_axis(vocabulary,'access');ax_audience:=governance.create_taxonomy_axis(vocabulary,'audience');
          t:=pg_temp.save('taxonomy_term',jsonb_build_object('name','Salute','vocabulary_id',vocabulary,'axis_id',ax_need,'code','health',
           'presentation_metadata','{{"code":"salute","original_codes":["source-health"]}}'::jsonb));PERFORM pg_temp.publish(t);
          SELECT entity_id INTO need FROM governance.entity_revisions WHERE revision_id=t;terms:=terms||jsonb_build_array(jsonb_build_object('term_id',need,'revision_id',t));
@@ -50,13 +50,15 @@ class PublishedSiteReadTests(unittest.TestCase):
          t:=pg_temp.save('taxonomy_term',jsonb_build_object('name','Appointment required','vocabulary_id',vocabulary,'axis_id',ax_access,'code','appointment',
           'presentation_metadata','{{"code":"appointment_required","original_codes":["appointment"]}}'::jsonb));PERFORM pg_temp.publish(t);
          SELECT entity_id INTO access FROM governance.entity_revisions WHERE revision_id=t;terms:=terms||jsonb_build_array(jsonb_build_object('term_id',access,'revision_id',t));
-         axes:=jsonb_build_array(jsonb_build_object('axis_id',ax_need,'label','Need'),jsonb_build_object('axis_id',ax_offer,'label','Offer'),jsonb_build_object('axis_id',ax_access,'label','Access'));
+         t:=pg_temp.save('taxonomy_term',jsonb_build_object('name','Adults with source evidence','vocabulary_id',vocabulary,'axis_id',ax_audience,'code','adults','presentation_metadata','{{"code":"adults"}}'::jsonb));PERFORM pg_temp.publish(t);
+         SELECT entity_id INTO audience FROM governance.entity_revisions WHERE revision_id=t;terms:=terms||jsonb_build_array(jsonb_build_object('term_id',audience,'revision_id',t));
+         axes:=jsonb_build_array(jsonb_build_object('axis_id',ax_need,'label','Need'),jsonb_build_object('axis_id',ax_offer,'label','Offer'),jsonb_build_object('axis_id',ax_access,'label','Access'),jsonb_build_object('axis_id',ax_audience,'label','Audience'));
          release:=governance.freeze_taxonomy_release(vr,'v1',axes,terms,'[]','Release exact aliases');
          adoption:=governance.adopt_taxonomy_release(territory,release,'2026-01-01',NULL,'Synthetic mapping adoption');
          FOR member IN SELECT m.*,h.revision_id,h.version,h.draft FROM editorial.preparation_members m JOIN editorial.catalogue_heads h USING(source_key)
           WHERE m.item_id IN ('{ITEM}','99100000-0000-0000-0000-000000000002') ORDER BY m.item_id LOOP
           body:=editorial.revision_body(member.revision_id)||jsonb_build_object('territories',jsonb_build_array(territory),
-           'classifications',jsonb_build_array(jsonb_build_object('adoption_id',adoption,'term_id',need),jsonb_build_object('adoption_id',adoption,'term_id',offer),jsonb_build_object('adoption_id',adoption,'term_id',access)),
+           'classifications',jsonb_build_array(jsonb_build_object('adoption_id',adoption,'term_id',need),jsonb_build_object('adoption_id',adoption,'term_id',offer),jsonb_build_object('adoption_id',adoption,'term_id',access),jsonb_build_object('adoption_id',adoption,'term_id',audience)),
            'contacts',jsonb_build_array(jsonb_build_object('channel_type','phone','value','+390612340000','is_public',true)),
            'cost_state','paid','cost_note','Common cost note',
            'schedules',jsonb_build_array(jsonb_build_object('timezone','Europe/Rome','scope','service','days',jsonb_build_array(jsonb_build_object('weekday',1,'state','intervals','intervals',jsonb_build_array(jsonb_build_object('opens','08:00','closes','09:00')))))));
@@ -75,8 +77,28 @@ class PublishedSiteReadTests(unittest.TestCase):
             page=json.loads(T.run_sql("SELECT editorial.catalogue_page('published',NULL,"+literal(token)+"::jsonb);",rr=True).stdout)
             assert page['result_counts']['services_total']==2 and page['result_counts']['markers']==1
             root=next(row for row in page['items'] if row['site_count']==2)
+            map_rows=json.loads(T.run_sql("SELECT jsonb_agg(r) FROM editorial.catalogue_map_rows('published',NULL,"+literal(token)+"::jsonb) r;",rr=True).stdout)
+            map_root=next(row for row in map_rows if row['id']==root['id'])
+            assert map_root['refinement']['costs'][0]['state']=='paid'
+            assert len(map_root['sites'])==2
+            school=next(site for site in map_root['sites'] if site['address']=='School published 241/g')
+            assert school['refinement']['costs'][0]['state']=='free'
+            assert school['refinement']['schedules'][0]['intervals'][0]['start']=='10:00'
+            cleared=next(site for site in map_root['sites'] if site['address']!='School published 241/g')
+            assert cleared['refinement']['schedules']==[] and 'canonical_hours' not in cleared['refinement']
+
             detail=json.loads(T.run_sql("SELECT editorial.catalogue_detail('published',NULL,"+literal(root['id'])+","+literal(token)+"::jsonb);",rr=True).stdout)
             assert len(detail['published_site_specifics'])==2
+            refs=json.loads(T.run_sql("SELECT editorial.catalogue_field_evidence('published',NULL,"+literal(root['id'])+","+literal(detail['item']['service_revision_id'])+",NULL,"+literal(token)+"::jsonb);",rr=True).stdout)
+            assert {'schedules','prestations','costs','categories','conditions'} <= {r['field'] for r in refs['references']},refs
+            assert len({r['id'] for r in refs['references']})==len(refs['references']),refs
+            for ref in refs['references']:
+                fragment=json.loads(T.run_sql("SELECT editorial.catalogue_field_evidence('published',NULL,"+literal(root['id'])+","+literal(detail['item']['service_revision_id'])+",NULL,"+literal(token)+"::jsonb,'it',"+literal(ref['id'])+");",rr=True).stdout)
+                assert fragment['reference']['field']==ref['field'],fragment
+            for place in root['places']:
+                bound=json.loads(T.run_sql("SELECT editorial.catalogue_field_evidence('published',NULL,"+literal(root['id'])+","+literal(detail['item']['service_revision_id'])+","+literal(place['binding_id'])+","+literal(token)+"::jsonb);",rr=True).stdout)
+                suppressed=set(detail['published_site_specifics'][place['binding_id']]) & {'schedules','prestations','costs','conditions'}
+                assert not suppressed & {r['field'] for r in bound['references']},bound
             terms=json.loads(T.run_sql("SELECT coalesce(jsonb_agg(jsonb_build_object('term_id',term_id,'axis_code',axis_code,'presentation',presentation_metadata,'name',api.resolve_text(name_content_id,'it'))),'[]') FROM api.public_taxonomy;").stdout)
             instant=json.loads(T.run_sql("SELECT to_jsonb(statement_timestamp()::text);").stdout)
             (OUT/'B116-public-envelope.json').write_text(json.dumps({'synthetic':True,'detail':detail,'taxonomy':terms,'evaluated_at':instant},indent=2)+'\n')
