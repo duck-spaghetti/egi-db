@@ -133,3 +133,7 @@ these preparation operations; no new canonical writer or public projection exist
 Historical runs and candidate-only progress are preserved in
 [the evidence record](../archive/implementation-evidence/preparations.md).
 No new product or runtime verification is claimed by this documentation migration.
+
+## Storage flow integration · SGF
+
+Workspace acquisitions and explicit extraction retries use the [archive flow contract](../contracts/archive-flows.md), changes 135 and 137. Legacy inputs retain their original backend. Archived citation validation receives transient verified bytes under change 139; no duplicate original is retained.

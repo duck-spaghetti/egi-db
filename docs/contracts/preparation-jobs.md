@@ -131,3 +131,7 @@ one-dispatch lease, budget, redaction and candidate-selection operations are reu
 Historical runs and candidate-only progress are preserved in
 [the evidence record](../archive/implementation-evidence/preparation-jobs.md).
 No new product or runtime verification is claimed by this documentation migration.
+
+## Storage flow integration · SGF
+
+Change 136 adds [archived input eligibility](../contracts/archive-flows.md). The caller supplies transient verified bytes; existing redaction and attestation rules construct the payload. Worker dispatch rechecks the policy digest and refuses stale eligibility.
