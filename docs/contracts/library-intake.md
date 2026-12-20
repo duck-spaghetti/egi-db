@@ -45,3 +45,7 @@ submissions, worksheet edits or receipts to force a downgrade. Verification chec
 object and privilege boundaries. Application native fixtures additionally check
 actual scoped operations with a non-editorial login, immutable original download,
 exact JSON decimals, foreign IDs, receipt replay/conflict and stale heads.
+
+B141 preserves technical bootstrap inserts made before a database actor exists.
+Such rows retain a null creator; a database owner is not invented as an editorial
+author. Controlled registrations with a verified acting identity remain attributed.
