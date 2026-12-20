@@ -20,7 +20,7 @@ case "${EGI_VERIFY_PHASE:?Owned verification phase required}" in
  ;;
  *) echo 'Unknown verification phase' >&2; exit 1 ;;
 esac
-for EGI_CHECK in tests/contract/[0-9][0-9]-*.sql; do
+for EGI_CHECK in tests/contract/[0-9][0-9]*-*.sql; do
   [ "${EGI_CHECK##*/}" = "00-clean.sql" ] && continue
   [ -f "${EGI_CHECK%.sql}.sh" ] && continue
   "$EGI_PSQL" -X -v ON_ERROR_STOP=1 -f "$EGI_CHECK"
