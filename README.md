@@ -48,3 +48,5 @@ second authoritative database. Revised product taxonomy/source-normalization pla
 do not replace current SQL contracts merely by being documented. M2b remains paused;
 10,000-card capacity acceptance remains deferred. Historical checks retain their
 original source, fixture and environment limits.
+
+Optional object storage: [archive contract](docs/contracts/object-archive.md) and [acquisition/extraction flows](docs/contracts/archive-flows.md).
