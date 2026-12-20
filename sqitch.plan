@@ -78,3 +78,6 @@
 119_private_report_management [114_private_item_reports 104_preparation_history] 2026-12-17T22:24:21Z duck-spaghetti <mfederici@proton.me> # Private append-only report classification and editorial management
 120_catalogue_compaction [116_published_site_facts] 2026-12-17T22:44:37Z duck-spaghetti <mfederici@proton.me> # Compact only output filter facts; preserve full detail and internal predicates
 121_map_projection [120_catalogue_compaction] 2026-12-18T10:45:00Z Marco <mfederici@proton.me> # Bounded private Map projection; existing catalogue/detail readers unchanged
+122_map_refinement_facts [121_map_projection] 2026-12-18T16:30:00Z Marco <mfederici@proton.me> # Typed binding refinement facts for Map search (EGI-278)
+123_map_field_evidence [122_map_refinement_facts 104_preparation_history] 2026-12-18T18:00:00Z Marco <mfederici@proton.me> # Scoped version-specific Map field evidence (EGI-286)
+124_contextual_map_reports [123_map_field_evidence 119_private_report_management] 2026-12-18T19:00:00Z Marco <mfederici@proton.me> # One multi-field report and independent entry review outcomes (EGI-288)
