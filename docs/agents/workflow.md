@@ -27,9 +27,10 @@ what they block. Reuse settled terms and consequential trade-offs in the glossar
 and ADRs; a historical decision is not evidence that it is installed.
 
 A specification states behavior, acceptance, implementation decisions and
-interventions per repository, including provider/consumer contracts. Linear project
-documents are the normal representation for new work; an explicit local/chat-only
-assignment stays in that approved representation. Publication needs authorization.
+interventions per repository, including provider/consumer contracts. Linked GitHub
+records are the normal representation for new work under the
+[tracker conventions](issue-tracker.md); an explicit local/chat-only assignment
+stays in that approved representation. Publication needs authorization.
 The implementation decisions are the cycle's action plan. An additional planning
 interview is used when requested for a large effort, not as a routine extra gate.
 
@@ -50,8 +51,8 @@ several milestones while requiring user acceptance between them.
 
 For each ticket: implement within scope, run pertinent checks, correct issues,
 update affected documentation, and make authorized coherent commits. In an approved
-Linear set, maintain task states and add one evidence comment when ready for review.
-For a local-only set, keep its existing execution record instead of writing Linear.
+GitHub set, maintain Project status and add one evidence comment when ready for review.
+For a local-only set, keep its existing execution record instead of writing the tracker.
 
 ## Commits before deployment
 

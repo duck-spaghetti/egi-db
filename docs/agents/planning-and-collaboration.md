@@ -3,7 +3,7 @@
 ## Task records
 
 Use the assignment's approved specification, action plan, task mapping and execution
-record. Linear holds new work normally; older compact records and explicitly
+record. GitHub Issues and Project EGI hold new work; older compact records and explicitly
 chat/local-only assignments retain their representation. Search before authorized
 tracker writes to avoid duplicates. See [tracker conventions](issue-tracker.md).
 
