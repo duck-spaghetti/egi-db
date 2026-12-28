@@ -20,6 +20,8 @@ for structural versus editorial operations.
 
 ## Preparations and evidence
 
+- [Standalone Community workspace (166–167)](community-workspace.md)
+
 - [Private Community preparations](preparations.md)
 - [Community source registration and admission](community-sources.md)
 - [Attributed Community submissions — 019 / EGI-105](community-submissions.md)
