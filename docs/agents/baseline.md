@@ -38,3 +38,11 @@ The old parent-dependent instructions are preserved in the
 [governance archive](../archive/governance-20261125/README.md). No retrospective
 preflight automation, benchmark exemption, two-attempt threshold or cleanup is
 introduced by this adoption.
+
+## Tracker adoption — 2026-12-18
+
+The user approved replacing Linear with GitHub Issues and one private Project EGI,
+including private egi-planning for workspace/private planning. This local adoption
+updates tracker, workflow and collaboration references together; earlier baseline
+checkpoints above remain historical. See [tracker conventions](issue-tracker.md).
+Phase gates, task ownership, pauses, acceptance and delivery authority are unchanged.

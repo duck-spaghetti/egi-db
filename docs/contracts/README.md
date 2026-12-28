@@ -20,6 +20,8 @@ for structural versus editorial operations.
 
 ## Preparations and evidence
 
+- [Standalone Community workspace (166–167)](community-workspace.md)
+
 - [Private Community preparations](preparations.md)
 - [Community source registration and admission](community-sources.md)
 - [Attributed Community submissions — 019 / EGI-105](community-submissions.md)
@@ -45,6 +47,7 @@ for structural versus editorial operations.
 ## Library and independent work
 
 - [Preparation library and canonical identity](preparation-library.md)
+- [Scoped library manual intake and native Foglio](library-intake.md)
 - [Independent derived preparations](preparation-derivation.md)
 - [Verified local preparation sessions](local-preparation-sessions.md)
 - [Owned service sites](preparation-sites.md)
