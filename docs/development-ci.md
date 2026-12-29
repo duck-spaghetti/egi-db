@@ -32,7 +32,8 @@ For local prerequisites and actual check semantics see [development](development
 
 Complete and integration run `database-inventory` with a separate owned cluster.
 The stage compares generated JSON and Markdown, including routine bodies and
-privileges, and validates the reviewed usage keys. It reads the recorded consumer
+privileges, view options and view dependencies. It validates usage keys and
+rechecks each structured dependency used for classification. It reads the recorded consumer
 evidence locally. On failure inspect the named identities, review the evidence
 and [regenerate](development.md#inventory) locally. Quick keeps its plan-only scope.
 The stage does not assess prose or changes in external consumers.

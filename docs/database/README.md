@@ -37,6 +37,10 @@ selected source revision, without claiming that a retained database matches it.
   changes such as a new constraint have their own entries. This is a navigation
   aid, not an audit of every statement. Routine fingerprints cover the decompiled
   definition, including the body.
+- View definitions include explicit options such as `security_barrier`.
+  Calls recorded in PostgreSQL's view dependencies carry full signatures and
+  catalogue confidence. External targets such as PostGIS functions appear as
+  text. The graph cannot infer every dynamic or indirect path.
 - Catalogue links describe installed relationships. Registered save handlers and
   restore targets come from the plan's extension metadata. Routine text adds
   **inferred** qualified reads, writes, calls and mentions. **Ambiguous** targets
@@ -51,6 +55,7 @@ selected source revision, without claiming that a retained database matches it.
   PostgreSQL, Sqitch, public extension internals, automatic array and relation row
   types, internal triggers implementing constraints and local accounts. PostgreSQL
   18 represents NOT NULL rules as constraints. Indexes include backing indexes.
+  Standalone types include enums with ordered labels, domains and composites.
   Shared privileges and altered defaults appear separately.
 
 ## Evidence of use
@@ -72,7 +77,26 @@ Review each changed primary identity in `usage.json`. Record a direct caller in
 `calls` with its source key, mode and location, or one status and reason in
 `decisions`. Update source pins and gaps after inspecting a changed consumer.
 Keep private inputs and connection details out of the evidence. Regeneration
-never edits this file.
+never edits this file. Use `optional call` for a path gated on an installed
+provider or selected as its fallback. A conditional reference remains active.
+
+For an internal classification based on a specific dependency, store the
+reviewed source, relation and confidence as the reason. For example, the
+entry for `routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)`
+uses this decision.
+
+```json
+["internal", {
+  "source": "routine:editorial.catalogue_detail(text,uuid,uuid,jsonb,text)",
+  "relation": "calls",
+  "confidence": "inferred"
+}]
+```
+
+The check validates that exact edge against the fresh graph. If the caller
+disappears, the relationship changes or an overload makes the link ambiguous,
+review the target again. Both modes refuse stale evidence before writing.
+Use prose reasons for decisions based on contracts or operational obligations.
 
 | Status | Basis |
 | --- | --- |

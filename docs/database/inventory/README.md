@@ -38,7 +38,7 @@ See the [reading guide](../README.md), [usage evidence](../usage.json) and [JSON
 
 ## Coverage limits
 
-- Calls include optional, administrative and recovery paths. Code references do not establish live use, deployed versions or successful authorization.
+- Optional calls depend on provider checks or fallback selection. Administrative and recovery references also count as usage. Code references do not establish live use, deployed versions or successful authorization.
 - Samples cover pinned Python callers, public query definitions and selected operational SQL. External clients, ad hoc SQL and unresolved dynamic targets remain unverified.
 - Tests establish compatibility or structure only. Runtime telemetry, private source captures, transport databases and retained environments were outside this assessment.
 - An inferred link is a qualified reference in routine text. Dynamic SQL may be missed and conditions may prevent execution. Ambiguous overloads are listed as alternatives.

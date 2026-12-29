@@ -3941,4 +3941,6 @@ Owner `OWNER` · No additional grants
 | `created_at` | `timestamp with time zone` | yes |  |
 | `status` | `text` | yes |  |
 
+Calls (catalogue) · [`routine:governance.public_content(uuid)`](governance.md#obj-86140b1c658ebe81)
+
 Reads (catalogue) · [`table:i18n.translation_heads`](i18n.md#obj-43cc6fccfc55af33), [`table:i18n.translation_update_requests`](i18n.md#obj-8cf88d098a5f548e)

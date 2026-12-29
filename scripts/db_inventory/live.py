@@ -2,28 +2,14 @@
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 
 from devtools_source import source
+from plan import plan_changes
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
-
-
-def plan():
-    """Preserve Sqitch order, reject unsupported entries instead of skipping them."""
-    names = []
-    for line in (ROOT / 'sqitch.plan').read_text().splitlines():
-        if line.strip() and not line.lstrip().startswith(('%', '#')):
-            name = line.split()[0]
-            if not re.fullmatch(r'[0-9]{3}_\w+', name) or name in names:
-                raise ValueError(f'Unsupported or duplicate plan entry: {name}')
-            names.append(name)
-    if not names:
-        raise ValueError('Empty plan')
-    return names
 
 
 def query(cluster, sql):
@@ -44,7 +30,7 @@ def deploy(cluster):
                           coalesce(inet_server_addr()::text, 'socket');""") != [expected]:
         raise RuntimeError('Inventory target identity mismatch')
 
-    names = plan()
+    names = plan_changes(ROOT)
     trace = (HERE / 'history.sql').read_text()
     steps = [r'\set QUIET on']
     for name in names:

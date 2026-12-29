@@ -36,8 +36,9 @@ owns discovery, time and translation behavior.
 
 For contact visibility, follow [`api.service_contacts`](inventory/api.md#obj-b244f309b6793c8a) to
 [`api.service_contact_visible`](inventory/api.md#obj-117b164af64dcfa0) in [the SQL](../../deploy/009_contact_protection_register.sql).
-Check view definitions and protection settings directly when tracing public
-data. The inventory graph alone can miss view-to-function calls.
+The inventory shows the direct catalogue call and the view's
+`security_barrier=true` setting. Check the function body and grants in SQL
+when assessing which contacts reach the reader.
 
 ## Scoped catalogue
 

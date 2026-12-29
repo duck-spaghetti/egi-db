@@ -57,6 +57,8 @@ def dependencies(objects):
                 for name in QUALIFIED.findall(column.get('expression', '')):
                     if 'sequence:' + name in objects:
                         edges.add(('uses', 'sequence:' + name, 'catalogue'))
+        for routine in row.pop('calls', []):
+            edges.add(('calls', 'routine:' + routine, 'catalogue'))
         for name in row.pop('uses', []):
             edges.add(('reads', lookup[name][0] if name in lookup else name, 'catalogue'))
         for member in row.get('memberships', []):
@@ -89,35 +91,67 @@ def inherited(objects):
                     item['inherited'] = sorted(grants)
 
 
+def decision_reason(objects, key, status, reason):
+    """Validate a reviewed edge against the current graph before explaining it."""
+    if isinstance(reason, str):
+        if reason.strip() and ' this object (' not in reason:
+            return reason
+        raise ValueError(f'Invalid rationale: {key}')
+    if (status != 'internal' or not isinstance(reason, dict)
+            or set(reason) != {'source', 'relation', 'confidence'}
+            or not all(isinstance(v, str) and v for v in reason.values())):
+        raise ValueError(f'Invalid dependency evidence: {key}')
+    source, relation, confidence = reason['source'], reason['relation'], reason['confidence']
+    if (relation, key, confidence) not in objects.get(source, {}).get('links', []):
+        raise ValueError(f'Stale dependency: {source} {relation} {key} ({confidence})')
+    return f'{source} {relation} this object ({confidence})'
+
+
+def valid_calls(calls, sources):
+    """Require known consumer pins, supported modes and nonempty source locations."""
+    if not isinstance(calls, dict) or not calls:
+        return False
+    for source, modes in calls.items():
+        if source not in sources or not isinstance(modes, dict) or not modes:
+            return False
+        for mode, location in modes.items():
+            if mode not in ('read', 'write', 'call', 'optional call'):
+                return False
+            if not isinstance(location, str) or not location.strip():
+                return False
+    return True
+
+
 def annotate(objects, review):
-    """Require explicit evidence for primary identities and parent rules for details."""
-    direct = review['calls']
-    decisions = review['decisions']
-    keys = set(direct) | set(decisions)
-    orphaned = keys - objects.keys()
-    if orphaned:
-        raise ValueError(f'Orphaned annotations: {sorted(orphaned)}')
-    if direct.keys() & decisions.keys():
-        raise ValueError('Two classifications for the same object')
+    """Collect all evidence failures before refusing an incomplete inventory."""
+    direct, decisions = review['calls'], review['decisions']
+    orphaned = (direct.keys() | decisions.keys()) - objects.keys()
+    issues = [f'Orphaned annotations: {key}' for key in sorted(orphaned)]
     for key, row in objects.items():
-        if key in direct:
-            for source, modes in direct[key].items():
-                if source not in review['sources'] or not modes or not all(modes.values()):
-                    raise ValueError(f'Invalid consumer evidence: {key}')
-            if not direct[key]:
-                raise ValueError(f'Empty evidence: {key}')
-            row['status'] = 'active'
-            row['evidence'] = direct[key]
+        if key in direct and key in decisions:
+            issues.append(f'Two classifications for the same object: {key}')
+        elif key in direct:
+            if not valid_calls(direct[key], review['sources']):
+                issues.append(f'Invalid consumer evidence: {key}')
+                continue
+            row.update(status='active', evidence=direct[key])
         elif key in decisions:
-            status, reason = decisions[key]
-            if status not in CLASSES[1:] or not reason.strip():
-                raise ValueError(f'Invalid classification: {key}')
-            row.update(status=status, reason=reason)
+            decision = decisions[key]
+            if not isinstance(decision, list) or len(decision) != 2 or decision[0] not in CLASSES[1:]:
+                issues.append(f'Invalid classification: {key}')
+                continue
+            status, reason = decision
+            try:
+                row.update(status=status, reason=decision_reason(objects, key, status, reason))
+            except ValueError as error:
+                issues.append(str(error))
         elif row.get('parent') or row.get('owned_by'):
             row.update(status='internal', reason='Structural support for ' +
                        (row.get('parent') or row['owned_by'][0]))
         else:
-            raise ValueError(f'Missing classification: {key}')
+            issues.append(f'Missing classification: {key}')
+    if issues:
+        raise ValueError('\n'.join(issues))
 
 
 def inventory(rows, review):

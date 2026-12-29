@@ -413,7 +413,7 @@ Calls (inferred) · [`routine:editorial.catalogue_filter(jsonb)`](editorial.md#o
 
 ### routine `editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)`
 
-**active** · map call `app/backend/api/community/catalogue_reads.py:208`
+**active** · map optional call `app/backend/api/community/catalogue_reads.py:208`
 
 [123_map_field_evidence](../../../deploy/123_map_field_evidence.sql)
 
@@ -1681,7 +1681,7 @@ Writes (inferred) · [`table:editorial.geographic_decisions`](editorial.md#obj-a
 
 ### routine `editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid)`
 
-**active** · map call `app/backend/api/community/report_management.py:124`
+**active** · map optional call `app/backend/api/community/report_management.py:124`
 
 [124_contextual_map_reports](../../../deploy/124_contextual_map_reports.sql)
 
@@ -2457,7 +2457,7 @@ Reads (inferred) · [`table:editorial.geographic_decisions`](editorial.md#obj-ad
 
 ### routine `editorial.list_managed_private_reports(uuid,uuid,integer,integer)`
 
-**active** · map call `app/backend/api/community/report_management.py:145`
+**active** · map optional call `app/backend/api/community/report_management.py:145`
 
 [119_private_report_management](../../../deploy/119_private_report_management.sql)
 
@@ -2565,7 +2565,7 @@ Reads (inferred) · [`table:editorial.preparation_members`](editorial.md#obj-efe
 
 ### routine `editorial.list_private_report_entry_events(uuid,uuid,integer,integer,integer)`
 
-**active** · map call `app/backend/api/community/report_management.py:117`
+**active** · map optional call `app/backend/api/community/report_management.py:117`
 
 [124_contextual_map_reports](../../../deploy/124_contextual_map_reports.sql)
 
@@ -2693,7 +2693,7 @@ Reads (inferred) · [`table:data.location_revisions`](data.md#obj-2aaaa52b893774
 
 ### routine `editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid)`
 
-**active** · map call `app/backend/api/community/report_management.py:156`
+**active** · map optional call `app/backend/api/community/report_management.py:156`
 
 [119_private_report_management](../../../deploy/119_private_report_management.sql)
 
@@ -2729,7 +2729,7 @@ Owner `OWNER` · No additional grants
 
 ### routine `editorial.map_report_targets(uuid,uuid,uuid,uuid)`
 
-**active** · map call `app/backend/api/community/report_management.py:84`
+**active** · map optional call `app/backend/api/community/report_management.py:84`
 
 [124_contextual_map_reports](../../../deploy/124_contextual_map_reports.sql)
 
@@ -2919,7 +2919,7 @@ Reads (inferred) · [`table:editorial.catalogue_cards`](editorial.md#obj-337c4aa
 
 ### routine `editorial.preparation_version_fields(uuid,uuid,uuid)`
 
-**active** · app call `app/backend/api/community/preparation_history.py:136` · map call `app/backend/api/community/report_management.py:49`
+**active** · app call `app/backend/api/community/preparation_history.py:136` · map optional call `app/backend/api/community/report_management.py:49`
 
 [104_preparation_history](../../../deploy/104_preparation_history.sql)
 
@@ -3483,7 +3483,7 @@ Reads (inferred) · [`table:data.service_places`](data.md#obj-567f6b8d9b8e6a4a),
 
 ### routine `editorial.read_preparation_sites(uuid,uuid,uuid)`
 
-**active** · app call `app/backend/api/community/preparation_history.py:165` · map call `app/backend/api/community/report_management.py:50`
+**active** · app call `app/backend/api/community/preparation_history.py:165` · map optional call `app/backend/api/community/report_management.py:50`
 
 [104_preparation_history](../../../deploy/104_preparation_history.sql)
 
@@ -4297,7 +4297,7 @@ Writes (inferred) · [`table:editorial.contributions`](editorial.md#obj-98c6e91f
 
 ### routine `editorial.submit_classified_private_report(uuid,uuid,uuid,text,jsonb,uuid)`
 
-**active** · map call `app/backend/api/community/report_management.py:64`
+**active** · map optional call `app/backend/api/community/report_management.py:64`
 
 [119_private_report_management](../../../deploy/119_private_report_management.sql)
 
@@ -4319,7 +4319,7 @@ Writes (inferred) · [`table:editorial.private_report_classifications`](editoria
 
 ### routine `editorial.submit_contextual_private_report(uuid,uuid,uuid,jsonb,uuid)`
 
-**active** · map call `app/backend/api/community/report_management.py:91`
+**active** · map optional call `app/backend/api/community/report_management.py:91`
 
 [124_contextual_map_reports](../../../deploy/124_contextual_map_reports.sql)
 

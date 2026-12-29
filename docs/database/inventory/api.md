@@ -258,6 +258,8 @@ Owner `OWNER` · No additional grants
 
 [003_governance](../../../deploy/003_governance.sql)
 
+View options · `security_barrier=true`
+
 ```sql
  SELECT service_id,
     revision_id,
@@ -293,6 +295,8 @@ Reads (catalogue) · [`view:api.published_services`](api.md#obj-c201f50e6cde8b2f
 **internal** · routine:api.reference_closure(uuid) reads this object (inferred)
 
 [004_directory](../../../deploy/004_directory.sql)
+
+View options · `security_barrier=true`
 
 ```sql
  SELECT l.entity_id AS location_id,
@@ -337,6 +341,8 @@ Reads (catalogue) · [`table:data.addresses`](data.md#obj-dd7e1e8efe9b5bc0), [`t
 
 [004_directory](../../../deploy/004_directory.sql)
 
+View options · `security_barrier=true`
+
 ```sql
  SELECT o.entity_id AS organization_id,
     o.revision_id,
@@ -372,6 +378,8 @@ Reads (catalogue) · [`table:data.organization_revisions`](data.md#obj-42a2cfe28
 
 [004_directory](../../../deploy/004_directory.sql)
 
+View options · `security_barrier=true`
+
 ```sql
  SELECT COALESCE(max(change_sequence), (0)::bigint) AS snapshot_sequence
    FROM audit.public_changes;
@@ -392,6 +400,8 @@ Reads (catalogue) · [`table:audit.public_changes`](audit.md#obj-941c2570bb11d2f
 **active** · map read `app/backend/api/community/catalogue_reads.py:237`
 
 [004_directory](../../../deploy/004_directory.sql)
+
+View options · `security_barrier=true`
 
 ```sql
  SELECT a.territory_id,
@@ -444,6 +454,8 @@ Reads (catalogue) · [`table:i18n.content_units`](i18n.md#obj-9efee81b1f8ca5b9),
 
 [004_directory](../../../deploy/004_directory.sql)
 
+View options · `security_barrier=true`
+
 ```sql
  SELECT t.entity_id AS territory_id,
     t.code,
@@ -471,6 +483,8 @@ Owner `OWNER` · egi_reader SELECT
 | `timezone_name` | `text` | yes |  |
 | `country_code` | `text` | yes |  |
 | `boundary` | `jsonb` | yes |  |
+
+Calls (catalogue) · `routine:public.st_asgeojson(public.geometry,integer,integer)`
 
 Reads (catalogue) · [`table:geo.territories`](geo.md#obj-c8a6078affd5e5db), [`table:geo.territory_revisions`](geo.md#obj-95f504e79ffc3595), [`table:governance.published_heads`](governance.md#obj-510e415272569d4d), [`table:i18n.content_units`](i18n.md#obj-9efee81b1f8ca5b9)
 
@@ -509,6 +523,8 @@ Reads (catalogue) · [`table:editorial.catalogue_cards`](editorial.md#obj-337c4a
 
 [003_governance](../../../deploy/003_governance.sql)
 
+View options · `security_barrier=true`
+
 ```sql
  SELECT s.entity_id AS service_id,
     s.revision_id,
@@ -546,6 +562,8 @@ Reads (catalogue) · [`table:data.service_revisions`](data.md#obj-74dd2d7ef46c93
 **internal** · routine:editorial.catalogue_unfiltered_rows(text,uuid,text) reads this object (inferred)
 
 [003_governance](../../../deploy/003_governance.sql) → [009_contact_protection_register](../../../deploy/009_contact_protection_register.sql)
+
+View options · `security_barrier=true`
 
 ```sql
  SELECT s.entity_id AS service_id,
@@ -597,6 +615,8 @@ Owner `OWNER` · egi_reader SELECT
 | `label` | `text` | yes |  |
 | `sort_order` | `integer` | yes |  |
 
+Calls (catalogue) · [`routine:api.service_contact_visible(uuid,uuid,uuid,uuid)`](api.md#obj-117b164af64dcfa0)
+
 Reads (catalogue) · [`table:data.contact_entries`](data.md#obj-d54662c8752ab30f), [`table:data.entities`](data.md#obj-b5b87aa5648d610e), [`table:data.service_contact_links`](data.md#obj-c9980143a59fc6c1), [`table:data.service_revisions`](data.md#obj-74dd2d7ef46c93ec), [`table:governance.published_heads`](governance.md#obj-510e415272569d4d), [`table:i18n.content_units`](i18n.md#obj-9efee81b1f8ca5b9)
 
 <a id="obj-9ce4ce95f5742ac3"></a>
@@ -606,6 +626,8 @@ Reads (catalogue) · [`table:data.contact_entries`](data.md#obj-d54662c8752ab30f
 **unknown** · No direct call confirmed. Check external egi_reader clients and the service verification contract.
 
 [003_governance](../../../deploy/003_governance.sql)
+
+View options · `security_barrier=true`
 
 ```sql
  SELECT s.service_id,
@@ -640,6 +662,8 @@ Reads (catalogue) · [`table:governance.verifications`](governance.md#obj-64c229
 **internal** · routine:api.service_detail(uuid,text,timestamp with time zone,interval) reads this object (inferred)
 
 [004_directory](../../../deploy/004_directory.sql)
+
+View options · `security_barrier=true`
 
 ```sql
  SELECT DISTINCT h.entity_id,
@@ -684,6 +708,8 @@ Reads (catalogue) · [`table:governance.published_heads`](governance.md#obj-510e
 **internal** · routine:api.service_detail(uuid,text,timestamp with time zone,interval) reads this object (inferred)
 
 [004_directory](../../../deploy/004_directory.sql)
+
+View options · `security_barrier=true`
 
 ```sql
  SELECT h.entity_id,

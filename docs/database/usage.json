@@ -8,7 +8,7 @@
     "operations": "egi-db 71e3b0b88e11ecaad5431f4a7fc870dab4e3a1e3 · repair and retention scripts"
   },
   "gaps": [
-    "Calls include optional, administrative and recovery paths. Code references do not establish live use, deployed versions or successful authorization.",
+    "Optional calls depend on provider checks or fallback selection. Administrative and recovery references also count as usage. Code references do not establish live use, deployed versions or successful authorization.",
     "Samples cover pinned Python callers, public query definitions and selected operational SQL. External clients, ad hoc SQL and unresolved dynamic targets remain unverified.",
     "Tests establish compatibility or structure only. Runtime telemetry, private source captures, transport databases and retained environments were outside this assessment.",
     "An inferred link is a qualified reference in routine text. Dynamic SQL may be missed and conditions may prevent execution. Ambiguous overloads are listed as alternatives."
@@ -171,7 +171,7 @@
     },
     "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)": {
       "map": {
-        "call": "app/backend/api/community/catalogue_reads.py:208"
+        "optional call": "app/backend/api/community/catalogue_reads.py:208"
       }
     },
     "routine:editorial.catalogue_fields(jsonb)": {
@@ -283,7 +283,7 @@
     },
     "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:124"
+        "optional call": "app/backend/api/community/report_management.py:124"
       }
     },
     "routine:editorial.decide_proposal(uuid,text,jsonb,text)": {
@@ -338,7 +338,7 @@
     },
     "routine:editorial.list_managed_private_reports(uuid,uuid,integer,integer)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:145"
+        "optional call": "app/backend/api/community/report_management.py:145"
       }
     },
     "routine:editorial.list_moderators()": {
@@ -371,7 +371,7 @@
     },
     "routine:editorial.list_private_report_entry_events(uuid,uuid,integer,integer,integer)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:117"
+        "optional call": "app/backend/api/community/report_management.py:117"
       }
     },
     "routine:editorial.list_ready_handoffs(integer,integer)": {
@@ -391,12 +391,12 @@
     },
     "routine:editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:156"
+        "optional call": "app/backend/api/community/report_management.py:156"
       }
     },
     "routine:editorial.map_report_targets(uuid,uuid,uuid,uuid)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:84"
+        "optional call": "app/backend/api/community/report_management.py:84"
       }
     },
     "routine:editorial.match_geographic_candidates(uuid,uuid,text,text,text,jsonb)": {
@@ -425,7 +425,7 @@
         "call": "app/backend/api/community/preparation_history.py:136"
       },
       "map": {
-        "call": "app/backend/api/community/report_management.py:49"
+        "optional call": "app/backend/api/community/report_management.py:49"
       }
     },
     "routine:editorial.prepare_preparation_recovery(uuid,uuid,uuid,jsonb,uuid)": {
@@ -528,7 +528,7 @@
         "call": "app/backend/api/community/preparation_history.py:165"
       },
       "map": {
-        "call": "app/backend/api/community/report_management.py:50"
+        "optional call": "app/backend/api/community/report_management.py:50"
       }
     },
     "routine:editorial.read_preparation_union(uuid,integer,integer)": {
@@ -656,12 +656,12 @@
     },
     "routine:editorial.submit_classified_private_report(uuid,uuid,uuid,text,jsonb,uuid)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:64"
+        "optional call": "app/backend/api/community/report_management.py:64"
       }
     },
     "routine:editorial.submit_contextual_private_report(uuid,uuid,uuid,jsonb,uuid)": {
       "map": {
-        "call": "app/backend/api/community/report_management.py:91"
+        "optional call": "app/backend/api/community/report_management.py:91"
       }
     },
     "routine:editorial.submit_contribution(text,uuid,text,text,text,boolean,jsonb,text)": {
@@ -1981,27 +1981,51 @@
     ],
     "routine:access.create_invitation(uuid,text,uuid)": [
       "internal",
-      "routine:access.reissue_invitation(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:access.reissue_invitation(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:access.create_person(text,text,text,text,uuid)": [
       "internal",
-      "routine:access.bootstrap_admin(text,text,text) calls this object (inferred)"
+      {
+        "source": "routine:access.bootstrap_admin(text,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:access.editorial_login()": [
       "internal",
-      "routine:access.oidc_account(text,text) calls this object (inferred)"
+      {
+        "source": "routine:access.oidc_account(text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:access.require_admin()": [
       "internal",
-      "routine:access.create_account(text,text,text,text) calls this object (inferred)"
+      {
+        "source": "routine:access.create_account(text,text,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:access.require_editorial_login()": [
       "internal",
-      "routine:access.accept_invitation(text,text,text,text,text,text) calls this object (inferred)"
+      {
+        "source": "routine:access.accept_invitation(text,text,text,text,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.address_source(text,text,uuid,boolean)": [
       "internal",
-      "routine:address_catalog.address(text,text,uuid,boolean) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.address(text,text,uuid,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.begin_snapshot_legacy(date,jsonb,jsonb,bigint,bigint)": [
       "legacy",
@@ -2009,75 +2033,147 @@
     ],
     "routine:address_catalog.build_key(date,text,text,text,text)": [
       "internal",
-      "routine:address_catalog.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.check_receipt(jsonb,date)": [
       "internal",
-      "routine:address_catalog.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.civic_key(text)": [
       "internal",
-      "routine:address_catalog.address_source(text,text,uuid,boolean) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.address_source(text,text,uuid,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.civic_label(text,text,text,text,text)": [
       "internal",
-      "routine:address_catalog.address_source(text,text,uuid,boolean) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.address_source(text,text,uuid,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.load_streets_legacy(uuid,jsonb)": [
       "internal",
-      "routine:address_catalog.load_streets(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.load_streets(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.pin(uuid)": [
       "internal",
-      "routine:address_catalog.address_source(text,text,uuid,boolean) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.address_source(text,text,uuid,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.require_staging(uuid)": [
       "internal",
-      "routine:address_catalog.activate(uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.activate(uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.search_key(text)": [
       "internal",
-      "routine:address_catalog.suggest_source(text,text,uuid,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.suggest_source(text,text,uuid,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.split_civic(text)": [
       "internal",
-      "routine:address_catalog.suggest_source(text,text,uuid,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.suggest_source(text,text,uuid,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.status_legacy()": [
       "internal",
-      "routine:address_catalog.status() calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.status()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.street_candidates(uuid,text)": [
       "internal",
-      "routine:address_catalog.suggest_source(text,text,uuid,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.suggest_source(text,text,uuid,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:address_catalog.suggest_source(text,text,uuid,boolean,text)": [
       "internal",
-      "routine:address_catalog.suggest(text,text,uuid,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:address_catalog.suggest(text,text,uuid,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:api.opening(uuid,timestamp with time zone,text,uuid)": [
       "internal",
-      "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean) calls this object (inferred)"
+      {
+        "source": "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:api.reference_closure(uuid)": [
       "internal",
-      "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean) calls this object (inferred)"
+      {
+        "source": "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:api.service_contact_visible(uuid,uuid,uuid,uuid)": [
       "internal",
-      "routine:governance.public_content(uuid) calls this object (inferred)"
+      {
+        "source": "routine:governance.public_content(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:api.service_detail(uuid,text,timestamp with time zone,interval)": [
       "internal",
-      "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean) calls this object (inferred)"
+      {
+        "source": "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:api.taxonomy_search(uuid,jsonb,date)": [
       "internal",
-      "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean) calls this object (inferred)"
+      {
+        "source": "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:api.weekly_opening(uuid,timestamp with time zone,text,uuid)": [
       "internal",
-      "routine:api.opening(uuid,timestamp with time zone,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:api.opening(uuid,timestamp with time zone,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:community.new_inbox()": [
       "internal",
@@ -2093,23 +2189,43 @@
     ],
     "routine:editorial.apply_community_facts(editorial.community_snapshots,jsonb,jsonb)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.authorize_community_closure(uuid,text,uuid)": [
       "internal",
-      "routine:editorial.close_contribution(uuid,text,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.close_contribution(uuid,text,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.authorize_site_receipt(uuid,uuid,jsonb)": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.bind_community_body(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)": [
       "internal",
-      "routine:editorial.bind_community_body(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.bump_catalogue_read_revision()": [
       "internal",
@@ -2117,27 +2233,51 @@
     ],
     "routine:editorial.catalogue_active_proposals(uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_base_snapshot(text,uuid)": [
       "internal",
-      "routine:editorial.catalogue_snapshot(text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_snapshot(text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_binding_matches(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_canonical_detail(uuid,text,timestamp with time zone,interval)": [
       "internal",
-      "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_categories(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_compact_places(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_contributors(uuid,uuid,jsonb,integer,integer)": [
       "unknown",
@@ -2145,7 +2285,11 @@
     ],
     "routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)": [
       "internal",
-      "routine:editorial.catalogue_detail(text,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_detail(text,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_detail_before_sites(text,uuid,uuid,jsonb,text)": [
       "legacy",
@@ -2153,103 +2297,203 @@
     ],
     "routine:editorial.catalogue_display_before_sites(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_display_fields(jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_display_fields(jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_display_fields(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_filter(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_filter_before_published(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_filter(jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_filter(jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_filter_before_sites(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_filter_before_published(jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_filter_before_published(jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_filter_document(jsonb,text,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_filter_documents(text,uuid,text,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_filter_documents(text,uuid,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_filter_documents(text,uuid,text,text)": [
       "internal",
-      "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_geo_revision()": [
       "internal",
-      "routine:editorial.catalogue_base_snapshot(text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_base_snapshot(text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_map_geography(jsonb,boolean)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_map_published_prestations(jsonb,text)": [
       "internal",
-      "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_map_refinement(jsonb)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_map_root_rows(uuid)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_matches(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_matches_before_sites(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_matches(jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_matches(jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_row_document(jsonb,text,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_row_document(jsonb,text,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_plain_root(uuid)": [
       "internal",
-      "routine:editorial.catalogue_map_header(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_header(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_published_refinement(uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_released_alias(text,text,text,text)": [
       "internal",
-      "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_root_filter_places(uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.catalogue_filter_document(jsonb,text,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_filter_document(jsonb,text,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_root_filter_site_rows(uuid,uuid,uuid[])": [
       "internal",
-      "routine:editorial.catalogue_filter_documents(text,uuid,text,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_filter_documents(text,uuid,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_root_query_ids(uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_filter_documents(text,uuid,text,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_filter_documents(text,uuid,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_root_unfiltered(uuid,jsonb,integer,integer,text)": [
       "internal",
-      "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_row_document(jsonb,text,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_rows(text,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_map_header(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_header(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_rows_before_sites(text,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_rows(text,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_rows(text,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_safe_geography(jsonb,uuid)": [
       "legacy",
@@ -2257,31 +2501,59 @@
     ],
     "routine:editorial.catalogue_site_matches(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_matches(jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_matches(jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_site_matches_before_published(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_site_matches(jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_site_matches(jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_sites_before_published(text,uuid,uuid,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_summary(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_taxonomy_before_sites(text,uuid,jsonb,text)": [
       "internal",
-      "routine:editorial.catalogue_map_header(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_header(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.catalogue_unfiltered_rows(text,uuid,text)": [
       "internal",
-      "routine:editorial.catalogue_rows_before_sites(text,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_rows_before_sites(text,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.check_catalogue_snapshot(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_facets(text,uuid,jsonb,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.check_site_publication()": [
       "internal",
@@ -2289,7 +2561,11 @@
     ],
     "routine:editorial.clock(time without time zone)": [
       "internal",
-      "routine:editorial.revision_body_before_offering_facts(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.revision_body_before_offering_facts(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.close_community_item(uuid,text,text,uuid)": [
       "unknown",
@@ -2297,11 +2573,19 @@
     ],
     "routine:editorial.cm_preparation_descriptor(uuid)": [
       "internal",
-      "routine:editorial.preparation_descriptor_before_intake(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.preparation_descriptor_before_intake(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.commit_preparation_sites(uuid,uuid,uuid,jsonb,jsonb,text,uuid)": [
       "internal",
-      "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.commit_sites_before_owned_identity(uuid,uuid,uuid,jsonb,jsonb,text,uuid)": [
       "legacy",
@@ -2309,19 +2593,35 @@
     ],
     "routine:editorial.community_align_baseline(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.bind_community_body(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_claim_key(text[],jsonb)": [
       "internal",
-      "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_context_matches(jsonb,jsonb,text[],text[])": [
       "internal",
-      "routine:editorial.community_locator_supports(jsonb,jsonb,text[],text[],jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.community_locator_supports(jsonb,jsonb,text[],text[],jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_diagnostics(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.read_community_snapshot(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_community_snapshot(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_evidence_guard()": [
       "internal",
@@ -2329,39 +2629,75 @@
     ],
     "routine:editorial.community_evidence_slot(text[])": [
       "internal",
-      "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_identity(uuid)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_inherit_evidence(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_leaves(jsonb,text[])": [
       "internal",
-      "routine:preparation.workbench_interpreted_context(uuid,jsonb,jsonb,text,jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.workbench_interpreted_context(uuid,jsonb,jsonb,text,jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_locator_supports(jsonb,jsonb,text[],text[],jsonb)": [
       "internal",
-      "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_normal_path(text[])": [
       "internal",
-      "routine:editorial.community_claim_key(text[],jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.community_claim_key(text[],jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_observe(editorial.community_snapshots,text[],jsonb,jsonb)": [
       "internal",
-      "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_patch(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_path(text)": [
       "internal",
-      "routine:editorial.community_patch(jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.community_patch(jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.community_resolution_guard()": [
       "internal",
@@ -2369,7 +2705,11 @@
     ],
     "routine:editorial.community_without_evidence(jsonb)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.derivation_identity_guard()": [
       "internal",
@@ -2377,27 +2717,51 @@
     ],
     "routine:editorial.geographic_catalogue_revision()": [
       "internal",
-      "routine:editorial.catalogue_geo_revision() calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_geo_revision()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_choice_projection(uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.geographic_projection(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_projection(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_decide_before_reaffirmation(uuid,jsonb,jsonb,jsonb,uuid)": [
       "internal",
-      "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)": [
       "internal",
-      "routine:editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_heads(uuid,uuid)": [
       "internal",
-      "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_item_before_reaffirmation(uuid,uuid)": [
       "internal",
-      "routine:editorial.read_item_geography(uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_item_geography(uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_list_before_reaffirmation(uuid,uuid,integer,integer)": [
       "legacy",
@@ -2405,7 +2769,11 @@
     ],
     "routine:editorial.geographic_projection(uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.geographic_root_item(uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_root_item(uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_projection_before_reaffirmation(uuid,uuid,uuid)": [
       "legacy",
@@ -2413,27 +2781,51 @@
     ],
     "routine:editorial.geographic_reaffirmation_source(uuid,jsonb)": [
       "internal",
-      "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_rekey(jsonb,jsonb,text)": [
       "internal",
-      "routine:editorial.geographic_root_decide(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_root_decide(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_review_conflict(uuid)": [
       "internal",
-      "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_root_decide(uuid,jsonb,jsonb,jsonb,uuid)": [
       "internal",
-      "routine:editorial.geographic_decide_before_reaffirmation(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_decide_before_reaffirmation(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_root_item(uuid,uuid)": [
       "internal",
-      "routine:editorial.geographic_item_before_reaffirmation(uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_item_before_reaffirmation(uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_root_read(uuid,integer,integer)": [
       "internal",
-      "routine:editorial.read_geographic_review(uuid,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_geographic_review(uuid,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_root_start(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)": [
       "legacy",
@@ -2441,11 +2833,19 @@
     ],
     "routine:editorial.geographic_site_heads(jsonb)": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_site_projection(uuid,uuid,uuid,uuid,uuid,jsonb)": [
       "internal",
-      "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_map_rows(text,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.geographic_start_before_reaffirmation(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)": [
       "legacy",
@@ -2453,11 +2853,19 @@
     ],
     "routine:editorial.geographic_start_before_sites(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)": [
       "internal",
-      "routine:editorial.start_geographic_review(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.start_geographic_review(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.intake_actor(uuid,boolean)": [
       "internal",
-      "routine:preparation.actor() calls this object (inferred)"
+      {
+        "source": "routine:preparation.actor()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.invalidate_local_epoch()": [
       "internal",
@@ -2465,11 +2873,19 @@
     ],
     "routine:editorial.library_actor()": [
       "internal",
-      "routine:editorial.configure_local_operator(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.configure_local_operator(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.library_authorize(uuid,text,boolean)": [
       "internal",
-      "routine:editorial.activate_preparation_run(uuid,text,text,bigint,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.activate_preparation_run(uuid,text,text,bigint,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.library_creator()": [
       "internal",
@@ -2481,91 +2897,179 @@
     ],
     "routine:editorial.library_receipt(uuid,text,jsonb,uuid,jsonb)": [
       "internal",
-      "routine:editorial.activate_preparation_run(uuid,text,text,bigint,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.activate_preparation_run(uuid,text,text,bigint,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.library_replay(uuid,text,jsonb,uuid)": [
       "internal",
-      "routine:editorial.activate_preparation_run(uuid,text,text,bigint,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.activate_preparation_run(uuid,text,text,bigint,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.list_cm_preparation_items(uuid,integer,integer)": [
       "internal",
-      "routine:editorial.list_preparation_items(uuid,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:editorial.list_preparation_items(uuid,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.local_geographic_actor(uuid,boolean)": [
       "internal",
-      "routine:editorial.correct_shared_site(uuid,uuid,uuid,jsonb,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.correct_shared_site(uuid,uuid,uuid,jsonb,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.local_operator_actor()": [
       "internal",
-      "routine:editorial.open_local_session(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.open_local_session(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.locked(uuid)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.map_original_supports(jsonb,jsonb,text)": [
       "internal",
-      "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.map_report_value(text,jsonb)": [
       "internal",
-      "routine:editorial.map_report_targets(uuid,uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.map_report_targets(uuid,uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.materialize_community_locator(editorial.community_snapshots,uuid)": [
       "internal",
-      "routine:editorial.apply_community_facts(editorial.community_snapshots,jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.apply_community_facts(editorial.community_snapshots,jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.normalise_private_sites(uuid,jsonb)": [
       "internal",
-      "routine:editorial.commit_preparation_sites(uuid,uuid,uuid,jsonb,jsonb,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.commit_preparation_sites(uuid,uuid,uuid,jsonb,jsonb,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.preparation_descriptor_before_intake(uuid)": [
       "internal",
-      "routine:editorial.preparation_descriptor(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.preparation_descriptor(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.preparation_history_geography(uuid,uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.preparation_version_fields(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.preparation_version_fields(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.preparation_recovery_geography_current(uuid,uuid,jsonb)": [
       "internal",
-      "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.preparation_sites_body(jsonb,jsonb,text,text)": [
       "internal",
-      "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.present(jsonb)": [
       "internal",
-      "routine:editorial.revision_body(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.revision_body(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.private_report_classification(uuid,uuid,uuid,jsonb)": [
       "internal",
-      "routine:editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.private_report_context(uuid,uuid,boolean)": [
       "internal",
-      "routine:editorial.list_private_item_reports(uuid,uuid,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:editorial.list_private_item_reports(uuid,uuid,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.private_report_entry_history(uuid,integer,integer,integer)": [
       "internal",
-      "routine:editorial.list_private_report_entry_events(uuid,uuid,integer,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:editorial.list_private_report_entry_events(uuid,uuid,integer,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.private_report_management_context(uuid,uuid,boolean)": [
       "internal",
-      "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.purge_contributions_before_visitor_evidence()": [
       "internal",
-      "routine:editorial.purge_expired_contributions() calls this object (inferred)"
+      {
+        "source": "routine:editorial.purge_expired_contributions()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.read_cm_preparation_item(uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.read_item_before_sites(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_item_before_sites(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.read_contribution_before_visitor_evidence(uuid)": [
       "internal",
-      "routine:editorial.read_contribution(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_contribution(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.read_intake()": [
       "unknown",
@@ -2573,23 +3077,43 @@
     ],
     "routine:editorial.read_item_before_sites(uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.read_preparation_item(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_preparation_item(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.read_sites_before_history(uuid,uuid,uuid)": [
       "internal",
-      "routine:editorial.read_preparation_sites(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_preparation_sites(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.recovery_detachment_current(uuid,uuid,uuid,jsonb,jsonb,jsonb)": [
       "internal",
-      "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.recovery_detachment_display(jsonb)": [
       "internal",
-      "routine:editorial.read_preparation_recovery_preview(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_preparation_recovery_preview(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.remap_site_components(jsonb,jsonb)": [
       "internal",
-      "routine:editorial.write_preparation_site_geography(uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.write_preparation_site_geography(uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.reopen_ready_handoff(uuid,text)": [
       "unknown",
@@ -2597,23 +3121,43 @@
     ],
     "routine:editorial.resolve_cm_preparation_item(uuid,uuid,uuid,text)": [
       "internal",
-      "routine:editorial.resolve_item_before_sites(uuid,uuid,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.resolve_item_before_sites(uuid,uuid,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.resolve_item_before_sites(uuid,uuid,uuid,text)": [
       "internal",
-      "routine:editorial.resolve_preparation_item(uuid,uuid,uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.resolve_preparation_item(uuid,uuid,uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.resolve_preparation_site(uuid,uuid,uuid,uuid,uuid,uuid,text)": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.revision_body_before_offering_facts(uuid)": [
       "internal",
-      "routine:editorial.revision_body_before_sites(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.revision_body_before_sites(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.revision_body_before_sites(uuid)": [
       "internal",
-      "routine:editorial.revision_body(uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.revision_body(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.revoke_local_sessions()": [
       "unknown",
@@ -2621,11 +3165,19 @@
     ],
     "routine:editorial.root_recovery_detachment(uuid,uuid,uuid,jsonb,jsonb)": [
       "internal",
-      "routine:editorial.prepare_preparation_recovery(uuid,uuid,uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.prepare_preparation_recovery(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.save_sites_before_history(uuid,uuid,uuid,jsonb,text,uuid)": [
       "internal",
-      "routine:editorial.save_preparation_sites(uuid,uuid,uuid,jsonb,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.save_preparation_sites(uuid,uuid,uuid,jsonb,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.set_intake(boolean,integer,integer)": [
       "unknown",
@@ -2641,31 +3193,59 @@
     ],
     "routine:editorial.store_visitor_contribution(text,uuid,text,text,text,boolean,jsonb,text)": [
       "internal",
-      "routine:editorial.submit_contribution(text,uuid,text,text,text,boolean,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.submit_contribution(text,uuid,text,text,text,boolean,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.validate_site_fields(jsonb)": [
       "internal",
-      "routine:editorial.save_sites_before_history(uuid,uuid,uuid,jsonb,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.save_sites_before_history(uuid,uuid,uuid,jsonb,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.validate_site_geography(jsonb)": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.visitor_draft(uuid,text)": [
       "internal",
-      "routine:editorial.read_visitor_draft_result(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.read_visitor_draft_result(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.write_preparation_geography(uuid,uuid,uuid,jsonb,uuid)": [
       "internal",
-      "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:editorial.write_preparation_site_geography(uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb,jsonb,uuid)": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.backup_manifest(uuid)": [
       "internal",
-      "routine:evidence_archive.backup_flow_manifest(uuid) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.backup_flow_manifest(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.backup_protected(uuid)": [
       "internal",
@@ -2673,35 +3253,67 @@
     ],
     "routine:evidence_archive.check_restore_gate()": [
       "internal",
-      "routine:evidence_archive.begin_acquisition(uuid,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.begin_acquisition(uuid,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.export_registry()": [
       "internal",
-      "routine:evidence_archive.export_registry_v2() calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.export_registry_v2()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.finish_write_before_uses(uuid,jsonb,jsonb)": [
       "internal",
-      "routine:evidence_archive.finish_write(uuid,jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.finish_write(uuid,jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.flow_content(text,jsonb)": [
       "internal",
-      "routine:evidence_archive.complete_acquisition(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.complete_acquisition(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.flow_intent(uuid,text,uuid,uuid,text,jsonb)": [
       "internal",
-      "routine:evidence_archive.begin_acquisition(uuid,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.begin_acquisition(uuid,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.read_acquisition_before_restore(uuid,uuid,uuid)": [
       "internal",
-      "routine:evidence_archive.read_acquisition(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.read_acquisition(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.read_acquisition_before_retention(uuid,uuid,uuid)": [
       "internal",
-      "routine:evidence_archive.read_acquisition_before_restore(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.read_acquisition_before_restore(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.register_content(text,text,bigint,text,text,text,text)": [
       "internal",
-      "routine:evidence_archive.finish_extraction(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.finish_extraction(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.registry_event()": [
       "internal",
@@ -2721,11 +3333,19 @@
     ],
     "routine:evidence_archive.validate_flow_metadata(jsonb)": [
       "internal",
-      "routine:evidence_archive.begin_acquisition(uuid,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.begin_acquisition(uuid,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.validate_flow_ref(jsonb)": [
       "internal",
-      "routine:evidence_archive.complete_acquisition(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.complete_acquisition(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:evidence_archive.workspace_input_retention_event()": [
       "internal",
@@ -2737,7 +3357,11 @@
     ],
     "routine:evidence_archive.writer()": [
       "internal",
-      "routine:evidence_archive.acknowledge_registry(uuid) calls this object (inferred)"
+      {
+        "source": "routine:evidence_archive.acknowledge_registry(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:geo.check_selected_coordinates()": [
       "internal",
@@ -2745,23 +3369,43 @@
     ],
     "routine:governance.affected_territories(uuid,uuid)": [
       "internal",
-      "routine:editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.bind_original(uuid,uuid,text,text,text,uuid)": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.calendar_state(uuid,text,uuid,timestamp with time zone)": [
       "internal",
-      "routine:api.opening(uuid,timestamp with time zone,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:api.opening(uuid,timestamp with time zone,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.capture_private_contact_revision(uuid,uuid)": [
       "internal",
-      "routine:governance.capture_publication_contact_protections() calls this object (inferred)"
+      {
+        "source": "routine:governance.capture_publication_contact_protections()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.capture_publication_contact_protections()": [
       "internal",
@@ -2805,23 +3449,43 @@
     ],
     "routine:governance.civil_occurrences(timestamp without time zone,text)": [
       "internal",
-      "routine:api.opening(uuid,timestamp with time zone,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:api.opening(uuid,timestamp with time zone,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.clock_changes(text,timestamp with time zone,timestamp with time zone)": [
       "internal",
-      "routine:api.opening(uuid,timestamp with time zone,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:api.opening(uuid,timestamp with time zone,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.contact_aliases(text,text)": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.contact_allowed_by_protection(jsonb,text,text,text,boolean)": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.contact_fingerprint(text,text)": [
       "internal",
-      "routine:governance.contact_aliases(text,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.contact_aliases(text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.create_calendar(text,text,uuid)": [
       "unknown",
@@ -2829,15 +3493,27 @@
     ],
     "routine:governance.draft_diagnostics(uuid)": [
       "internal",
-      "routine:governance.prior_directory_diagnostics(uuid) calls this object (inferred)"
+      {
+        "source": "routine:governance.prior_directory_diagnostics(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.effective_contact_protections(uuid)": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.eligible_schedules(uuid,text,uuid,timestamp with time zone)": [
       "internal",
-      "routine:api.weekly_opening(uuid,timestamp with time zone,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:api.weekly_opening(uuid,timestamp with time zone,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.fork_taxonomy_release(uuid,uuid,text,text,text)": [
       "unknown",
@@ -2853,19 +3529,35 @@
     ],
     "routine:governance.lock_expected(uuid,uuid,uuid,boolean)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.offering_destination(uuid)": [
       "internal",
-      "routine:governance.check_offering_redirect() calls this object (inferred)"
+      {
+        "source": "routine:governance.check_offering_redirect()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.owned_component(uuid,text,uuid)": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.prior_directory_diagnostics(uuid)": [
       "internal",
-      "routine:governance.publication_diagnostics(uuid) calls this object (inferred)"
+      {
+        "source": "routine:governance.publication_diagnostics(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.prioritize_language(uuid,text,integer,boolean,text)": [
       "unknown",
@@ -2873,7 +3565,11 @@
     ],
     "routine:governance.propagate_contact_protection_scopes()": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.propose_translation(uuid,text,text,text,text,uuid,text)": [
       "unknown",
@@ -2889,43 +3585,83 @@
     ],
     "routine:governance.protection_contact_keys(text,text,text)": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_phone_key(text)": [
       "internal",
-      "routine:governance.protection_phone_keys(text) calls this object (inferred)"
+      {
+        "source": "routine:governance.protection_phone_keys(text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_phone_keys(text)": [
       "internal",
-      "routine:governance.contact_allowed_by_protection(jsonb,text,text,text,boolean) calls this object (inferred)"
+      {
+        "source": "routine:governance.contact_allowed_by_protection(jsonb,text,text,text,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_phone_labelled(text,text)": [
       "internal",
-      "routine:governance.protection_contact_keys(text,text,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.protection_contact_keys(text,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_phone_text(text)": [
       "internal",
-      "routine:governance.protection_contact_keys(text,text,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.protection_contact_keys(text,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_phone_uncertain(text,text,text)": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_phone_whitespace(text)": [
       "internal",
-      "routine:preparation.redact_text(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:preparation.redact_text(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.protection_service_group(uuid)": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.public_content(uuid)": [
       "internal",
-      "routine:api.resolve_text(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.resolve_text(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.publication_diagnostics(uuid)": [
       "internal",
-      "routine:preparation.mark_offering_ready(uuid,uuid,uuid,uuid,uuid,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.mark_offering_ready(uuid,uuid,uuid,uuid,uuid,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.publish_translation(uuid,uuid,uuid,text)": [
       "unknown",
@@ -2949,15 +3685,27 @@
     ],
     "routine:governance.require_capability(text,uuid[])": [
       "internal",
-      "routine:editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.require_publishable(uuid)": [
       "internal",
-      "routine:governance.publish_revision(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:governance.publish_revision(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.resolved_source_links()": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.retain_contact_protection_context()": [
       "internal",
@@ -2965,7 +3713,11 @@
     ],
     "routine:governance.retain_current_contact_protections(uuid)": [
       "internal",
-      "routine:governance.retain_contact_protection_context() calls this object (inferred)"
+      {
+        "source": "routine:governance.retain_contact_protection_context()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.review_translation(uuid,text,text)": [
       "unknown",
@@ -2973,43 +3725,83 @@
     ],
     "routine:governance.save_calendar_event(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.save_calendar_links(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.save_classifications(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.save_offering_facts(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.save_schedules(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.save_service_sites(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.save_taxonomy_entity(uuid,uuid,text,jsonb,jsonb,text)": [
       "internal",
-      "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text) dispatches this object (registration)"
+      {
+        "source": "routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "dispatches",
+        "confidence": "registration"
+      }
     ],
     "routine:governance.select_value(uuid,uuid,text,uuid,jsonb,text)": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.supplement_provenance(uuid)": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.supplement_text(uuid,uuid,text)": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.translation_scope(uuid)": [
       "internal",
@@ -3021,11 +3813,19 @@
     ],
     "routine:governance.verify_revision(uuid,text,text,uuid,timestamp with time zone,text,text,text)": [
       "internal",
-      "routine:editorial.verify_position(uuid,uuid,text,text,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.verify_position(uuid,uuid,text,text,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:governance.weekly_state(uuid,text,uuid,timestamp with time zone)": [
       "internal",
-      "routine:api.weekly_opening(uuid,timestamp with time zone,text,uuid) calls this object (inferred)"
+      {
+        "source": "routine:api.weekly_opening(uuid,timestamp with time zone,text,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:i18n.check_content_binding()": [
       "internal",
@@ -3033,11 +3833,19 @@
     ],
     "routine:preparation.actor()": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.actor_before_library_intake()": [
       "internal",
-      "routine:preparation.actor() calls this object (inferred)"
+      {
+        "source": "routine:preparation.actor()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid)": [
       "legacy",
@@ -3045,27 +3853,51 @@
     ],
     "routine:preparation.archive_input_available(uuid,uuid)": [
       "internal",
-      "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea) calls this object (inferred)"
+      {
+        "source": "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.archive_policy_digest(uuid)": [
       "internal",
-      "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea) calls this object (inferred)"
+      {
+        "source": "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.archive_writer()": [
       "internal",
-      "routine:preparation.begin_acquisition(uuid,bigint,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.begin_acquisition(uuid,bigint,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.authorize(uuid,boolean,boolean)": [
       "internal",
-      "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[]) calls this object (inferred)"
+      {
+        "source": "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[])",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.authorize_before_library_intake(uuid,boolean,boolean)": [
       "internal",
-      "routine:preparation.authorize(uuid,boolean,boolean) calls this object (inferred)"
+      {
+        "source": "routine:preparation.authorize(uuid,boolean,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.authorize_edition(uuid,boolean)": [
       "internal",
-      "routine:editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text) calls this object (inferred)"
+      {
+        "source": "routine:editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.auto_workbench_comparison()": [
       "internal",
@@ -3077,11 +3909,19 @@
     ],
     "routine:preparation.canonical_json(jsonb)": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) calls this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.catalog(jsonb)": [
       "internal",
-      "routine:editorial.reference_catalog(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:editorial.reference_catalog(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.check_archive_link_input()": [
       "internal",
@@ -3089,63 +3929,123 @@
     ],
     "routine:preparation.check_review_version(uuid,uuid)": [
       "internal",
-      "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.citation_unchanged(jsonb,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.save_items_initial(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.save_items_initial(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.claim_job_before_archive(uuid)": [
       "internal",
-      "routine:preparation.claim_job(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.claim_job(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.claim_job_text(uuid)": [
       "internal",
-      "routine:preparation.claim_job_before_archive(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.claim_job_before_archive(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.closed(jsonb,text[],text[])": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.component_ids(jsonb,text)": [
       "internal",
-      "routine:preparation.merge_candidate_v1(jsonb,jsonb,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.merge_candidate_v1(jsonb,jsonb,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.create_manual_item(uuid,uuid,uuid,jsonb,uuid)": [
       "internal",
-      "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.csv_values(text,text)": [
       "internal",
-      "routine:preparation.register_archived_edition(uuid,uuid,jsonb,bytea,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.register_archived_edition(uuid,uuid,jsonb,bytea,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.digest(jsonb)": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.edition_receipt(preparation.editions)": [
       "internal",
-      "routine:preparation.list_workspace_editions(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.list_workspace_editions(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.eligible_input(uuid,uuid)": [
       "internal",
-      "routine:preparation.claim_job(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.claim_job(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.eligible_input_legacy(uuid,uuid)": [
       "internal",
-      "routine:preparation.eligible_input(uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.eligible_input(uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.enqueue_workbench_packet(uuid)": [
       "internal",
-      "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.finish_job_text(uuid,uuid,text,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.finish_job(uuid,uuid,text,jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.finish_job(uuid,uuid,text,jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.freeze_workbench_packet(uuid,bigint,text,text,jsonb,jsonb,jsonb,jsonb,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.freeze_workbench_packet_before_context(uuid,bigint,text,text,jsonb,jsonb,jsonb,jsonb,jsonb,jsonb)": [
       "legacy",
@@ -3153,15 +4053,27 @@
     ],
     "routine:preparation.group_catalog_context(uuid,uuid)": [
       "internal",
-      "routine:preparation.get_group_context(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.get_group_context(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.group_mapped_payload(jsonb,jsonb,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.process_group_operation(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.process_group_operation(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.group_member(uuid,jsonb)": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.group_receipt_guard()": [
       "internal",
@@ -3193,55 +4105,107 @@
     ],
     "routine:preparation.interpretation_basis(uuid,jsonb)": [
       "internal",
-      "routine:editorial.snapshot_interpretation_support() calls this object (inferred)"
+      {
+        "source": "routine:editorial.snapshot_interpretation_support()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.json_at(jsonb,jsonb)": [
       "internal",
-      "routine:preparation.register_edition(uuid,uuid,jsonb,bytea[],jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.register_edition(uuid,uuid,jsonb,bytea[],jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.leased_job(uuid,text)": [
       "internal",
-      "routine:preparation.fail_job(uuid,text,text,boolean) calls this object (inferred)"
+      {
+        "source": "routine:preparation.fail_job(uuid,text,text,boolean)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.literal_candidate_payload(jsonb,uuid,uuid)": [
       "internal",
-      "routine:preparation.merge_candidate_without_matches(jsonb,jsonb,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.merge_candidate_without_matches(jsonb,jsonb,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.literal_candidate_payload_without_matches(jsonb,uuid,uuid)": [
       "internal",
-      "routine:preparation.literal_candidate_payload(jsonb,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.literal_candidate_payload(jsonb,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.lock_review_row(uuid,uuid,uuid)": [
       "internal",
-      "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.matching_resolutions(jsonb,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.merge_candidate(jsonb,jsonb,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.merge_candidate(jsonb,jsonb,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.merge_candidate(jsonb,jsonb,uuid,uuid)": [
       "internal",
-      "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.merge_candidate_v1(jsonb,jsonb,uuid,uuid)": [
       "internal",
-      "routine:preparation.merge_candidate_without_matches(jsonb,jsonb,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.merge_candidate_without_matches(jsonb,jsonb,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.merge_candidate_without_matches(jsonb,jsonb,uuid,uuid)": [
       "internal",
-      "routine:preparation.merge_candidate(jsonb,jsonb,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.merge_candidate(jsonb,jsonb,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.normalize_workbench_states(preparation.analysis_packets,jsonb)": [
       "internal",
-      "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.organization_name_digest(text)": [
       "internal",
-      "routine:preparation.catalog(jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.catalog(jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.organization_visible(uuid)": [
       "internal",
-      "routine:preparation.catalog(jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.catalog(jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.persist_workbench_units()": [
       "internal",
@@ -3249,7 +4213,11 @@
     ],
     "routine:preparation.prepare_archived_input(uuid,uuid,bytea)": [
       "internal",
-      "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea) calls this object (inferred)"
+      {
+        "source": "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid)": [
       "legacy",
@@ -3261,55 +4229,107 @@
     ],
     "routine:preparation.process_group_operation(uuid)": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.purge_job_payloads(uuid)": [
       "internal",
-      "routine:preparation.purge_trash_before_editions() calls this object (inferred)"
+      {
+        "source": "routine:preparation.purge_trash_before_editions()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.purge_job_payloads_before_coverage(uuid)": [
       "internal",
-      "routine:preparation.purge_job_payloads_before_groups(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.purge_job_payloads_before_groups(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.purge_job_payloads_before_groups(uuid)": [
       "internal",
-      "routine:preparation.purge_job_payloads(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.purge_job_payloads(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.purge_job_payloads_before_workbench(uuid)": [
       "internal",
-      "routine:preparation.purge_job_payloads_before_coverage(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.purge_job_payloads_before_coverage(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.purge_trash_before_editions()": [
       "internal",
-      "routine:preparation.purge_trash() calls this object (inferred)"
+      {
+        "source": "routine:preparation.purge_trash()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.read_edition_member_legacy(uuid,uuid)": [
       "internal",
-      "routine:preparation.read_edition_member(uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_edition_member(uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.read_group_before_supports(uuid,uuid,uuid,integer,integer)": [
       "internal",
-      "routine:preparation.read_group(uuid,uuid,uuid,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_group(uuid,uuid,uuid,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.read_worksheet_draft_source(uuid,uuid,uuid,text)": [
       "internal",
-      "routine:preparation.enqueue_worksheet_analysis(uuid,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.enqueue_worksheet_analysis(uuid,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.read_workspace_before_workbench(uuid)": [
       "internal",
-      "routine:preparation.read_workspace(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_workspace(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.read_workspace_initial(uuid)": [
       "internal",
-      "routine:preparation.read_workspace_before_workbench(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_workspace_before_workbench(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.receipt(uuid,text,jsonb,uuid,jsonb)": [
       "internal",
-      "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb)": [
       "internal",
-      "routine:preparation.finish_job(uuid,uuid,text,jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.finish_job(uuid,uuid,text,jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.record_moderation_decision()": [
       "internal",
@@ -3317,55 +4337,107 @@
     ],
     "routine:preparation.record_worksheet_proposals(uuid,uuid,jsonb)": [
       "internal",
-      "routine:preparation.read_worksheet_analysis(uuid,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_worksheet_analysis(uuid,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.redact_text(uuid,text)": [
       "internal",
-      "routine:editorial.claim_visitor_analysis() calls this object (inferred)"
+      {
+        "source": "routine:editorial.claim_visitor_analysis()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.remap_worksheet(uuid,uuid,jsonb,jsonb,uuid,boolean)": [
       "internal",
-      "routine:preparation.apply_remap(uuid,uuid,jsonb,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_remap(uuid,uuid,jsonb,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.replay(uuid,text,jsonb,uuid)": [
       "internal",
-      "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.requester_authorized(uuid,uuid)": [
       "internal",
-      "routine:preparation.claim_worksheet_analysis() calls this object (inferred)"
+      {
+        "source": "routine:preparation.claim_worksheet_analysis()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.require_worker()": [
       "internal",
-      "routine:editorial.claim_visitor_analysis() calls this object (inferred)"
+      {
+        "source": "routine:editorial.claim_visitor_analysis()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.resolve_edition_fact(uuid,uuid,integer,jsonb)": [
       "internal",
-      "routine:preparation.read_edition_fact(uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_edition_fact(uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.resolve_edition_fact_legacy(uuid,uuid,integer,jsonb)": [
       "internal",
-      "routine:preparation.resolve_edition_fact(uuid,uuid,integer,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.resolve_edition_fact(uuid,uuid,integer,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.retention_login()": [
       "internal",
-      "routine:preparation.immutable_row() calls this object (inferred)"
+      {
+        "source": "routine:preparation.immutable_row()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.review_rows(uuid,text,integer,integer,uuid[])": [
       "internal",
-      "routine:preparation.moderation_rows(uuid,text,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:preparation.moderation_rows(uuid,text,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.row_cases(uuid,jsonb)": [
       "internal",
-      "routine:preparation.review_rows(uuid,text,integer,integer,uuid[]) calls this object (inferred)"
+      {
+        "source": "routine:preparation.review_rows(uuid,text,integer,integer,uuid[])",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.save_group_before_supports(uuid,uuid,jsonb,uuid)": [
       "internal",
-      "routine:preparation.save_group(uuid,uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.save_group(uuid,uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.save_items_initial(uuid,jsonb,uuid)": [
       "internal",
-      "routine:preparation.save_items(uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.save_items(uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.save_items_initial_v1(uuid,jsonb,uuid)": [
       "legacy",
@@ -3373,7 +4445,11 @@
     ],
     "routine:preparation.schedule_workbench_comparison(uuid,bigint)": [
       "internal",
-      "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.seed_new_worksheet()": [
       "internal",
@@ -3381,11 +4457,19 @@
     ],
     "routine:preparation.seed_worksheet(uuid)": [
       "internal",
-      "routine:preparation.seed_new_worksheet() calls this object (inferred)"
+      {
+        "source": "routine:preparation.seed_new_worksheet()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.select_workbench_result(uuid,uuid,uuid,uuid,jsonb,uuid,boolean)": [
       "internal",
-      "routine:preparation.select_workbench_hypotheses(uuid,uuid,uuid,uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.select_workbench_hypotheses(uuid,uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.stamp_reference_confirmation()": [
       "internal",
@@ -3393,87 +4477,171 @@
     ],
     "routine:preparation.start_dispatch_text(uuid,text)": [
       "internal",
-      "routine:preparation.start_dispatch(uuid,text) calls this object (inferred)"
+      {
+        "source": "routine:preparation.start_dispatch(uuid,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_component(jsonb,text)": [
       "internal",
-      "routine:preparation.validate_body(jsonb,text) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_body(jsonb,text)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_diagnostics(jsonb)": [
       "internal",
-      "routine:preparation.validate_job_result_v1(preparation.jobs,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_job_result_v1(preparation.jobs,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_group_context(jsonb,jsonb)": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_job_result(preparation.jobs,jsonb)": [
       "internal",
-      "routine:preparation.finish_job_text(uuid,uuid,text,jsonb,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.finish_job_text(uuid,uuid,text,jsonb,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_job_result_text(preparation.jobs,jsonb)": [
       "internal",
-      "routine:preparation.validate_job_result(preparation.jobs,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_job_result(preparation.jobs,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_job_result_v1(preparation.jobs,jsonb)": [
       "internal",
-      "routine:preparation.validate_job_result_without_matches(preparation.jobs,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_job_result_without_matches(preparation.jobs,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_job_result_without_matches(preparation.jobs,jsonb)": [
       "internal",
-      "routine:preparation.validate_job_result_text(preparation.jobs,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_job_result_text(preparation.jobs,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_matching_context(jsonb)": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) calls this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_payload(uuid,jsonb)": [
       "internal",
-      "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_payload_v1(uuid,jsonb)": [
       "internal",
-      "routine:preparation.validate_payload_v2(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_payload_v2(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_payload_v2(uuid,jsonb)": [
       "internal",
-      "routine:preparation.validate_payload(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_payload(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_reference(jsonb,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.guard_interpretation_version() calls this object (inferred)"
+      {
+        "source": "routine:preparation.guard_interpretation_version()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_references(jsonb)": [
       "internal",
-      "routine:preparation.submit_item(uuid,uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.submit_item(uuid,uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_source_facts(uuid,jsonb)": [
       "internal",
-      "routine:preparation.validate_payload_v2(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_payload_v2(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_source_facts_literal(uuid,jsonb)": [
       "internal",
-      "routine:preparation.validate_source_facts(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_source_facts(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_workbench_result(preparation.analysis_packets,jsonb)": [
       "internal",
-      "routine:preparation.persist_workbench_units() calls this object (inferred)"
+      {
+        "source": "routine:preparation.persist_workbench_units()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.validate_workbench_result_before_workflow(preparation.analysis_packets,jsonb)": [
       "internal",
-      "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.verified_input_bytes(preparation.inputs)": [
       "internal",
-      "routine:preparation.validate_payload_v1(uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.validate_payload_v1(uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_codes(jsonb)": [
       "internal",
-      "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_digest(jsonb)": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) calls this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_immutable()": [
       "internal",
@@ -3481,19 +4649,35 @@
     ],
     "routine:preparation.workbench_interpreted_context(uuid,jsonb,jsonb,text,jsonb,jsonb)": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) calls this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_members(uuid,text)": [
       "internal",
-      "routine:preparation.read_workbench_proposal_members(uuid,uuid,text,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_workbench_proposal_members(uuid,uuid,text,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_packet_current(uuid)": [
       "internal",
-      "routine:preparation.retry_uncertain_analysis_packet(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.retry_uncertain_analysis_packet(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_projection(preparation.analysis_packets,jsonb,uuid)": [
       "internal",
-      "routine:preparation.read_workbench_proposals(uuid,uuid,uuid,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_workbench_proposals(uuid,uuid,uuid,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.workbench_retain_plan_input()": [
       "internal",
@@ -3501,35 +4685,67 @@
     ],
     "routine:preparation.worker_login()": [
       "internal",
-      "routine:preparation.require_worker() calls this object (inferred)"
+      {
+        "source": "routine:preparation.require_worker()",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_cell(jsonb,jsonb,jsonb,boolean,text)": [
       "internal",
-      "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_proposal_current(uuid,preparation.worksheet_proposals)": [
       "internal",
-      "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_result(uuid,jsonb)": [
       "internal",
-      "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_row(uuid,uuid)": [
       "internal",
-      "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_summary(uuid)": [
       "internal",
-      "routine:preparation.read_worksheet(uuid,integer,integer) calls this object (inferred)"
+      {
+        "source": "routine:preparation.read_worksheet(uuid,integer,integer)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_valid_quote(text,jsonb)": [
       "internal",
-      "routine:preparation.finish_worksheet_analysis_job(uuid,uuid,jsonb) calls this object (inferred)"
+      {
+        "source": "routine:preparation.finish_worksheet_analysis_job(uuid,uuid,jsonb)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:preparation.worksheet_version(preparation.worksheet_rows,jsonb,boolean,text)": [
       "internal",
-      "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid) calls this object (inferred)"
+      {
+        "source": "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid)",
+        "relation": "calls",
+        "confidence": "inferred"
+      }
     ],
     "routine:sources.check_interpretation_capture()": [
       "internal",
@@ -3593,43 +4809,83 @@
     ],
     "sequence:editorial.geographic_activity_order": [
       "internal",
-      "table:editorial.geographic_decisions uses this object (catalogue)"
+      {
+        "source": "table:editorial.geographic_decisions",
+        "relation": "uses",
+        "confidence": "catalogue"
+      }
     ],
     "table:access.accounts": [
       "internal",
-      "routine:access.accept_invitation(text,text,text,text,text,text) reads this object (inferred)"
+      {
+        "source": "routine:access.accept_invitation(text,text,text,text,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:access.events": [
       "internal",
-      "routine:access.accept_invitation(text,text,text,text,text,text) writes this object (inferred)"
+      {
+        "source": "routine:access.accept_invitation(text,text,text,text,text,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:access.identities": [
       "internal",
-      "routine:access.accept_invitation(text,text,text,text,text,text) writes this object (inferred)"
+      {
+        "source": "routine:access.accept_invitation(text,text,text,text,text,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:access.invitations": [
       "internal",
-      "routine:access.accept_invitation(text,text,text,text,text,text) reads this object (inferred)"
+      {
+        "source": "routine:access.accept_invitation(text,text,text,text,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:access.request_actors": [
       "internal",
-      "routine:access.verify_session(text) reads this object (inferred)"
+      {
+        "source": "routine:access.verify_session(text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:address_catalog.accesses": [
       "internal",
-      "routine:address_catalog.activate(uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:address_catalog.activate(uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:address_catalog.active": [
       "internal",
-      "routine:address_catalog.activate(uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:address_catalog.activate(uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:address_catalog.snapshots": [
       "internal",
-      "routine:address_catalog.activate(uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:address_catalog.activate(uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:address_catalog.streets": [
       "internal",
-      "routine:address_catalog.activate(uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:address_catalog.activate(uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:api.export_manifests": [
       "planned",
@@ -3637,7 +4893,11 @@
     ],
     "table:audit.public_changes": [
       "internal",
-      "routine:governance.adopt_taxonomy_release(uuid,uuid,date,date,text) writes this object (inferred)"
+      {
+        "source": "routine:governance.adopt_taxonomy_release(uuid,uuid,date,date,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:community.rules": [
       "unknown",
@@ -3645,267 +4905,531 @@
     ],
     "table:data.access_conditions": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:data.components": [
       "internal",
-      "routine:editorial.write_preparation_site_geography(uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.write_preparation_site_geography(uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:data.contact_entries": [
       "internal",
-      "routine:api.linked_service_supplements(uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:api.linked_service_supplements(uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:data.entities": [
       "internal",
-      "routine:governance.publish_revision(uuid,uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:governance.publish_revision(uuid,uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:data.exception_intervals": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:data.location_organizations": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) writes this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:data.offering_facts": [
       "internal",
-      "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:data.offering_matches": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:data.organization_revisions": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) writes this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:data.schedule_calendar_links": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:data.schedule_days": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:data.schedule_exception_effects": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:data.schedule_intervals": [
       "internal",
-      "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:data.schedules": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:data.service_languages": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) writes this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:data.service_place_details": [
       "internal",
-      "routine:editorial.catalogue_detail(text,uuid,uuid,jsonb,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_detail(text,uuid,uuid,jsonb,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.catalogue_read_revisions": [
       "internal",
-      "routine:editorial.bump_catalogue_read_revision() writes this object (inferred)"
+      {
+        "source": "routine:editorial.bump_catalogue_read_revision()",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.civic_positions": [
       "internal",
-      "routine:editorial.geographic_civic_evidence(uuid,uuid,text,text,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.geographic_civic_evidence(uuid,uuid,text,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.community_evidence": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.community_fact_resolutions": [
       "internal",
-      "routine:editorial.apply_community_facts(editorial.community_snapshots,jsonb,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:editorial.apply_community_facts(editorial.community_snapshots,jsonb,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.community_resolutions": [
       "internal",
-      "routine:editorial.accept_community_item(uuid,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.accept_community_item(uuid,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.community_source_requests": [
       "internal",
-      "routine:editorial.register_community_source(jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.register_community_source(jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.current_ready": [
       "internal",
-      "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.geographic_applications": [
       "internal",
-      "routine:editorial.list_geographic_reviews(uuid,uuid,integer,integer) reads this object (inferred)"
+      {
+        "source": "routine:editorial.list_geographic_reviews(uuid,uuid,integer,integer)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.geographic_catalogue_clock": [
       "internal",
-      "routine:editorial.advance_geographic_catalogue_revision() writes this object (inferred)"
+      {
+        "source": "routine:editorial.advance_geographic_catalogue_revision()",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.geographic_decisions": [
       "internal",
-      "routine:editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.geographic_observations": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.geographic_reviews": [
       "internal",
-      "routine:editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.geographic_site_receipts": [
       "internal",
-      "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.handoff_reopenings": [
       "internal",
-      "routine:editorial.list_ready_handoffs(integer,integer) reads this object (inferred)"
+      {
+        "source": "routine:editorial.list_ready_handoffs(integer,integer)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.intake_settings": [
       "internal",
-      "routine:editorial.stage_visitor_draft(text,uuid,jsonb,bytea,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.stage_visitor_draft(text,uuid,jsonb,bytea,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.library_intake_context": [
       "internal",
-      "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.library_workspaces": [
       "internal",
-      "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.offering_citations": [
       "internal",
-      "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_derivation_inputs": [
       "internal",
-      "routine:editorial.confirm_preparation_union(uuid,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_union(uuid,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_derivations": [
       "internal",
-      "routine:editorial.confirm_preparation_union(uuid,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_union(uuid,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_identity_decisions": [
       "internal",
-      "routine:editorial.read_preparation_item_lineage(uuid,uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.read_preparation_item_lineage(uuid,uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_item_origins": [
       "internal",
-      "routine:editorial.confirm_preparation_union(uuid,text,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_union(uuid,text,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_library_requests": [
       "internal",
-      "routine:editorial.library_receipt(uuid,text,jsonb,uuid,jsonb) writes this object (inferred)"
+      {
+        "source": "routine:editorial.library_receipt(uuid,text,jsonb,uuid,jsonb)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_lineage": [
       "internal",
-      "routine:editorial.confirm_preparation_union(uuid,text,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_union(uuid,text,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_recovery_origins": [
       "internal",
-      "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_recovery_previews": [
       "internal",
-      "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_recovery_sources": [
       "internal",
-      "routine:editorial.prepare_preparation_recovery(uuid,uuid,uuid,jsonb,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.prepare_preparation_recovery(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_work_heads": [
       "internal",
-      "routine:editorial.confirm_preparation_union(uuid,text,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_union(uuid,text,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.preparation_work_versions": [
       "internal",
-      "routine:editorial.confirm_preparation_union(uuid,text,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.confirm_preparation_union(uuid,text,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.private_report_bundles": [
       "internal",
-      "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.private_report_classifications": [
       "internal",
-      "routine:editorial.private_report_current(uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.private_report_current(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.private_report_entry_events": [
       "internal",
-      "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.private_report_events": [
       "internal",
-      "routine:editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.proposals": [
       "internal",
-      "routine:editorial.close_contribution(uuid,text,text,uuid) writes this object (inferred)"
+      {
+        "source": "routine:editorial.close_contribution(uuid,text,text,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.ready_handoffs": [
       "internal",
-      "routine:editorial.list_ready_handoffs(integer,integer) reads this object (inferred)"
+      {
+        "source": "routine:editorial.list_ready_handoffs(integer,integer)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.shared_site_corrections": [
       "internal",
-      "routine:editorial.correct_shared_site(uuid,uuid,uuid,jsonb,jsonb,text) writes this object (inferred)"
+      {
+        "source": "routine:editorial.correct_shared_site(uuid,uuid,uuid,jsonb,jsonb,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.visitor_analysis": [
       "internal",
-      "routine:editorial.claim_visitor_analysis() reads this object (inferred)"
+      {
+        "source": "routine:editorial.claim_visitor_analysis()",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.visitor_citations": [
       "internal",
-      "routine:editorial.purge_expired_contributions() writes this object (inferred)"
+      {
+        "source": "routine:editorial.purge_expired_contributions()",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.visitor_drafts": [
       "internal",
-      "routine:editorial.claim_visitor_analysis() reads this object (inferred)"
+      {
+        "source": "routine:editorial.claim_visitor_analysis()",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.visitor_evidence": [
       "internal",
-      "routine:editorial.purge_expired_contributions() reads this object (inferred)"
+      {
+        "source": "routine:editorial.purge_expired_contributions()",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:editorial.visitor_stage_keys": [
       "internal",
-      "routine:editorial.stage_visitor_draft(text,uuid,jsonb,bytea,text) writes this object (inferred)"
+      {
+        "source": "routine:editorial.stage_visitor_draft(text,uuid,jsonb,bytea,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.backup_contents": [
       "internal",
-      "routine:evidence_archive.begin_backup(timestamp with time zone) writes this object (inferred)"
+      {
+        "source": "routine:evidence_archive.begin_backup(timestamp with time zone)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.backup_sets": [
       "internal",
-      "routine:evidence_archive.begin_backup(timestamp with time zone) writes this object (inferred)"
+      {
+        "source": "routine:evidence_archive.begin_backup(timestamp with time zone)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.cm_aliases": [
       "internal",
-      "routine:evidence_archive.resolve_cm(uuid,text,text) reads this object (inferred)"
+      {
+        "source": "routine:evidence_archive.resolve_cm(uuid,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.extractions": [
       "internal",
-      "routine:evidence_archive.complete_extraction(uuid,jsonb) writes this object (inferred)"
+      {
+        "source": "routine:evidence_archive.complete_extraction(uuid,jsonb)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.flow_intents": [
       "internal",
-      "routine:evidence_archive.backup_flow_manifest(uuid) reads this object (inferred)"
+      {
+        "source": "routine:evidence_archive.backup_flow_manifest(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.intents": [
       "internal",
-      "routine:evidence_archive.begin_write(uuid,uuid,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:evidence_archive.begin_write(uuid,uuid,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.memberships": [
       "internal",
-      "routine:evidence_archive.complete_acquisition(uuid,jsonb) writes this object (inferred)"
+      {
+        "source": "routine:evidence_archive.complete_acquisition(uuid,jsonb)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.registry_events": [
       "internal",
-      "routine:evidence_archive.registry_event() writes this object (inferred)"
+      {
+        "source": "routine:evidence_archive.registry_event()",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:evidence_archive.uses": [
       "internal",
-      "routine:evidence_archive.finish_write(uuid,jsonb,jsonb) writes this object (inferred)"
+      {
+        "source": "routine:evidence_archive.finish_write(uuid,jsonb,jsonb)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:geo.geocoding_cache": [
       "unknown",
@@ -3913,31 +5437,59 @@
     ],
     "table:geo.geocoding_results": [
       "internal",
-      "routine:geo.check_selected_coordinates() reads this object (inferred)"
+      {
+        "source": "routine:geo.check_selected_coordinates()",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:geo.service_memberships": [
       "internal",
-      "routine:governance.adopt_taxonomy_release(uuid,uuid,date,date,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.adopt_taxonomy_release(uuid,uuid,date,date,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.calendar_event_versions": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) restores this object (registration)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "restores",
+        "confidence": "registration"
+      }
     ],
     "table:governance.contact_protection_resolutions": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.contact_protection_scopes": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.contact_protections": [
       "internal",
-      "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.exception_calendars": [
       "internal",
-      "routine:governance.save_calendar_event(uuid,uuid,text,jsonb,jsonb,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.save_calendar_event(uuid,uuid,text,jsonb,jsonb,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.identity_aliases": [
       "unknown",
@@ -3953,11 +5505,19 @@
     ],
     "table:governance.revision_extensions": [
       "internal",
-      "routine:governance.restore_revision(uuid,uuid,uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.restore_revision(uuid,uuid,uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.revision_territories": [
       "internal",
-      "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text) writes this object (inferred)"
+      {
+        "source": "routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:governance.subject_bindings": [
       "unknown",
@@ -3965,19 +5525,35 @@
     ],
     "table:governance.verifications": [
       "internal",
-      "routine:api.service_detail(uuid,text,timestamp with time zone,interval) reads this object (inferred)"
+      {
+        "source": "routine:api.service_detail(uuid,text,timestamp with time zone,interval)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:i18n.territory_language_priorities": [
       "internal",
-      "routine:governance.queue_translation_updates() reads this object (inferred)"
+      {
+        "source": "routine:governance.queue_translation_updates()",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:i18n.translation_heads": [
       "internal",
-      "routine:api.resolve_text(uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:api.resolve_text(uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:i18n.translation_publications": [
       "internal",
-      "routine:api.resolve_text(uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:api.resolve_text(uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:i18n.translation_reviews": [
       "internal",
@@ -3985,187 +5561,371 @@
     ],
     "table:i18n.translation_update_requests": [
       "internal",
-      "routine:governance.queue_translation_updates() writes this object (inferred)"
+      {
+        "source": "routine:governance.queue_translation_updates()",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:i18n.translations": [
       "internal",
-      "routine:api.resolve_text(uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:api.resolve_text(uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.ai_configurations": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) reads this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.ai_settings": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) reads this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.analysis_packets": [
       "internal",
-      "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.analysis_plans": [
       "internal",
-      "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[]) reads this object (inferred)"
+      {
+        "source": "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[])",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.archive_job_policy": [
       "internal",
-      "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea) reads this object (inferred)"
+      {
+        "source": "routine:preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.budget_periods": [
       "internal",
-      "routine:preparation.finish_job_text(uuid,uuid,text,jsonb,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:preparation.finish_job_text(uuid,uuid,text,jsonb,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.budget_reservations": [
       "internal",
-      "routine:preparation.fail_job(uuid,text,text,boolean) writes this object (inferred)"
+      {
+        "source": "routine:preparation.fail_job(uuid,text,text,boolean)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.candidate_applications": [
       "internal",
-      "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.edition_records": [
       "internal",
-      "routine:preparation.register_archived_edition(uuid,uuid,jsonb,bytea,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:preparation.register_archived_edition(uuid,uuid,jsonb,bytea,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.edition_work": [
       "internal",
-      "routine:preparation.register_edition(uuid,uuid,jsonb,bytea[],jsonb) writes this object (inferred)"
+      {
+        "source": "routine:preparation.register_edition(uuid,uuid,jsonb,bytea[],jsonb)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.fact_identities": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) reads this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.fact_locators": [
       "internal",
-      "routine:preparation.read_edition_fact(uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.read_edition_fact(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.group_applications": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.group_member_receipts": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) writes this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.group_revisions": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.inputs": [
       "internal",
-      "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.interpretation_identities": [
       "internal",
-      "routine:preparation.read_workbench_proposals(uuid,uuid,uuid,integer,integer) reads this object (inferred)"
+      {
+        "source": "routine:preparation.read_workbench_proposals(uuid,uuid,uuid,integer,integer)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.item_versions": [
       "internal",
-      "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.items": [
       "internal",
-      "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.jobs": [
       "internal",
-      "routine:preparation.cancel_analysis_plan(uuid,uuid,bigint,uuid) writes this object (inferred)"
+      {
+        "source": "routine:preparation.cancel_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.mapping_versions": [
       "internal",
-      "routine:preparation.read_worksheet(uuid,integer,integer) reads this object (inferred)"
+      {
+        "source": "routine:preparation.read_worksheet(uuid,integer,integer)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.moderation_cases": [
       "internal",
-      "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid) writes this object (inferred)"
+      {
+        "source": "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.moderation_decisions": [
       "internal",
-      "routine:preparation.record_moderation_decision() writes this object (inferred)"
+      {
+        "source": "routine:preparation.record_moderation_decision()",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.offering_reviews": [
       "internal",
-      "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid) writes this object (inferred)"
+      {
+        "source": "routine:preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.operations": [
       "internal",
-      "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid) writes this object (inferred)"
+      {
+        "source": "routine:preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.packet_jobs": [
       "internal",
-      "routine:preparation.cancel_analysis_plan(uuid,uuid,bigint,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.cancel_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.plan_events": [
       "internal",
-      "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[]) reads this object (inferred)"
+      {
+        "source": "routine:preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[])",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.private_groups": [
       "internal",
-      "routine:preparation.apply_group(uuid,jsonb) reads this object (inferred)"
+      {
+        "source": "routine:preparation.apply_group(uuid,jsonb)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.record_indexes": [
       "internal",
-      "routine:preparation.read_edition_fact(uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.read_edition_fact(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.requests": [
       "internal",
-      "routine:preparation.create_workspace(uuid,text,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.create_workspace(uuid,text,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.shared_contexts": [
       "internal",
-      "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[]) writes this object (inferred)"
+      {
+        "source": "routine:preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.workbench_unit_results": [
       "internal",
-      "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.continue_analysis_plan(uuid,uuid,bigint,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.worksheet_analysis": [
       "internal",
-      "routine:preparation.claim_worksheet_analysis() reads this object (inferred)"
+      {
+        "source": "routine:preparation.claim_worksheet_analysis()",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.worksheet_proposals": [
       "internal",
-      "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.apply_worksheet_proposal(uuid,uuid,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.worksheet_rows": [
       "internal",
-      "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid) reads this object (inferred)"
+      {
+        "source": "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:preparation.worksheet_versions": [
       "internal",
-      "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid) writes this object (inferred)"
+      {
+        "source": "routine:preparation.add_worksheet_row(uuid,uuid,integer,uuid)",
+        "relation": "writes",
+        "confidence": "inferred"
+      }
     ],
     "table:taxonomy.assignments": [
       "internal",
-      "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:taxonomy.broader_links": [
       "internal",
-      "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean) reads this object (inferred)"
+      {
+        "source": "routine:api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "table:taxonomy.vocabulary_revisions": [
       "internal",
-      "routine:governance.freeze_taxonomy_release(uuid,text,jsonb,jsonb,jsonb,text) reads this object (inferred)"
+      {
+        "source": "routine:governance.freeze_taxonomy_release(uuid,text,jsonb,jsonb,jsonb,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:api.discoverable_services": [
       "internal",
-      "routine:api.reference_closure(uuid) reads this object (inferred)"
+      {
+        "source": "routine:api.reference_closure(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:api.public_locations": [
       "internal",
-      "routine:api.reference_closure(uuid) reads this object (inferred)"
+      {
+        "source": "routine:api.reference_closure(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:api.public_organizations": [
       "internal",
-      "routine:api.reference_closure(uuid) reads this object (inferred)"
+      {
+        "source": "routine:api.reference_closure(uuid)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:api.published_services": [
       "internal",
-      "view:api.discoverable_services reads this object (catalogue)"
+      {
+        "source": "view:api.discoverable_services",
+        "relation": "reads",
+        "confidence": "catalogue"
+      }
     ],
     "view:api.service_contacts": [
       "internal",
-      "routine:editorial.catalogue_unfiltered_rows(text,uuid,text) reads this object (inferred)"
+      {
+        "source": "routine:editorial.catalogue_unfiltered_rows(text,uuid,text)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:api.service_verification": [
       "unknown",
@@ -4173,11 +5933,19 @@
     ],
     "view:api.source_attributions": [
       "internal",
-      "routine:api.service_detail(uuid,text,timestamp with time zone,interval) reads this object (inferred)"
+      {
+        "source": "routine:api.service_detail(uuid,text,timestamp with time zone,interval)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:api.weekly_hours": [
       "internal",
-      "routine:api.service_detail(uuid,text,timestamp with time zone,interval) reads this object (inferred)"
+      {
+        "source": "routine:api.service_detail(uuid,text,timestamp with time zone,interval)",
+        "relation": "reads",
+        "confidence": "inferred"
+      }
     ],
     "view:governance.translation_work": [
       "internal",

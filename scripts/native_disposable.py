@@ -1,11 +1,11 @@
 """Verify plan SQL and contracts on an owned PostgreSQL cluster without Sqitch claims."""
 import os
 from pathlib import Path
-import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 from devtools_source import source
+from plan import plan_changes
 source(ROOT)
 from devchecks.resources import OwnedCluster, ResourceRun, PrerequisiteError
 
@@ -16,8 +16,7 @@ def verify():
     version = subprocess.check_output([binary / "postgres", "--version"], text=True)
     if not version.startswith("postgres (PostgreSQL) 18."):
         raise RuntimeError("Selected PostgreSQL18 prerequisite unavailable")
-    names = [line.split()[0] for line in (ROOT / "sqitch.plan").read_text().splitlines()
-             if re.match(r"^[0-9]{3}_", line)]
+    names = plan_changes(ROOT)
     (ROOT / ".local").mkdir(exist_ok=True)
     (ROOT / ".local/native-last.log").write_text("")
     # Concurrency fixtures commit data; schema reversion must use a clean target.

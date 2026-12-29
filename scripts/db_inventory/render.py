@@ -73,6 +73,10 @@ def describe(row, objects):
         yield f'`({row["arguments"]}) → {row.get("result", "void")}`'
         yield ''
         yield f'{row["language"]} · {security} · `{", ".join(row.get("settings", [])) or "session defaults"}`'
+    if 'options' in row:
+        yield from ['', 'View options · ' + ', '.join(f'`{option}`' for option in row['options'])]
+    if 'labels' in row:
+        yield from ['', 'Enum labels · ' + ', '.join(f'`{label}`' for label in row['labels'])]
     if 'definition' in row:
         yield from ['', '```sql', row['definition'], '```']
     if kind == 'role':
