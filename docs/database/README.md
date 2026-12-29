@@ -6,6 +6,21 @@ Start with the [schema summary](inventory/README.md) or search the
 follow the trigger to `community.route_report()`. The [JSON snapshot](inventory/inventory.json)
 contains the same model with full details.
 
+## Who owns each schema?
+
+| Workflow | Schema and responsibility |
+| --- | --- |
+| [Import and addresses](service-lifecycle.md) | [sources](inventory/sources.md) captures and assertions · [address_catalog](inventory/address_catalog.md) reference builds |
+| [Service and publication](service-lifecycle.md) | [data](inventory/data.md) identities and typed revisions · [governance](inventory/governance.md) selection, sync and heads · [audit](inventory/audit.md) events and change sequence |
+| [Directory facts](service-lifecycle.md) | [geo](inventory/geo.md) territories and spatial facts · [taxonomy](inventory/taxonomy.md) classification · [i18n](inventory/i18n.md) text and translations |
+| [Standalone Community](community.md#standalone-workspace) | [community](inventory/community.md) local cards, releases and reports |
+| [Private work and acceptance](community.md#private-preparation-and-canonical-acceptance) | [access](inventory/access.md) moderator identity · [preparation](inventory/preparation.md) workspaces and jobs · [evidence_archive](inventory/evidence_archive.md) original material and receipts |
+| [Editorial and Map](map.md) | [editorial](inventory/editorial.md) moderation, library, scoped catalogue and private reports · [api](inventory/api.md) public projections |
+
+[Shared roles](inventory/_shared.md) and [extensions](inventory/public.md)
+support these domains. [Proposed changes](../design/database-redesign.md)
+are separate from the current model.
+
 ## What an entry means
 
 The generator applies [the plan](../../sqitch.plan) in order on an empty owned
@@ -45,15 +60,11 @@ file and line. The key supplies the exact SQL identity. Read these examples
 against the pinned sources. Administrative, fallback and optional paths count as
 code usage. No production traffic or consumer connections were inspected.
 
-| Path | From consumer to database |
-| --- | --- |
-| Standalone Community | `community/store.py:14` sets the search path. `community/sheets/repository.py:39–42` writes preparations and history. `community/moderation.py:44` inserts reports. The trigger assigns inboxes. `community/catalogues.py:14` selects releases for staff or visible releases for visitors. The app still filters private fields. [Workspace](../contracts/community-workspace.md) |
-| Editorial Community | `app/backend/api/preparations/review.py:73` calls `editorial.accept_community_item`. It reads the submitted snapshot, saves a draft through `governance.save_revision` and records the resolution. No automatic transfer from the standalone workflow was established. [Acceptance](../contracts/community-acceptance.md) |
-| Private Map | In `app/backend/api/community/`, `session.py:114–117` establishes repeatable read and verifies the local session. `map_projection_routes.py:74–81` requests the header and rows. The plain trial root path reads working heads, service revisions and owned sites. `catalogue_reads.py:205–208` and `report_management.py:70–91` check optional field evidence and report functions. [Projection](../contracts/map-projections.md) |
-| Public reads | `app/backend/queries/public.yaml:4–10` selects the public sequence, directory snapshot for a public territory and linked supplements. The public path follows approved heads. [Directory](../contracts/directory.md) |
-| Importer main | `sync/db.py:317–368` inserts source evidence. `Database.save` calls the revision writer and `record_version` appends sync history through `governance.record_sync_version`. Check the distinct direct source privileges and canonical write contract of `egi_sync`. [Sync](../contracts/sync.md) |
-| Importer development | `sync/catalogue.py:47–77` stages a snapshot or build, loads streets and accesses, and activates the observed version through `egi_catalog_writer`. This path was found in the pinned development revision. [Address catalogue](../contracts/address-catalogue.md) |
-| Operations | `scripts/retention/egi-retention.service:10` calls both purge functions. Review restore, backup and rollback paths even when ordinary users cannot invoke a routine. [Recovery](../operations/structural-recovery.md) |
+Follow [the importer](service-lifecycle.md), [both Community paths](community.md)
+and [Map reads](map.md) for examples. For operational uses include the retention
+service, backup, restore and [rollback](../operations/structural-recovery.md).
+Check SQL directly for view options, function calls from views and dynamic calls
+before drawing conclusions about access or retirement.
 
 ## Updating evidence
 

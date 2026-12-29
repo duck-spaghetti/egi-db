@@ -91,6 +91,21 @@ unresolved telephone restrictions and their explicit release decisions. Active
 restrictions persist independently of source updates or restored content.
 _Avoid_: Source contact list, current revision visibility, public contact directory
 
+**Working revision** — The current saved version for editing a canonical entity.
+It can differ from the version visitors see.
+
+**Published revision** — The approved version currently selected for public reads.
+A later approval alone leaves this selection unchanged.
+
+**Site binding** — One service's association with a place, including the facts
+that apply specifically there. A shared location can have several such associations.
+
+**Local catalogue release** — A frozen set of standalone Community cards.
+The catalogue selects which release visitors may see.
+
+**Submission snapshot** — The selected material from one confirmed private card
+provided to editorial reviewers at submission time.
+
 ## Model evolution
 
 The Service definition reflects the approved owned-site extension. The initial

@@ -1,8 +1,16 @@
 # Database documentation map
 
-The human README, architecture, contract catalogue, development and recovery guides
-are the maintained entrypoints. Agent rules are local and identify their adopted
-baseline. Original design and governance records remain preserved in the archive.
+| Question | Maintained reference |
+| --- | --- |
+| Where do I start? | [English](architecture.md) · [Italiano](architecture.it.md) |
+| Which version is visible? | [Service lifecycle](database/service-lifecycle.md) · [Community](database/community.md) · [Map](database/map.md) |
+| Who owns an object or behavior? | [Schema guide and evidence](database/README.md) · [SQL contracts](contracts/README.md) · [Vocabulary](../GLOSSARY.md) |
+| How do I change it? | [Contributing](contributing.md) · [Development](development.md) · [Recovery](operations/structural-recovery.md) · [Agent rules](../AGENTS.md) |
+| What could change later? | [Simplification proposal](design/database-redesign.md) |
+
+## Original document dispositions
+
+The following paths preserve the provenance of the documentation reorganization.
 
 | Original document | Disposition | Destination |
 | --- | --- | --- |
@@ -71,7 +79,7 @@ M2b remains paused. Its owning retained workspace record is
 Publication contribution/provenance and catalogue reads do not complete readiness,
 publication manifests or restore. D08 10,000-card timing acceptance stays deferred.
 
-The documentation milestone starts no server or database and performs no SQL,
+The original documentation reorganization ran no server, database, SQL,
 Sqitch, product suite or remote publication. Declared configuration and historical
 test results do not prove fresh behavior or runtime health. Source/private evidence
 locators in archives are prerequisites or historical references, not clone-local

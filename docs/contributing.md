@@ -28,12 +28,24 @@ synthetic contract fixtures exercise provenance, cardinality, geometry, hours,
 versions, failure cases and rollback boundaries. Spatial claims need PostgreSQL/PostGIS.
 Keep native execution distinct from the Sqitch registry lifecycle.
 
+## Documenting a migration
+
+Follow the [migration rule](../AGENTS.md#migration-documentation) in the same
+change. Review [usage evidence](database/README.md#updating-evidence), regenerate
+with `python3 scripts/inventory.py --write` and run
+`python3 scripts/inventory.py --check` in the [inventory environment](development.md#inventory).
+Read the diff. Trace a changed example through the affected guides, diagrams
+and SQL contracts. Update them or record why each unchanged artifact still
+applies in the review record. Reviewers check the explanation and example
+against SQL even when generated metadata matches.
+
 ## Python and documentation
 
 Each new/modified function, method or class has a concise responsibility docstring.
 Maintain module/package summaries and explain non-obvious effects or constraints.
 Apply this to touched code; unrelated legacy gaps are separate work. Use English
-for maintained documentation, identifiers and commits; preserve product translations.
+for technical guides, identifiers and commits. Keep README and architecture
+translations equivalent and preserve product translations.
 Distinguish requirements, observed source behavior, proposals and executed checks.
 An HSDS-compatible internal model is not a validated serializer or API conformance.
 Future SQLite exports need their own integrity, publication and consumer checks.

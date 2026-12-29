@@ -22,19 +22,17 @@ service data or starting a production deployment.
 
 ## Architecture in brief
 
-Source observations and editorial decisions remain attributable. Working revisions
-are distinct from published heads; private preparations are distinct from canonical
-drafts. A service may have explicit multiple site bindings, while locations and their
-revisions retain independent identity. Controlled SQL functions enforce the relevant
-session, permission, transaction and version boundaries.
+Start with the [domain map](docs/architecture.md) or follow one help desk.
 
-See [architecture](docs/architecture.md) for component boundaries and the evolution
-from the initial single-place model.
+- [How does an imported timetable become public?](docs/database/service-lifecycle.md)
+- [Which Community workflow am I using?](docs/database/community.md)
+- [Which SQL does Map use and which version does it show?](docs/database/map.md)
+- [Find a table, view or function](docs/database/inventory/objects.md)
 
 ## Read next
 
 - [Database inventory and consumer evidence](docs/database/README.md)
-- [Architecture](docs/architecture.md) and [vocabulary](GLOSSARY.md)
+- [Vocabulary](GLOSSARY.md)
 - [Contract catalogue](docs/contracts/README.md)
 - [Development and verification](docs/development.md), [contributor conventions](docs/contributing.md)
 - [Structural recovery and target safety](docs/operations/structural-recovery.md)

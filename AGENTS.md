@@ -47,6 +47,14 @@ identity without AI co-author trailers or generated-by attribution.
   [development](docs/development.md) and [structural recovery](docs/operations/structural-recovery.md).
   Retained targets require their own explicit scope.
 
+## Migration documentation
+
+Every migration must update the database documentation in the same change.
+Regenerate the inventory, review affected guides, diagrams and SQL contracts,
+and update them to reflect the resulting behavior. Record the review outcome
+when an artifact remains unchanged. A passing inventory check covers generated
+metadata only. Reviewers verify the explanations and examples.
+
 ## Completion
 
 Establish acceptance evidence on the actual changed state, run pertinent configured

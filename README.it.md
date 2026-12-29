@@ -23,20 +23,18 @@ conservato, pubblicazione di dati sui servizi o avvio di un rilascio in produzio
 
 ## Architettura in breve
 
-Le osservazioni delle fonti e le decisioni editoriali restano attribuibili. Le revisioni
-di lavoro sono distinte dalle versioni pubblicate; le preparazioni private sono
-distinte dalle bozze canoniche. Un servizio può avere collegamenti espliciti a più
-sedi, mentre luoghi e relative revisioni mantengono un’identità indipendente.
-Le funzioni SQL controllate applicano i vincoli pertinenti di sessione, permessi,
-transazione e versione.
+Parti dalla [mappa dei domini](docs/architecture.it.md) o segui l’esempio di
+uno sportello nelle guide tecniche in inglese.
 
-L’[architettura](docs/architecture.md) descrive i confini dei componenti e
-l’evoluzione dal modello iniziale con un solo luogo per servizio.
+- [Come si pubblica un orario importato?](docs/database/service-lifecycle.md)
+- [Quale dei due percorsi Community sto usando?](docs/database/community.md)
+- [Quali query usa Map e quale versione mostra?](docs/database/map.md)
+- [Cerca una tabella, una vista o una funzione](docs/database/inventory/objects.md)
 
 ## Per approfondire
 
 - [Inventario del database e utilizzo da parte delle applicazioni](docs/database/README.md)
-- [Architettura](docs/architecture.md) e [glossario](GLOSSARY.md)
+- [Glossario](GLOSSARY.md)
 - [Catalogo dei contratti](docs/contracts/README.md)
 - [Sviluppo e verifica](docs/development.md), [convenzioni per contribuire](docs/contributing.md)
 - [Ripristino strutturale e sicurezza degli ambienti](docs/operations/structural-recovery.md)

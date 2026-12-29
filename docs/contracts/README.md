@@ -1,9 +1,11 @@
 # Database contract catalogue
 
-These provider-owned contracts describe SQL behavior by migration family at source
-base 34ce935. Function signatures, ACLs, transaction/version boundaries, retention
-and rollback rules remain with their owner. This migration changes documentation
-only; it does not claim installation on a retained database or repeat product tests.
+These contracts own SQL behavior, access, transaction and version boundaries,
+retention and rollback. Read each checkpoint with its later extensions in
+[plan order](../../sqitch.plan). For the resulting object signatures, grants
+and dependencies see the [inventory](../database/README.md). For caller examples
+see [services](../database/service-lifecycle.md), [Community](../database/community.md)
+and [Map](../database/map.md).
 
 Read [architecture](../architecture.md) for evolution, especially original single-place
 aggregates versus the later owned-site extension. Read [development](../development.md)
@@ -21,13 +23,18 @@ for structural versus editorial operations.
 ## Preparations and evidence
 
 - [Standalone Community workspace (166–167)](community-workspace.md)
-
 - [Private Community preparations](preparations.md)
 - [Community source registration and admission](community-sources.md)
 - [Attributed Community submissions — 019 / EGI-105](community-submissions.md)
 - [Community canonical acceptance](community-acceptance.md)
 - [Literal source facts — 023 / EGI-114](preparation-source-facts.md)
 - [Community reference resolution](reference-resolution.md)
+
+## Archive
+
+- [Object archive](object-archive.md)
+- [Acquisition and extraction](archive-flows.md)
+- [Storage and recovery](archive-storage.md)
 
 ## Jobs and workbench
 
@@ -65,6 +72,9 @@ for structural versus editorial operations.
 - [Private catalogue summary compaction (B120)](catalogue-compaction.md)
 - [Private Map projections (B121)](map-projections.md)
 - [Private reports on viewed preparation versions — B114](private-item-reports.md)
+- [Typed Map refinements](map-refinement-facts.md)
+- [Version-specific Map field evidence](map-field-evidence.md)
+- [Contextual Map reports](contextual-map-reports.md)
 - [Permanent publication contributors — M2a-P02](publication-contributors.md)
 
 ## Layered contracts and evidence
@@ -75,8 +85,8 @@ plan includes their dependency order. Some tests intentionally target historical
 providers to demonstrate absence/compatibility. Source/default selectors are not
 proof of which schema is installed on a live target.
 
-Dated observations and obsolete candidate-only progress extracted during this
-migration live in [implementation evidence](../archive/implementation-evidence/README.md).
+Dated observations and obsolete candidate-only progress extracted during the original
+documentation migration live in [implementation evidence](../archive/implementation-evidence/README.md).
 Remaining verification descriptions define seams or retain their original scope;
 they are not fresh success claims. M2b and D08 remain deferred as documented in
 the [guide map](../documentation-map.md).
