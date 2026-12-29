@@ -43,5 +43,6 @@ does not merge services. Legacy bodies remain readable.
 Check [retained installations](operations/structural-recovery.md) independently.
 The [simplification proposal](design/database-redesign.md) and future transport
 domain await decisions. M2b publication work remains paused. [ADR 0001](adr/0001-canonical-database-and-offline-distribution.md)
-defines a future read-only SQLite distribution. [Export formats and HSDS mapping](contracts/directory.md#approved-directory-and-future-exports)
-remain separate work.
+defines a future read-only SQLite distribution.
+[Implementing exporters and verifying HSDS conformance](contracts/directory.md#approved-directory-and-future-exports)
+remain separate tasks.
