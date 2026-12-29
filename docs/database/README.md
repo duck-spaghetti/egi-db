@@ -18,8 +18,8 @@ contains the same model with full details.
 | [Editorial and Map](map.md) | [editorial](inventory/editorial.md) moderation, library, scoped catalogue and private reports · [api](inventory/api.md) public projections |
 
 [Shared roles](inventory/_shared.md) and [extensions](inventory/public.md)
-support these domains. [Proposed changes](../design/database-redesign.md)
-are separate from the current model.
+support these domains. The [retirement assessment](../design/retirement.md)
+and [object matrix](../design/retirement-matrix.csv) describe a possible future baseline.
 
 ## What an entry means
 

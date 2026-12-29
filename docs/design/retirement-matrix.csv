@@ -1,0 +1,881 @@
+schema,kind,identity,proposal,reason,target,current_status,first_change,incoming_edges,sample_callers
+access,routine,"access.accept_invitation(text,text,text,text,text,text)",KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:108
+access,routine,"access.bootstrap_admin(text,text,text)",KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/bootstrap.py:33
+access,routine,access.close_session(text),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:77
+access,routine,"access.create_account(text,text,text,text)",KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:213
+access,routine,"access.create_invitation(uuid,text,uuid)",KEEP,Core,,internal,010_access,2,
+access,routine,"access.create_person(text,text,text,text,uuid)",KEEP,Core,,internal,010_access,2,
+access,routine,access.deactivate_account(uuid),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:249
+access,routine,access.editorial_login(),KEEP,Core,,internal,010_access,14,
+access,routine,access.list_accounts(),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:178
+access,routine,access.list_sessions(uuid),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:180
+access,routine,"access.oidc_account(text,text)",KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:112
+access,routine,"access.open_session(uuid,text,text,boolean)",KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:65
+access,routine,access.password_material(text),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:57
+access,routine,access.read_invitation(text),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:131
+access,routine,"access.reissue_invitation(uuid,text)",KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:232
+access,routine,access.require_admin(),KEEP,Core,,internal,010_access,12,
+access,routine,access.require_editorial_login(),KEEP,Core,,internal,010_access,8,
+access,routine,access.revoke_session(uuid),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/router.py:265
+access,routine,access.verify_session(text),KEEP,Core,,active,010_access,0,app call app/backend/api/moderation/desk.py:47
+access,table,access.accounts,KEEP,Core,,internal,010_access,52,
+access,table,access.events,KEEP,Core,,internal,010_access,18,
+access,table,access.identities,KEEP,Core,,internal,010_access,20,
+access,table,access.invitations,KEEP,Core,,internal,010_access,20,
+access,table,access.request_actors,KEEP,Core,,internal,010_access,12,
+access,table,access.sessions,KEEP,Core,,active,010_access,30,importer-dev write sync/archive_backup.py:156
+address_catalog,routine,"address_catalog.activate(uuid,uuid)",KEEP,Core,,active,080_address_catalogue,0,importer-dev call sync/catalogue.py:77
+address_catalog,routine,"address_catalog.address(text,text,uuid,boolean)",KEEP,Core,,active,082_catalogue_builds,2,map call app/backend/address_catalog.py:27
+address_catalog,routine,"address_catalog.address_source(text,text,uuid,boolean)",KEEP,Core,,internal,081_address_search,1,
+address_catalog,routine,"address_catalog.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)",KEEP,Core,,active,082_catalogue_builds,1,importer-dev call sync/catalogue.py:60
+address_catalog,routine,"address_catalog.begin_snapshot(date,jsonb,jsonb,bigint,bigint)",KEEP,Core,,active,082_catalogue_builds,0,importer-dev call sync/catalogue.py:63
+address_catalog,routine,"address_catalog.begin_snapshot_legacy(date,jsonb,jsonb,bigint,bigint)",DROP,Rollback,,legacy,080_address_catalogue,0,
+address_catalog,routine,"address_catalog.build_key(date,text,text,text,text)",KEEP,Core,,internal,082_catalogue_builds,1,
+address_catalog,routine,"address_catalog.check_receipt(jsonb,date)",KEEP,Core,,internal,080_address_catalogue,2,
+address_catalog,routine,address_catalog.civic_key(text),KEEP,Core,,internal,081_address_search,2,
+address_catalog,routine,"address_catalog.civic_label(text,text,text,text,text)",KEEP,Core,,internal,081_address_search,2,
+address_catalog,routine,"address_catalog.load_accesses(uuid,jsonb)",KEEP,Core,,active,080_address_catalogue,0,importer-dev call sync/catalogue.py:74
+address_catalog,routine,"address_catalog.load_streets(uuid,jsonb)",KEEP,Core,,active,082_catalogue_builds,0,importer-dev call sync/catalogue.py:73
+address_catalog,routine,"address_catalog.load_streets_legacy(uuid,jsonb)",KEEP,Core,,internal,080_address_catalogue,1,
+address_catalog,routine,"address_catalog.map_address(text,text,uuid,boolean)",KEEP,Core,,active,083_catalogue_map_point,0,map call app/backend/address_catalog.py:34
+address_catalog,routine,address_catalog.pin(uuid),KEEP,Core,,internal,081_address_search,2,
+address_catalog,routine,address_catalog.require_staging(uuid),KEEP,Core,,internal,080_address_catalogue,4,
+address_catalog,routine,address_catalog.search_key(text),KEEP,Core,,internal,081_address_search,2,
+address_catalog,routine,address_catalog.split_civic(text),KEEP,Core,,internal,081_address_search,2,
+address_catalog,routine,address_catalog.status(),KEEP,Core,,active,082_catalogue_builds,3,importer-dev call sync/catalogue.py:56
+address_catalog,routine,address_catalog.status_legacy(),KEEP,Core,,internal,080_address_catalogue,1,
+address_catalog,routine,"address_catalog.street_candidates(uuid,text)",KEEP,Core,,internal,081_address_search,1,
+address_catalog,routine,"address_catalog.suggest(text,text,uuid,boolean,text)",KEEP,Core,,active,084_catalogue_type_display,0,map call app/backend/address_catalog.py:21
+address_catalog,routine,"address_catalog.suggest_source(text,text,uuid,boolean,text)",KEEP,Core,,internal,081_address_search,1,
+address_catalog,table,address_catalog.accesses,KEEP,Core,,internal,080_address_catalogue,36,
+address_catalog,table,address_catalog.active,KEEP,Core,,internal,080_address_catalogue,11,
+address_catalog,table,address_catalog.snapshots,KEEP,Core,,internal,080_address_catalogue,33,
+address_catalog,table,address_catalog.streets,KEEP,Core,,internal,080_address_catalogue,32,
+api,routine,"api.directory_snapshot(uuid,text,jsonb,timestamp with time zone,boolean)",KEEP,Core,,active,004_directory,0,map call app/backend/queries/public.yaml:7
+api,routine,"api.linked_service_supplements(uuid,text)",KEEP,Core,,active,007_linked_supplements,0,map call app/backend/queries/public.yaml:10
+api,routine,"api.opening(uuid,timestamp with time zone,text,uuid)",KEEP,Core,,internal,004_directory,4,
+api,routine,api.reference_closure(uuid),KEEP,Core,,internal,004_directory,1,
+api,routine,"api.resolve_text(uuid,text)",KEEP,Core,,active,004_directory,10,map call app/backend/api/community/catalogue_reads.py:237
+api,routine,"api.service_contact_visible(uuid,uuid,uuid,uuid)",KEEP,Core,,internal,009_contact_protection_register,2,
+api,routine,"api.service_detail(uuid,text,timestamp with time zone,interval)",KEEP,Core,,internal,004_directory,2,
+api,routine,"api.taxonomy_search(uuid,jsonb,date)",KEEP,Core,,internal,004_directory,1,
+api,routine,"api.weekly_opening(uuid,timestamp with time zone,text,uuid)",KEEP,Core,,internal,004_directory,1,
+api,table,api.export_manifests,KEEP,Export,,planned,004_directory,13,
+api,view,api.discoverable_services,KEEP,Core,,internal,003_governance,2,
+api,view,api.public_locations,KEEP,Core,,internal,004_directory,1,
+api,view,api.public_organizations,KEEP,Core,,internal,004_directory,1,
+api,view,api.public_sequence,KEEP,Core,,active,004_directory,3,map read app/backend/queries/public.yaml:4
+api,view,api.public_taxonomy,KEEP,Core,,active,004_directory,8,map read app/backend/api/community/catalogue_reads.py:237
+api,view,api.public_territories,KEEP,Core,,active,004_directory,2,map read app/backend/queries/public.yaml:8
+api,view,api.published_catalogue_versions,KEEP,Core,,active,084_catalogue_publication,0,app read app/backend/api/community/local.py:46
+api,view,api.published_services,KEEP,Core,,internal,003_governance,2,
+api,view,api.service_contacts,KEEP,Core,,internal,003_governance,1,
+api,view,api.service_verification,REVIEW,Unknown,,unknown,003_governance,0,
+api,view,api.source_attributions,KEEP,Core,,internal,004_directory,3,
+api,view,api.weekly_hours,KEEP,Core,,internal,004_directory,3,
+audit,table,audit.events,KEEP,Core,,active,001_foundation,31,importer read sync/db.py:223
+audit,table,audit.public_changes,KEEP,Core,,internal,003_governance,22,
+community,routine,community.new_inbox(),KEEP,Standalone,,internal,166_community_workspace,1,
+community,routine,community.route_report(),KEEP,Standalone,,internal,166_community_workspace,1,
+community,table,community.assignments,KEEP,Standalone,,active,166_community_workspace,7,standalone read community/moderation.py:87
+community,table,community.catalogues,KEEP,Standalone,,active,166_community_workspace,10,standalone read community/catalogues.py:22 | standalone write community/sheets/api.py:242
+community,table,community.corrections,KEEP,Standalone,,active,166_community_workspace,4,standalone read community/catalogues.py:48 | standalone write community/moderation.py:201
+community,table,community.decisions,KEEP,Standalone,,active,166_community_workspace,10,standalone read community/moderation.py:97 | standalone write community/moderation.py:220
+community,table,community.deferrals,KEEP,Standalone,,active,167_community_deferrals,5,standalone read community/moderation.py:95 | standalone write community/moderation.py:174
+community,table,community.history,KEEP,Standalone,,active,166_community_workspace,7,standalone read community/sheets/api.py:239 | standalone write community/sheets/repository.py:42
+community,table,community.inboxes,KEEP,Standalone,,active,166_community_workspace,11,standalone read community/main.py:127
+community,table,community.ledger,KEEP,Standalone,,active,166_community_workspace,3,standalone read community/sheets/budget.py:21
+community,table,community.originals,KEEP,Standalone,,active,166_community_workspace,6,standalone read community/sheets/api.py:29 | standalone write community/moderation.py:137
+community,table,community.pins,KEEP,Standalone,,active,166_community_workspace,5,standalone read community/sheets/provenance.py:406 | standalone write community/sheets/api.py:239
+community,table,community.preparations,KEEP,Standalone,,active,166_community_workspace,9,standalone read community/sheets/api.py:57 | standalone write community/sheets/repository.py:39
+community,table,community.releases,KEEP,Standalone,,active,166_community_workspace,12,standalone read community/sheets/provenance.py:395 | standalone write community/sheets/api.py:235
+community,table,community.reports,KEEP,Standalone,,active,166_community_workspace,14,standalone read community/moderation.py:40 | standalone write community/moderation.py:44
+community,table,community.rules,REVIEW,Unknown,,unknown,166_community_workspace,4,
+community,view,community.visible_releases,KEEP,Standalone,,active,166_community_workspace,0,standalone read community/catalogues.py:14
+data,table,data.access_conditions,KEEP,Core,,internal,002_canonical,27,
+data,table,data.addresses,KEEP,Core,,active,002_canonical,38,app read app/backend/api/moderation/places.py:25 | importer read sync/db.py:179
+data,table,data.components,KEEP,Core,,internal,001_foundation,35,
+data,table,data.contact_entries,KEEP,Core,,internal,002_canonical,41,
+data,table,data.entities,KEEP,Core,,internal,001_foundation,34,
+data,table,data.exception_intervals,KEEP,Core,,internal,004_directory,29,
+data,table,data.location_organizations,KEEP,Core,,internal,002_canonical,23,
+data,table,data.location_revisions,KEEP,Core,,active,002_canonical,64,app read app/backend/api/community/local.py:70 | importer read sync/db.py:181
+data,table,data.locations,KEEP,Core,,active,001_foundation,18,app read app/backend/api/moderation/places.py:22
+data,table,data.offering_facts,KEEP,Core,,internal,042_offering_facts,30,
+data,table,data.offering_matches,KEEP,Core,,internal,042_offering_facts,21,
+data,table,data.organization_revisions,KEEP,Core,,internal,002_canonical,20,
+data,table,data.organizations,KEEP,Core,,active,001_foundation,16,app read app/backend/api/preparations/organizations.py:12
+data,table,data.schedule_calendar_links,KEEP,Core,,internal,004_directory,18,
+data,table,data.schedule_days,KEEP,Core,,internal,004_directory,22,
+data,table,data.schedule_exception_effects,KEEP,Core,,internal,004_directory,30,
+data,table,data.schedule_intervals,KEEP,Core,,internal,004_directory,35,
+data,table,data.schedules,KEEP,Core,,internal,004_directory,35,
+data,table,data.service_contact_links,KEEP,Core,,active,002_canonical,37,importer read sync/db.py:184
+data,table,data.service_languages,KEEP,Core,,internal,002_canonical,20,
+data,table,data.service_organizations,KEEP,Core,,active,002_canonical,31,app read app/backend/api/community/publication.py:24
+data,table,data.service_place_details,KEEP,Core,,internal,115_preparation_sites,25,
+data,table,data.service_places,KEEP,Core,,active,002_canonical,55,app read app/backend/api/community/catalogue.py:56 | importer read sync/db.py:182
+data,table,data.service_revisions,KEEP,Core,,active,002_canonical,57,app read app/backend/api/moderation/decisions.py:29 | operations read scripts/community/repair_delivery_mode.sql:9
+data,table,data.services,KEEP,Core,,active,001_foundation,35,app read app/backend/api/moderation/workspace.py:40
+editorial,routine,"editorial.accept_community_item(uuid,jsonb,uuid)",KEEP,Moderation,,active,020_community_acceptance,0,app call app/backend/api/preparations/review.py:73
+editorial,routine,"editorial.activate_preparation_run(uuid,text,text,bigint,uuid)",KEEP,Library,,active,100_preparation_library,0,importer-dev call sync/library.py:217
+editorial,routine,"editorial.admit_community_source(uuid,text)",KEEP,Moderation,,active,016_community_sources,0,app call app/backend/api/preparations/router.py:197
+editorial,routine,editorial.advance_geographic_catalogue_revision(),KEEP,Geography,,internal,094_geographic_catalogue_revision,4,
+editorial,routine,"editorial.apply_community_facts(editorial.community_snapshots,jsonb,jsonb)",KEEP,Moderation,,internal,026_community_reference_acceptance,1,
+editorial,routine,"editorial.authorize_community_closure(uuid,text,uuid)",KEEP,Moderation,,internal,019_community_submissions,1,
+editorial,routine,"editorial.authorize_site_receipt(uuid,uuid,jsonb)",KEEP,Library,,internal,115_preparation_sites,3,
+editorial,routine,"editorial.bind_community_body(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",KEEP,Moderation,,internal,021_community_component_evidence,1,
+editorial,routine,"editorial.bind_community_body_unaligned(editorial.community_snapshots,jsonb,jsonb,text[],uuid[],jsonb,text)",KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,editorial.bump_catalogue_read_revision(),KEEP,Readers,,internal,110_catalogue_reads,23,
+editorial,routine,"editorial.catalogue_active_proposals(uuid,text)",KEEP,Readers,,internal,110_catalogue_reads,5,
+editorial,routine,"editorial.catalogue_base_snapshot(text,uuid)",KEEP,Readers,,internal,110_catalogue_reads,1,
+editorial,routine,"editorial.catalogue_binding_matches(jsonb,jsonb)",KEEP,Readers,,internal,120_catalogue_compaction,2,
+editorial,routine,"editorial.catalogue_canonical_detail(uuid,text,timestamp with time zone,interval)",KEEP,Readers,,internal,113_catalogue_site_reads,1,
+editorial,routine,"editorial.catalogue_categories(jsonb,jsonb)",KEEP,Readers,,internal,110_catalogue_reads,5,
+editorial,routine,editorial.catalogue_compact_places(jsonb),KEEP,Readers,,internal,120_catalogue_compaction,5,
+editorial,routine,"editorial.catalogue_contributors(uuid,uuid,jsonb,integer,integer)",REVIEW,Unknown,,unknown,111_publication_contributors,0,
+editorial,routine,"editorial.catalogue_detail(text,uuid,uuid,jsonb,text)",KEEP,Readers,,active,116_published_site_facts,1,map call app/backend/api/community/catalogue_reads.py:231
+editorial,routine,"editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)",MERGE,Map,"editorial.catalogue_detail(text,uuid,uuid,jsonb,text)",internal,113_catalogue_site_reads,1,
+editorial,routine,"editorial.catalogue_detail_before_sites(text,uuid,uuid,jsonb,text)",DROP,Rollback,,legacy,110_catalogue_reads,0,
+editorial,routine,editorial.catalogue_display_before_sites(jsonb),KEEP,Readers,,internal,112_catalogue_display_fields,1,
+editorial,routine,editorial.catalogue_display_fields(jsonb),KEEP,Readers,,internal,113_catalogue_site_reads,3,
+editorial,routine,"editorial.catalogue_facets(text,uuid,jsonb,jsonb,text)",KEEP,Readers,,active,110_catalogue_reads,0,map call app/backend/api/community/catalogue_reads.py:256
+editorial,routine,"editorial.catalogue_field_evidence(text,uuid,uuid,uuid,uuid,jsonb,text,text)",KEEP,Readers,,active,123_map_field_evidence,0,map optional call app/backend/api/community/catalogue_reads.py:208
+editorial,routine,editorial.catalogue_fields(jsonb),KEEP,Library,,active,082_community_catalogue,1,app call app/backend/api/community/decisions.py:115 | importer-dev call sync/community.py:81
+editorial,routine,editorial.catalogue_filter(jsonb),KEEP,Readers,,internal,116_published_site_facts,2,
+editorial,routine,editorial.catalogue_filter_before_published(jsonb),MERGE,Map,editorial.catalogue_filter(jsonb),internal,113_catalogue_site_reads,1,
+editorial,routine,editorial.catalogue_filter_before_sites(jsonb),KEEP,Readers,,internal,110_catalogue_reads,1,
+editorial,routine,"editorial.catalogue_filter_document(jsonb,text,uuid,text)",KEEP,Readers,,internal,120_catalogue_compaction,1,
+editorial,routine,"editorial.catalogue_filter_documents(text,uuid,text,text)",KEEP,Readers,,internal,120_catalogue_compaction,4,
+editorial,routine,editorial.catalogue_geo_revision(),KEEP,Readers,,internal,110_catalogue_reads,1,
+editorial,routine,"editorial.catalogue_map_check(text,uuid,jsonb)",KEEP,Readers,,active,121_map_projection,0,app call app/backend/api/community/catalogue_routes.py:117 | map call app/backend/api/community/map_projection_routes.py:56
+editorial,routine,"editorial.catalogue_map_geography(jsonb,boolean)",KEEP,Readers,,internal,121_map_projection,2,
+editorial,routine,"editorial.catalogue_map_header(text,uuid,jsonb,text)",KEEP,Readers,,active,121_map_projection,0,map call app/backend/api/community/map_projection_routes.py:74
+editorial,routine,"editorial.catalogue_map_published_prestations(jsonb,text)",KEEP,Readers,,internal,116_published_site_facts,1,
+editorial,routine,editorial.catalogue_map_refinement(jsonb),KEEP,Readers,,internal,122_map_refinement_facts,2,
+editorial,routine,editorial.catalogue_map_root_rows(uuid),KEEP,Readers,,internal,121_map_projection,1,
+editorial,routine,"editorial.catalogue_map_rows(text,uuid,jsonb,text)",KEEP,Readers,,active,121_map_projection,0,map call app/backend/api/community/map_projection_routes.py:81
+editorial,routine,"editorial.catalogue_matches(jsonb,jsonb)",KEEP,Readers,,internal,113_catalogue_site_reads,2,
+editorial,routine,"editorial.catalogue_matches_before_sites(jsonb,jsonb)",KEEP,Readers,,internal,110_catalogue_reads,1,
+editorial,routine,"editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text)",KEEP,Readers,,internal,116_published_site_facts,1,
+editorial,routine,"editorial.catalogue_page(text,uuid,jsonb,jsonb,integer,integer,text)",KEEP,Readers,,active,110_catalogue_reads,0,map call app/backend/api/community/catalogue_reads.py:135
+editorial,routine,editorial.catalogue_plain_root(uuid),KEEP,Readers,,internal,120_catalogue_compaction,7,
+editorial,routine,"editorial.catalogue_published_refinement(uuid,text)",KEEP,Readers,,internal,122_map_refinement_facts,1,
+editorial,routine,"editorial.catalogue_record(text,integer,uuid,jsonb,uuid,text,jsonb)",KEEP,Library,,active,082_community_catalogue,4,app call app/backend/api/community/decisions.py:139 | operations call scripts/community/repair_delivery_mode.sql:20
+editorial,routine,"editorial.catalogue_released_alias(text,text,text,text)",KEEP,Readers,,internal,116_published_site_facts,2,
+editorial,routine,"editorial.catalogue_root_filter_places(uuid,uuid,uuid)",KEEP,Readers,,internal,120_catalogue_compaction,1,
+editorial,routine,"editorial.catalogue_root_filter_site_rows(uuid,uuid,uuid[])",KEEP,Readers,,internal,120_catalogue_compaction,2,
+editorial,routine,"editorial.catalogue_root_query_ids(uuid,text)",KEEP,Readers,,internal,120_catalogue_compaction,1,
+editorial,routine,"editorial.catalogue_root_unfiltered(uuid,jsonb,integer,integer,text)",KEEP,Readers,,internal,120_catalogue_compaction,1,
+editorial,routine,"editorial.catalogue_row_document(jsonb,text,uuid,text)",KEEP,Readers,,internal,113_catalogue_site_reads,6,
+editorial,routine,"editorial.catalogue_rows(text,uuid,text)",KEEP,Readers,,internal,113_catalogue_site_reads,5,
+editorial,routine,"editorial.catalogue_rows_before_sites(text,uuid,text)",KEEP,Readers,,internal,111_publication_contributors,1,
+editorial,routine,"editorial.catalogue_safe_geography(jsonb,uuid)",DROP,Rollback,,legacy,110_catalogue_reads,0,
+editorial,routine,"editorial.catalogue_site_matches(jsonb,jsonb)",KEEP,Readers,,internal,116_published_site_facts,2,
+editorial,routine,"editorial.catalogue_site_matches_before_published(jsonb,jsonb)",MERGE,Map,"editorial.catalogue_site_matches(jsonb,jsonb)",internal,113_catalogue_site_reads,1,
+editorial,routine,"editorial.catalogue_sites_before_published(text,uuid,uuid,uuid,text)",MERGE,Map,"editorial.catalogue_owned_sites(text,uuid,uuid,uuid,text)",internal,113_catalogue_site_reads,1,
+editorial,routine,"editorial.catalogue_snapshot(text,uuid)",KEEP,Readers,,active,111_publication_contributors,10,map call app/backend/api/community/catalogue_reads.py:107
+editorial,routine,"editorial.catalogue_summary(jsonb,jsonb)",KEEP,Readers,,internal,110_catalogue_reads,4,
+editorial,routine,"editorial.catalogue_taxonomy(text,uuid,jsonb,text)",KEEP,Readers,,active,113_catalogue_site_reads,1,app call app/backend/api/community/catalogue_routes.py:113 | map call app/backend/api/community/catalogue_reads.py:252
+editorial,routine,"editorial.catalogue_taxonomy_before_sites(text,uuid,jsonb,text)",KEEP,Readers,,internal,110_catalogue_reads,2,
+editorial,routine,"editorial.catalogue_unfiltered_rows(text,uuid,text)",KEEP,Readers,,internal,110_catalogue_reads,1,
+editorial,routine,"editorial.check_catalogue_snapshot(jsonb,jsonb)",KEEP,Readers,,internal,110_catalogue_reads,10,
+editorial,routine,editorial.check_site_publication(),KEEP,Geography,,internal,041_civic_positions,1,
+editorial,routine,"editorial.civic_key(text,text)",KEEP,Geography,,active,041_civic_positions,5,app call app/backend/geocoding/registry.py:15
+editorial,routine,"editorial.claim(uuid,text,uuid)",KEEP,Moderation,,active,011_editorial,0,app call app/backend/api/moderation/queue.py:116
+editorial,routine,editorial.claim_visitor_analysis(),KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/preparations/draft_worker.py:16
+editorial,routine,editorial.clock(time without time zone),KEEP,Moderation,,internal,012_revision_body,1,
+editorial,routine,"editorial.close_community_item(uuid,text,text,uuid)",REVIEW,Unknown,,unknown,020_community_acceptance,0,
+editorial,routine,"editorial.close_contribution(uuid,text,text,uuid)",KEEP,Moderation,,active,011_editorial,1,app call app/backend/api/moderation/decisions.py:217
+editorial,routine,editorial.cm_preparation_descriptor(uuid),KEEP,Library,,internal,100_preparation_library,1,
+editorial,routine,"editorial.commit_preparation_sites(uuid,uuid,uuid,jsonb,jsonb,text,uuid)",KEEP,Library,,internal,117_private_site_identity,3,
+editorial,routine,"editorial.commit_sites_before_owned_identity(uuid,uuid,uuid,jsonb,jsonb,text,uuid)",DROP,Rollback,,legacy,115_preparation_sites,0,
+editorial,routine,"editorial.community_align_baseline(jsonb,jsonb)",KEEP,Moderation,,internal,021_community_component_evidence,2,
+editorial,routine,"editorial.community_claim_key(text[],jsonb)",KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,"editorial.community_context_matches(jsonb,jsonb,text[],text[])",KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,"editorial.community_diagnostics(jsonb,jsonb)",KEEP,Moderation,,internal,019_community_submissions,2,
+editorial,routine,editorial.community_evidence_guard(),KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,editorial.community_evidence_slot(text[]),KEEP,Moderation,,internal,020_community_acceptance,2,
+editorial,routine,editorial.community_identity(uuid),KEEP,Moderation,,internal,019_community_submissions,3,
+editorial,routine,"editorial.community_inherit_evidence(jsonb,jsonb)",KEEP,Moderation,,internal,020_community_acceptance,2,
+editorial,routine,"editorial.community_leaves(jsonb,text[])",KEEP,Moderation,,internal,020_community_acceptance,4,
+editorial,routine,"editorial.community_locator_supports(jsonb,jsonb,text[],text[],jsonb)",KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,editorial.community_normal_path(text[]),KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,"editorial.community_observe(editorial.community_snapshots,text[],jsonb,jsonb)",KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,"editorial.community_patch(jsonb,jsonb)",KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,editorial.community_path(text),KEEP,Moderation,,internal,020_community_acceptance,4,
+editorial,routine,editorial.community_resolution_guard(),KEEP,Moderation,,internal,020_community_acceptance,1,
+editorial,routine,editorial.community_without_evidence(jsonb),KEEP,Moderation,,internal,020_community_acceptance,5,
+editorial,routine,"editorial.compare_preparation_item_versions(uuid,uuid,uuid,uuid)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_history.py:160
+editorial,routine,editorial.configure_local_operator(uuid),KEEP,Library,,active,101_preparation_bindings,0,app call app/backend/api/community/session.py:34
+editorial,routine,"editorial.confirm_preparation_recovery(uuid,uuid,uuid,uuid,text,text,uuid)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_history.py:209
+editorial,routine,"editorial.confirm_preparation_union(uuid,text,uuid)",KEEP,Library,,active,102_preparation_derivation,0,app call app/backend/api/community/library.py:130
+editorial,routine,"editorial.correct_shared_site(uuid,uuid,uuid,jsonb,jsonb,text)",KEEP,Geography,,active,041_civic_positions,1,app call app/backend/api/moderation/shared_sites.py:80
+editorial,routine,"editorial.decide_geographic_review(uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,active,095_geographic_site_reviews,0,app call app/backend/geocoding/reviews.py:182
+editorial,routine,"editorial.decide_geographic_site_review(uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,active,095_geographic_site_reviews,0,app call app/backend/geocoding/site_reviews.py:168
+editorial,routine,"editorial.decide_private_report_entry(uuid,uuid,integer,integer,text,text,uuid)",KEEP,Readers,,active,124_contextual_map_reports,0,map optional call app/backend/api/community/report_management.py:124
+editorial,routine,"editorial.decide_proposal(uuid,text,jsonb,text)",KEEP,Moderation,,active,011_editorial,0,app call app/backend/api/moderation/decisions.py:186
+editorial,routine,editorial.derivation_identity_guard(),KEEP,Library,,internal,102_preparation_derivation,1,
+editorial,routine,"editorial.disclose_offering_citation(uuid,uuid,integer,integer,boolean,text)",KEEP,Moderation,,active,042_offering_facts,0,app call app/backend/api/preparations/review_schedules.py:81
+editorial,routine,"editorial.finish_visitor_analysis(uuid,uuid,jsonb)",KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/preparations/draft_worker.py:25
+editorial,routine,"editorial.fork_address(text,integer,text)",KEEP,Library,,active,083_catalogue_positions,0,app call app/backend/api/community/decisions.py:123
+editorial,routine,editorial.geographic_catalogue_revision(),KEEP,Geography,,internal,094_geographic_catalogue_revision,1,
+editorial,routine,"editorial.geographic_choice_projection(uuid,uuid,uuid)",KEEP,Geography,,internal,092_geographic_reaffirmation,1,
+editorial,routine,"editorial.geographic_civic_evidence(uuid,uuid,text,text,text)",KEEP,Geography,,active,091_geographic_item_reviews,0,app call app/backend/geocoding/registry.py:118
+editorial,routine,"editorial.geographic_decide_before_reaffirmation(uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,internal,091_geographic_item_reviews,1,
+editorial,routine,"editorial.geographic_decide_before_sites(uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,internal,092_geographic_reaffirmation,1,
+editorial,routine,"editorial.geographic_heads(uuid,uuid)",KEEP,Geography,,internal,090_geographic_reviews,6,
+editorial,routine,"editorial.geographic_item_before_reaffirmation(uuid,uuid)",KEEP,Geography,,internal,091_geographic_item_reviews,1,
+editorial,routine,"editorial.geographic_list_before_reaffirmation(uuid,uuid,integer,integer)",DROP,Rollback,,legacy,091_geographic_item_reviews,0,
+editorial,routine,"editorial.geographic_projection(uuid,uuid,uuid)",KEEP,Geography,,internal,092_geographic_reaffirmation,1,
+editorial,routine,"editorial.geographic_projection_before_reaffirmation(uuid,uuid,uuid)",DROP,Rollback,,legacy,090_geographic_reviews,0,
+editorial,routine,"editorial.geographic_reaffirmation_source(uuid,jsonb)",KEEP,Geography,,internal,092_geographic_reaffirmation,1,
+editorial,routine,"editorial.geographic_rekey(jsonb,jsonb,text)",KEEP,Geography,,internal,090_geographic_reviews,2,
+editorial,routine,editorial.geographic_review_conflict(uuid),KEEP,Geography,,internal,092_geographic_reaffirmation,1,
+editorial,routine,"editorial.geographic_root_decide(uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,internal,090_geographic_reviews,1,
+editorial,routine,"editorial.geographic_root_item(uuid,uuid)",KEEP,Geography,,internal,090_geographic_reviews,1,
+editorial,routine,"editorial.geographic_root_read(uuid,integer,integer)",KEEP,Geography,,internal,090_geographic_reviews,1,
+editorial,routine,"editorial.geographic_root_start(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)",DROP,Rollback,,legacy,090_geographic_reviews,0,
+editorial,routine,editorial.geographic_site_heads(jsonb),KEEP,Geography,,internal,095_geographic_site_reviews,4,
+editorial,routine,"editorial.geographic_site_projection(uuid,uuid,uuid,uuid,uuid,jsonb)",KEEP,Geography,,internal,095_geographic_site_reviews,5,
+editorial,routine,"editorial.geographic_start_before_reaffirmation(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)",DROP,Rollback,,legacy,091_geographic_item_reviews,0,
+editorial,routine,"editorial.geographic_start_before_sites(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,internal,092_geographic_reaffirmation,1,
+editorial,routine,"editorial.intake_actor(uuid,boolean)",KEEP,Library,,internal,140_library_intake,2,
+editorial,routine,editorial.invalidate_local_epoch(),KEEP,Library,,internal,101_preparation_bindings,3,
+editorial,routine,editorial.library_actor(),KEEP,Library,,internal,100_preparation_library,32,
+editorial,routine,"editorial.library_authorize(uuid,text,boolean)",KEEP,Library,,internal,100_preparation_library,54,
+editorial,routine,editorial.library_creator(),KEEP,Library,,internal,140_library_intake,1,
+editorial,routine,editorial.library_identity_guard(),KEEP,Library,,internal,100_preparation_library,1,
+editorial,routine,"editorial.library_intake(uuid,text,jsonb,uuid,bytea,jsonb,jsonb)",REWRITE,Bridge,,active,140_library_intake,0,app call app/backend/api/community/intake.py:64
+editorial,routine,"editorial.library_receipt(uuid,text,jsonb,uuid,jsonb)",KEEP,Library,,internal,100_preparation_library,12,
+editorial,routine,"editorial.library_replay(uuid,text,jsonb,uuid)",KEEP,Library,,internal,100_preparation_library,12,
+editorial,routine,"editorial.list_cm_preparation_items(uuid,integer,integer)",KEEP,Library,,internal,100_preparation_library,1,
+editorial,routine,"editorial.list_contextual_private_reports(uuid,uuid,integer,integer)",KEEP,Readers,,active,124_contextual_map_reports,0,map optional call app/backend/api/community/report_management.py:131
+editorial,routine,editorial.list_contributions(boolean),KEEP,Moderation,,active,011_editorial,0,app call app/backend/api/moderation/queue.py:46
+editorial,routine,"editorial.list_geographic_reviews(uuid,uuid,integer,integer)",KEEP,Geography,,active,092_geographic_reaffirmation,0,app call app/backend/geocoding/reviews.py:150
+editorial,routine,"editorial.list_geographic_site_reviews(uuid,uuid,uuid,integer,integer)",KEEP,Geography,,active,095_geographic_site_reviews,0,app call app/backend/geocoding/site_reviews.py:116
+editorial,routine,"editorial.list_managed_private_reports(uuid,uuid,integer,integer)",KEEP,Readers,,active,119_private_report_management,1,map optional call app/backend/api/community/report_management.py:145
+editorial,routine,editorial.list_moderators(),KEEP,Moderation,,active,011_editorial,0,app call app/backend/api/moderation/queue.py:77
+editorial,routine,"editorial.list_preparation_item_versions(uuid,uuid,integer,integer)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_history.py:132
+editorial,routine,"editorial.list_preparation_items(uuid,integer,integer)",KEEP,Library,,active,102_preparation_derivation,0,app call app/backend/api/community/intake.py:144
+editorial,routine,"editorial.list_preparations(integer,integer)",KEEP,Library,,active,100_preparation_library,0,app call app/backend/api/community/library.py:88 | map call app/backend/api/community/catalogue_reads.py:114
+editorial,routine,"editorial.list_private_item_reports(uuid,uuid,integer,integer)",KEEP,Readers,,active,114_private_item_reports,1,app call app/backend/api/community/private_reports.py:61
+editorial,routine,"editorial.list_private_report_entry_events(uuid,uuid,integer,integer,integer)",KEEP,Readers,,active,124_contextual_map_reports,0,map optional call app/backend/api/community/report_management.py:117
+editorial,routine,"editorial.list_ready_handoffs(integer,integer)",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:234
+editorial,routine,"editorial.local_geographic_actor(uuid,boolean)",KEEP,Library,,internal,101_preparation_bindings,4,
+editorial,routine,editorial.local_operator_actor(),KEEP,Library,,internal,101_preparation_bindings,7,
+editorial,routine,editorial.locked(uuid),KEEP,Moderation,,internal,011_editorial,5,
+editorial,routine,"editorial.lookup_civic(text,text,text)",KEEP,Geography,,active,041_civic_positions,0,app call app/backend/geocoding/registry.py:12
+editorial,routine,"editorial.lookup_civic_points(text,text,text)",KEEP,Geography,,active,041_civic_positions,2,app call app/backend/api/community/publication.py:88
+editorial,routine,"editorial.manage_private_report(uuid,uuid,integer,text,jsonb,uuid,text,uuid)",KEEP,Readers,,active,119_private_report_management,0,map optional call app/backend/api/community/report_management.py:156
+editorial,routine,"editorial.map_original_supports(jsonb,jsonb,text)",KEEP,Readers,,internal,123_map_field_evidence,1,
+editorial,routine,"editorial.map_report_targets(uuid,uuid,uuid,uuid)",KEEP,Readers,,active,124_contextual_map_reports,1,map optional call app/backend/api/community/report_management.py:84
+editorial,routine,"editorial.map_report_value(text,jsonb)",KEEP,Readers,,internal,124_contextual_map_reports,1,
+editorial,routine,"editorial.match_geographic_candidates(uuid,uuid,text,text,text,jsonb)",KEEP,Geography,,active,092_geographic_reaffirmation,0,app call app/backend/geocoding/registry.py:184
+editorial,routine,"editorial.materialize_community_locator(editorial.community_snapshots,uuid)",KEEP,Moderation,,internal,020_community_acceptance,2,
+editorial,routine,"editorial.normalise_private_sites(uuid,jsonb)",KEEP,Library,,internal,117_private_site_identity,1,
+editorial,routine,"editorial.open_local_session(uuid,text)",KEEP,Library,,active,101_preparation_bindings,0,app call app/backend/api/community/session.py:151
+editorial,routine,editorial.preparation_descriptor(uuid),KEEP,Library,,active,140_library_intake,1,app call app/backend/api/community/intake.py:143 | importer-dev call sync/catalogue_provenance.py:29 | map call app/backend/api/community/catalogue_reads.py:104
+editorial,routine,editorial.preparation_descriptor_before_intake(uuid),KEEP,Library,,internal,102_preparation_derivation,1,
+editorial,routine,"editorial.preparation_history_geography(uuid,uuid,uuid,uuid)",KEEP,Library,,internal,104_preparation_history,2,
+editorial,routine,"editorial.preparation_recovery_geography_current(uuid,uuid,jsonb)",KEEP,Library,,internal,104_preparation_history,2,
+editorial,routine,"editorial.preparation_sites_body(jsonb,jsonb,text,text)",KEEP,Library,,internal,104_preparation_history,2,
+editorial,routine,"editorial.preparation_version_fields(uuid,uuid,uuid)",KEEP,Library,,active,104_preparation_history,4,app call app/backend/api/community/preparation_history.py:136 | map optional call app/backend/api/community/report_management.py:49
+editorial,routine,"editorial.prepare_preparation_recovery(uuid,uuid,uuid,jsonb,uuid)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_history.py:195
+editorial,routine,"editorial.prepare_preparation_union(jsonb,text,uuid)",KEEP,Library,,active,102_preparation_derivation,0,app call app/backend/api/community/library.py:115
+editorial,routine,editorial.present(jsonb),KEEP,Moderation,,internal,012_revision_body,2,
+editorial,routine,"editorial.private_report_classification(uuid,uuid,uuid,jsonb)",KEEP,Readers,,internal,119_private_report_management,2,
+editorial,routine,"editorial.private_report_context(uuid,uuid,boolean)",KEEP,Readers,,internal,114_private_item_reports,5,
+editorial,routine,editorial.private_report_current(uuid),KEEP,Readers,,active,119_private_report_management,3,app call app/backend/api/community/moderation.py:26
+editorial,routine,"editorial.private_report_entry_history(uuid,integer,integer,integer)",KEEP,Readers,,internal,124_contextual_map_reports,2,
+editorial,routine,"editorial.private_report_management_context(uuid,uuid,boolean)",KEEP,Readers,,internal,119_private_report_management,3,
+editorial,routine,"editorial.publish_card(text,integer,uuid,uuid)",KEEP,Library,,active,084_catalogue_publication,0,app call app/backend/api/community/publication.py:57
+editorial,routine,editorial.purge_contributions_before_visitor_evidence(),KEEP,Moderation,,internal,011_editorial,1,
+editorial,routine,editorial.purge_expired_contributions(),KEEP,Moderation,,active,039_visitor_evidence,0,operations call scripts/retention/egi-retention.service:10
+editorial,routine,"editorial.read_cm_preparation_item(uuid,uuid,uuid)",KEEP,Library,,internal,100_preparation_library,1,
+editorial,routine,editorial.read_community_snapshot(uuid),KEEP,Moderation,,active,019_community_submissions,0,app call app/backend/api/preparations/catalog.py:92
+editorial,routine,"editorial.read_contextual_private_report(uuid,uuid,integer,integer)",KEEP,Readers,,active,124_contextual_map_reports,0,map optional call app/backend/api/community/report_management.py:98
+editorial,routine,editorial.read_contribution(uuid),KEEP,Moderation,,active,039_visitor_evidence,1,app call app/backend/api/moderation/decisions.py:38
+editorial,routine,editorial.read_contribution_before_visitor_evidence(uuid),KEEP,Moderation,,internal,011_editorial,1,
+editorial,routine,"editorial.read_geographic_item_details(uuid,uuid,uuid)",KEEP,Geography,,active,093_geographic_item_details,0,app call app/backend/geocoding/reviews.py:124
+editorial,routine,"editorial.read_geographic_review(uuid,integer,integer)",KEEP,Geography,,active,091_geographic_item_reviews,0,app call app/backend/geocoding/reviews.py:172
+editorial,routine,"editorial.read_geographic_site(uuid,uuid,uuid)",KEEP,Geography,,active,095_geographic_site_reviews,1,app call app/backend/api/community/preparation_sites.py:46
+editorial,routine,"editorial.read_geographic_site_review(uuid,integer,integer)",KEEP,Geography,,active,095_geographic_site_reviews,0,app call app/backend/geocoding/site_reviews.py:129
+editorial,routine,editorial.read_intake(),REVIEW,Unknown,,unknown,011_editorial,0,
+editorial,routine,"editorial.read_item_before_sites(uuid,uuid,uuid)",KEEP,Library,,internal,102_preparation_derivation,6,
+editorial,routine,"editorial.read_item_geography(uuid,uuid)",KEEP,Geography,,active,092_geographic_reaffirmation,3,app call app/backend/geocoding/reviews.py:109
+editorial,routine,editorial.read_preparation_archive(uuid),KEEP,Library,,active,100_preparation_library,0,app call app/backend/api/community/library.py:110
+editorial,routine,"editorial.read_preparation_item(uuid,uuid,uuid)",KEEP,Library,,active,115_preparation_sites,21,app call app/backend/api/community/intake.py:147
+editorial,routine,"editorial.read_preparation_item_lineage(uuid,uuid,uuid)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_history.py:150
+editorial,routine,"editorial.read_preparation_recovery_origins(uuid,uuid,uuid)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_history.py:151
+editorial,routine,"editorial.read_preparation_recovery_preview(uuid,uuid,uuid)",KEEP,Library,,active,104_preparation_history,1,app call app/backend/api/community/preparation_history.py:201
+editorial,routine,"editorial.read_preparation_site_impact(uuid,uuid,uuid,uuid,uuid,uuid,text)",KEEP,Library,,active,115_preparation_sites,3,app call app/backend/geocoding/site_reviews.py:137
+editorial,routine,"editorial.read_preparation_sites(uuid,uuid,uuid)",KEEP,Library,,active,104_preparation_history,16,app call app/backend/api/community/preparation_history.py:165 | map optional call app/backend/api/community/report_management.py:50
+editorial,routine,"editorial.read_preparation_union(uuid,integer,integer)",KEEP,Library,,active,102_preparation_derivation,0,app call app/backend/api/community/library.py:122
+editorial,routine,"editorial.read_private_report_management(uuid,uuid,integer,integer)",KEEP,Readers,,active,119_private_report_management,2,map optional call app/backend/api/community/report_management.py:98
+editorial,routine,"editorial.read_sites_before_history(uuid,uuid,uuid)",KEEP,Library,,internal,115_preparation_sites,1,
+editorial,routine,"editorial.read_visitor_draft_result(uuid,text)",KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/contribute/visitor.py:144
+editorial,routine,"editorial.read_visitor_evidence(uuid,uuid)",KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/moderation/queue.py:100
+editorial,routine,"editorial.record_geographic_observation(uuid,integer,jsonb)",KEEP,Geography,,active,090_geographic_reviews,0,app call app/backend/geocoding/reviews.py:225
+editorial,routine,"editorial.record_observation(text,jsonb,text,text)",KEEP,Moderation,,active,013_editorial_observations,8,app call app/backend/api/moderation/places.py:76
+editorial,routine,"editorial.record_publication_contributor(uuid,uuid,uuid,uuid,uuid,uuid)",KEEP,Readers,,active,111_publication_contributors,0,importer-dev call sync/catalogue_provenance.py:127
+editorial,routine,"editorial.recovery_detachment_current(uuid,uuid,uuid,jsonb,jsonb,jsonb)",KEEP,Library,,internal,118_recovery_detachment,2,
+editorial,routine,editorial.recovery_detachment_display(jsonb),KEEP,Library,,internal,118_recovery_detachment,1,
+editorial,routine,"editorial.reference_catalog(uuid,jsonb)",KEEP,Moderation,,active,025_preparation_reference_catalog,0,app call app/backend/api/preparations/catalog.py:25
+editorial,routine,"editorial.register_community_source(jsonb,uuid)",KEEP,Moderation,,active,016_community_sources,0,app call app/backend/api/preparations/router.py:187
+editorial,routine,"editorial.register_preparation(uuid,text,text,text,text,text,jsonb,uuid)",KEEP,Library,,active,100_preparation_library,0,importer-dev call sync/library.py:205
+editorial,routine,"editorial.register_preparation_member(uuid,uuid,text,bigint,uuid)",KEEP,Library,,active,100_preparation_library,0,importer-dev call sync/library.py:213
+editorial,routine,"editorial.remap_site_components(jsonb,jsonb)",KEEP,Library,,internal,115_preparation_sites,2,
+editorial,routine,"editorial.reopen_ready_handoff(uuid,text)",REVIEW,Unknown,,unknown,043_ready_handoffs,0,
+editorial,routine,"editorial.request_visitor_draft_analysis(uuid,text,bigint,uuid)",KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/contribute/visitor.py:133
+editorial,routine,"editorial.resolve_catalogue_job(uuid,double precision,double precision,text)",KEEP,Library,,active,083_catalogue_positions,0,app call app/backend/api/community/publication.py:109
+editorial,routine,"editorial.resolve_cm_preparation_item(uuid,uuid,uuid,text)",KEEP,Library,,internal,100_preparation_library,1,
+editorial,routine,"editorial.resolve_item_before_sites(uuid,uuid,uuid,text)",KEEP,Library,,internal,102_preparation_derivation,1,
+editorial,routine,"editorial.resolve_preparation_identity(uuid,uuid,uuid,uuid,uuid,text,uuid)",KEEP,Library,,active,102_preparation_derivation,0,app call app/backend/api/community/library.py:142
+editorial,routine,"editorial.resolve_preparation_item(uuid,uuid,uuid,text)",KEEP,Library,,active,115_preparation_sites,30,app call app/backend/api/community/library.py:160
+editorial,routine,"editorial.resolve_preparation_site(uuid,uuid,uuid,uuid,uuid,uuid,text)",KEEP,Library,,internal,115_preparation_sites,6,
+editorial,routine,editorial.revision_body(uuid),KEEP,Library,,active,115_preparation_sites,9,app call app/backend/api/community/decisions.py:113 | operations call scripts/community/repair_delivery_mode.sql:15
+editorial,routine,editorial.revision_body_before_offering_facts(uuid),KEEP,Moderation,,internal,012_revision_body,1,
+editorial,routine,editorial.revision_body_before_sites(uuid),KEEP,Moderation,,internal,042_offering_facts,1,
+editorial,routine,editorial.revoke_local_sessions(),REVIEW,Unknown,,unknown,101_preparation_bindings,0,
+editorial,routine,"editorial.root_recovery_detachment(uuid,uuid,uuid,jsonb,jsonb)",KEEP,Library,,internal,118_recovery_detachment,2,
+editorial,routine,"editorial.save_preparation_sites(uuid,uuid,uuid,jsonb,text,uuid)",KEEP,Library,,active,104_preparation_history,0,app call app/backend/api/community/preparation_sites.py:112
+editorial,routine,"editorial.save_preparation_work(uuid,uuid,uuid,jsonb,text,text,uuid)",KEEP,Library,,active,102_preparation_derivation,0,app call app/backend/api/community/library.py:136
+editorial,routine,"editorial.save_sites_before_history(uuid,uuid,uuid,jsonb,text,uuid)",KEEP,Library,,internal,115_preparation_sites,1,
+editorial,routine,"editorial.set_intake(boolean,integer,integer)",REVIEW,Unknown,,unknown,011_editorial,0,
+editorial,routine,"editorial.set_preparation_grants(uuid,uuid,text[],bigint,uuid)",REVIEW,Unknown,,unknown,100_preparation_library,0,
+editorial,routine,"editorial.set_waiting(uuid,text)",KEEP,Moderation,,active,011_editorial,0,app call app/backend/api/moderation/queue.py:133
+editorial,routine,editorial.site_impact(uuid),KEEP,Geography,,active,041_civic_positions,4,app call app/backend/api/moderation/shared_sites.py:23
+editorial,routine,editorial.snapshot_interpretation_support(),KEEP,Moderation,,internal,030_preparation_interpretations,1,
+editorial,routine,"editorial.stage_visitor_draft(text,uuid,jsonb,bytea,text)",KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/contribute/visitor.py:86
+editorial,routine,"editorial.start_geographic_review(jsonb,uuid,uuid,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,active,095_geographic_site_reviews,0,app call app/backend/geocoding/reviews.py:93
+editorial,routine,"editorial.start_geographic_site_review(jsonb,jsonb,jsonb,jsonb,uuid)",KEEP,Geography,,active,095_geographic_site_reviews,0,app call app/backend/geocoding/site_reviews.py:109
+editorial,routine,editorial.start_local_instance(uuid),KEEP,Library,,active,101_preparation_bindings,0,app call app/backend/api/community/session.py:35
+editorial,routine,"editorial.store_visitor_contribution(text,uuid,text,text,text,boolean,jsonb,text)",KEEP,Moderation,,internal,039_visitor_evidence,2,
+editorial,routine,"editorial.submit_classified_private_report(uuid,uuid,uuid,text,jsonb,uuid)",KEEP,Readers,,active,119_private_report_management,1,map optional call app/backend/api/community/report_management.py:64
+editorial,routine,"editorial.submit_contextual_private_report(uuid,uuid,uuid,jsonb,uuid)",KEEP,Readers,,active,124_contextual_map_reports,0,map optional call app/backend/api/community/report_management.py:91
+editorial,routine,"editorial.submit_contribution(text,uuid,text,text,text,boolean,jsonb,text)",KEEP,Moderation,,active,011_editorial,0,app call app/backend/api/contribute/intake.py:27
+editorial,routine,"editorial.submit_private_item_report(uuid,uuid,uuid,text,uuid)",KEEP,Readers,,active,114_private_item_reports,1,app call app/backend/api/community/private_reports.py:79
+editorial,routine,"editorial.submit_visitor_draft(uuid,text,bigint,uuid,jsonb,jsonb)",KEEP,Moderation,,active,039_visitor_evidence,0,app call app/backend/api/contribute/visitor.py:114
+editorial,routine,editorial.validate_site_fields(jsonb),KEEP,Library,,internal,115_preparation_sites,2,
+editorial,routine,editorial.validate_site_geography(jsonb),KEEP,Library,,internal,115_preparation_sites,2,
+editorial,routine,"editorial.verify_local_session(uuid,text,text,uuid,uuid,boolean)",KEEP,Library,,active,101_preparation_bindings,0,app call app/backend/api/community/session.py:117
+editorial,routine,"editorial.verify_position(uuid,uuid,text,text,text)",KEEP,Geography,,active,041_civic_positions,3,app call app/backend/api/moderation/places.py:141
+editorial,routine,"editorial.visitor_draft(uuid,text)",KEEP,Moderation,,internal,039_visitor_evidence,3,
+editorial,routine,"editorial.write_preparation_geography(uuid,uuid,uuid,jsonb,uuid)",KEEP,Library,,internal,102_preparation_derivation,2,
+editorial,routine,"editorial.write_preparation_site_geography(uuid,uuid,uuid,uuid,uuid,uuid,text,jsonb,jsonb,uuid)",KEEP,Library,,internal,115_preparation_sites,1,
+editorial,table,editorial.catalogue_archives,KEEP,Library,,active,082_community_catalogue,15,app read app/backend/api/community/candidates.py:17 | app write app/backend/api/community/candidates.py:44 | importer-dev read sync/archive.py:68 | importer-dev write sync/community.py:111
+editorial,table,editorial.catalogue_captures,KEEP,Library,,active,082_community_catalogue,7,app read app/backend/api/community/candidates.py:38 | importer-dev read sync/archive.py:72 | importer-dev write sync/community.py:141
+editorial,table,editorial.catalogue_cards,KEEP,Library,,active,082_community_catalogue,43,app read app/backend/api/community/candidates.py:34 | importer-dev read sync/catalogue_provenance.py:35 | importer-dev write sync/community.py:93 | operations read scripts/community/repair_delivery_mode.sql:7
+editorial,table,editorial.catalogue_events,KEEP,Library,,active,082_community_catalogue,16,app read app/backend/api/community/catalogue.py:70 | importer-dev read sync/catalogue_provenance.py:105
+editorial,table,editorial.catalogue_findings,KEEP,Library,,active,082_community_catalogue,16,app read app/backend/api/community/catalogue.py:69 | importer-dev read sync/library.py:87 | importer-dev write sync/community.py:138
+editorial,table,editorial.catalogue_jobs,KEEP,Library,,active,083_catalogue_positions,19,app read app/backend/api/community/catalogue.py:55
+editorial,table,editorial.catalogue_read_revisions,KEEP,Readers,,internal,110_catalogue_reads,11,
+editorial,table,editorial.catalogue_versions,KEEP,Library,,active,082_community_catalogue,38,app read app/backend/api/community/decisions.py:95 | importer-dev read sync/catalogue_provenance.py:61 | importer-dev write sync/community.py:94
+editorial,table,editorial.civic_positions,KEEP,Geography,,internal,041_civic_positions,20,
+editorial,table,editorial.community_evidence,KEEP,Moderation,,internal,020_community_acceptance,19,
+editorial,table,editorial.community_fact_resolutions,KEEP,Moderation,,internal,026_community_reference_acceptance,18,
+editorial,table,editorial.community_resolutions,KEEP,Moderation,,internal,020_community_acceptance,25,
+editorial,table,editorial.community_snapshots,KEEP,Moderation,,active,019_community_submissions,41,app read app/backend/api/community/inbox.py:17 | app write app/backend/api/community/inbox.py:95
+editorial,table,editorial.community_source_requests,KEEP,Moderation,,internal,016_community_sources,13,
+editorial,table,editorial.contributions,KEEP,Moderation,,active,011_editorial,58,app read app/backend/api/community/inbox.py:17 | app write app/backend/api/community/inbox.py:80
+editorial,table,editorial.current_ready,REVIEW,Handoff,,internal,043_ready_handoffs,18,
+editorial,table,editorial.events,KEEP,Moderation,,active,011_editorial,19,app write app/backend/api/community/inbox.py:100
+editorial,table,editorial.geographic_applications,KEEP,Geography,,internal,091_geographic_item_reviews,34,
+editorial,table,editorial.geographic_catalogue_clock,KEEP,Geography,,internal,094_geographic_catalogue_revision,7,
+editorial,table,editorial.geographic_decisions,KEEP,Geography,,internal,090_geographic_reviews,61,
+editorial,table,editorial.geographic_observations,KEEP,Geography,,internal,090_geographic_reviews,37,
+editorial,table,editorial.geographic_reviews,KEEP,Geography,,internal,090_geographic_reviews,81,
+editorial,table,editorial.geographic_site_receipts,KEEP,Geography,,internal,095_geographic_site_reviews,18,
+editorial,table,editorial.handoff_reopenings,REVIEW,Handoff,,internal,043_ready_handoffs,14,
+editorial,table,editorial.intake_settings,KEEP,Moderation,,internal,011_editorial,18,
+editorial,table,editorial.library_intake_context,KEEP,Library,,internal,140_library_intake,15,
+editorial,table,editorial.library_workspaces,KEEP,Library,,internal,140_library_intake,15,
+editorial,table,editorial.local_operator,KEEP,Library,,active,101_preparation_bindings,32,importer-dev write sync/archive_backup.py:155
+editorial,table,editorial.local_request_context,KEEP,Library,,active,101_preparation_bindings,27,importer-dev write sync/archive_backup.py:153
+editorial,table,editorial.local_sessions,KEEP,Library,,active,101_preparation_bindings,20,importer-dev write sync/archive_backup.py:154
+editorial,table,editorial.offering_citations,KEEP,Moderation,,internal,042_offering_facts,24,
+editorial,table,editorial.preparation_derivation_inputs,KEEP,Library,,internal,102_preparation_derivation,19,
+editorial,table,editorial.preparation_derivations,KEEP,Library,,internal,102_preparation_derivation,30,
+editorial,table,editorial.preparation_identity_decisions,KEEP,Library,,internal,102_preparation_derivation,23,
+editorial,table,editorial.preparation_item_origins,KEEP,Library,,internal,102_preparation_derivation,24,
+editorial,table,editorial.preparation_library,KEEP,Library,,active,100_preparation_library,77,app read app/backend/api/community/history.py:35 | importer-dev read sync/library.py:154
+editorial,table,editorial.preparation_library_grants,KEEP,Library,,active,100_preparation_library,21,importer-dev write sync/archive_backup.py:114
+editorial,table,editorial.preparation_library_requests,KEEP,Library,,internal,100_preparation_library,15,
+editorial,table,editorial.preparation_lineage,KEEP,Library,,internal,102_preparation_derivation,15,
+editorial,table,editorial.preparation_members,KEEP,Library,,active,100_preparation_library,74,app read app/backend/api/community/consulta.py:35 | importer-dev read sync/catalogue_provenance.py:35
+editorial,table,editorial.preparation_recovery_origins,KEEP,Library,,internal,104_preparation_history,24,
+editorial,table,editorial.preparation_recovery_previews,KEEP,Library,,internal,104_preparation_history,38,
+editorial,table,editorial.preparation_recovery_sources,KEEP,Library,,internal,104_preparation_history,20,
+editorial,table,editorial.preparation_work_heads,KEEP,Library,,internal,102_preparation_derivation,24,
+editorial,table,editorial.preparation_work_versions,KEEP,Library,,internal,102_preparation_derivation,58,
+editorial,table,editorial.private_item_reports,KEEP,Readers,,active,114_private_item_reports,38,app read app/backend/api/community/history.py:32
+editorial,table,editorial.private_report_bundles,KEEP,Readers,,internal,124_contextual_map_reports,16,
+editorial,table,editorial.private_report_classifications,KEEP,Readers,,internal,119_private_report_management,17,
+editorial,table,editorial.private_report_entry_events,KEEP,Readers,,internal,124_contextual_map_reports,27,
+editorial,table,editorial.private_report_events,KEEP,Readers,,internal,119_private_report_management,37,
+editorial,table,editorial.proposals,KEEP,Moderation,,internal,011_editorial,20,
+editorial,table,editorial.publication_contributors,KEEP,Readers,,active,111_publication_contributors,38,importer-dev read sync/catalogue_provenance.py:122
+editorial,table,editorial.ready_handoffs,REVIEW,Handoff,,internal,043_ready_handoffs,23,
+editorial,table,editorial.shared_site_corrections,KEEP,Geography,,internal,041_civic_positions,8,
+editorial,table,editorial.visitor_analysis,KEEP,Moderation,,internal,039_visitor_evidence,25,
+editorial,table,editorial.visitor_citations,KEEP,Moderation,,internal,039_visitor_evidence,9,
+editorial,table,editorial.visitor_drafts,KEEP,Moderation,,internal,039_visitor_evidence,31,
+editorial,table,editorial.visitor_evidence,KEEP,Moderation,,internal,039_visitor_evidence,19,
+editorial,table,editorial.visitor_stage_keys,KEEP,Moderation,,internal,039_visitor_evidence,4,
+editorial,view,editorial.catalogue_heads,KEEP,Library,,active,082_community_catalogue,16,app read app/backend/api/community/catalogue.py:52 | operations read scripts/community/repair_delivery_mode.sql:8
+editorial,view,editorial.catalogue_queue,KEEP,Library,,active,082_community_catalogue,1,app read app/backend/api/community/catalogue.py:63
+evidence_archive,routine,evidence_archive.acknowledge_registry(uuid),KEEP,Archive,,active,133_archive_backups,0,importer-dev call sync/archive_registry.py:137
+evidence_archive,routine,evidence_archive.backup_flow_manifest(uuid),KEEP,Archive,,active,138_workspace_recovery,0,importer-dev call sync/archive_backup.py:183
+evidence_archive,routine,evidence_archive.backup_manifest(uuid),KEEP,Archive,,internal,133_archive_backups,1,
+evidence_archive,routine,evidence_archive.backup_protected(uuid),KEEP,Archive,,internal,133_archive_backups,1,
+evidence_archive,routine,"evidence_archive.begin_acquisition(uuid,uuid,jsonb)",KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:60
+evidence_archive,routine,evidence_archive.begin_backup(timestamp with time zone),KEEP,Archive,,active,133_archive_backups,0,importer-dev call sync/archive_backup.py:176
+evidence_archive,routine,evidence_archive.begin_registry_change(uuid),KEEP,Archive,,active,133_archive_backups,0,importer-dev call sync/archive_registry.py:132
+evidence_archive,routine,"evidence_archive.begin_write(uuid,uuid,jsonb)",KEEP,Archive,,active,131_archive_writes,0,importer-dev call sync/archive.py:102
+evidence_archive,routine,evidence_archive.check_restore_gate(),KEEP,Archive,,internal,133_archive_backups,16,
+evidence_archive,routine,"evidence_archive.complete_acquisition(uuid,jsonb)",KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:73
+evidence_archive,routine,"evidence_archive.complete_extraction(uuid,jsonb)",KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:159
+evidence_archive,routine,evidence_archive.export_registry(),KEEP,Archive,,internal,133_archive_backups,1,
+evidence_archive,routine,evidence_archive.export_registry_v2(),KEEP,Archive,,active,138_workspace_recovery,0,importer-dev call sync/archive_registry.py:134
+evidence_archive,routine,"evidence_archive.fail_extraction(uuid,text)",KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:153
+evidence_archive,routine,"evidence_archive.finish_backup(uuid,jsonb,text)",KEEP,Archive,,active,133_archive_backups,0,importer-dev call sync/archive_backup.py:201
+evidence_archive,routine,"evidence_archive.finish_extraction(uuid,jsonb)",KEEP,Archive,,active,131_archive_writes,0,importer-dev call sync/archive.py:129
+evidence_archive,routine,"evidence_archive.finish_write(uuid,jsonb,jsonb)",KEEP,Archive,,active,132_archive_retention,0,importer-dev call sync/archive.py:107
+evidence_archive,routine,"evidence_archive.finish_write_before_uses(uuid,jsonb,jsonb)",KEEP,Archive,,internal,131_archive_writes,1,
+evidence_archive,routine,"evidence_archive.flow_content(text,jsonb)",KEEP,Archive,,internal,134_separate_archive_flows,4,
+evidence_archive,routine,"evidence_archive.flow_intent(uuid,text,uuid,uuid,text,jsonb)",KEEP,Archive,,internal,134_separate_archive_flows,4,
+evidence_archive,routine,evidence_archive.flow_status(uuid),KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:65
+evidence_archive,routine,"evidence_archive.read_acquisition(uuid,uuid,uuid)",KEEP,Archive,,active,133_archive_backups,5,app call app/backend/api/community/archive_reader.py:51 | importer-dev call sync/archive.py:115
+evidence_archive,routine,"evidence_archive.read_acquisition_before_restore(uuid,uuid,uuid)",KEEP,Archive,,internal,132_archive_retention,1,
+evidence_archive,routine,"evidence_archive.read_acquisition_before_retention(uuid,uuid,uuid)",KEEP,Archive,,internal,131_archive_writes,1,
+evidence_archive,routine,"evidence_archive.register_content(text,text,bigint,text,text,text,text)",KEEP,Archive,,internal,131_archive_writes,3,
+evidence_archive,routine,evidence_archive.registry_event(),KEEP,Archive,,internal,133_archive_backups,3,
+evidence_archive,routine,"evidence_archive.request_extraction(uuid,uuid,uuid,jsonb)",KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:116
+evidence_archive,routine,"evidence_archive.resolve_cm(uuid,text,text)",KEEP,Archive,,active,131_archive_writes,0,app call app/backend/api/community/archive_reader.py:42
+evidence_archive,routine,evidence_archive.retention_plan(),REVIEW,Unknown,,unknown,133_archive_backups,0,
+evidence_archive,routine,evidence_archive.retention_plan_before_backups(),KEEP,Backup,,legacy,132_archive_retention,1,
+evidence_archive,routine,evidence_archive.start_extraction(uuid),KEEP,Archive,,active,134_separate_archive_flows,0,importer-dev call sync/archive_flows.py:128
+evidence_archive,routine,"evidence_archive.use_acquisition(uuid,text,text,boolean)",REVIEW,Unknown,,unknown,132_archive_retention,0,
+evidence_archive,routine,evidence_archive.validate_flow_metadata(jsonb),KEEP,Archive,,internal,134_separate_archive_flows,2,
+evidence_archive,routine,evidence_archive.validate_flow_ref(jsonb),KEEP,Archive,,internal,134_separate_archive_flows,5,
+evidence_archive,routine,evidence_archive.workspace_input_retention_event(),KEEP,Archive,,internal,138_workspace_recovery,1,
+evidence_archive,routine,evidence_archive.workspace_registry_event(),KEEP,Archive,,internal,138_workspace_recovery,2,
+evidence_archive,routine,evidence_archive.writer(),KEEP,Archive,,internal,131_archive_writes,18,
+evidence_archive,table,evidence_archive.acquisitions,KEEP,Archive,,active,130_object_archive,31,importer-dev read sync/archive_backup.py:111
+evidence_archive,table,evidence_archive.backup_contents,KEEP,Archive,,internal,133_archive_backups,10,
+evidence_archive,table,evidence_archive.backup_sets,KEEP,Archive,,internal,133_archive_backups,14,
+evidence_archive,table,evidence_archive.cm_aliases,KEEP,Archive,,internal,130_object_archive,11,
+evidence_archive,table,evidence_archive.contents,KEEP,Archive,,active,130_object_archive,31,importer-dev read sync/archive_backup.py:99
+evidence_archive,table,evidence_archive.extractions,KEEP,Archive,,internal,130_object_archive,30,
+evidence_archive,table,evidence_archive.flow_intents,KEEP,Archive,,internal,134_separate_archive_flows,60,
+evidence_archive,table,evidence_archive.intents,KEEP,Archive,,internal,131_archive_writes,22,
+evidence_archive,table,evidence_archive.locations,KEEP,Archive,,active,130_object_archive,20,importer-dev write sync/archive_backup.py:107
+evidence_archive,table,evidence_archive.memberships,KEEP,Archive,,internal,130_object_archive,9,
+evidence_archive,table,evidence_archive.registry_events,KEEP,Archive,,internal,133_archive_backups,12,
+evidence_archive,table,evidence_archive.registry_fences,KEEP,Archive,,active,133_archive_backups,13,importer-dev write sync/archive_backup.py:82
+evidence_archive,table,evidence_archive.restore_gate,KEEP,Archive,,active,133_archive_backups,9,importer-dev write sync/archive_backup.py:68
+evidence_archive,table,evidence_archive.suppressions,KEEP,Archive,,active,132_archive_retention,18,importer-dev write sync/archive_backup.py:111
+evidence_archive,table,evidence_archive.uses,KEEP,Archive,,internal,132_archive_retention,13,
+geo,routine,geo.check_selected_coordinates(),KEEP,Core,,internal,002_canonical,1,
+geo,table,geo.geocoding_cache,REVIEW,Unknown,,unknown,002_canonical,10,
+geo,table,geo.geocoding_results,KEEP,Core,,internal,002_canonical,23,
+geo,table,geo.service_coverage,KEEP,Core,,active,002_canonical,24,importer read sync/db.py:242
+geo,table,geo.service_memberships,KEEP,Core,,internal,002_canonical,24,
+geo,table,geo.territories,KEEP,Core,,active,002_canonical,26,importer read sync/bootstrap.py:83
+geo,table,geo.territory_revisions,KEEP,Core,,active,002_canonical,17,app read app/backend/api/moderation/places.py:30
+governance,routine,"governance.adopt_taxonomy_release(uuid,uuid,date,date,text)",KEEP,Core,,active,004_directory,0,importer call sync/taxonomy.py:26
+governance,routine,"governance.affected_territories(uuid,uuid)",KEEP,Core,,internal,003_governance,15,
+governance,routine,"governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,003_governance,1,
+governance,routine,"governance.bind_original(uuid,uuid,text,text,text,uuid)",KEEP,Core,,internal,003_governance,2,
+governance,routine,"governance.calendar_state(uuid,text,uuid,timestamp with time zone)",KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.capture_private_contact_revision(uuid,uuid)",KEEP,Core,,internal,009_contact_protection_register,2,
+governance,routine,governance.capture_publication_contact_protections(),KEEP,Core,,internal,009_contact_protection_register,1,
+governance,routine,governance.check_evidence_open(),KEEP,Core,,internal,001_foundation,1,
+governance,routine,governance.check_offering_redirect(),KEEP,Core,,internal,042_offering_facts,1,
+governance,routine,governance.check_open_revision(),KEEP,Core,,internal,001_foundation,30,
+governance,routine,governance.check_open_taxonomy_release(),KEEP,Core,,internal,004_directory,3,
+governance,routine,governance.check_payload_content(),KEEP,Core,,internal,002_canonical,14,
+governance,routine,governance.check_schedule(),KEEP,Core,,internal,004_directory,1,
+governance,routine,governance.check_schedule_interval(),KEEP,Core,,internal,004_directory,1,
+governance,routine,governance.check_taxonomy_adoption(),KEEP,Core,,internal,004_directory,1,
+governance,routine,governance.check_taxonomy_edge(),KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.civil_occurrences(timestamp without time zone,text)",KEEP,Core,,internal,004_directory,2,
+governance,routine,"governance.clock_changes(text,timestamp with time zone,timestamp with time zone)",KEEP,Core,,internal,004_directory,2,
+governance,routine,"governance.contact_aliases(text,text)",KEEP,Core,,internal,008_contact_aliases,1,
+governance,routine,"governance.contact_allowed_by_protection(jsonb,text,text,text,boolean)",KEEP,Core,,internal,009_contact_protection_register,6,
+governance,routine,"governance.contact_fingerprint(text,text)",KEEP,Core,,internal,007_linked_supplements,1,
+governance,routine,"governance.create_calendar(text,text,uuid)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,"governance.create_taxonomy_axis(uuid,text)",KEEP,Core,,active,004_directory,1,importer call sync/taxonomy.py:41
+governance,routine,governance.current_actor(),KEEP,Core,,active,001_foundation,49,app call app/backend/api/community/candidates.py:45 | importer-dev call sync/library.py:71
+governance,routine,governance.draft_diagnostics(uuid),KEEP,Core,,internal,002_canonical,1,
+governance,routine,governance.effective_contact_protections(uuid),KEEP,Core,,internal,009_contact_protection_register,7,
+governance,routine,"governance.eligible_schedules(uuid,text,uuid,timestamp with time zone)",KEEP,Core,,internal,004_directory,3,
+governance,routine,"governance.fork_taxonomy_release(uuid,uuid,text,text,text)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,"governance.freeze_taxonomy_release(uuid,text,jsonb,jsonb,jsonb,text)",KEEP,Core,,active,004_directory,1,importer call sync/taxonomy.py:53
+governance,routine,governance.invalidate_calendar_consumers(),KEEP,Core,,internal,004_directory,1,
+governance,routine,governance.invalidate_verification_consumers(),KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.link_source_services(uuid,text,uuid,text,text,text,text)",KEEP,Core,,active,005_sync,0,importer call sync/db.py:295
+governance,routine,"governance.lock_expected(uuid,uuid,uuid,boolean)",KEEP,Core,,internal,003_governance,10,
+governance,routine,governance.lock_operation(),KEEP,Core,,active,003_governance,47,app call app/backend/api/community/library.py:158 | importer call sync/db.py:84
+governance,routine,governance.offering_destination(uuid),KEEP,Core,,internal,042_offering_facts,1,
+governance,routine,"governance.owned_component(uuid,text,uuid)",KEEP,Core,,internal,003_governance,4,
+governance,routine,governance.prior_directory_diagnostics(uuid),KEEP,Core,,internal,003_governance,1,
+governance,routine,"governance.prioritize_language(uuid,text,integer,boolean,text)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,governance.propagate_contact_protection_scopes(),KEEP,Core,,internal,009_contact_protection_register,4,
+governance,routine,"governance.propose_translation(uuid,text,text,text,text,uuid,text)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,governance.protect_revision(),KEEP,Core,,internal,001_foundation,1,
+governance,routine,governance.protect_taxonomy_release(),KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.protection_contact_keys(text,text,text)",KEEP,Core,,internal,009_contact_protection_register,5,
+governance,routine,governance.protection_phone_key(text),KEEP,Core,,internal,009_contact_protection_register,1,
+governance,routine,governance.protection_phone_keys(text),KEEP,Core,,internal,009_contact_protection_register,3,
+governance,routine,"governance.protection_phone_labelled(text,text)",KEEP,Core,,internal,009_contact_protection_register,2,
+governance,routine,governance.protection_phone_text(text),KEEP,Core,,internal,009_contact_protection_register,4,
+governance,routine,"governance.protection_phone_uncertain(text,text,text)",KEEP,Core,,internal,009_contact_protection_register,5,
+governance,routine,governance.protection_phone_whitespace(text),KEEP,Core,,internal,009_contact_protection_register,3,
+governance,routine,governance.protection_service_group(uuid),KEEP,Core,,internal,009_contact_protection_register,5,
+governance,routine,governance.public_content(uuid),KEEP,Core,,internal,004_directory,4,
+governance,routine,governance.publication_diagnostics(uuid),KEEP,Core,,internal,004_directory,3,
+governance,routine,"governance.publish_contact_protection_resolution(uuid,uuid,uuid,uuid[],uuid,text)",KEEP,Core,,active,009_contact_protection_register,0,app call app/backend/api/moderation/decisions.py:248
+governance,routine,"governance.publish_revision(uuid,uuid,uuid)",KEEP,Core,,active,003_governance,3,app call app/backend/api/community/publication.py:54 | importer call sync/db.py:269
+governance,routine,"governance.publish_translation(uuid,uuid,uuid,text)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,governance.queue_translation_updates(),KEEP,Core,,internal,004_directory,1,
+governance,routine,governance.read_contact_protections(uuid),KEEP,Core,,active,009_contact_protection_register,0,app call app/backend/api/moderation/workspace.py:229 | importer call sync/db.py:123
+governance,routine,"governance.record_sync_version(uuid,text,boolean,uuid,uuid,jsonb)",KEEP,Core,,active,005_sync,0,importer call sync/db.py:290
+governance,routine,governance.refresh_contact_protection_scopes(),KEEP,Core,,internal,009_contact_protection_register,2,
+governance,routine,"governance.register_language(text,text,text,text,text)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,governance.reject_mutation(),KEEP,Core,,internal,001_foundation,111,
+governance,routine,"governance.require_capability(text,uuid[])",KEEP,Core,,internal,003_governance,27,
+governance,routine,governance.require_publishable(uuid),KEEP,Core,,internal,003_governance,2,
+governance,routine,governance.resolved_source_links(),KEEP,Core,,internal,007_linked_supplements,3,
+governance,routine,"governance.restore_revision(uuid,uuid,uuid,text)",KEEP,Core,,active,003_governance,0,importer call sync/db.py:277
+governance,routine,governance.retain_contact_protection_context(),KEEP,Core,,internal,009_contact_protection_register,3,
+governance,routine,governance.retain_current_contact_protections(uuid),KEEP,Core,,internal,009_contact_protection_register,1,
+governance,routine,"governance.review_revision(uuid,uuid,text,text)",KEEP,Core,,active,003_governance,2,app call app/backend/api/community/publication.py:53 | importer call sync/db.py:268
+governance,routine,"governance.review_translation(uuid,text,text)",REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,"governance.save_calendar_event(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.save_calendar_links(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.save_classifications(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.save_offering_facts(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,042_offering_facts,1,
+governance,routine,"governance.save_revision(text,uuid,uuid,uuid,jsonb,text)",KEEP,Core,,active,003_governance,12,app call app/backend/api/community/decisions.py:127 | importer call sync/db.py:261 | operations call scripts/community/repair_delivery_mode.sql:16
+governance,routine,"governance.save_schedules(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.save_service_sites(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,115_preparation_sites,1,
+governance,routine,"governance.save_taxonomy_entity(uuid,uuid,text,jsonb,jsonb,text)",KEEP,Core,,internal,004_directory,1,
+governance,routine,"governance.select_value(uuid,uuid,text,uuid,jsonb,text)",KEEP,Core,,internal,003_governance,7,
+governance,routine,governance.supplement_provenance(uuid),KEEP,Core,,internal,007_linked_supplements,1,
+governance,routine,"governance.supplement_text(uuid,uuid,text)",KEEP,Core,,internal,007_linked_supplements,1,
+governance,routine,governance.translation_scope(uuid),KEEP,Core,,internal,004_directory,5,
+governance,routine,governance.translation_worklist(uuid),REVIEW,Unknown,,unknown,004_directory,0,
+governance,routine,"governance.verify_revision(uuid,text,text,uuid,timestamp with time zone,text,text,text)",KEEP,Core,,internal,003_governance,1,
+governance,routine,"governance.weekly_state(uuid,text,uuid,timestamp with time zone)",KEEP,Core,,internal,004_directory,2,
+governance,routine,"governance.withdraw_orphan_location(uuid,uuid,text)",KEEP,Core,,active,006_hardening,0,importer call sync/db.py:285
+governance,routine,"governance.withdraw_service(uuid,uuid,text,text)",KEEP,Core,,active,005_sync,0,importer call sync/db.py:281
+governance,table,governance.actor_grants,KEEP,Core,,active,003_governance,18,importer write sync/bootstrap.py:62
+governance,table,governance.actors,KEEP,Core,,active,001_foundation,117,importer read sync/bootstrap.py:57 | importer write sync/bootstrap.py:59
+governance,table,governance.calendar_event_versions,KEEP,Core,,internal,004_directory,27,
+governance,table,governance.community_source_admissions,KEEP,Core,,active,016_community_sources,13,app read app/backend/api/preparations/review.py:60
+governance,table,governance.contact_protection_resolutions,KEEP,Core,,internal,009_contact_protection_register,30,
+governance,table,governance.contact_protection_scopes,KEEP,Core,,internal,009_contact_protection_register,25,
+governance,table,governance.contact_protections,KEEP,Core,,internal,009_contact_protection_register,33,
+governance,table,governance.entity_revisions,KEEP,Core,,active,001_foundation,88,app read app/backend/api/community/publication.py:20 | importer read sync/db.py:155
+governance,table,governance.exception_calendars,KEEP,Core,,internal,004_directory,17,
+governance,table,governance.identity_aliases,REVIEW,Unknown,,unknown,001_foundation,12,
+governance,table,governance.match_candidates,REVIEW,Unknown,,unknown,001_foundation,12,
+governance,table,governance.publications,KEEP,Core,,active,003_governance,35,app read app/backend/api/moderation/decisions.py:28 | importer read sync/db.py:170
+governance,table,governance.published_heads,KEEP,Core,,active,003_governance,80,app read app/backend/api/community/catalogue.py:53 | importer read sync/db.py:165
+governance,table,governance.resolution_decisions,KEEP,Core,,active,001_foundation,16,importer-dev read sync/catalogue_provenance.py:103
+governance,table,governance.resolution_members,KEEP,Core,,internal,001_foundation,14,
+governance,table,governance.review_decisions,KEEP,Core,,active,003_governance,26,importer read sync/db.py:118
+governance,table,governance.revision_extensions,KEEP,Core,,internal,003_governance,11,
+governance,table,governance.revision_territories,KEEP,Core,,internal,003_governance,17,
+governance,table,governance.source_service_links,KEEP,Core,,active,005_sync,30,importer read sync/db.py:150
+governance,table,governance.subject_bindings,REVIEW,Unknown,,unknown,001_foundation,8,
+governance,table,governance.submissions,KEEP,Core,,active,003_governance,23,importer read sync/db.py:212
+governance,table,governance.sync_entries,KEEP,Core,,active,005_sync,21,importer read sync/db.py:132
+governance,table,governance.sync_versions,KEEP,Core,,active,005_sync,30,importer read sync/db.py:127
+governance,table,governance.value_decisions,KEEP,Core,,active,001_foundation,52,importer read sync/db.py:252
+governance,table,governance.value_evidence,KEEP,Core,,active,001_foundation,21,importer read sync/db.py:251
+governance,table,governance.verifications,KEEP,Core,,internal,003_governance,25,
+governance,table,governance.working_heads,KEEP,Core,,active,001_foundation,42,app read app/backend/api/community/catalogue.py:57 | importer read sync/db.py:160
+governance,view,governance.translation_work,KEEP,Core,,internal,004_directory,1,
+i18n,routine,i18n.check_content_binding(),KEEP,Core,,internal,001_foundation,1,
+i18n,table,i18n.content_units,KEEP,Core,,active,001_foundation,70,app read app/backend/api/moderation/decisions.py:30 | importer read sync/db.py:246
+i18n,table,i18n.languages,KEEP,Core,,active,004_directory,13,importer write sync/bootstrap.py:75
+i18n,table,i18n.revision_content_links,KEEP,Core,,active,001_foundation,30,app read app/backend/api/moderation/workspace.py:54 | importer read sync/db.py:246
+i18n,table,i18n.territory_language_priorities,KEEP,Core,,internal,004_directory,11,
+i18n,table,i18n.translation_heads,KEEP,Core,,internal,004_directory,14,
+i18n,table,i18n.translation_publications,KEEP,Core,,internal,004_directory,22,
+i18n,table,i18n.translation_reviews,KEEP,Core,,internal,004_directory,21,
+i18n,table,i18n.translation_update_requests,KEEP,Core,,internal,004_directory,19,
+i18n,table,i18n.translations,KEEP,Core,,internal,004_directory,31,
+preparation,routine,preparation.actor(),KEEP,Workspace,,internal,140_library_intake,53,
+preparation,routine,preparation.actor_before_library_intake(),KEEP,Workspace,,internal,014_preparations,1,
+preparation,routine,"preparation.add_worksheet_row(uuid,uuid,integer,uuid)",KEEP,Workspace,,active,040_worksheet_edits,1,app call app/backend/api/preparations/worksheet.py:155
+preparation,routine,"preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid)",REVIEW,Overloads,,legacy,032_workbench_coverage,1,
+preparation,routine,"preparation.amend_analysis_plan(uuid,uuid,bigint,uuid[],text,jsonb,uuid,text[])",REVIEW,Coupled,,active,037_workbench_workflow,1,app call app/backend/api/preparations/workbench.py:124
+preparation,routine,"preparation.apply_group(uuid,jsonb)",DROP,Routes,,active,033_private_groups,0,app call app/backend/api/preparations/groups.py:252
+preparation,routine,"preparation.apply_remap(uuid,uuid,jsonb,jsonb,uuid)",KEEP,Workspace,,active,040_worksheet_edits,1,app call app/backend/api/preparations/worksheet.py:192
+preparation,routine,"preparation.apply_worksheet_proposal(uuid,uuid,uuid)",KEEP,Workspace,,active,040_worksheet_edits,0,app call app/backend/api/preparations/worksheet_drafts.py:71
+preparation,routine,"preparation.archive_input_available(uuid,uuid)",KEEP,Archive,,internal,136_archived_job_eligibility,4,
+preparation,routine,preparation.archive_policy_digest(uuid),KEEP,Archive,,internal,136_archived_job_eligibility,3,
+preparation,routine,preparation.archive_writer(),KEEP,Archive,,internal,135_workspace_archive,8,
+preparation,routine,"preparation.authorize(uuid,boolean,boolean)",KEEP,Workspace,,internal,140_library_intake,67,
+preparation,routine,"preparation.authorize_before_library_intake(uuid,boolean,boolean)",KEEP,Workspace,,internal,014_preparations,1,
+preparation,routine,"preparation.authorize_edition(uuid,boolean)",KEEP,Workspace,,internal,038_edition_receipts,17,
+preparation,routine,preparation.auto_workbench_comparison(),REVIEW,Workbench,,internal,032_workbench_coverage,1,
+preparation,routine,"preparation.begin_acquisition(uuid,bigint,uuid,jsonb)",KEEP,Archive,,active,135_workspace_archive,0,importer-dev call sync/archive_flows.py:63
+preparation,routine,"preparation.bind_offering_review(uuid,uuid,uuid,uuid,uuid,uuid)",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:80
+preparation,routine,"preparation.cancel_analysis_plan(uuid,uuid,bigint,uuid)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/workbench.py:114
+preparation,routine,"preparation.cancel_job(uuid,uuid,uuid)",REVIEW,Jobs,,active,017_preparation_jobs,0,app call app/backend/api/preparations/router.py:228
+preparation,routine,preparation.cancel_trashed_jobs(),REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,preparation.canonical_json(jsonb),KEEP,Workspace,,internal,027_preparation_category_matches,7,
+preparation,routine,preparation.catalog(jsonb),KEEP,Workspace,,internal,025_preparation_reference_catalog,3,
+preparation,routine,preparation.check_archive_link_input(),KEEP,Archive,,internal,135_workspace_archive,1,
+preparation,routine,"preparation.check_review_version(uuid,uuid)",REVIEW,Handoff,,internal,043_ready_handoffs,3,
+preparation,routine,"preparation.citation_unchanged(jsonb,jsonb,jsonb)",KEEP,Workspace,,internal,023_preparation_source_facts,1,
+preparation,routine,preparation.claim_job(uuid),KEEP,Archive,,active,136_archived_job_eligibility,0,app call app/backend/api/preparations/interpretation/queue.py:27
+preparation,routine,preparation.claim_job_before_archive(uuid),REWRITE,Workers,,internal,032_workbench_coverage,1,
+preparation,routine,preparation.claim_job_text(uuid),REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,preparation.claim_worksheet_analysis(),KEEP,Workspace,,active,040_worksheet_edits,0,app call app/backend/api/preparations/draft_worker.py:32
+preparation,routine,"preparation.closed(jsonb,text[],text[])",KEEP,Workspace,,internal,014_preparations,64,
+preparation,routine,"preparation.complete_acquisition(uuid,jsonb)",KEEP,Archive,,active,135_workspace_archive,0,importer-dev call sync/archive_flows.py:74
+preparation,routine,"preparation.complete_extraction(uuid,jsonb)",KEEP,Archive,,active,135_workspace_archive,0,importer-dev call sync/archive_flows.py:160
+preparation,routine,"preparation.component_ids(jsonb,text)",REVIEW,Jobs,,internal,018_preparation_candidates,2,
+preparation,routine,"preparation.continue_analysis_plan(uuid,uuid,bigint,uuid)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/workbench.py:106
+preparation,routine,"preparation.create_items(uuid,uuid,uuid,jsonb,uuid)",KEEP,Workspace,,active,018_preparation_candidates,1,app call app/backend/api/preparations/router.py:103
+preparation,routine,"preparation.create_manual_item(uuid,uuid,uuid,jsonb,uuid)",KEEP,Workspace,,internal,014_preparations,1,
+preparation,routine,"preparation.create_workspace(uuid,text,uuid)",KEEP,Workspace,,active,014_preparations,0,app call app/backend/api/preparations/router.py:40
+preparation,routine,"preparation.csv_values(text,text)",KEEP,Workspace,,internal,038_edition_receipts,3,
+preparation,routine,"preparation.decide_moderation_case(uuid,uuid,uuid,uuid,text,text,text,text)",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:91
+preparation,routine,preparation.digest(jsonb),KEEP,Workspace,,internal,014_preparations,41,
+preparation,routine,preparation.edition_receipt(preparation.editions),KEEP,Workspace,,internal,038_edition_receipts,3,
+preparation,routine,"preparation.eligible_input(uuid,uuid)",KEEP,Archive,,internal,136_archived_job_eligibility,10,
+preparation,routine,"preparation.eligible_input_legacy(uuid,uuid)",REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,preparation.enqueue_workbench_packet(uuid),REVIEW,Workbench,,internal,032_workbench_coverage,4,
+preparation,routine,"preparation.enqueue_worksheet_analysis(uuid,uuid,jsonb)",KEEP,Workspace,,active,040_worksheet_edits,0,app call app/backend/api/preparations/worksheet_drafts.py:42
+preparation,routine,"preparation.fail_extraction(uuid,text)",KEEP,Archive,,active,135_workspace_archive,1,importer-dev call sync/archive_flows.py:154
+preparation,routine,"preparation.fail_extraction(uuid,text,jsonb)",KEEP,Archive,,active,135_workspace_archive,1,importer-dev call sync/archive_flows.py:150
+preparation,routine,"preparation.fail_job(uuid,text,text,boolean)",REVIEW,Jobs,,active,017_preparation_jobs,0,app call app/backend/api/preparations/interpretation/queue.py:44
+preparation,routine,"preparation.finish_job(uuid,uuid,text,jsonb,jsonb)",REWRITE,Workers,,active,032_workbench_coverage,0,app call app/backend/api/preparations/interpretation/queue.py:39
+preparation,routine,"preparation.finish_job_text(uuid,uuid,text,jsonb,jsonb)",REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,"preparation.finish_worksheet_analysis_job(uuid,uuid,jsonb)",KEEP,Workspace,,active,040_worksheet_edits,0,app call app/backend/api/preparations/draft_worker.py:38
+preparation,routine,preparation.flow_status(uuid),KEEP,Archive,,active,135_workspace_archive,0,importer-dev call sync/archive_flows.py:66
+preparation,routine,"preparation.freeze_workbench_packet(uuid,bigint,text,text,jsonb,jsonb,jsonb,jsonb,jsonb,jsonb)",REVIEW,Workbench,,internal,034_workbench_context,4,
+preparation,routine,"preparation.freeze_workbench_packet_before_context(uuid,bigint,text,text,jsonb,jsonb,jsonb,jsonb,jsonb,jsonb)",DROP,Rollback,,legacy,031_workbench_plans,0,
+preparation,routine,"preparation.get_group_context(uuid,uuid,uuid)",DROP,Routes,,active,033_private_groups,0,app call app/backend/api/preparations/groups.py:149
+preparation,routine,"preparation.group_catalog_context(uuid,uuid)",REVIEW,Workbench,,internal,033_private_groups,2,
+preparation,routine,"preparation.group_mapped_payload(jsonb,jsonb,jsonb,jsonb)",REVIEW,Workbench,,internal,033_private_groups,1,
+preparation,routine,"preparation.group_member(uuid,jsonb)",REVIEW,Workbench,,internal,033_private_groups,2,
+preparation,routine,preparation.group_receipt_guard(),REVIEW,Workbench,,internal,033_private_groups,1,
+preparation,routine,preparation.guard_interpretation_version(),KEEP,Workspace,,internal,030_preparation_interpretations,1,
+preparation,routine,preparation.guard_matching_configuration(),KEEP,Workspace,,internal,027_preparation_category_matches,1,
+preparation,routine,preparation.guard_ready_revision(),REVIEW,Handoff,,internal,043_ready_handoffs,1,
+preparation,routine,preparation.guard_ready_row(),REVIEW,Handoff,,internal,043_ready_handoffs,1,
+preparation,routine,preparation.guard_source_fact_version(),KEEP,Workspace,,internal,023_preparation_source_facts,1,
+preparation,routine,"preparation.heartbeat_job(uuid,text,uuid)",REVIEW,Jobs,,active,017_preparation_jobs,0,app call app/backend/api/preparations/interpretation/queue.py:35
+preparation,routine,preparation.immutable_row(),KEEP,Workspace,,internal,014_preparations,2,
+preparation,routine,"preparation.interpretation_basis(uuid,jsonb)",KEEP,Workspace,,internal,030_preparation_interpretations,4,
+preparation,routine,"preparation.json_at(jsonb,jsonb)",KEEP,Workspace,,internal,038_edition_receipts,3,
+preparation,routine,"preparation.leased_job(uuid,text)",REVIEW,Jobs,,internal,017_preparation_jobs,6,
+preparation,routine,"preparation.list_group_operations(uuid,integer,integer)",DROP,Routes,,active,036_workbench_supports,0,app call app/backend/api/preparations/groups.py:217
+preparation,routine,"preparation.list_groups(uuid,integer,integer)",DROP,Routes,,active,033_private_groups,0,app call app/backend/api/preparations/groups.py:201
+preparation,routine,"preparation.list_worksheet_analyses(uuid,uuid)",KEEP,Workspace,,active,040_worksheet_edits,0,app call app/backend/api/preparations/worksheet_drafts.py:51
+preparation,routine,preparation.list_workspace_editions(uuid),KEEP,Workspace,,active,038_edition_receipts,1,app call app/backend/api/preparations/worksheet.py:67
+preparation,routine,preparation.list_workspaces(boolean),KEEP,Workspace,,active,014_preparations,1,app call app/backend/api/preparations/router.py:30
+preparation,routine,"preparation.literal_candidate_payload(jsonb,uuid,uuid)",KEEP,Workspace,,internal,027_preparation_category_matches,3,
+preparation,routine,"preparation.literal_candidate_payload_without_matches(jsonb,uuid,uuid)",KEEP,Workspace,,internal,024_preparation_fact_candidates,1,
+preparation,routine,"preparation.lock_review_row(uuid,uuid,uuid)",REVIEW,Handoff,,internal,043_ready_handoffs,3,
+preparation,routine,"preparation.lock_review_selection(uuid[],uuid[])",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:115
+preparation,routine,"preparation.mark_offering_ready(uuid,uuid,uuid,uuid,uuid,text,uuid)",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:197
+preparation,routine,"preparation.matching_resolutions(jsonb,jsonb,jsonb)",KEEP,Workspace,,internal,027_preparation_category_matches,2,
+preparation,routine,"preparation.merge_candidate(jsonb,jsonb,uuid,uuid)",KEEP,Workspace,,internal,027_preparation_category_matches,1,
+preparation,routine,"preparation.merge_candidate_v1(jsonb,jsonb,uuid,uuid)",REVIEW,Jobs,,internal,018_preparation_candidates,1,
+preparation,routine,"preparation.merge_candidate_without_matches(jsonb,jsonb,uuid,uuid)",KEEP,Workspace,,internal,024_preparation_fact_candidates,1,
+preparation,routine,"preparation.moderation_rows(uuid,text,integer,integer)",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:38
+preparation,routine,preparation.moderation_selection(uuid[]),REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/geocoder/router.py:89
+preparation,routine,"preparation.normalize_workbench_states(preparation.analysis_packets,jsonb)",REVIEW,Workbench,,internal,037_workbench_workflow,2,
+preparation,routine,preparation.organization_name_digest(text),KEEP,Workspace,,internal,025_preparation_reference_catalog,2,
+preparation,routine,preparation.organization_visible(uuid),KEEP,Workspace,,internal,025_preparation_reference_catalog,4,
+preparation,routine,preparation.persist_workbench_units(),REVIEW,Workbench,,internal,032_workbench_coverage,1,
+preparation,routine,"preparation.prepare_archived_input(uuid,uuid,bytea)",KEEP,Archive,,internal,136_archived_job_eligibility,1,
+preparation,routine,"preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid)",REVIEW,Overloads,,legacy,034_workbench_context,2,
+preparation,routine,"preparation.preview_analysis_plan(uuid,uuid[],text,jsonb,uuid,text[])",REVIEW,Coupled,,active,037_workbench_workflow,2,app call app/backend/api/preparations/workbench.py:57
+preparation,routine,"preparation.preview_analysis_plan_before_context(uuid,uuid[],text,jsonb,uuid)",DROP,Rollback,,legacy,031_workbench_plans,0,
+preparation,routine,"preparation.preview_remap(uuid,jsonb,jsonb)",KEEP,Workspace,,active,040_worksheet_edits,1,app call app/backend/api/preparations/worksheet.py:184
+preparation,routine,preparation.process_group_operation(uuid),REVIEW,Workbench,,internal,033_private_groups,2,
+preparation,routine,preparation.purge_job_payloads(uuid),REWRITE,Workers,,internal,033_private_groups,1,
+preparation,routine,preparation.purge_job_payloads_before_coverage(uuid),REWRITE,Workers,,internal,031_workbench_plans,1,
+preparation,routine,preparation.purge_job_payloads_before_groups(uuid),REWRITE,Workers,,internal,032_workbench_coverage,1,
+preparation,routine,preparation.purge_job_payloads_before_workbench(uuid),KEEP,Workspace,,internal,015_preparation_history,1,
+preparation,routine,preparation.purge_trash(),KEEP,Workspace,,active,038_edition_receipts,0,operations call scripts/retention/egi-retention.service:10
+preparation,routine,preparation.purge_trash_before_editions(),KEEP,Workspace,,internal,015_preparation_history,1,
+preparation,routine,"preparation.put_input(uuid,bigint,text,bytea,jsonb,uuid)",KEEP,Workspace,,active,014_preparations,1,app call app/backend/api/preparations/router.py:80
+preparation,routine,"preparation.read_acquisition(uuid,uuid)",KEEP,Archive,,active,135_workspace_archive,4,app call app/backend/api/preparations/archive.py:84 | importer-dev call sync/archive_flows.py:80
+preparation,routine,"preparation.read_analysis_coverage(uuid,uuid,bigint,integer,integer)",REVIEW,Coupled,,active,032_workbench_coverage,3,app call app/backend/api/preparations/workbench.py:74
+preparation,routine,"preparation.read_analysis_events(uuid,uuid,bigint,bigint,integer)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/workbench.py:82
+preparation,routine,"preparation.read_analysis_plan(uuid,uuid,bigint,integer,integer)",REVIEW,Coupled,,active,031_workbench_plans,4,app call app/backend/api/preparations/workbench.py:66
+preparation,routine,"preparation.read_analysis_record_results(uuid,uuid,bigint,uuid,integer,integer)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/workbench.py:90
+preparation,routine,"preparation.read_archived_delivery(uuid,uuid)",KEEP,Archive,,active,137_archived_editions,0,app call app/backend/api/preparations/editions.py:86
+preparation,routine,preparation.read_edition_fact(uuid),KEEP,Workspace,,active,038_edition_receipts,6,app call app/backend/api/preparations/review_schedules.py:38
+preparation,routine,"preparation.read_edition_member(uuid,uuid)",KEEP,Archive,,active,137_archived_editions,1,app call app/backend/api/preparations/worksheet.py:122
+preparation,routine,"preparation.read_edition_member_legacy(uuid,uuid)",KEEP,Workspace,,internal,038_edition_receipts,1,
+preparation,routine,"preparation.read_edition_receipt(uuid,uuid)",KEEP,Workspace,,active,038_edition_receipts,0,app call app/backend/api/preparations/editions.py:89
+preparation,routine,"preparation.read_group(uuid,uuid,uuid,integer,integer)",REVIEW,Coupled,,active,036_workbench_supports,1,app call app/backend/api/preparations/groups.py:239
+preparation,routine,"preparation.read_group_before_supports(uuid,uuid,uuid,integer,integer)",REVIEW,Workbench,,internal,033_private_groups,1,
+preparation,routine,"preparation.read_group_operation(uuid,uuid,integer,integer)",REVIEW,Coupled,,active,033_private_groups,2,app call app/backend/api/preparations/groups.py:223
+preparation,routine,"preparation.read_history(uuid,uuid,bigint,integer)",KEEP,Workspace,,active,015_preparation_history,0,app call app/backend/api/preparations/router.py:130
+preparation,routine,"preparation.read_input(uuid,uuid)",KEEP,Workspace,,active,014_preparations,0,app call app/backend/api/preparations/router.py:49
+preparation,routine,"preparation.read_item(uuid,uuid,uuid)",KEEP,Workspace,,active,014_preparations,0,app call app/backend/api/preparations/catalog.py:80
+preparation,routine,"preparation.read_job(uuid,uuid)",REVIEW,Jobs,,active,017_preparation_jobs,0,app call app/backend/api/preparations/router.py:221
+preparation,routine,"preparation.read_workbench_proposal_members(uuid,uuid,text,integer,integer)",DROP,Routes,,active,036_workbench_supports,0,app call app/backend/api/preparations/proposals.py:66
+preparation,routine,"preparation.read_workbench_proposals(uuid,uuid,uuid,integer,integer)",DROP,Routes,,active,036_workbench_supports,0,app call app/backend/api/preparations/proposals.py:51
+preparation,routine,"preparation.read_workbench_supports(uuid,uuid,uuid,text,integer,integer)",DROP,Routes,,active,036_workbench_supports,0,app call app/backend/api/preparations/proposals.py:79
+preparation,routine,"preparation.read_worksheet(uuid,integer,integer)",KEEP,Workspace,,active,040_worksheet_edits,1,app call app/backend/api/preparations/worksheet.py:74
+preparation,routine,"preparation.read_worksheet_analysis(uuid,uuid,jsonb)",KEEP,Workspace,,active,040_worksheet_edits,1,app call app/backend/api/preparations/worksheet_drafts.py:60
+preparation,routine,"preparation.read_worksheet_draft_source(uuid,uuid,uuid,text)",KEEP,Workspace,,internal,040_worksheet_edits,1,
+preparation,routine,preparation.read_workspace(uuid),REWRITE,Workers,,active,032_workbench_coverage,1,app call app/backend/api/preparations/editions.py:52
+preparation,routine,preparation.read_workspace_before_workbench(uuid),REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,preparation.read_workspace_initial(uuid),KEEP,Workspace,,internal,014_preparations,1,
+preparation,routine,"preparation.receipt(uuid,text,jsonb,uuid,jsonb)",KEEP,Workspace,,internal,014_preparations,29,
+preparation,routine,"preparation.reconcile_workbench_result(preparation.analysis_packets,jsonb)",REVIEW,Workbench,,internal,032_workbench_coverage,1,
+preparation,routine,preparation.record_moderation_decision(),REVIEW,Handoff,,internal,043_ready_handoffs,1,
+preparation,routine,"preparation.record_worksheet_proposals(uuid,uuid,jsonb)",KEEP,Workspace,,internal,040_worksheet_edits,1,
+preparation,routine,"preparation.redact_text(uuid,text)",KEEP,Workspace,,internal,017_preparation_jobs,7,
+preparation,routine,"preparation.reference_catalog(uuid,jsonb)",KEEP,Workspace,,active,025_preparation_reference_catalog,0,app call app/backend/api/preparations/catalog.py:26
+preparation,routine,"preparation.register_archived_edition(uuid,uuid,jsonb,bytea,jsonb)",KEEP,Archive,,active,137_archived_editions,0,importer-dev call sync/archive_flows.py:166
+preparation,routine,"preparation.register_edition(uuid,uuid,jsonb,bytea[],jsonb)",KEEP,Workspace,,active,038_edition_receipts,2,app call app/backend/api/preparations/editions.py:76
+preparation,routine,"preparation.remap_worksheet(uuid,uuid,jsonb,jsonb,uuid,boolean)",KEEP,Workspace,,internal,040_worksheet_edits,2,
+preparation,routine,"preparation.reopen_offering(uuid,uuid,uuid,text,uuid)",REVIEW,Handoff,,active,043_ready_handoffs,0,app call app/backend/api/preparations/moderation_stages.py:226
+preparation,routine,"preparation.replay(uuid,text,jsonb,uuid)",KEEP,Workspace,,internal,014_preparations,30,
+preparation,routine,"preparation.request_archived_interpretation(uuid,uuid,text,uuid,bytea)",KEEP,Archive,,active,136_archived_job_eligibility,0,app call app/backend/api/preparations/router.py:212
+preparation,routine,"preparation.request_extraction(uuid,uuid,bigint,uuid,jsonb)",KEEP,Archive,,active,135_workspace_archive,0,importer-dev call sync/archive_flows.py:119
+preparation,routine,"preparation.request_interpretation(uuid,uuid,text,uuid)",REVIEW,Jobs,,active,017_preparation_jobs,0,app call app/backend/api/preparations/router.py:214
+preparation,routine,"preparation.requester_authorized(uuid,uuid)",KEEP,Workspace,,internal,017_preparation_jobs,9,
+preparation,routine,preparation.require_worker(),KEEP,Workspace,,internal,017_preparation_jobs,9,
+preparation,routine,"preparation.resolve_edition_fact(uuid,uuid,integer,jsonb)",KEEP,Archive,,internal,137_archived_editions,2,
+preparation,routine,"preparation.resolve_edition_fact_legacy(uuid,uuid,integer,jsonb)",KEEP,Workspace,,internal,038_edition_receipts,1,
+preparation,routine,"preparation.restore_workspace(uuid,bigint,uuid)",KEEP,Workspace,,active,015_preparation_history,0,app call app/backend/api/preparations/router.py:177
+preparation,routine,preparation.retention_login(),KEEP,Workspace,,internal,015_preparation_history,7,
+preparation,routine,"preparation.retry_uncertain_analysis_packet(uuid,uuid,uuid)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/workbench.py:133
+preparation,routine,"preparation.review_rows(uuid,text,integer,integer,uuid[])",REVIEW,Handoff,,internal,043_ready_handoffs,2,
+preparation,routine,"preparation.row_cases(uuid,jsonb)",REVIEW,Handoff,,internal,043_ready_handoffs,1,
+preparation,routine,"preparation.save_archived_items(uuid,jsonb,uuid,jsonb)",KEEP,Archive,,active,139_archived_citations,0,app call app/backend/api/preparations/router.py:151
+preparation,routine,"preparation.save_group(uuid,uuid,jsonb,uuid)",DROP,Routes,,active,036_workbench_supports,0,app call app/backend/api/preparations/groups.py:210
+preparation,routine,"preparation.save_group_before_supports(uuid,uuid,jsonb,uuid)",REVIEW,Workbench,,internal,033_private_groups,1,
+preparation,routine,"preparation.save_items(uuid,jsonb,uuid)",KEEP,Workspace,,active,015_preparation_history,4,app call app/backend/api/preparations/router.py:153
+preparation,routine,"preparation.save_items_initial(uuid,jsonb,uuid)",KEEP,Workspace,,internal,023_preparation_source_facts,1,
+preparation,routine,"preparation.save_items_initial_v1(uuid,jsonb,uuid)",DROP,Rollback,,legacy,014_preparations,0,
+preparation,routine,"preparation.save_worksheet_rows(uuid,jsonb,uuid)",KEEP,Workspace,,active,040_worksheet_edits,1,app call app/backend/api/preparations/worksheet.py:176
+preparation,routine,"preparation.schedule_workbench_comparison(uuid,bigint)",REVIEW,Workbench,,internal,032_workbench_coverage,2,
+preparation,routine,preparation.seed_new_worksheet(),KEEP,Workspace,,internal,040_worksheet_edits,1,
+preparation,routine,preparation.seed_worksheet(uuid),KEEP,Workspace,,internal,040_worksheet_edits,1,
+preparation,routine,"preparation.select_workbench_hypotheses(uuid,uuid,uuid,uuid,jsonb,uuid)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/proposals.py:97
+preparation,routine,"preparation.select_workbench_proposals(uuid,uuid,uuid,uuid,jsonb,uuid)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/proposals.py:88
+preparation,routine,"preparation.select_workbench_result(uuid,uuid,uuid,uuid,jsonb,uuid,boolean)",REVIEW,Workbench,,internal,032_workbench_coverage,2,
+preparation,routine,"preparation.set_grant(uuid,uuid,text,bigint,uuid)",KEEP,Workspace,,active,014_preparations,0,app call app/backend/api/preparations/router.py:68
+preparation,routine,preparation.stamp_reference_confirmation(),KEEP,Workspace,,internal,025_preparation_reference_catalog,1,
+preparation,routine,"preparation.start_analysis_plan(uuid,uuid,bigint,uuid)",DROP,Routes,,active,032_workbench_coverage,0,app call app/backend/api/preparations/workbench.py:98
+preparation,routine,"preparation.start_dispatch(uuid,text)",REWRITE,Workers,,active,032_workbench_coverage,0,app call app/backend/api/preparations/interpretation/queue.py:31
+preparation,routine,"preparation.start_dispatch_text(uuid,text)",REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,preparation.start_extraction(uuid),KEEP,Archive,,active,135_workspace_archive,0,importer-dev call sync/archive_flows.py:129
+preparation,routine,"preparation.submit_item(uuid,uuid,uuid,uuid)",KEEP,Workspace,,active,019_community_submissions,1,app call app/backend/api/preparations/router.py:255
+preparation,routine,"preparation.trash_workspace(uuid,bigint,uuid)",KEEP,Workspace,,active,015_preparation_history,0,app call app/backend/api/preparations/router.py:169
+preparation,routine,"preparation.undo_group(uuid,uuid,uuid)",DROP,Routes,,active,033_private_groups,0,app call app/backend/api/preparations/groups.py:230
+preparation,routine,"preparation.undo_operation(uuid,uuid,uuid)",KEEP,Workspace,,active,015_preparation_history,0,app call app/backend/api/preparations/router.py:161
+preparation,routine,"preparation.validate_body(jsonb,text)",KEEP,Workspace,,active,014_preparations,2,app call app/backend/api/community/inbox.py:89
+preparation,routine,"preparation.validate_component(jsonb,text)",KEEP,Workspace,,internal,014_preparations,2,
+preparation,routine,preparation.validate_diagnostics(jsonb),REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,"preparation.validate_group_context(jsonb,jsonb)",REVIEW,Workbench,,internal,033_private_groups,3,
+preparation,routine,"preparation.validate_job_result(preparation.jobs,jsonb)",REVIEW,Workbench,,internal,032_workbench_coverage,1,
+preparation,routine,"preparation.validate_job_result_text(preparation.jobs,jsonb)",KEEP,Workspace,,internal,027_preparation_category_matches,1,
+preparation,routine,"preparation.validate_job_result_v1(preparation.jobs,jsonb)",REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,"preparation.validate_job_result_without_matches(preparation.jobs,jsonb)",KEEP,Workspace,,internal,024_preparation_fact_candidates,1,
+preparation,routine,preparation.validate_matching_context(jsonb),KEEP,Workspace,,internal,027_preparation_category_matches,10,
+preparation,routine,"preparation.validate_payload(uuid,jsonb)",KEEP,Workspace,,internal,030_preparation_interpretations,9,
+preparation,routine,"preparation.validate_payload_v1(uuid,jsonb)",KEEP,Workspace,,internal,014_preparations,2,
+preparation,routine,"preparation.validate_payload_v2(uuid,jsonb)",KEEP,Workspace,,internal,023_preparation_source_facts,1,
+preparation,routine,"preparation.validate_reference(jsonb,jsonb,jsonb)",KEEP,Workspace,,internal,025_preparation_reference_catalog,6,
+preparation,routine,preparation.validate_references(jsonb),KEEP,Workspace,,internal,019_community_submissions,1,
+preparation,routine,"preparation.validate_source_facts(uuid,jsonb)",KEEP,Workspace,,internal,025_preparation_reference_catalog,1,
+preparation,routine,"preparation.validate_source_facts_literal(uuid,jsonb)",KEEP,Workspace,,internal,023_preparation_source_facts,1,
+preparation,routine,"preparation.validate_workbench_result(preparation.analysis_packets,jsonb)",REVIEW,Workbench,,internal,032_workbench_coverage,3,
+preparation,routine,"preparation.validate_workbench_result_before_workflow(preparation.analysis_packets,jsonb)",REVIEW,Workbench,,internal,037_workbench_workflow,2,
+preparation,routine,preparation.verified_input_bytes(preparation.inputs),KEEP,Archive,,internal,139_archived_citations,1,
+preparation,routine,preparation.workbench_codes(jsonb),REVIEW,Workbench,,internal,032_workbench_coverage,2,
+preparation,routine,preparation.workbench_digest(jsonb),REVIEW,Workbench,,internal,031_workbench_plans,9,
+preparation,routine,preparation.workbench_immutable(),REVIEW,Workbench,,internal,031_workbench_plans,9,
+preparation,routine,"preparation.workbench_interpreted_context(uuid,jsonb,jsonb,text,jsonb,jsonb)",REVIEW,Workbench,,internal,034_workbench_context,1,
+preparation,routine,"preparation.workbench_members(uuid,text)",REVIEW,Workbench,,internal,036_workbench_supports,2,
+preparation,routine,preparation.workbench_packet_current(uuid),REVIEW,Workbench,,internal,032_workbench_coverage,5,
+preparation,routine,"preparation.workbench_projection(preparation.analysis_packets,jsonb,uuid)",REVIEW,Workbench,,internal,036_workbench_supports,2,
+preparation,routine,preparation.workbench_retain_plan_input(),REVIEW,Workbench,,internal,031_workbench_plans,1,
+preparation,routine,preparation.worker_login(),REVIEW,Jobs,,internal,017_preparation_jobs,1,
+preparation,routine,"preparation.worksheet_cell(jsonb,jsonb,jsonb,boolean,text)",KEEP,Workspace,,internal,040_worksheet_edits,3,
+preparation,routine,"preparation.worksheet_proposal_current(uuid,preparation.worksheet_proposals)",KEEP,Workspace,,internal,040_worksheet_edits,2,
+preparation,routine,"preparation.worksheet_result(uuid,jsonb)",KEEP,Workspace,,internal,040_worksheet_edits,4,
+preparation,routine,"preparation.worksheet_row(uuid,uuid)",KEEP,Workspace,,internal,040_worksheet_edits,8,
+preparation,routine,preparation.worksheet_summary(uuid),KEEP,Workspace,,internal,040_worksheet_edits,3,
+preparation,routine,"preparation.worksheet_valid_quote(text,jsonb)",KEEP,Workspace,,internal,040_worksheet_edits,2,
+preparation,routine,"preparation.worksheet_version(preparation.worksheet_rows,jsonb,boolean,text)",KEEP,Workspace,,internal,040_worksheet_edits,3,
+preparation,table,preparation.ai_configurations,REVIEW,Jobs,,internal,017_preparation_jobs,48,
+preparation,table,preparation.ai_settings,REVIEW,Jobs,,internal,017_preparation_jobs,15,
+preparation,table,preparation.analysis_packets,REVIEW,Workbench,,internal,031_workbench_plans,69,
+preparation,table,preparation.analysis_plans,REVIEW,Workbench,,internal,031_workbench_plans,74,
+preparation,table,preparation.archive_job_policy,KEEP,Archive,,internal,136_archived_job_eligibility,11,
+preparation,table,preparation.archive_links,KEEP,Archive,,active,135_workspace_archive,36,importer-dev read sync/archive_backup.py:83
+preparation,table,preparation.budget_periods,REVIEW,Jobs,,internal,017_preparation_jobs,19,
+preparation,table,preparation.budget_reservations,REVIEW,Jobs,,internal,017_preparation_jobs,19,
+preparation,table,preparation.candidate_applications,REVIEW,Jobs,,internal,018_preparation_candidates,14,
+preparation,table,preparation.edition_members,KEEP,Workspace,,active,038_edition_receipts,31,importer-dev read sync/archive_backup.py:145
+preparation,table,preparation.edition_records,KEEP,Workspace,,internal,038_edition_receipts,24,
+preparation,table,preparation.edition_work,KEEP,Workspace,,internal,038_edition_receipts,8,
+preparation,table,preparation.editions,KEEP,Workspace,,active,038_edition_receipts,49,importer-dev write sync/archive_backup.py:149
+preparation,table,preparation.fact_identities,KEEP,Workspace,,internal,023_preparation_source_facts,18,
+preparation,table,preparation.fact_locators,KEEP,Workspace,,internal,038_edition_receipts,16,
+preparation,table,preparation.grants,KEEP,Workspace,,active,014_preparations,20,importer-dev write sync/archive_backup.py:132
+preparation,table,preparation.group_applications,REVIEW,Workbench,,internal,033_private_groups,35,
+preparation,table,preparation.group_member_receipts,REVIEW,Workbench,,internal,033_private_groups,24,
+preparation,table,preparation.group_revisions,REVIEW,Workbench,,internal,033_private_groups,25,
+preparation,table,preparation.inputs,KEEP,Workspace,,internal,014_preparations,48,
+preparation,table,preparation.interpretation_identities,KEEP,Workspace,,internal,030_preparation_interpretations,18,
+preparation,table,preparation.item_versions,KEEP,Workspace,,internal,014_preparations,81,
+preparation,table,preparation.items,KEEP,Workspace,,internal,014_preparations,58,
+preparation,table,preparation.jobs,REVIEW,Jobs,,internal,017_preparation_jobs,99,
+preparation,table,preparation.mapping_versions,KEEP,Workspace,,internal,040_worksheet_edits,20,
+preparation,table,preparation.moderation_cases,REVIEW,Handoff,,internal,043_ready_handoffs,18,
+preparation,table,preparation.moderation_decisions,REVIEW,Handoff,,internal,043_ready_handoffs,15,
+preparation,table,preparation.offering_reviews,REVIEW,Handoff,,internal,043_ready_handoffs,24,
+preparation,table,preparation.operations,KEEP,Workspace,,internal,014_preparations,29,
+preparation,table,preparation.packet_jobs,REVIEW,Workbench,,internal,031_workbench_plans,32,
+preparation,table,preparation.plan_events,REVIEW,Workbench,,internal,031_workbench_plans,29,
+preparation,table,preparation.private_groups,REVIEW,Workbench,,internal,033_private_groups,15,
+preparation,table,preparation.record_indexes,KEEP,Workspace,,internal,038_edition_receipts,21,
+preparation,table,preparation.requests,KEEP,Workspace,,internal,014_preparations,17,
+preparation,table,preparation.shared_contexts,REVIEW,Workbench,,internal,031_workbench_plans,22,
+preparation,table,preparation.workbench_unit_results,REVIEW,Workbench,,internal,032_workbench_coverage,19,
+preparation,table,preparation.worksheet_analysis,KEEP,Workspace,,internal,040_worksheet_edits,25,
+preparation,table,preparation.worksheet_proposals,KEEP,Workspace,,internal,040_worksheet_edits,21,
+preparation,table,preparation.worksheet_rows,KEEP,Workspace,,internal,040_worksheet_edits,39,
+preparation,table,preparation.worksheet_versions,KEEP,Workspace,,internal,040_worksheet_edits,45,
+preparation,table,preparation.workspaces,KEEP,Workspace,,active,014_preparations,116,importer-dev read sync/archive_backup.py:118 | importer-dev write sync/archive_backup.py:136
+sources,routine,sources.check_interpretation_capture(),KEEP,Core,,internal,001_foundation,1,
+sources,table,sources.assertions,KEEP,Core,,active,001_foundation,24,app read app/backend/api/moderation/workspace.py:59 | importer write sync/bootstrap.py:102 | importer-dev read sync/catalogue_provenance.py:36
+sources,table,sources.capture_records,KEEP,Core,,active,001_foundation,12,importer write sync/bootstrap.py:95 | importer-dev read sync/catalogue_provenance.py:47
+sources,table,sources.captures,KEEP,Core,,active,001_foundation,21,app read app/backend/api/preview/subjects.py:36 | importer read sync/db.py:313 | importer write sync/bootstrap.py:88
+sources,table,sources.datasets,KEEP,Core,,active,001_foundation,25,app read app/backend/api/moderation/workspace.py:62 | importer read sync/bootstrap.py:85 | importer write sync/bootstrap.py:72
+sources,table,sources.normalized_subjects,KEEP,Core,,active,001_foundation,27,app read app/backend/api/moderation/workspace.py:60 | importer write sync/bootstrap.py:99 | importer-dev read sync/catalogue_provenance.py:37
+sources,table,sources.processing_runs,KEEP,Core,,active,001_foundation,25,app read app/backend/api/preview/subjects.py:36 | importer write sync/bootstrap.py:96 | importer-dev read sync/catalogue_provenance.py:40
+sources,table,sources.record_versions,KEEP,Core,,active,001_foundation,20,app read app/backend/api/moderation/workspace.py:61 | importer read sync/db.py:329 | importer write sync/bootstrap.py:93
+sources,table,sources.records,KEEP,Core,,active,001_foundation,18,importer read sync/db.py:327 | importer write sync/bootstrap.py:91
+sources,table,sources.registry,KEEP,Core,,active,001_foundation,33,app read app/backend/api/community/inbox.py:98 | importer read sync/bootstrap.py:66 | importer write sync/bootstrap.py:69
+taxonomy,table,taxonomy.assignments,KEEP,Core,,internal,004_directory,32,
+taxonomy,table,taxonomy.axes,KEEP,Core,,active,004_directory,24,app read app/backend/api/moderation/workspace.py:51 | importer read sync/db.py:110
+taxonomy,table,taxonomy.broader_links,KEEP,Core,,internal,004_directory,19,
+taxonomy,table,taxonomy.release_axes,KEEP,Core,,active,004_directory,17,app read app/backend/api/moderation/workspace.py:50
+taxonomy,table,taxonomy.release_terms,KEEP,Core,,active,004_directory,30,app read app/backend/api/moderation/workspace.py:52 | importer read sync/db.py:109
+taxonomy,table,taxonomy.releases,KEEP,Core,,active,004_directory,28,app read app/backend/api/moderation/workspace.py:49 | importer read sync/taxonomy.py:19
+taxonomy,table,taxonomy.term_revisions,KEEP,Core,,active,004_directory,23,app read app/backend/api/moderation/workspace.py:53
+taxonomy,table,taxonomy.terms,KEEP,Core,,active,004_directory,26,importer read sync/db.py:110
+taxonomy,table,taxonomy.territory_adoptions,KEEP,Core,,active,004_directory,39,app read app/backend/api/moderation/workspace.py:48 | importer read sync/db.py:108
+taxonomy,table,taxonomy.vocabularies,KEEP,Core,,active,004_directory,19,importer read sync/db.py:108
+taxonomy,table,taxonomy.vocabulary_revisions,KEEP,Core,,internal,004_directory,16,

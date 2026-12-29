@@ -1,15 +1,17 @@
 # Proposal for a simpler database baseline
 
-**For review only.** Keep the 14 application schemas and their contracts.
-First simplify how an empty database is built. Defer changes to identities,
-grants and retained registries. See [current architecture](../architecture.md)
-and [inventory](../database/inventory/README.md) for what exists today.
+**M2 proposal.** The [M2.1 retirement assessment](retirement.md) and
+[object matrix](retirement-matrix.csv) supersede the original keep-all
+recommendation. The selected direction is a fresh baseline with fewer
+self-contained Sqitch triplets, preserving r0.22 and retiring the former
+Community application in stages. The group boundaries below remain provisional.
+See [current architecture](../architecture.md) and
+[inventory](../database/inventory/README.md) for what exists today.
 
 ## Is anything ready to retire?
 
 **No.** The reviewed inventory has **0 retirement candidates**, 14 legacy
-objects, 23 unknowns and one planned object. No removal or consumer change is
-proposed. [Usage evidence](../database/usage.json) records pinned source
+objects, 23 unknowns and one planned object. No removal is authorized on the current plan. [Usage evidence](../database/usage.json) records pinned source
 references, including optional and administrative paths. It cannot establish
 production use or disuse.
 
@@ -59,7 +61,8 @@ in the linked schema inventories.
   workbench clients and test both arities.
 - Keep [`address_catalog.begin_snapshot_legacy`](../database/inventory/address_catalog.md#obj-18444e35fbf22c08) for rollback of the catalogue
   build extension and [`evidence_archive.retention_plan_before_backups`](../database/inventory/evidence_archive.md#obj-87943e9dad6186ac) for
-  rollback of backup protection. Exercise reverse steps with synthetic data,
+  rollback of backup protection. The latter is also required by the current
+  retention wrapper in [133](../../deploy/133_archive_backups.sql). Exercise reverse steps with synthetic data,
   including expected refusals. Preserve [`api.export_manifests`](../database/inventory/api.md#obj-b0efd06cfa2ce0a6) for future
   lineage under the [directory contract](../contracts/directory.md#approved-directory-and-future-exports).
 
@@ -134,7 +137,7 @@ before building the next. The number of groups is provisional.
    named checkpoints to the new lane before switching CI. Keep absence, failure
    and upgrade tests. Inventory all other name-based callers first.
 3. **Populated registries.** Preserve released triplets and registry identities.
-   Continue incremental upgrades on the existing plan. Any convergence needs a
+   Keep the historical plan available for recovery. Replacing an environment needs a
    separately approved route, inventory of installed states, tested backup
    and restore, rehearsal on an authorized copy, data and privilege comparison
    and an abort procedure under [structural recovery](../operations/structural-recovery.md).

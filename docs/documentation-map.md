@@ -6,7 +6,7 @@
 | Which version is visible? | [Service lifecycle](database/service-lifecycle.md) · [Community](database/community.md) · [Map](database/map.md) |
 | Who owns an object or behavior? | [Schema guide and evidence](database/README.md) · [SQL contracts](contracts/README.md) · [Vocabulary](../GLOSSARY.md) |
 | How do I change it? | [Contributing](contributing.md) · [Development](development.md) · [Recovery](operations/structural-recovery.md) · [Agent rules](../AGENTS.md) |
-| What could change later? | [Simplification proposal](design/database-redesign.md) |
+| What could change later? | [Retirement assessment](design/retirement.md) · [Object matrix](design/retirement-matrix.csv) · [Earlier grouping proposal](design/database-redesign.md) |
 
 ## Original document dispositions
 
