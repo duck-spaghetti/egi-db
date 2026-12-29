@@ -33,6 +33,7 @@ uno sportello nelle guide tecniche in inglese.
 
 ## Per approfondire
 
+- [Proposta M2.2 per cataloghi e riconciliazione](docs/design/catalogue-model.md)
 - [Inventario del database e utilizzo da parte delle applicazioni](docs/database/README.md)
 - [Glossario](GLOSSARY.md)
 - [Catalogo dei contratti](docs/contracts/README.md)

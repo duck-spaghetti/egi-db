@@ -1,5 +1,9 @@
 # Retirement assessment for the new baseline
 
+**Historical assessment.** The [M2.2 catalogue design](catalogue-model.md)
+and [revised matrix](catalogue-matrix.csv) supersede these proposals.
+Use this page for the original caller evidence and rollback obligations.
+
 **M2.1 decision aid · database `5d9b7e4`.** Keep standalone Community r0.22
 and retire the previous Community application in stages. Preserve the services
 used by Map, import, moderation, retention and recovery. No table qualifies

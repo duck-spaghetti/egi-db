@@ -31,6 +31,7 @@ Start with the [domain map](docs/architecture.md) or follow one help desk.
 
 ## Read next
 
+- [M2.2 proposal for catalogues and reconciliation](docs/design/catalogue-model.md)
 - [Database inventory and consumer evidence](docs/database/README.md)
 - [Vocabulary](GLOSSARY.md)
 - [Contract catalogue](docs/contracts/README.md)

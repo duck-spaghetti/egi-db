@@ -1,5 +1,8 @@
 # Proposal for a simpler database baseline
 
+See [M2.2](catalogue-transition.md) for the latest proposed owners,
+installation units and consumer changes. Earlier alternatives follow.
+
 **M2 proposal.** The [M2.1 retirement assessment](retirement.md) and
 [object matrix](retirement-matrix.csv) supersede the original keep-all
 recommendation. The selected direction is a fresh baseline with fewer

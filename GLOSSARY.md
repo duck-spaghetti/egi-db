@@ -106,6 +106,39 @@ The catalogue selects which release visitors may see.
 **Submission snapshot** — The selected material from one confirmed private card
 provided to editorial reviewers at submission time.
 
+## Catalogue design
+
+The [target model](docs/design/catalogue-model.md) uses the following terms.
+The local release and submission snapshot above describe today's workflows.
+
+**Preparation** — A reusable collection of source descriptions with a stable
+identity. A preparation version fixes the exact cards available for adoption.
+
+**Source card** — One preparation's description of an offer, with its own
+revision history. It can draw on several original records.
+
+**Catalogue** — A selection of preparation versions with its own decisions
+about which descriptions refer to the same service.
+
+**Adoption** — A catalogue's selection of a particular preparation version.
+A later version may be adopted independently by another catalogue.
+
+**Listing** — One service as maintained within one catalogue. A simple listing
+follows one source card until independent editorial work is needed.
+
+**Autonomous card** — A listing with its own editorial identity and attributable
+choices for individual values. A reconciled card combines evidence from multiple
+descriptions while preserving their identities.
+
+**Report** — A request to review new information, a discrepancy or a missing
+source. Opening one leaves published information unchanged.
+
+**Segnalazioni** — The protected preparation that receives new services
+submitted manually to its catalogue.
+
+**Catalogue release** — A frozen edition of the catalogue and its supporting
+versions. Activation selects the edition that visitors can read.
+
 ## Model evolution
 
 The Service definition reflects the approved owned-site extension. The initial
