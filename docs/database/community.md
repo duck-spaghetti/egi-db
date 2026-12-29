@@ -19,7 +19,7 @@ flowchart TD
 ```
 
 The trusted local application sets its search path in `community/store.py`
-and serializes writes. It uses local text keys. [`community.originals`](inventory/community.md#obj-4121ae938f0f238e) stores
+and serializes writes. It uses local text keys for preparations and catalogues. [`community.originals`](inventory/community.md#obj-4121ae938f0f238e) stores
 original bytes by digest. Sheet edits update [`community.preparations`](inventory/community.md#obj-e7cbe9cf19c5e7e1) and
 append [`community.history`](inventory/community.md#obj-a8be5819d622aa0d). A release in [`community.releases`](inventory/community.md#obj-02143e1916ea5290) freezes items
 with a history high-water mark in [`community.pins`](inventory/community.md#obj-879f2163331dd144). Later edits do not change that snapshot.
@@ -74,8 +74,11 @@ flowchart TD
 - **Workers** (`egi_preparation_worker`) process [`preparation.jobs`](inventory/preparation.md#obj-0c7cb73906243e3d) through
   [budgeted leases](../contracts/preparation-jobs.md). The application handles
   provider calls. Selecting an interpretation keeps the card private.
-- **Archive writers** use `egi_archive_writer` with library authorization or
-  the verified editorial workspace path for [acquisition and extraction](../contracts/archive-flows.md).
+- **Archive writers** need `egi_archive_writer` for both [acquisition and
+  extraction](../contracts/archive-flows.md) paths. Library mutations require
+  library edit access. Workspace mutations require a verified editorial
+  session with workspace edit access. [`preparation.archive_links`](inventory/preparation.md#obj-bc485686239c501a) connects
+  acquisitions to workspace inputs or edition members.
   Commit the intent before external storage work and complete it with a receipt.
   [`evidence_archive.contents`](inventory/evidence_archive.md#obj-d18d5d93811ca5ee) identifies bytes, [`evidence_archive.acquisitions`](inventory/evidence_archive.md#obj-e791b2ff4ce074c7)
   records acquisition context and [`evidence_archive.extractions`](inventory/evidence_archive.md#obj-2cb55d4e86d09d7c) records derived

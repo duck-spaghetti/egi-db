@@ -29,9 +29,10 @@ flowchart TD
    da accettare esplicitamente come bozza. Chi gestisce Community autonoma può
    rilasciare un catalogo locale. Non risulta un trasferimento automatico tra i due percorsi.
 3. [Map](database/map.md) può già mostrare martedì nell’anteprima di una
-   preparazione radice, mentre l’elenco pubblico e la vista riservata dei dati
-   pubblicati indicano lunedì. Le letture riservate richiedono una sessione
-   verificata e una vista coerente dei dati.
+   preparazione radice, mentre l’elenco pubblico indica lunedì. Le letture
+   riservate richiedono una sessione verificata e una vista coerente dei dati.
+   Filtrando i servizi pubblicati per preparazione, si vede lunedì solo se
+   quella preparazione ha contribuito a una pubblicazione dello sportello.
 
 ## Evoluzione e compatibilità
 
@@ -44,5 +45,6 @@ indirizzo non unifica servizi diversi. I formati precedenti restano leggibili.
 dalla pubblicazione. Le [installazioni esistenti](operations/structural-recovery.md)
 vanno verificate singolarmente. La [proposta di semplificazione](design/database-redesign.md)
 e il futuro dominio dei trasporti attendono una decisione. La pubblicazione
-M2b resta in pausa. Le future distribuzioni SQLite e HSDS derivano dai dati
-canonici secondo la [decisione architetturale](adr/0001-canonical-database-and-offline-distribution.md).
+M2b resta in pausa. L’[ADR 0001](adr/0001-canonical-database-and-offline-distribution.md)
+prevede una futura distribuzione SQLite in sola lettura. I [formati di esportazione e la corrispondenza con HSDS](contracts/directory.md#approved-directory-and-future-exports)
+restano da definire separatamente.

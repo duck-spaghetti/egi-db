@@ -79,7 +79,7 @@ public change sequence together. [Map](map.md) can now show Tuesday.
   [`geo.service_coverage`](inventory/geo.md#obj-7aee2a216ec6c0bd) describes the area served. Neither establishes who
   can edit. The [directory contract](../contracts/directory.md) covers
   calendar effects, adopted [`taxonomy.releases`](inventory/taxonomy.md#obj-969ef7e597b87da9) and language selection for
-  @@i18n.content_units linked to revisions.
+  [`i18n.content_units`](inventory/i18n.md#obj-9efee81b1f8ca5b9) linked to revisions.
 
 ## Which address catalogue is active?
 

@@ -1,14 +1,22 @@
 # Which version does Map show?
 
-While the Tuesday change is pending, the public directory and a scoped
-`published` read follow the released Monday service. A `trial` read of a
-plain root can already show Tuesday. A derived preparation follows its own
-private version. None of these selectors reads a standalone Community release.
+While the Tuesday change is pending, the public directory shows Monday.
+A `trial` read of a plain root can already show Tuesday. A derived preparation
+follows its own private version. These selectors are independent of standalone
+Community releases.
+
+A `published` read follows current public heads. When filtered by preparation,
+the help desk must also have a matching row in [`editorial.publication_contributors`](inventory/editorial.md#obj-9084f22305f28f48).
+Without that link it is absent. Even if the contribution was to revision 5,
+the reader sees the current public revision 7 (Monday). See
+[contributor scope](../contracts/publication-contributors.md#reads-and-contributor-scope).
 
 ```mermaid
 flowchart TD
     H["Published heads"] --> D["Public directory API"]
-    H --> P["Scoped published"]
+    H -->|no preparation filter| P["Scoped published"]
+    H -->|preparation selected| C["Require contributor link"]
+    C -->|match| P
     W["Root working revisions"] --> T["Scoped trial"]
     I["Derived item versions"] --> T
     P --> S["Authorized catalogue snapshot"]
@@ -22,7 +30,8 @@ flowchart TD
 Follow `app/backend/queries/public.yaml` in the [pinned application](usage.json).
 Read [`api.public_sequence`](inventory/api.md#obj-f34fba034eb47834), select a territory from [`api.public_territories`](inventory/api.md#obj-dfd678e5b8d71a0d)
 and request [`api.directory_snapshot`](inventory/api.md#obj-35226ba02ee851b1). Fetch [`api.linked_service_supplements`](inventory/api.md#obj-bf1f73fbf1098af2)
-fresh for the linked facts. The [directory contract](../contracts/directory.md)
+fresh for the linked facts. For a coherent multi-statement read, use a
+consistent read-only transaction snapshot. The [directory contract](../contracts/directory.md)
 owns discovery, time and translation behavior.
 
 For contact visibility, follow [`api.service_contacts`](inventory/api.md#obj-b244f309b6793c8a) to

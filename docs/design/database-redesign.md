@@ -61,7 +61,7 @@ in the linked schema inventories.
   build extension and [`evidence_archive.retention_plan_before_backups`](../database/inventory/evidence_archive.md#obj-87943e9dad6186ac) for
   rollback of backup protection. Exercise reverse steps with synthetic data,
   including expected refusals. Preserve [`api.export_manifests`](../database/inventory/api.md#obj-b0efd06cfa2ce0a6) for future
-  lineage under [ADR 0001](../adr/0001-canonical-database-and-offline-distribution.md).
+  lineage under the [directory contract](../contracts/directory.md#approved-directory-and-future-exports).
 
 ### Unknowns to investigate
 

@@ -9,8 +9,11 @@ belong to distinct authorities and are never interchangeable.
 
 Library mutations use the archive writer and the current library edit grant.
 Library reads use the library authorization contract. Workspace calls use
-the verified editorial session and current workspace policy. Internal helpers
-have no public grants.
+the verified editorial session and current workspace policy. For workspace
+acquisition and extraction mutations, execution through `egi_editorial` also
+requires the login to be a member of `egi_archive_writer`. The
+[workspace writer check](../../deploy/135_workspace_archive.sql) enforces
+this in addition to edit access. Internal helpers have no public grants.
 
 | Function | Result |
 | --- | --- |

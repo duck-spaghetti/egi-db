@@ -28,8 +28,9 @@ flowchart TD
    explicit acceptance as a draft. Standalone staff can instead release a
    local catalogue. There is no established automatic bridge between the two.
 3. [Map](database/map.md) can show Tuesday in a root trial while the public
-   directory and scoped published view still show Monday. Scoped reads need a
-   verified session and consistent snapshot.
+   directory shows Monday. Scoped reads need a verified session and consistent
+   snapshot. A published view filtered by preparation shows Monday only if
+   that preparation contributed to a publication of this service.
 
 ## Evolution and compatibility
 
@@ -41,5 +42,6 @@ does not merge services. Legacy bodies remain readable.
 [Sqitch](development.md) manages structure separately from loading and publishing.
 Check [retained installations](operations/structural-recovery.md) independently.
 The [simplification proposal](design/database-redesign.md) and future transport
-domain await decisions. M2b publication work remains paused. Future SQLite
-and HSDS distributions derive from canonical data under the [architecture decision](adr/0001-canonical-database-and-offline-distribution.md).
+domain await decisions. M2b publication work remains paused. [ADR 0001](adr/0001-canonical-database-and-offline-distribution.md)
+defines a future read-only SQLite distribution. [Export formats and HSDS mapping](contracts/directory.md#approved-directory-and-future-exports)
+remain separate work.
