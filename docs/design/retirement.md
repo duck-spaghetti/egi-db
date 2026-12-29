@@ -18,9 +18,12 @@ authorized by this assessment.
 | Other ten schemas | 239 | 1 | 0 | 0 | 13 | 253 |
 | **Total** | **728** | **28** | **4** | **8** | **112** | **880** |
 
-**DROP has two distinct conditions.** Only the first 11 functions are candidates
-for omission when building a clean database without changing current application
-calls. The other 17 are still in use. No physical schema MOVE is recommended.
+**DROP has two distinct conditions.** Filter by the CSV column `reason`.
+Only the 11 functions with `reason=Rollback` are candidates for omission
+from a clean baseline with unchanged application calls. All 17 with
+`reason=Routes` have live code references and must remain until those routes
+retire. No physical schema MOVE is recommended.
+Renaming a schema would change qualified calls without removing duplicate work.
 KEEP means retain the behavior and identity for now. REVIEW also stays installed
 until the named question is resolved.
 
@@ -51,6 +54,9 @@ about use inside a security definer.
 
 ### Routes and coupled calls
 
+The retirement unit is the old application surface. The shared database
+functions below have their own consumers. In the pinned app,
+`community/main.py` runs r0.22 and `community/store.py` selects its schema.
 The previous app registers its preparation routes under `configuration.editorial`
 in `app/backend/main.py:144–174`. The standalone app uses a different entrypoint,
 local text keys, release versions and a separate history. Its
@@ -78,7 +84,8 @@ Six more route signatures (`Coupled`) require another pass. Group saves use
 Plan writers use `read_analysis_plan` and `read_analysis_coverage`. The longer
 `preview_analysis_plan` and `amend_analysis_plan` signatures also support two
 older overloads (`Overloads`). The [wrappers](../../deploy/037_workbench_workflow.sql)
-supply two default tasks. The pinned app passes explicit tasks. Verify old
+supply two default tasks. The pinned app passes explicit tasks in
+`workbench.py:57,124`. Verify old
 clients and tests before withdrawing either arity.
 
 ### Shared work to preserve or rewrite
@@ -142,6 +149,26 @@ and [036](../../deploy/036_workbench_supports.sql). Those strings are part
 of replay semantics. Checked the pinned app and both importer revisions for
 references. Dynamic SQL, external clients, deployed flags, retained records
 and production traffic remain unverified.
+
+## Checks required for each proposed cut
+
+1. Preserve the historical test lane. The [inventory test](../../tests/test_inventory.py)
+   checks that `catalogue_detail_before_published_sites` used to be
+   `catalogue_detail`. On the new baseline replace that historical assumption
+   with a disposable rename fixture and assert equivalent final detail behavior.
+   If retiring `apply_group`, replace [verify 033](../../verify/033_private_groups.sql)
+   with checks for the surviving grants and denied direct access.
+2. Update [usage evidence](../database/usage.json) for each affected identity
+   and for surviving objects whose reasons point at it. If all 28 omissions
+   and four merges proceed, 17 direct entries and 15 decisions would lose
+   their targets. Another 25 decisions cite those routines as sources.
+   For instance, three helpers cite the old detail implementation. Trace
+   replacement edges or reopen the decisions. Refresh the [worked example](../database/README.md#updating-evidence)
+   and the matrix at the new revision. Never silence the orphan check.
+3. [Regenerate and check](../development.md#inventory) on two fresh builds.
+   Compare object, grant, behavior and privacy differences against the approved
+   changes. Run the native and Sqitch lifecycle tests, including populated
+   rollback refusals, then test affected consumers before any switch.
 
 ## Baseline boundary
 

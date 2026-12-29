@@ -10,8 +10,10 @@ See [current architecture](../architecture.md) and
 
 ## Is anything ready to retire?
 
-**No.** The reviewed inventory has **0 retirement candidates**, 14 legacy
-objects, 23 unknowns and one planned object. No removal is authorized on the current plan. [Usage evidence](../database/usage.json) records pinned source
+The current plan has **0 retirement candidates**, 14 legacy objects,
+23 unknowns and one planned object in the inventory. The separate
+[conditional proposals](retirement.md) apply to future changes only.
+[Usage evidence](../database/usage.json) records pinned source
 references, including optional and administrative paths. It cannot establish
 production use or disuse.
 
@@ -40,8 +42,9 @@ last column describes the cost and checks **if that boundary changes**.
 
 ### Renamed routines and compatibility
 
-Keep all 14 legacy entries. The exact signatures and rollback reasons are
-in the linked schema inventories.
+Keep all 14 legacy entries on the historical plan. For the new baseline,
+see [the 11 rollback helpers and the backup exception](retirement.md#first-cut-for-a-fresh-database)
+and [the two older overloads](retirement.md#routes-and-coupled-calls).
 
 - [Editorial](../database/inventory/editorial.md) has seven rollback obligations.
   [`editorial.catalogue_detail_before_sites`](../database/inventory/editorial.md#obj-1e3778510fede50e) and `catalogue_safe_geography`
