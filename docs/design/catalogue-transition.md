@@ -52,7 +52,7 @@ The following five additions make the missing relationships explicit.
 | Proposed table | Identity and checks |
 | --- | --- |
 | `catalogue.adoptions` | Catalogue + preparation. Record adopted and candidate versions belonging to that preparation. Enforce the single protected Segnalazioni relationship in the catalogue creation transaction. |
-| `catalogue.offer_assignments` | Catalogue + source offer + decision. At most one current listing per offer in that catalogue, with superseded assignments retained. |
+| `catalogue.offer_assignments` | Catalogue + stable source card + decision. At most one current listing per source card in that catalogue. Retain superseded assignments. |
 | `catalogue.release_entries` | Release + listing. Require the exact revision to belong to that listing and catalogue. |
 | `catalogue.release_dependencies` | Release + entry + dependency type and key. Require immutable versions or frozen values, including site-specific references. |
 | `governance.automation_policies` | Policy identity + version. Restrict sources, procedures, actors, territories and catalogues. Retain the evaluated policy on each automatic decision. |
@@ -82,25 +82,33 @@ Join [M2.2](catalogue-matrix.csv) to [M2.1](retirement-matrix.csv) on `kind`
 and exact `identity`, including argument types. M2.1 supplies the introduction,
 sample callers, earlier rationale and incoming edges at database `668b531`.
 Use the [inventory](../database/inventory/README.md) for all recorded links.
-`current_status` describes the installed plan on a fresh build. `m21` and
-`proposal` are design judgements.
+`current_status` is the inventory's [usage classification](../database/README.md#evidence-of-use)
+based on pinned callers and recorded assessments. `m21` and `proposal` are
+design judgements.
 
 | Current objects | KEEP | REWRITE | MERGE | OMIT | REVIEW | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Tables | 82 | 61 | 75 | 10 | 1 | 229 |
 | Views | 0 | 16 | 0 | 0 | 0 | 16 |
-| Routines | 88 | 435 | 50 | 62 | 0 | 635 |
-| **Total** | **170** | **512** | **125** | **72** | **1** | **880** |
+| Routines | 28 | 495 | 50 | 62 | 0 | 635 |
+| **Total** | **110** | **572** | **125** | **72** | **1** | **880** |
 
 KEEP retains the responsibility and current shape subject to dependency checks.
-REWRITE changes the contract or ownership. MERGE folds logic or storage into
+REWRITE adapts the implementation, contract or ownership. MERGE folds logic or storage into
 another unit while preserving applicable guarantees. OMIT excludes a structure
 from an empty baseline after its gates pass. REVIEW lacks a selected replacement.
 `target` gives a proposed table for mapped tables, otherwise a responsible schema
 or a dash for omissions. `family` identifies the checks below. A family can
 require several operations with different permissions.
 
-Of 728 earlier KEEP decisions, 164 survive, 462 change to REWRITE and 102 to
+For routines, follow all recorded outgoing links to other matrix objects.
+A candidate KEEP becomes REWRITE if it depends on a changed target. Repeat
+until stable. This conservative rule includes inferred links and indirect
+callers, so a later implementation review may find some bodies reusable.
+Table classifications concern the proposed shape. Recheck foreign keys,
+triggers and privileges separately.
+
+Of 728 earlier KEEP decisions, 109 survive, 517 change to REWRITE and 102 to
 MERGE. All **23 unknowns** in the inventory still require [caller investigation](database-redesign.md#unknowns-to-investigate),
 including the 22 with proposed destinations. No current object has inventory
 status `retirement_candidate`. The 3,311 other inventory entries, including
@@ -123,6 +131,27 @@ and privilege review when designing DDL.
 | Sync, Address | Keep source replay and independent reference build activation. Turn disappearance into review. Test partial deliveries and duplicate runs. |
 | Archive, Retention | Consolidate the live [backup guard](../../deploy/133_archive_backups.sql) with its predecessor. Preserve acquisition identity, restore fences, suppression, expiry order and protection of active uses. Test equal bytes with independent retention. |
 | Facts, Export | Check typed constraints, site ownership, spatial scope, translation fallback, calendar exceptions and the reserved future export boundary. |
+
+### Dependencies that cross boundaries
+
+- Replace dependencies on `governance.published_heads`, including these six routines.
+  `calendar_state` must resolve the calendar pinned by the requested release.
+  `save_calendar_links` must validate against the chosen working context.
+  `adopt_taxonomy_release`, `create_taxonomy_axis`, `freeze_taxonomy_release`
+  and `prioritize_language` must bind to explicit versions and invalidate only
+  the appropriate previews or releases. Check `fork_taxonomy_release` for
+  implicit publication. Exercise two releases with the same service revision
+  and different calendar versions at the same instant.
+- Twelve archive routines in the inventory link directly to `editorial`.
+  Move `library_actor` and `library_authorize` to `preparation`. Check verified
+  identity from `access` and scoped grants, including status and failure
+  operations. Rebind archive foreign keys, the grant revocation trigger and
+  `export_registry` to the new preparation identities and grant records.
+  Restore the registry under the recovery fence. Revalidate current authority
+  before reopening access and prove a revoked operator remains denied.
+- Replace `address_catalog.civic_key`'s call to `editorial.civic_key` with the
+  shared geographic normalizer. Test equivalent keys during address staging
+  and site lookup.
 
 ## Consumer handoff
 

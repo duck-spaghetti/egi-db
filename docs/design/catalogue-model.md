@@ -28,7 +28,7 @@ desk. North must resolve that match. South has no decision to make.
 
 ```mermaid
 erDiagram
-    PREPARATION ||--|{ VERSION : freezes
+    PREPARATION ||--o{ VERSION : freezes
     PREPARATION ||--o{ SOURCE_CARD : owns
     SOURCE_CARD ||--|{ CARD_REVISION : records
     VERSION ||--o{ MEMBER : includes
@@ -52,7 +52,9 @@ erDiagram
   can support a card. Preserve the paths back to the original assertions.
 - A catalogue selects one adopted version per preparation. Ordinary preparations
   can belong to many catalogues. Compose another catalogue by selecting its inputs.
-  Decisions and service identities are local to each catalogue.
+  Decisions and service identities are local to each catalogue. A draft can
+  exist before its first version. Create Segnalazioni with an initial empty
+  version so the catalogue always has one adoption.
 - A listing represents one offer in one catalogue. A simple listing follows one
   source card. The first independent correction or confirmed duplicate creates
   a fresh autonomous identity. Retain the source cards, original evidence and
@@ -93,18 +95,24 @@ from the durable audit trail. A retry must neither duplicate work nor charge twi
 
 ```mermaid
 flowchart TD
-    D["Candidate membership or changed evidence"] --> S["Check duplicates in this catalogue"]
-    S --> M{"Possible match?"}
-    M -->|Yes| H["Moderator compares sources and bindings"]
-    H -->|Distinct| N["Record negative decision"]
+    D["Candidate set including all changes"] --> S["Check duplicates in this catalogue"]
+    S --> T{"Edited, reconciled, missing or conflicting input?"}
+    T -->|Yes| Q["Open report on affected listing"]
+    Q --> B{"Report decision"}
+    B -->|Act| H["Moderator checks evidence and possible matches"]
+    B -->|Dismiss| L["Record reason without editing"]
+    B -->|Defer| P["Keep pending without editing"]
+    P --> B
+    T -->|No| M{"Possible duplicate?"}
+    M -->|Yes| H
+    M -->|No| U["Create or advance simple listing"]
+    H -->|Distinct| N["Record negative match and keep offers separate"]
     H -->|Same| R["Create autonomous card or revise existing one"]
-    M -->|No| T{"Edited, reconciled, missing or conflicting?"}
-    N --> T
-    T -->|Yes| Q["Open report for human review"]
-    T -->|No| U["Create or advance simple listing"]
-    Q --> R
-    R --> W["Save reviewed working state"]
+    H -->|Other report| V["Retain, correct or explicitly withdraw"]
+    N --> W["Save resolved working state"]
+    R --> W
     U --> W
+    V --> W
 ```
 
 Check new, changed and removed inputs against the candidate set, including
@@ -119,11 +127,13 @@ reason and time. Keep disagreements and explicit omissions. Carry forward
 unaffected choices with their provenance. A newly supplied value never silently
 overwrites an editorial choice.
 
-A source change on an autonomous card opens a report even when the changed
-field was previously ignored. Missing cards, detached preparations and lost
-sites require a decision. A moderator may keep an independent value with an
-explanation, select other evidence or explicitly withdraw a listing. Preserve
-past support and releases. Disappearance alone cannot withdraw a service.
+A change to a source card supporting an autonomous listing opens a report
+in every affected catalogue, even for an ignored field. Missing cards,
+detached preparations and lost sites require a decision. A moderator may
+keep an independent value with an explanation, select other evidence or
+explicitly withdraw a listing. Preserve past support and releases.
+Disappearance alone cannot withdraw a service. A dismissal must explain how
+the old choice remains valid. Deferral leaves the adoption pending.
 
 ## 3. Moderate reports
 
@@ -132,7 +142,7 @@ flowchart TD
     F["New service form"] --> P["Destination catalogue's Segnalazioni"]
     P --> V["Private card and evidence"]
     V --> D["Review and normal duplicate check"]
-    E["Existing listing or source update"] --> Q["Report on exact revision and optional site"]
+    E["Existing listing report or disputed update"] --> Q["Report on exact revision and optional site"]
     Q --> B["Authorized inbox review"]
     B -->|Correct| D
     B -->|Dismiss| L["Record reason"]
@@ -144,7 +154,8 @@ flowchart TD
 Create exactly one protected **Segnalazioni** preparation with every catalogue,
 even an empty one. It cannot be shared, detached or deleted independently.
 All new manual services submitted by citizens or staff enter it. Receipt and
-revision remain private until the normal review and publication steps complete.
+submitter details stay private. Only approved service fields can become public
+after review and activation.
 A report about an existing service addresses that listing directly. Keep
 private preparation reports scoped to the viewed item and version.
 
@@ -164,7 +175,7 @@ flowchart TD
     A --> S["Selected release"]
     S --> R["Apply current visibility and contact restrictions"]
     R --> M["Map and Community public reads"]
-    S -->|Restore earlier content| N["New candidate release"]
+    E["Earlier frozen release"] -->|Restore| N["New candidate release"]
     N --> P
 ```
 
@@ -192,7 +203,7 @@ separate authorization. Future offline distribution remains subject to
 | Choice | Recommendation and trade-off |
 | --- | --- |
 | Adoption | Stage one candidate per catalogue and preparation with its previous pin. Finish the batch atomically after mandatory checks. Pending cases hold that adoption, leaving other catalogues independent. Large batches may wait longer. |
-| Concurrency | Bind each decision to expected versions and a comparison fingerprint. Reject stale work and repeat the check. Enforce one active assignment per source **offer** per catalogue. Supersede or split through recorded decisions. |
+| Concurrency | Bind each decision to expected versions and a comparison fingerprint. Reject stale work and repeat the check. Enforce one active assignment per **source card** per catalogue. Supersede or split through recorded decisions. |
 | Old references | Resolve replaced IDs by catalogue and effective release for links and favourites. Retain historical lookups. Require manual resolution for ambiguous splits and reject cycles. |
 | Report destination | Require a destination on the new-service form. Multiple inboxes share one receipt and one outcome. For unassigned intake, establish the destination before creating a card. |
 | Automation | Default deny. Check actor, source, procedure, policy version, territory and catalogue for each automated action. Record the decision. Keep matches, conflicts, withdrawals and missing evidence under human review. AI output grants no authority. |
