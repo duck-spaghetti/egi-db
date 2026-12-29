@@ -33,6 +33,7 @@ from the initial single-place model.
 
 ## Read next
 
+- [Database inventory and consumer evidence](docs/database/README.md)
 - [Architecture](docs/architecture.md) and [vocabulary](GLOSSARY.md)
 - [Contract catalogue](docs/contracts/README.md)
 - [Development and verification](docs/development.md), [contributor conventions](docs/contributing.md)

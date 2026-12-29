@@ -35,6 +35,7 @@ l’evoluzione dal modello iniziale con un solo luogo per servizio.
 
 ## Per approfondire
 
+- [Inventario del database e utilizzo da parte delle applicazioni](docs/database/README.md)
 - [Architettura](docs/architecture.md) e [glossario](GLOSSARY.md)
 - [Catalogo dei contratti](docs/contracts/README.md)
 - [Sviluppo e verifica](docs/development.md), [convenzioni per contribuire](docs/contributing.md)

@@ -27,5 +27,12 @@ Primary references: [GitHub required status rules](https://docs.github.com/en/re
 [Sqitch Debian packages](https://sqitch.org/download/debian/).
 
 For local prerequisites and actual check semantics see [development](development.md).
-This guide describes declared CI wiring; the documentation milestone neither
-runs CI nor revalidates remote rule enforcement.
+
+## Inventory drift
+
+Complete and integration run `database-inventory` with a separate owned cluster.
+The stage compares generated JSON and Markdown, including routine bodies and
+privileges, and validates the reviewed usage keys. It reads the recorded consumer
+evidence locally. On failure inspect the named identities, review the evidence
+and [regenerate](development.md#inventory) locally. Quick keeps its plan-only scope.
+The stage does not assess prose or changes in external consumers.

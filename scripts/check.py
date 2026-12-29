@@ -47,6 +47,8 @@ def main(argv=None):
         if native.status == "passed":
             native.reason = "Actual isolated SQL/concurrency/revert/redeploy; .local/native-last.log"
         checks.append(native)
+        checks.append(run("database-inventory", [sys.executable, root / "scripts/inventory.py", "--check"],
+                          root, timeout=600))
         sqitch = os.environ.get("EGI_SQITCH") or shutil.which("sqitch")
         probe = run("sqitch-prerequisite", [sqitch, "--version"], root) if sqitch else Check("sqitch-prerequisite", "blocked", "Set the selected EGI_SQITCH runtime")
         if probe.status != "passed":
