@@ -53,6 +53,7 @@ def verify():
                     command(sys.executable, ROOT / "tests/clients/transport.py")
                     command(sys.executable, ROOT / "tests/clients/races.py")
                     command(sys.executable, ROOT / "tests/clients/recovery.py")
+                    sql(ROOT / "tests/contract/coverage.sql")
 
                 for name in names:
                     sql(ROOT / "deploy" / (name + ".sql"))

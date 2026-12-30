@@ -94,6 +94,7 @@ def exercise():
         SELECT api.evidence_suppress('{source}','{acq}','suppress after backup'); COMMIT;""", 'fixture_evidence')
     head = secondary()
     scalar('CREATE DATABASE ' + RECOVERY + ' TEMPLATE template0;')
+    scalar("ALTER DATABASE " + RECOVERY + " SET track_functions TO 'all';")
     recovered = subprocess.run([binary / 'pg_restore', '--exit-on-error', '--single-transaction',
                                 '--dbname', RECOVERY], input=dump, capture_output=True, timeout=75)
     require(not recovered.returncode, recovered.stderr[-1600:])

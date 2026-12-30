@@ -1,6 +1,6 @@
 # What happened to the earlier database?
 
-[Home](../README.md) · [Recovery](../operations/structural-recovery.md)
+[Home](../README.md) · [Storage](storage.md) · [Consumer scenarios](scenarios.md) · [Recovery](../operations/structural-recovery.md)
 
 The released project `egi_database` ends at `167_community_deferrals`.
 Keep it available for old consumers until their coordinated cutover. The

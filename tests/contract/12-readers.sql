@@ -37,6 +37,8 @@ SELECT pg_temp.assert_true((SELECT x#>>'{linked_contacts,0,value}' FROM api.cata
 SELECT jsonb_build_array(jsonb_build_object('id',:'listing','version',:'version','binding_id',:'first_site')) AS pairs \gset
 SELECT pg_temp.assert_true((SELECT x#>>'{site,binding_id}' FROM api.catalogue_export(:'snapshot',:'pairs') x)
     =:'first_site','pair export');
+SELECT pg_temp.expect_error(format('SELECT api.catalogue_export(%L,%L)',:'snapshot',
+    jsonb_set(:'pairs'::jsonb,'{0,binding_id}',to_jsonb(gen_random_uuid()))),'40001');
 SELECT pg_temp.assert_true(api.catalogue_detail(:'snapshot',:'remote')->'places'='[]','remote service');
 SELECT pg_temp.assert_true(api.catalogue_opening(:'snapshot',:'listing',:'first_site')->>'status'='unknown','no schedule');
 SELECT pg_temp.expect_error(format('SELECT api.catalogue_rows(%L)',(:'snapshot'::jsonb||'{"mode":"history"}')::text),'42501');

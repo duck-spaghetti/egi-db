@@ -49,6 +49,7 @@ done
 "$EGI_PYTHON" tests/clients/transport.py
 "$EGI_PYTHON" tests/clients/races.py
 "$EGI_PYTHON" tests/clients/recovery.py
+contract tests/contract/coverage.sql
 
 # A refused first step must leave both registry and application rows unchanged.
 state() {
