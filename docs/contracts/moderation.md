@@ -2,6 +2,8 @@
 
 [Catalogue](../domains/catalogue.md) · [Locations](../domains/geo.md) · [Adoption](catalogue.md) · [Roles](access.md)
 
+Use the [visitor contract](visitors.md) for tracked messages, private attachments and individual review. The examples below show the simple compatibility path.
+
 ### Intake and routing
 
 A manager opens public intake with `api.intake_setting`. Until then only

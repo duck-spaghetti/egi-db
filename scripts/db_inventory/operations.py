@@ -34,6 +34,8 @@ SENSITIVE = {
     'i18n': 'A candidate text remains private until reviewed, published and selected for the destination.',
 }
 LIFETIME = {
+    'catalogue.visitor_receipts': 'Codes expire 90 days after final closure and are invalidated during recovery.',
+    'sources.visitor_uploads': 'Abandoned requests expire after 24 hours. Non-admitted uploads expire 30 days after closure. Admitted evidence follows source policy.',
     'access.request_actors': 'Binding validity ends at transaction completion. Maintenance removes bindings over one day old.',
     'catalogue.submissions': 'Contact access expires after 90 days. The maintenance sweep removes expired details and retains the receipt.',
     'geo.geocoding_cache': 'Reuse only until the stored expiry and only for the exact target. Maintenance removes expired cached results.',

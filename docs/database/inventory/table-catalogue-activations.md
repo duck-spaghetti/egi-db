@@ -44,6 +44,8 @@ Assignments, submissions, decisions and support are private. Public release data
 - `activations_release_id_key` · `CREATE UNIQUE INDEX activations_release_id_key ON catalogue.activations USING btree (release_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.activations FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+- `visitor_release` · `CREATE TRIGGER visitor_release BEFORE INSERT ON catalogue.activations FOR EACH ROW EXECUTE FUNCTION catalogue.check_visitor_release()`
+  - [`routine:catalogue.check_visitor_release()`](routine-catalogue-check-visitor-release-98e5c40a5c.md)
 
 ## API readers and writers
 

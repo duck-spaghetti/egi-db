@@ -95,11 +95,11 @@ Require exactly one row with these text fields in order.
 
 | project | terminal_change | change_id |
 | --- | --- | --- |
-| egi_catalogue | 015_recovery_attestation | 9826cd93100baf9eb43b7cbc0e5559cb6c0e49eb |
+| egi_catalogue | 016_visitor_contributions | 1d3502181654b935a7c12d9d74713369f36e1748 |
 
 Pin this tuple alongside the reviewed provider Git revision. The ID is
 the Sqitch change ID. Verify it with `sqitch plan --format oneline`.
-The function checks all 15 ordered names and IDs for the project in
+The function checks all 16 ordered names and IDs for the project in
 `sqitch.changes`. This attests registry state only. It cannot detect edits
 to deployed SQL, module contents, or a privileged operator changing the
 registry. Use the [module guard](../sql-modules.md) and Sqitch verify

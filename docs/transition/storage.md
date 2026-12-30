@@ -4,7 +4,7 @@
 
 The design listed **172** candidates. **144** became tables with the
 proposed names, **26** were consolidated or moved, one is a view and
-one is deferred. There are also **21** supporting tables, giving **165**
+one is deferred. There are also **24** supporting tables, giving **168**
 application tables and **one** view in the installed database. HSDS is
 a set of read-only projections implemented by routines.
 
@@ -215,3 +215,6 @@ choice. Only [the API](../contracts/README.md) is a consumer contract.
 | [`preparation.subject_links`](../database/inventory/table-preparation-subject-links.md) | 007 | Attributed source link, separation or removal of a link between two service items. |
 | [`preparation.sync_plans`](../database/inventory/table-preparation-sync-plans.md) | 007 | Time-limited importer comparison bound to the current workspace revision. |
 | [`sources.restore_attempts`](../database/inventory/table-sources-restore-attempts.md) | 013 | One-use lease authorizing controlled recovery of a previously exported backup. |
+| [`catalogue.visitor_receipts`](../database/inventory/table-catalogue-visitor-receipts.md) | 016 | Private status credentials and parent-child resolution. |
+| [`catalogue.visitor_settings`](../database/inventory/table-catalogue-visitor-settings.md) | 016 | Catalogue limits and unique reserved origin. |
+| [`sources.visitor_uploads`](../database/inventory/table-sources-visitor-uploads.md) | 016 | Scope untrusted uploads separately from admitted acquisitions. |

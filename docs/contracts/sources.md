@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Storage model](../domains/sources.md) · [SQL index](../database/inventory/inventory-api.md)
 
+[Visitor uploads](visitors.md) stay in private quarantine until a moderator admits one file. Reserve the visitor/ storage namespace for this protocol.
+
 ## Register an origin
 
 A verified editor or a registered `egi_importer` or `egi_evidence_writer`

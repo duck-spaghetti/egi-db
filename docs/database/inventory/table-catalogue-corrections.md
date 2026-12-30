@@ -38,7 +38,7 @@ Assignments, submissions, decisions and support are private. Public release data
 
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
-- Write · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md)
+- Write · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md), [`routine:api.visitor_route(uuid,uuid,bigint,uuid,jsonb,text)`](routine-api-visitor-route-2331e249fb.md)
 
 ## Connections
 

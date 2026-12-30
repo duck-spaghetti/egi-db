@@ -14,7 +14,30 @@ SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(
 SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''new_service'',''[{"x":1}]'',NULL,%L)',
     :'cat',:'first_site'),'22023');
 SAVEPOINT site_visibility;
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT jsonb_build_object('kind','listing','version',:'version','binding',:'first_site','text','door') AS pin \gset
+SELECT api.visitor_submit(:'cat',gen_random_uuid(),repeat('7',64),:'pin','{}') AS pinned \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT pg_temp.assert_true(api.report_detail(:'cat',:'pinned')->'listing_changed'='false','exact pin');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT api.visitor_submit(:'cat',gen_random_uuid(),repeat('c',64),
+    :'pin'::jsonb||'{"entries":[{"door":1},{"time":2}]}','{}') AS mixed \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.report_detail(:'cat',:'mixed')#>>'{entries,0,entry_id}' AS e0,
+    api.report_detail(:'cat',:'mixed')#>>'{entries,1,entry_id}' AS e1 \gset
+SELECT api.report_action(:'cat',:'mixed',:'e0',0,'resolve','Useful');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.assert_true(api.visitor_status(repeat('c',64))='reviewing','second entry open');
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.report_action(:'cat',:'mixed',:'e1',1,'dismiss','Unknown');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.assert_true(api.visitor_status(repeat('c',64))='accepted','one useful outcome');
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.visibility_set(:'cat','location',:'n_id',true,0,'Protected site');
+SELECT pg_temp.assert_true(api.report_detail(:'cat',:'pinned')->'listing_changed'='true','binding hidden');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.expect_error(format('SELECT api.visitor_submit(%L,gen_random_uuid(),repeat(''8'',64),%L,''{}'')',
+    :'cat',:'pin'),'42501');
 SET LOCAL SESSION AUTHORIZATION fixture_submitter;
 SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''listing'',''[{"x":1}]'',%L,%L)',
     :'cat',:'version',:'first_site'),'42501');
@@ -27,6 +50,25 @@ SET LOCAL SESSION AUTHORIZATION fixture_submitter;
 SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''listing'',''[{"x":1}]'',%L)',
     :'cat',:'version'),'42501');
 ROLLBACK TO SAVEPOINT site_visibility;
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT jsonb_build_object('kind','listing','version',:'version','binding',:'first_site','text','door') AS pin \gset
+SELECT api.visitor_submit(:'cat',gen_random_uuid(),repeat('7',64),:'pin','{}') AS pinned \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT pg_temp.assert_true(api.report_detail(:'cat',:'pinned')->'listing_changed'='false','exact pin');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT api.visitor_submit(:'cat',gen_random_uuid(),repeat('c',64),
+    :'pin'::jsonb||'{"entries":[{"door":1},{"time":2}]}','{}') AS mixed \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.report_detail(:'cat',:'mixed')#>>'{entries,0,entry_id}' AS e0,
+    api.report_detail(:'cat',:'mixed')#>>'{entries,1,entry_id}' AS e1 \gset
+SELECT api.report_action(:'cat',:'mixed',:'e0',0,'resolve','Useful');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.assert_true(api.visitor_status(repeat('c',64))='reviewing','second entry open');
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.report_action(:'cat',:'mixed',:'e1',1,'dismiss','Unknown');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.assert_true(api.visitor_status(repeat('c',64))='accepted','one useful outcome');
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.public_sequence(:'cat') AS previous \gset
 SET LOCAL SESSION AUTHORIZATION fixture_submitter;
 SELECT api.report_submit(:'cat',gen_random_uuid(),'listing','[{"change":"phone"}]',:'version',:'first_site') AS receipt \gset

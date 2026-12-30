@@ -32,7 +32,7 @@ Bind the named parameters to the types in the signature above. The provider exer
 
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
-- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.grants`](table-access-grants.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:sources.acquisitions`](table-sources-acquisitions.md), [`table:sources.intents`](table-sources-intents.md), [`table:sources.suppressions`](table-sources-suppressions.md)
+- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.grants`](table-access-grants.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:catalogue.visitor_settings`](table-catalogue-visitor-settings.md), [`table:sources.acquisitions`](table-sources-acquisitions.md), [`table:sources.intents`](table-sources-intents.md), [`table:sources.suppressions`](table-sources-suppressions.md)
 - Write · [`table:sources.intents`](table-sources-intents.md)
 
 ## Connections

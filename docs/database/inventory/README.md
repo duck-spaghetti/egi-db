@@ -2,22 +2,22 @@
 
 [Home](../../README.md) · [Reading guide](../README.md)
 
-**2764 objects** · active 0 · internal 2610 · planned 154 · legacy 0 · retirement_candidate 0 · unknown 0
+**2844 objects** · active 0 · internal 2678 · planned 166 · legacy 0 · retirement_candidate 0 · unknown 0
 
 ## Domains
 
 - [_shared](inventory-_shared.md) · role 13
-- [access](inventory-access.md) · constraint 166, index 32, routine 31, schema 1, sequence 2, table 16, trigger 9
+- [access](inventory-access.md) · constraint 166, index 32, routine 31, schema 1, sequence 2, table 16, trigger 10
 - [ai](inventory-ai.md) · constraint 91, index 12, routine 9, schema 1, sequence 1, table 8, trigger 4
-- [api](inventory-api.md) · routine 151, schema 1
+- [api](inventory-api.md) · routine 163, schema 1
 - [cards](inventory-cards.md) · constraint 267, index 43, routine 17, schema 1, table 28, trigger 5
-- [catalogue](inventory-catalogue.md) · constraint 435, index 87, routine 58, schema 1, sequence 5, table 39, trigger 26, view 1
+- [catalogue](inventory-catalogue.md) · constraint 451, index 93, routine 65, schema 1, sequence 5, table 41, trigger 30, view 1
 - [geo](inventory-geo.md) · constraint 155, index 30, routine 22, schema 1, sequence 2, table 11, trigger 5
 - [hsds](inventory-hsds.md) · routine 3, schema 1
 - [i18n](inventory-i18n.md) · constraint 87, index 15, routine 3, schema 1, table 8, trigger 5
 - [preparation](inventory-preparation.md) · constraint 317, index 58, routine 17, schema 1, sequence 1, table 27, trigger 14
 - [public](inventory-public.md) · extension 2
-- [sources](inventory-sources.md) · constraint 167, index 33, routine 13, schema 1, sequence 2, table 15, trigger 7
+- [sources](inventory-sources.md) · constraint 185, index 41, routine 16, schema 1, sequence 2, table 16, trigger 9
 - [taxonomy](inventory-taxonomy.md) · constraint 77, index 15, schema 1, table 9, trigger 2
 - [transports](inventory-transports.md) · constraint 55, index 7, routine 7, schema 1, table 4, trigger 1
 

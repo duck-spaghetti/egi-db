@@ -8,16 +8,16 @@ Register every service login as a machine except the human editor pool and sessi
 
 | Group | Responsibility | Functions |
 | --- | --- | --- |
-| [`egi_app_editor`](database/inventory/role-egi-app-editor.md) | App · verified human, purpose and resource grants. | 108 |
+| [`egi_app_editor`](database/inventory/role-egi-app-editor.md) | App · verified human, purpose and resource grants. | 113 |
 | [`egi_session_broker`](database/inventory/role-egi-session-broker.md) | App · trusted credential validation and session issuance only. | 7 |
 | [`egi_map_reader`](database/inventory/role-egi-map-reader.md) | App · public catalogue, reference and Map projections. | 18 |
-| [`egi_intake`](database/inventory/role-egi-intake.md) | App · accept submissions when enabled. No inbox access. | 3 |
+| [`egi_intake`](database/inventory/role-egi-intake.md) | App · accept submissions when enabled. No inbox access. | 6 |
 | [`egi_importer`](database/inventory/role-egi-importer.md) | Importer · scoped preparation, synchronization and delegated selection. | 46 |
 | [`egi_reference_writer`](database/inventory/role-egi-reference-writer.md) | Importer · addresses, taxonomy, translation and calendar versions. | 22 |
-| [`egi_evidence_writer`](database/inventory/role-egi-evidence-writer.md) | Importer · private receipts and retained original access. | 12 |
+| [`egi_evidence_writer`](database/inventory/role-egi-evidence-writer.md) | Importer · private receipts and retained original access. | 16 |
 | [`egi_evidence_backup`](database/inventory/role-egi-evidence-backup.md) | Operator · independent registry, protected copies and restoration. | 9 |
 | [`egi_ai_worker`](database/inventory/role-egi-ai-worker.md) | App · redacted work, short leases and provider outcomes. | 6 |
-| [`egi_maintenance`](database/inventory/role-egi-maintenance.md) | Operator · audit, bounded maintenance and cost reconciliation. | 9 |
+| [`egi_maintenance`](database/inventory/role-egi-maintenance.md) | Operator · audit, bounded maintenance and cost reconciliation. | 10 |
 | [`egi_transport_loader`](database/inventory/role-egi-transport-loader.md) | Importer · probe and ingest exact timetable editions. | 5 |
 | [`egi_transport_reader`](database/inventory/role-egi-transport-reader.md) | App · probe, boardings and realtime trip resolution. | 4 |
 
@@ -38,6 +38,7 @@ A public reader receives only currently released and allowed service facts. A mo
 - [011_publication](contracts/publication.md) · [contact_protect](database/inventory/routine-api-contact-protect-b80f4e4d2d.md), [contact_resolve](database/inventory/routine-api-contact-resolve-5df165da48.md), [public_sequence](database/inventory/routine-api-public-sequence-4cb6fbbaf2.md), [release_activate](database/inventory/routine-api-release-activate-7485daf38e.md), [release_compare](database/inventory/routine-api-release-compare-227ea46adf.md), [release_freeze](database/inventory/routine-api-release-freeze-ba957a1017.md), [release_history](database/inventory/routine-api-release-history-613f1bfd06.md), [release_review](database/inventory/routine-api-release-review-c9e274b336.md), [visibility_set](database/inventory/routine-api-visibility-set-2d9d6ad222.md)
 - [012_readers](contracts/readers.md) · [activity](database/inventory/routine-api-activity-5662a8bfe1.md), [catalogue_check](database/inventory/routine-api-catalogue-check-5a86184c54.md), [catalogue_detail](database/inventory/routine-api-catalogue-detail-0904ebb713.md), [catalogue_export](database/inventory/routine-api-catalogue-export-123e863524.md), [catalogue_facets](database/inventory/routine-api-catalogue-facets-d8714f2ac9.md), [catalogue_field_evidence](database/inventory/routine-api-catalogue-field-evidence-6559d6c911.md), [catalogue_header](database/inventory/routine-api-catalogue-header-eabdbb425e.md), [catalogue_lineage](database/inventory/routine-api-catalogue-lineage-e1838fccba.md), [catalogue_opening](database/inventory/routine-api-catalogue-opening-5c683427c9.md), [catalogue_rows](database/inventory/routine-api-catalogue-rows-646098cfdf.md), [catalogue_snapshot](database/inventory/routine-api-catalogue-snapshot-7483e7b875.md), [catalogue_supplements](database/inventory/routine-api-catalogue-supplements-7d05067a97.md), [catalogues](database/inventory/routine-api-catalogues-e00ed06cc9.md), [contributions](database/inventory/routine-api-contributions-d596488500.md), [hsds_rows](database/inventory/routine-api-hsds-rows-7539d9c7e7.md)
 - [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
+- [016_visitor_contributions](contracts/moderation.md) · [visitor_admit](database/inventory/routine-api-visitor-admit-f43ee4b863.md), [visitor_configure](database/inventory/routine-api-visitor-configure-b274a0477b.md), [visitor_evidence](database/inventory/routine-api-visitor-evidence-b5805c9518.md), [visitor_policy](database/inventory/routine-api-visitor-policy-81f2dd745e.md), [visitor_route](database/inventory/routine-api-visitor-route-2331e249fb.md)
 
 ## egi_session_broker
 
@@ -55,6 +56,7 @@ A public reader receives only currently released and allowed service facts. A mo
 
 - [010_moderation](contracts/moderation.md) · [intake_setting](database/inventory/routine-api-intake-setting-55225c5d63.md), [report_submit](database/inventory/routine-api-report-submit-e416ef1e5a.md)
 - [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
+- [016_visitor_contributions](contracts/moderation.md) · [visitor_policy](database/inventory/routine-api-visitor-policy-81f2dd745e.md), [visitor_status](database/inventory/routine-api-visitor-status-6c6c65a71e.md), [visitor_submit](database/inventory/routine-api-visitor-submit-a0c2b3dcac.md)
 
 ## egi_importer
 
@@ -78,6 +80,7 @@ A public reader receives only currently released and allowed service facts. A mo
 
 - [004_sources](contracts/sources.md) · [evidence_alias](database/inventory/routine-api-evidence-alias-eee18ecdfd.md), [evidence_begin](database/inventory/routine-api-evidence-begin-d9f7f7e471.md), [evidence_finish](database/inventory/routine-api-evidence-finish-2a7105103c.md), [evidence_read](database/inventory/routine-api-evidence-read-c0a4223164.md), [evidence_status](database/inventory/routine-api-evidence-status-8c757aebaa.md), [evidence_step](database/inventory/routine-api-evidence-step-5745a48a07.md), [evidence_suppress](database/inventory/routine-api-evidence-suppress-b2b4c9aef6.md), [evidence_use](database/inventory/routine-api-evidence-use-91f65bcf9e.md), [registry_begin](database/inventory/routine-api-registry-begin-37178c14b0.md), [source_list](database/inventory/routine-api-source-list-ae47ed6e9e.md), [source_register](database/inventory/routine-api-source-register-03b4777eb6.md)
 - [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
+- [016_visitor_contributions](contracts/moderation.md) · [visitor_disposal](database/inventory/routine-api-visitor-disposal-32623208db.md), [visitor_disposed](database/inventory/routine-api-visitor-disposed-063f1e6c00.md), [visitor_upload_begin](database/inventory/routine-api-visitor-upload-begin-273929b69d.md), [visitor_upload_finish](database/inventory/routine-api-visitor-upload-finish-f003dd94d0.md)
 
 ## egi_evidence_backup
 
@@ -96,6 +99,7 @@ A public reader receives only currently released and allowed service facts. A mo
 - [008_ai](contracts/ai.md) · [ai_budget](database/inventory/routine-api-ai-budget-3e5a82f479.md), [ai_configure](database/inventory/routine-api-ai-configure-d8c6cfe68a.md), [ai_reconcile](database/inventory/routine-api-ai-reconcile-e7ac9f17fb.md)
 - [013_operations](contracts/operations.md) · [maintenance_sweep](database/inventory/routine-api-maintenance-sweep-dccf7570d0.md), [operations_queue](database/inventory/routine-api-operations-queue-6e448111b1.md), [role_audit](database/inventory/routine-api-role-audit-eeb99527cc.md)
 - [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
+- [016_visitor_contributions](contracts/moderation.md) · [visitor_cleanup](database/inventory/routine-api-visitor-cleanup-9af357da41.md)
 
 ## egi_transport_loader
 

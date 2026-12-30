@@ -33,7 +33,7 @@ Bind the named parameters to the types in the signature above. The provider exer
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
 - Read · [`table:access.actors`](table-access-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
-- Write · [`table:access.events`](table-access-events.md), [`table:access.invitations`](table-access-invitations.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:ai.jobs`](table-ai-jobs.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
+- Write · [`table:access.events`](table-access-events.md), [`table:access.invitations`](table-access-invitations.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:ai.jobs`](table-ai-jobs.md), [`table:catalogue.visitor_receipts`](table-catalogue-visitor-receipts.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md), [`table:sources.visitor_uploads`](table-sources-visitor-uploads.md)
 
 ## Connections
 

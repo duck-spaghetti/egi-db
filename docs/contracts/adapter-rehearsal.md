@@ -18,7 +18,10 @@ read-only sessions, checks an unregistered member, mixed membership,
 private access and a damaged chain. The runner stops at 013 before 014.
 The module lifecycle test loads a timetable and registers a loader at 013,
 expects 42883, checks each prefix from 014 through the current change, checks the same login and retained timetable,
-then installs a real later change and expects rejection.
+then installs a real later change and expects rejection. Before upgrading,
+it creates a catalogue at 014. Verify that upgrade provisions its reserved
+source, including on the restored copy. The [visitor fixture](visitors.md)
+also tests individual rights and private submissions.
 
 ## Responsibilities and grants
 
@@ -31,7 +34,7 @@ scope. Importer never grants rights or opens an editor session.
 
 | Group | Resource and scope for this rehearsal |
 | --- | --- |
-| egi_evidence_writer | Source edit and evidence for acquisition. The registering fixture owns the source. Manage is needed for suppression. |
+| egi_evidence_writer | Source edit and evidence for acquisition and the specific visitor origin. The registering fixture owns the source. Manage is needed for suppression. |
 | egi_importer | Source read and evidence. Preparation read, edit, run and evidence for the tested workflow. The broader fixture also exercises adopt separately. |
 | egi_app_editor | Verified admin or scoped manager for grants. Separate admin admission. Readers of linked originals need evidence on both resources. |
 | egi_reference_writer, egi_transport_loader | Dedicated machine bindings for their own builds or feeds. No evidence administration. |

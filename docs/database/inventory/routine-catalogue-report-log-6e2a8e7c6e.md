@@ -15,5 +15,5 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Calls (inferred) · [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md)
-- Target of calls (inferred) · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md), [`routine:api.report_relocate(uuid,uuid,bigint,double precision,double precision,text)`](routine-api-report-relocate-41820fbe0e.md), [`routine:catalogue.settle_comparison()`](routine-catalogue-settle-comparison-ed6f224118.md)
+- Target of calls (inferred) · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md), [`routine:api.report_relocate(uuid,uuid,bigint,double precision,double precision,text)`](routine-api-report-relocate-41820fbe0e.md), [`routine:api.visitor_admit(uuid,uuid,uuid,bigint,jsonb,text)`](routine-api-visitor-admit-f43ee4b863.md), [`routine:catalogue.settle_comparison()`](routine-catalogue-settle-comparison-ed6f224118.md)
 - Writes (inferred) · [`table:catalogue.decisions`](table-catalogue-decisions.md), [`table:catalogue.reports`](table-catalogue-reports.md)

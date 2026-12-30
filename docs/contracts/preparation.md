@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Model](../domains/preparation.md) · [Payloads](cards.md) · [SQL index](../database/inventory/inventory-api.md)
 
+[Visitor suggestions](visitors.md) enter Segnalazioni as partial items. Review and reconcile them before adoption.
+
 ## 1. Create a workspace
 
 Use a verified `egi_app_editor` or registered `egi_importer`. Call

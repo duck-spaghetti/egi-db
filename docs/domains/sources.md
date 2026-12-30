@@ -7,8 +7,13 @@ the same document many times. Each acquisition records one observation.
 Equal bytes can share storage within one source. Each extraction represents
 one application of a method to an original.
 
+See [visitor messages and evidence](../contracts/visitors.md).
+
 ```mermaid
 erDiagram
+    REGISTRY ||--o| VISITOR_SETTINGS : reserves
+    VISITOR_SETTINGS ||--o{ VISITOR_UPLOADS : governs
+    VISITOR_UPLOADS |o--o| ACQUISITION : admits
     REGISTRY ||--o{ RESOURCE : owns
     RESOURCE ||--o{ ACQUISITION : observed
     ACQUISITION }o--|| CONTENT : original

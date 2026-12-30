@@ -94,6 +94,19 @@ def exercise(cluster, root):
     registry('deploy', '--verify', '--to', '014_adapter_baseline')
     if command(*preflight).strip() != 'egi_catalogue|014_adapter_baseline|6cb9cee01d76ee50eef7bd652f1a796a69cbf3b6':
         raise AssertionError('Previous prefix did not attest')
+    run(cluster, """
+        CREATE ROLE legacy_editor LOGIN IN ROLE egi_app_editor;
+        CREATE ROLE legacy_broker LOGIN IN ROLE egi_session_broker;
+        SELECT access.bootstrap_admin('existing','Existing account',repeat('1',64));
+        SET SESSION AUTHORIZATION legacy_broker;
+        SELECT api.accept_invitation(repeat('1',64),'password','fixture',NULL,NULL,'totp');
+        SELECT api.open_session((SELECT account_id FROM api.password_material('existing')),
+            repeat('a',64),'password',true);
+        SET SESSION AUTHORIZATION legacy_editor;
+        BEGIN;
+        SELECT api.verify_session(repeat('a',64),'write');
+        SELECT api.catalogue_create(gen_random_uuid(),'existing','Preserved');
+        COMMIT;""")
     # Include the Sqitch registry in a populated 014 export. Keep the
     # registered roles on this private cluster and upgrade only the copy.
     archive = root / 'prefix.dump'
@@ -105,10 +118,16 @@ def exercise(cluster, root):
     for action in ('deploy', 'verify'):
         command(sqitch, action, '--db-client', PG / 'psql', 'db:pg:prefix_copy')
     copy_check = ['prefix_copy' if str(arg) == DATABASE else arg for arg in preflight]
+    registry('deploy', '--verify', '--to', '015_recovery_attestation')
+    if command(*preflight).strip() != 'egi_catalogue|015_recovery_attestation|9826cd93100baf9eb43b7cbc0e5559cb6c0e49eb':
+        raise AssertionError('Recovery prefix did not attest')
     registry('deploy', '--verify')
+    if run(cluster, "SELECT count(*) FROM catalogue.catalogues JOIN catalogue.visitor_settings "
+                    "USING(catalogue_id) WHERE slug='existing';") != '1':
+        raise AssertionError('Visitor policy missing for existing catalogue')
     if command(*copy_check) != command(*preflight):
         raise AssertionError('Upgraded 014 dump differs from live upgrade')
-    if command(*preflight).strip() != 'egi_catalogue|015_recovery_attestation|9826cd93100baf9eb43b7cbc0e5559cb6c0e49eb':
+    if command(*preflight).strip() != 'egi_catalogue|016_visitor_contributions|1d3502181654b935a7c12d9d74713369f36e1748':
         raise AssertionError('Upgrade did not attest')
     verify('West')
     original = (root / MODULE).read_text()
@@ -135,7 +154,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '015_recovery_attestation', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '016_visitor_contributions', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -178,7 +197,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '015_recovery_attestation')
+    registry('revert', '-y', '--to', '016_visitor_contributions')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')

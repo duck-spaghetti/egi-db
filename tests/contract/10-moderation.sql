@@ -14,6 +14,13 @@ SELECT pg_temp.expect_error(format('SELECT api.intake_setting(%L,true,''try'')',
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.intake_setting(:'cat',true,'Controlled opening');
 SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SAVEPOINT visitor_territories;
+SELECT api.visitor_submit(:'cat',gen_random_uuid(),repeat('2',64),
+    '{"kind":"new_service","lon":12.5,"lat":41.9,"text":"Desk"}','{}') AS visitor \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT pg_temp.assert_true((SELECT count(*) FROM api.report_inbox(:'cat',false,:'zone'))=1
+    AND (SELECT count(*) FROM api.report_inbox(:'cat',false,:'second'))=1,'two territories, one visitor report');
+ROLLBACK TO visitor_territories;
 SELECT gen_random_uuid() AS key \gset
 SELECT api.report_submit(:'cat',:'key','new_service','[{"name":"Centro"}]',NULL,NULL,12.5,41.9,
     '{"email":"person@example.invalid"}') AS report \gset

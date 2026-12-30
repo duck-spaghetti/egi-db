@@ -7,6 +7,11 @@ diversi in ciascuna sede. Una seconda fonte può descrivere lo stesso
 servizio. EGI conserva gli originali, le differenze e la decisione
 editoriale su cosa mostrare ai visitatori. Ogni catalogo decide per sé.
 
+Una [segnalazione](contracts/visitors.md) entra nella coda privata
+del catalogo. Il visitatore può seguirne lo stato con un codice.
+Gli allegati restano in quarantena in sources finché un moderatore
+non li ammette uno alla volta.
+
 ```mermaid
 flowchart LR
     S[sources] --> P[preparation]

@@ -109,6 +109,11 @@ def closed_checks(close, nonce):
     replacement = close.replace(nonce, str(uuid4()))
     restored(replacement, 'other_backup', '42501')
     restored(replacement, BACKUP, '40001')
+    # Change only the disposable restored fixture. A disabled owner must
+    # fail even when the name, role OID, membership and nonce all match.
+    restored("UPDATE access.actors SET enabled=false WHERE database_role='fixture_backup';")
+    restored(READ, BACKUP, '42501')
+    restored("UPDATE access.actors SET enabled=true WHERE database_role='fixture_backup';")
     restored("GRANT egi_importer TO fixture_backup;")
     restored(READ, BACKUP, '42501')
     restored("REVOKE egi_importer FROM fixture_backup;")
@@ -238,6 +243,11 @@ def exercise():
             'Late failure leaked changes')
     restored(READ, 'fixture_importer', '42501')
     result = json.loads(checked(reopen(head['registry'], copies)))
+    require(restored("SELECT count(*)>0 AND bool_and(code_hash IS NULL) FROM catalogue.visitor_receipts;")
+            == 't', 'Restored visitor credential survived')
+    require(restored("SELECT bool_or(state='quarantined') AND bool_and(state IN "
+                     "('quarantined','admitted','disposed')) FROM sources.visitor_uploads;")
+            == 't', 'Restored temporary evidence accessible')
     require(result['quarantined'] >= 1 and result['revoked'] >= 1 and result['suppressed'] >= 1, result)
     restored(reopen(head['registry'], copies), BACKUP, '40001')
     restored(f"SELECT api.evidence_read('{source}','{acq}');", 'fixture_evidence', '42501')

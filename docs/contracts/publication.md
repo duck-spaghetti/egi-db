@@ -2,6 +2,8 @@
 
 [Catalogue](../domains/catalogue.md) · [Adoption](catalogue.md) · [Review](moderation.md) · [Access](access.md)
 
+[Visitor evidence](visitors.md) must also be public, available and admitted for this catalogue. Activation checks the individual acquisitions behind supporting assertions and selected proposals.
+
 ### From working selection to visitors
 
 Use three separate, attributable commands. A person may perform all three

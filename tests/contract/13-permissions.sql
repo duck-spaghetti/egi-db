@@ -79,11 +79,15 @@ INSERT INTO expected VALUES
     ('egi_transport_reader','fixture_read',ARRAY[
         'transport_departures','transport_trip_patterns','transport_version']);
 UPDATE expected SET routines=array_append(routines,'adapter_baseline');
+UPDATE expected SET routines=routines||ARRAY['visitor_policy','visitor_submit','visitor_status'] WHERE group_name='egi_intake';
+UPDATE expected SET routines=routines||ARRAY['visitor_policy','visitor_configure','visitor_route','visitor_evidence','visitor_admit'] WHERE group_name='egi_app_editor';
+UPDATE expected SET routines=routines||ARRAY['visitor_upload_begin','visitor_upload_finish','visitor_disposal','visitor_disposed'] WHERE group_name='egi_evidence_writer';
+UPDATE expected SET routines=routines||ARRAY['visitor_cleanup'] WHERE group_name='egi_maintenance';
 DO $$
 DECLARE m record; p record; visible boolean; applications text[]:=ARRAY[
     'api','access','transports','sources','cards','preparation','ai','geo','taxonomy','i18n','catalogue','hsds'];
 BEGIN
-    IF (SELECT count(*) FROM pg_proc WHERE pronamespace='api'::regnamespace)<>151 THEN
+    IF (SELECT count(*) FROM pg_proc WHERE pronamespace='api'::regnamespace)<>163 THEN
         RAISE EXCEPTION 'Unexpected routine count';
     END IF;
     FOR m IN SELECT * FROM expected LOOP
@@ -126,6 +130,6 @@ BEGIN
         EXCEPTION WHEN insufficient_privilege THEN denied:=denied+1;
         END;
     END LOOP;
-    IF denied<>151 THEN RAISE EXCEPTION 'Missing denial coverage'; END IF;
+    IF denied<>163 THEN RAISE EXCEPTION 'Missing denial coverage'; END IF;
 END $$;
 ROLLBACK;

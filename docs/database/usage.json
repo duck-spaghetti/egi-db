@@ -1,7 +1,6 @@
 {
   "calls": {},
   "decisions": {
-    "routine:sources.recovery_identity()": ["internal", "Check the registered recovery identity for preflight and write guards."],
     "extension:pg_trgm": [
       "internal",
       "Native PostgreSQL prerequisite"
@@ -226,13 +225,13 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
-    "routine:api.adapter_baseline()": [
-      "planned",
-      "Verify the effective login and installed Sqitch prefix before adapter work."
-    ],
     "routine:api.activity(timestamp with time zone,integer,integer)": [
       "planned",
       "Page operator event identifiers across domains without revealing credentials or original documents."
+    ],
+    "routine:api.adapter_baseline()": [
+      "planned",
+      "Verify the effective login and installed Sqitch prefix before adapter work."
     ],
     "routine:api.address_activate(uuid,uuid)": [
       "planned",
@@ -802,6 +801,54 @@
       "planned",
       "Apply or lift a current restriction on a listing, location, address or point."
     ],
+    "routine:api.visitor_admit(uuid,uuid,uuid,bigint,jsonb,text)": [
+      "planned",
+      "Promote a single reviewed attachment into a retained source acquisition."
+    ],
+    "routine:api.visitor_cleanup(integer,boolean)": [
+      "planned",
+      "Preview or apply a bounded pass over expiring codes, contacts and attachments."
+    ],
+    "routine:api.visitor_configure(uuid,bigint,jsonb,text)": [
+      "planned",
+      "Apply a checked policy patch with a reason and expected revision."
+    ],
+    "routine:api.visitor_disposal(integer)": [
+      "planned",
+      "List this authorized writer’s pending removals from the quarantine namespace."
+    ],
+    "routine:api.visitor_disposed(uuid,jsonb)": [
+      "planned",
+      "Confirm verified absence of one expired quarantine key after storage deletion."
+    ],
+    "routine:api.visitor_evidence(uuid,uuid)": [
+      "planned",
+      "Read authorized attachment descriptors for private review without exposing them to visitors."
+    ],
+    "routine:api.visitor_policy(uuid)": [
+      "planned",
+      "Read public limits and, as verified staff, the dedicated source identity."
+    ],
+    "routine:api.visitor_route(uuid,uuid,bigint,uuid,jsonb,text)": [
+      "planned",
+      "Resolve an untargeted report by linking a single reviewed destination."
+    ],
+    "routine:api.visitor_status(text)": [
+      "planned",
+      "Return only the public status for one unexpired tracking capability."
+    ],
+    "routine:api.visitor_submit(uuid,uuid,text,jsonb,uuid[])": [
+      "planned",
+      "Bind all selected clean files and issue one private report using stable retry keys."
+    ],
+    "routine:api.visitor_upload_begin(uuid,uuid,integer,jsonb)": [
+      "planned",
+      "Reserve one private slot before storage I/O and commit the intent."
+    ],
+    "routine:api.visitor_upload_finish(uuid,jsonb,text)": [
+      "planned",
+      "Record a verified storage descriptor and trusted scan verdict for the same writer."
+    ],
     "routine:api.vocabulary_axes(uuid)": [
       "planned",
       "List exact release and axis identifiers."
@@ -934,9 +981,21 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.check_visitor_release()": [
+      "internal",
+      "Refuse private, foreign or suppressed visitor evidence before activation."
+    ],
+    "routine:catalogue.check_visitor_report()": [
+      "internal",
+      "Enforce intake policy on both direct and tracked visitor reports."
+    ],
     "routine:catalogue.compare(uuid,jsonb)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.connected(uuid,uuid[],uuid[])": [
+      "internal",
+      "Validate a connected comparison before a catalogue merge"
     ],
     "routine:catalogue.contact_visible(uuid,uuid,text,text,text)": [
       "internal",
@@ -949,10 +1008,6 @@
     "routine:catalogue.copy_release(catalogue.releases)": [
       "internal",
       "Internal operation under the domain owner"
-    ],
-    "routine:catalogue.connected(uuid,uuid[],uuid[])": [
-      "internal",
-      "Validate a connected comparison before a catalogue merge"
     ],
     "routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)": [
       "internal",
@@ -994,6 +1049,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.isolate_visitor_restore()": [
+      "internal",
+      "Invalidate restored tracking codes and quarantine unverified temporary objects."
+    ],
     "routine:catalogue.label(jsonb,uuid,text)": [
       "internal",
       "Internal operation under the domain owner"
@@ -1005,6 +1064,10 @@
     "routine:catalogue.matching(jsonb,uuid,uuid,uuid,jsonb)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.new_visitor_origin()": [
+      "internal",
+      "Initialize the dedicated origin when creating a catalogue."
     ],
     "routine:catalogue.organizations(jsonb,uuid)": [
       "internal",
@@ -1038,17 +1101,21 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.provision_visitor(uuid,uuid)": [
+      "internal",
+      "Create the scoped source and default policy for a single catalogue."
+    ],
     "routine:catalogue.record_withdrawal()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.refresh_requests(uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
     "routine:catalogue.release_origins(uuid)": [
       "internal",
       "Check publication rights on all contributing sources"
-    ],
-    "routine:catalogue.refresh_requests(uuid)": [
-      "internal",
-      "Internal operation under the domain owner"
     ],
     "routine:catalogue.report_access(uuid,uuid,boolean)": [
       "internal",
@@ -1117,6 +1184,14 @@
     "routine:catalogue.visible(uuid,uuid)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.visitor_closed()": [
+      "internal",
+      "Recompute closure and expiry after a parent or linked entry changes state."
+    ],
+    "routine:catalogue.visitor_limits(uuid,text)": [
+      "internal",
+      "Serialize the catalogue intake checks and apply the rolling hourly quota."
     ],
     "routine:catalogue.weekly(uuid,uuid,jsonb)": [
       "internal",
@@ -1318,6 +1393,14 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:sources.check_visitor_key()": [
+      "internal",
+      "Prevent normal storage paths from claiming a reserved quarantine key."
+    ],
+    "routine:sources.check_visitor_origin()": [
+      "internal",
+      "Prevent direct original acquisition in a visitor origin."
+    ],
     "routine:sources.content_manifest()": [
       "internal",
       "Internal operation under the domain owner"
@@ -1342,6 +1425,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:sources.recovery_identity()": [
+      "internal",
+      "Check the registered recovery identity for preflight and write guards."
+    ],
     "routine:sources.registry_policy()": [
       "internal",
       "Internal operation under the domain owner"
@@ -1353,6 +1440,10 @@
     "routine:sources.validate_descriptor(jsonb)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:sources.visitor_writer(uuid)": [
+      "internal",
+      "Require the current writer’s source edit and evidence grants."
     ],
     "routine:transports.check_ids(text[])": [
       "internal",
@@ -1794,6 +1885,14 @@
       "internal",
       "One attributed assessment of a listing version, optionally expiring."
     ],
+    "table:catalogue.visitor_receipts": [
+      "internal",
+      "Private capability and linked moderation outcome for an anonymous report."
+    ],
+    "table:catalogue.visitor_settings": [
+      "internal",
+      "One catalogue’s reserved origin and effective visitor policy."
+    ],
     "table:geo.active_address_builds": [
       "internal",
       "Compare-and-swap pointer for the Rome reference dataset."
@@ -2037,6 +2136,10 @@
     "table:sources.uses": [
       "internal",
       "Retention claim by a consumer or operator, with explicit release."
+    ],
+    "table:sources.visitor_uploads": [
+      "internal",
+      "Quarantine receipts and lifecycle for individual files before and after editorial review."
     ],
     "table:taxonomy.assignments": [
       "internal",

@@ -15,6 +15,41 @@ def assert_result(actual, expected):
         raise AssertionError(f'Expected {expected!r}, got {actual!r}')
 
 
+def visitor_retries():
+    """Overlapping retries share the report and its tracking receipt."""
+    cat = scalar("SELECT catalogue_id FROM catalogue.catalogues WHERE slug='visitor16';")
+    request = scalar("SELECT gen_random_uuid();")
+    form = literal({'kind': 'general', 'text': 'Overlapping submissions'})
+    statement = f"SELECT api.visitor_submit('{cat}','{request}',repeat('9',64),{form},'{{}}');"
+    with pair('fixture_submitter', 'fixture_submitter') as (first, second):
+        first.query("BEGIN; " + statement)
+        second.start(statement)
+        first.wait_for(second)
+        first.query("COMMIT;")
+        second.finish()
+    assert_result(scalar(f"SELECT count(*) FROM catalogue.reports WHERE request_key='{request}';"), '1')
+    print('PASS concurrent visitor submission replay')
+
+
+def expired_file():
+    """An attachment reserved for storage removal cannot also be admitted."""
+    row = scalar("SELECT u.catalogue_id,u.report_id,u.upload_id FROM sources.visitor_uploads u "
+                 "WHERE u.state='clean' AND u.report_id IS NOT NULL LIMIT 1;")
+    cat, report, upload = row.split('|')
+    scalar(f"UPDATE catalogue.visitor_receipts SET closed_at=now()-interval '31 days' "
+           f"WHERE report_id='{report}';")
+    policy = literal({'public': False, 'ai_allowed': False})
+    with pair('fixture_ops', EDITOR) as (first, second):
+        first.query("BEGIN; SELECT api.visitor_cleanup(100,true);")
+        second.start(ADMIN + f"SELECT api.visitor_admit('{cat}','{report}','{upload}',0,{policy},'Review');")
+        first.wait_for(second)
+        first.query("COMMIT;")
+        second.finish('40001')
+    assert_result(scalar("SELECT state FROM sources.visitor_uploads "
+                         f"WHERE upload_id='{upload}' AND acquisition_id IS NULL;"), 'disposal')
+    print('PASS cleanup excludes concurrent attachment admission')
+
+
 def invitations():
     """Two independent administrator sessions cannot leave two invitations valid."""
     target = scalar(ADMIN + "SELECT api.create_account('newmember','New','moderator',repeat('3',64)); COMMIT;",
@@ -217,6 +252,8 @@ def competing_publications(cat):
 
 if __name__ == '__main__':
     check_target()
+    visitor_retries()
+    expired_file()
     invitations()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()
     budget(workspace, first_fact, second_fact)

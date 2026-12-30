@@ -10,7 +10,7 @@ BEGIN
     INTO missing,total FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
     LEFT JOIN pg_stat_user_functions s ON s.funcid=p.oid WHERE n.nspname='api'
         AND p.proname NOT IN ('restore_close','restore_open');
-    IF missing IS NOT NULL OR total<>149 THEN
+    IF missing IS NOT NULL OR total<>161 THEN
         RAISE EXCEPTION 'Missing runtime evidence (% entrypoints): %',total,missing;
     END IF;
 END $$;

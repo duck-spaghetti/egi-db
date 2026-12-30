@@ -150,3 +150,15 @@ vocabulary_release	write	'needs','2',NULL,:parent_release	A child can reuse the 
 vocabulary_terms	read	:release,:axis,'past'	Read terms and hierarchy from one release. An empty search result does not imply a failed vocabulary load.	contract/05-references.sql
 withdraw_listing	write	:catalogue,:listing,:version,'Await verification'	Block current projection under a moderation decision. Recheck withdrawal status before retrying. Reinstatement is a separate command.	contract/10-moderation.sql
 withdrawal_status	read	:catalogue,:preparation,ARRAY['01']	Inspect explicit withdrawals for scoped source keys. An absent key is a discrepancy. It cannot authorize automatic withdrawal or reinstatement.	contract/10-moderation.sql
+visitor_policy	read	:catalogue	Read public limits and, as verified staff, the dedicated source identity.	contract/16-visitors.sql
+visitor_configure	write	:catalogue,:revision,:settings,:reason	Apply a checked policy patch with a reason and expected revision.	contract/16-visitors.sql
+visitor_upload_begin	write	:catalogue,:request,1,:file	Reserve one private slot before storage I/O and commit the intent.	contract/16-visitors.sql
+visitor_upload_finish	write	:upload,:descriptor,'clean'	Record a verified storage descriptor and trusted scan verdict for the same writer.	contract/16-visitors.sql
+visitor_submit	write	:catalogue,:request,:code_digest,:form,:uploads	Bind all selected clean files and issue one private report using stable retry keys.	contract/16-visitors.sql
+visitor_status	read	:code_digest	Return only the public status for one unexpired tracking capability.	contract/16-visitors.sql
+visitor_route	write	:catalogue,:report,:revision,:request,:target,:reason	Resolve an untargeted report by linking a single reviewed destination.	contract/16-visitors.sql
+visitor_evidence	read	:catalogue,:report	Read authorized attachment descriptors for private review without exposing them to visitors.	contract/16-visitors.sql
+visitor_admit	write	:catalogue,:report,:upload,:revision,:policy,:reason	Promote a single reviewed attachment into a retained source acquisition.	contract/16-visitors.sql
+visitor_cleanup	write	100,false	Preview or apply a bounded pass over expiring codes, contacts and attachments.	contract/16-visitors.sql
+visitor_disposal	read	100	List this authorized writer’s pending removals from the quarantine namespace.	contract/16-visitors.sql
+visitor_disposed	write	:upload,:receipt	Confirm verified absence of one expired quarantine key after storage deletion.	contract/16-visitors.sql

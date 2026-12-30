@@ -7,8 +7,14 @@ The same input can serve many catalogues. Each catalogue owns its identities,
 moderation, verification and public selection. [Cards](cards.md) own the
 descriptive content. [Access](access.md) owns grants and restrictions.
 
+See [visitor messages and evidence](../contracts/visitors.md).
+
 ```mermaid
 erDiagram
+    CATALOGUES ||--|| VISITOR_SETTINGS : limits
+    CATALOGUES ||--o{ REPORTS : receives
+    REPORTS ||--o| VISITOR_RECEIPTS : tracks
+    VISITOR_RECEIPTS ||--o{ VISITOR_UPLOADS : binds
     CATALOGUES ||--|{ ADOPTIONS : selects
     VERSIONS ||--o{ ADOPTIONS : supplies
     ADOPTIONS ||--o{ ADOPTION_MEMBERS : restricts
@@ -46,8 +52,14 @@ report and a saved correction have different identifiers and can be traced
 independently. Publication is a separate operation.
 ## One public version
 
+See [visitor messages and evidence](../contracts/visitors.md).
+
 ```mermaid
 erDiagram
+    CATALOGUES ||--|| VISITOR_SETTINGS : limits
+    CATALOGUES ||--o{ REPORTS : receives
+    REPORTS ||--o| VISITOR_RECEIPTS : tracks
+    VISITOR_RECEIPTS ||--o{ VISITOR_UPLOADS : binds
     CATALOGUE ||--o{ RELEASE : freezes
     RELEASE ||--|{ RELEASE_INPUT : selects
     RELEASE ||--o{ RELEASE_ENTRY : presents

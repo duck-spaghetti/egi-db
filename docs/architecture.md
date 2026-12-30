@@ -7,6 +7,10 @@ opening hours at each site. A second source can describe the same offer.
 EGI keeps the originals, the differences and a separate editorial decision
 about what visitors should see. A catalogue is the unit of that decision.
 
+A [visitor contribution](contracts/visitors.md) starts as a private
+report. The catalogue tracks its outcome. Sources keeps each file in
+quarantine until an editor admits it individually.
+
 ```mermaid
 flowchart LR
     S[sources] --> P[preparation]

@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [AI model](../domains/ai.md) · [Signatures](../database/inventory/inventory-api.md)
 
+[Visitor attachments](visitors.md) require individual admission and explicit AI and public permission. The intake profile never dispatches jobs.
+
 This database does not invoke or configure a live provider. All examples
 are synthetic. Use one `READ COMMITTED` transaction per step and handle
 a failed commit before sending any external request.

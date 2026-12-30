@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Backup protocol](sources.md) · [Operator guide](../operations/structural-recovery.md) · [Permissions](access.md)
 
+Reopening invalidates [visitor codes and temporary evidence](visitors.md). Reconcile quarantine storage separately. Audit grants on newly provisioned sources before resuming uploads.
+
 ## Who may reopen a database?
 
 The designated `egi_evidence_backup` login must still be a direct,

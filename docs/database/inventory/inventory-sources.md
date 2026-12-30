@@ -8,6 +8,8 @@
 - [`routine:sources.add_location(uuid,jsonb,boolean)`](routine-sources-add-location-9171c3c262.md)
 - [`routine:sources.assert_evidence(uuid,uuid,boolean)`](routine-sources-assert-evidence-51b3cf9477.md)
 - [`routine:sources.available(uuid)`](routine-sources-available-93ca378010.md)
+- [`routine:sources.check_visitor_key()`](routine-sources-check-visitor-key-242b6294b1.md)
+- [`routine:sources.check_visitor_origin()`](routine-sources-check-visitor-origin-970f64f7ac.md)
 - [`routine:sources.content_manifest()`](routine-sources-content-manifest-d773d01aa4.md)
 - [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)
 - [`routine:sources.own_intent(uuid,boolean)`](routine-sources-own-intent-45dea2b64b.md)
@@ -18,6 +20,7 @@
 - [`routine:sources.registry_policy()`](routine-sources-registry-policy-6a0d384119.md)
 - [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
 - [`routine:sources.validate_descriptor(jsonb)`](routine-sources-validate-descriptor-5a7bc55c50.md)
+- [`routine:sources.visitor_writer(uuid)`](routine-sources-visitor-writer-a08b2d313d.md)
 
 ## Schema
 
@@ -45,3 +48,4 @@
 - [`table:sources.storage_locations`](table-sources-storage-locations.md)
 - [`table:sources.suppressions`](table-sources-suppressions.md)
 - [`table:sources.uses`](table-sources-uses.md)
+- [`table:sources.visitor_uploads`](table-sources-visitor-uploads.md)

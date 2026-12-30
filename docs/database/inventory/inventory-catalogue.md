@@ -15,6 +15,8 @@
 - [`routine:catalogue.authorize(uuid,text,boolean,uuid,boolean)`](routine-catalogue-authorize-969da21c08.md)
 - [`routine:catalogue.automated(uuid,uuid,uuid,text)`](routine-catalogue-automated-5e424dc598.md)
 - [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md)
+- [`routine:catalogue.check_visitor_release()`](routine-catalogue-check-visitor-release-98e5c40a5c.md)
+- [`routine:catalogue.check_visitor_report()`](routine-catalogue-check-visitor-report-aaf1d54d54.md)
 - [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
 - [`routine:catalogue.connected(uuid,uuid[],uuid[])`](routine-catalogue-connected-baabea3d5f.md)
 - [`routine:catalogue.contact_visible(uuid,uuid,text,text,text)`](routine-catalogue-contact-visible-b476830dde.md)
@@ -30,9 +32,11 @@
 - [`routine:catalogue.intake_guard()`](routine-catalogue-intake-guard-792cc804c7.md)
 - [`routine:catalogue.intake_ready(uuid,uuid)`](routine-catalogue-intake-ready-b0f2a29599.md)
 - [`routine:catalogue.invalidate(uuid,boolean)`](routine-catalogue-invalidate-e61877c9b3.md)
+- [`routine:catalogue.isolate_visitor_restore()`](routine-catalogue-isolate-visitor-restore-e6fe62bf0a.md)
 - [`routine:catalogue.label(jsonb,uuid,text)`](routine-catalogue-label-4dfc391226.md)
 - [`routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)`](routine-catalogue-log-43570fb8ab.md)
 - [`routine:catalogue.matching(jsonb,uuid,uuid,uuid,jsonb)`](routine-catalogue-matching-bacb72be6f.md)
+- [`routine:catalogue.new_visitor_origin()`](routine-catalogue-new-visitor-origin-ad36cd0740.md)
 - [`routine:catalogue.organizations(jsonb,uuid)`](routine-catalogue-organizations-98c68d567b.md)
 - [`routine:catalogue.pairable(uuid[])`](routine-catalogue-pairable-71eb9f47ad.md)
 - [`routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)`](routine-catalogue-pending-2d9ce4e06e.md)
@@ -41,6 +45,7 @@
 - [`routine:catalogue.places(jsonb,uuid,uuid,boolean)`](routine-catalogue-places-f78287aa35.md)
 - [`routine:catalogue.present(jsonb,uuid,uuid,uuid,uuid,uuid[],text)`](routine-catalogue-present-1058ad23a2.md)
 - [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
+- [`routine:catalogue.provision_visitor(uuid,uuid)`](routine-catalogue-provision-visitor-8f7c398629.md)
 - [`routine:catalogue.record_withdrawal()`](routine-catalogue-record-withdrawal-2651de1870.md)
 - [`routine:catalogue.refresh_requests(uuid)`](routine-catalogue-refresh-requests-3e1608131c.md)
 - [`routine:catalogue.release_origins(uuid)`](routine-catalogue-release-origins-78af6e0918.md)
@@ -61,6 +66,8 @@
 - [`routine:catalogue.translation_changed()`](routine-catalogue-translation-changed-3dca99ff82.md)
 - [`routine:catalogue.trial_allowed(uuid,uuid,text,text,text)`](routine-catalogue-trial-allowed-fd3e6760b5.md)
 - [`routine:catalogue.visible(uuid,uuid)`](routine-catalogue-visible-b68977b35b.md)
+- [`routine:catalogue.visitor_closed()`](routine-catalogue-visitor-closed-d3ab9f3139.md)
+- [`routine:catalogue.visitor_limits(uuid,text)`](routine-catalogue-visitor-limits-0e373b1c2b.md)
 - [`routine:catalogue.weekly(uuid,uuid,jsonb)`](routine-catalogue-weekly-9d13a0a893.md)
 - [`routine:catalogue.wording(jsonb,uuid)`](routine-catalogue-wording-2f9b14112b.md)
 
@@ -117,6 +124,8 @@
 - [`table:catalogue.taxonomy_adoptions`](table-catalogue-taxonomy-adoptions.md)
 - [`table:catalogue.territories`](table-catalogue-territories.md)
 - [`table:catalogue.verifications`](table-catalogue-verifications.md)
+- [`table:catalogue.visitor_receipts`](table-catalogue-visitor-receipts.md)
+- [`table:catalogue.visitor_settings`](table-catalogue-visitor-settings.md)
 
 ## View
 
