@@ -945,7 +945,7 @@
       "internal",
       "Internal operation under the domain owner"
     ],
-    "routine:catalogue.connected(uuid,uuid[],uuid)": [
+    "routine:catalogue.connected(uuid,uuid[],uuid[])": [
       "internal",
       "Validate a connected comparison before a catalogue merge"
     ],

@@ -1,4 +1,4 @@
-# catalogue.connected(uuid,uuid[],uuid)
+# catalogue.connected(uuid,uuid[],uuid[])
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
@@ -6,7 +6,7 @@ Require one connected set of comparison cases before merging source offers with 
 
 **routine** · internal · `009_catalogue`
 
-`(aid uuid, items uuid[], target uuid) → boolean`
+`(aid uuid, items uuid[], identities uuid[]) → boolean`
 
 sql · invoker · `search_path=pg_catalog, pg_temp`
 

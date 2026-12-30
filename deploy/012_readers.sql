@@ -821,10 +821,32 @@ BEGIN
     PERFORM access.check_version(FOUND AND x.pin=p_version);
     RETURN jsonb_build_object('id',x.id,'version',x.pin,'support',coalesce((
         SELECT jsonb_agg(to_jsonb(s) ORDER BY s.item_id) FROM catalogue.support s WHERE s.listing_version=x.pin
-            AND access.allowed(who,'preparation',s.preparation_id,'read')),'[]'),
-        'choices',coalesce((SELECT jsonb_agg(jsonb_build_object('field',d.field,'decision_id',d.decision_id,
-            'mode',d.mode,'basis',d.basis,'present',d.present,'binding_id',d.binding_id) ORDER BY d.field)
-            FROM cards.value_decisions d WHERE d.revision_id=x.rev),'[]'),
+            AND preparation.live(s.preparation_id) AND access.allowed(who,'preparation',s.preparation_id,'read')),'[]'),
+        'choices',coalesce((
+            -- A carried value can refer to a field decision several
+            -- listings back. Expose authorized item pins, never raw values,
+            -- assertions, reasons or abandoned preparations here.
+            WITH RECURSIVE chain(root,decision_id,basis) AS (
+                SELECT d.decision_id,d.decision_id,d.basis FROM cards.value_decisions d
+                    WHERE d.revision_id=x.rev
+                UNION
+                SELECT c.root,d.decision_id,d.basis FROM chain c JOIN cards.value_decisions d
+                    ON d.decision_id=c.basis
+            ), inputs AS (
+                SELECT c.root,jsonb_agg(jsonb_build_object('relationship',e.relationship,
+                    'item_version',e.item_version,'item_id',v.item_id,'preparation_id',v.preparation_id)
+                    ORDER BY e.relationship,e.item_version) AS pins
+                FROM chain c JOIN cards.value_evidence e USING(decision_id)
+                JOIN preparation.item_versions v USING(item_version)
+                WHERE preparation.live(v.preparation_id)
+                    AND access.allowed(who,'preparation',v.preparation_id,'read')
+                GROUP BY c.root
+            )
+            SELECT jsonb_agg(jsonb_build_object('field',d.field,'decision_id',d.decision_id,
+                'mode',d.mode,'basis',d.basis,'present',d.present,'binding_id',d.binding_id,
+                'inputs',coalesce(i.pins,'[]')) ORDER BY d.field)
+            FROM cards.value_decisions d LEFT JOIN inputs i ON i.root=d.decision_id
+                WHERE d.revision_id=x.rev),'[]'),
         'revision_id',x.rev,'autonomous',(SELECT anchor IS NULL FROM catalogue.listings WHERE listing_id=x.id));
 END $$;
 

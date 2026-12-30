@@ -707,7 +707,7 @@ END $$;
 -- Collapse the supporters of each current listing into one vertex.
 -- Only pending comparisons can connect two vertices. An unrelated pair
 -- in the same adoption is not a reason to merge disconnected groups.
-CREATE FUNCTION catalogue.connected(aid uuid,items uuid[],target uuid) RETURNS boolean
+CREATE FUNCTION catalogue.connected(aid uuid,items uuid[],identities uuid[]) RETURNS boolean
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
     WITH RECURSIVE vertices AS (
         SELECT p.item_id,coalesce(p.listing_id,p.item_id) AS node
@@ -717,7 +717,7 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
         FROM catalogue.match_candidates h JOIN vertices a ON a.item_id=h.left_item
         LEFT JOIN vertices b ON b.item_id=h.right_item
         WHERE h.adoption_id=aid AND h.decision_id IS NULL AND
-            ((h.kind='duplicate' AND b.node IS NOT NULL) OR (h.kind='identity' AND h.listing_id=target))
+            ((h.kind='duplicate' AND b.node IS NOT NULL) OR (h.kind='identity' AND h.listing_id=ANY(identities)))
     ), reachable(node) AS (
         SELECT node FROM vertices WHERE item_id=items[array_lower(items,1)]
         UNION
@@ -777,7 +777,7 @@ BEGIN
                         (h.kind='identity' AND h.listing_id=ANY(groups) AND h.target_version=(
                             SELECT head FROM catalogue.listings WHERE listing_id=h.listing_id)))),
                 'duplicate_group_required');
-            PERFORM access.check_input(catalogue.connected(p_adoption,p_items,p_target),'unrelated_support');
+            PERFORM access.check_input(catalogue.connected(p_adoption,p_items,independent),'unrelated_support');
         ELSE
             PERFORM access.check_input(cardinality(groups)=1 AND NOT EXISTS(
                 SELECT FROM catalogue.proposed(p_adoption) WHERE item_id=ANY(p_items) AND listing_id IS NULL)
@@ -818,7 +818,8 @@ BEGIN
     UPDATE catalogue.match_candidates SET decision_id=verdict WHERE adoption_id=p_adoption
         AND decision_id IS NULL AND left_item=ANY(p_items)
         AND ((kind='duplicate' AND right_item=ANY(p_items) AND p_action IN ('same','distinct'))
-            OR (kind='identity' AND listing_id=p_target AND p_action IN ('same','distinct'))
+            OR (kind='identity' AND ((p_action='distinct' AND listing_id=p_target)
+                OR (p_action='same' AND listing_id=ANY(independent))))
             OR (kind NOT IN ('duplicate','identity') AND p_action<>'distinct'));
     GET DIAGNOSTICS changed=ROW_COUNT;
     PERFORM access.check_version(changed>0);

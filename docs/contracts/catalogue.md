@@ -63,7 +63,11 @@ pass just the source item and the listing as `p_target`. For `same`
 supply the source and all current supporting item IDs, the full
 reconciled document, field choices and that same `p_target`. A retained
 listing with no other support needs just one incoming item. The target
-must still be current. Never pass a listing ID as an item.
+must still be current. If a third input matches two supported independent
+identities, include the supporters of both and the incoming item. A
+single `same` decision closes both comparisons. `p_target` selects the
+survivor. A `distinct` decision resolves only its named pair. Never pass
+a listing ID as an item.
 
 The item array names stable items. Each `from` cites an exact item version
 supporting the selected field value. `conflicts` and `ignored` name additional

@@ -102,7 +102,7 @@ SELECT pg_temp.assert_true(:'staged'::jsonb->>'pending'='1','changed autonomous 
 SELECT jsonb_set(:'reconciled','{schedules}',:'body'::jsonb->'schedules') AS tuesday \gset
 SELECT api.adoption_resolve(:'north',(:'staged'::jsonb->>'adoption_id')::uuid,(:'staged'::jsonb->>'token')::uuid,
     'revise',ARRAY[:'ai',:'bi']::uuid[],:'tuesday',jsonb_build_object(
-        'name',jsonb_build_object('mode','source','from',:'a2'),
+        'name',jsonb_build_object('mode','source','from',:'a2','ignored',jsonb_build_array(:'b1')),
         'schedules',jsonb_build_object('mode','source','from',:'a2','conflicts',jsonb_build_array(:'b1'))),
     'New hours',:'r') AS changed \gset
 SELECT api.adoption_apply(:'north',(:'changed'::jsonb->>'adoption_id')::uuid,
@@ -158,9 +158,40 @@ SELECT api.catalogue_detail(:'tue',:'r') AS current_doc \gset
 SELECT pg_temp.assert_true(:'current_doc'::jsonb#>>'{opening,status}'='open'
     AND :'current_doc'::jsonb#>>'{directions,0,description}'='Entrance B'
     AND api.catalogue_header(:'tue')->>'count'='2','Tuesday, correction and two desks');
+-- Even after C joins and B detaches the carried decisions retain the
+-- exact selected, ignored and conflicting inputs. Raw values stay private.
+SELECT api.catalogue_lineage(:'tue',:'r',(:'current_doc'::jsonb->>'version')::uuid) AS trail \gset
+SELECT pg_temp.assert_true((SELECT refs @> jsonb_build_array(
+    jsonb_build_object('relationship','supports','item_version',:'a2'),
+    jsonb_build_object('relationship','conflicts','item_version',:'b1'))
+    FROM jsonb_array_elements(:'trail'::jsonb->'choices') choice,
+    LATERAL (SELECT choice->'inputs' AS refs) pins WHERE choice->>'field'='schedules')
+    AND (SELECT choice->'inputs' @> jsonb_build_array(jsonb_build_object('relationship','ignored','item_version',:'b1'))
+        FROM jsonb_array_elements(:'trail'::jsonb->'choices') choice WHERE choice->>'field'='name')
+    AND :'trail' NOT LIKE '%Help Desk%' AND :'trail' NOT LIKE '%5555 4321%', 'carried conflicts without values');
 SELECT pg_temp.assert_true((SELECT count(*) FROM api.contributions(:'north',:'b',:'n2'))=1
     AND NOT EXISTS(SELECT FROM api.contributions(:'north',:'b',:'n4'))
     AND (SELECT count(*) FROM api.contributions(:'north',:'c',:'n4'))=1,'history and current support');
+COMMIT;
+-- A second moderator can read A but cannot see B's pin in the carried
+-- conflicts or in a historical listing's support.
+SELECT actor_id AS other FROM access.accounts WHERE login_name='testeditor' \gset
+BEGIN;
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.verify_session(repeat('a',64),'write') AS verified \gset
+SELECT api.set_grants('catalogue',:'north',:'other','{read,moderate}');
+SELECT api.set_grants('preparation',:'a',:'other','{read}');
+COMMIT;
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.verify_session(repeat('b',64),'read') AS verified \gset
+SELECT api.catalogue_snapshot(:'north','public') AS limited \gset
+SELECT api.catalogue_lineage(:'limited',:'r',(:'current_doc'::jsonb->>'version')::uuid) AS limited_trail \gset
+SELECT pg_temp.assert_true(strpos(:'limited_trail',:'b1')=0 AND strpos(:'limited_trail',:'a2')>0,
+    'redact an unauthorized prior conflict');
+SELECT api.catalogue_snapshot(:'north','history',:'n3') AS old_view \gset
+SELECT pg_temp.assert_true(strpos(api.catalogue_lineage(:'old_view',:'r',
+    (api.catalogue_detail(:'old_view',:'r')->>'version')::uuid)::text,:'b1')=0,'redact earlier support');
 COMMIT;
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;

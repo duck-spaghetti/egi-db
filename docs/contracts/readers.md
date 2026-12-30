@@ -78,7 +78,11 @@ binding for an offer without places. The app owns CSV escaping.
 ### Trace a value
 
 Authorized editors use `api.catalogue_lineage` for the pinned support and
-decision chain and `api.contributions` for the adopted items of an exact
+decision chain. Each `choices` entry has `inputs` with `relationship`
+(`supports`, `conflicts` or `ignored`), `preparation_id`, `item_id` and
+`item_version`. These references follow carried decisions even after an
+input detaches. They require current read permission on a live preparation.
+They contain no text values or excerpts. Use `api.contributions` for the adopted items of an exact
 release. Importers can use the latter within their granted preparation
 and catalogue. `api.activity` is an administrator's cross-domain index. It includes access,
 preparation, catalogue, reporting, registry, AI and geographic review events.

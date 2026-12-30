@@ -16,7 +16,7 @@
 - [`routine:catalogue.automated(uuid,uuid,uuid,text)`](routine-catalogue-automated-5e424dc598.md)
 - [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md)
 - [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
-- [`routine:catalogue.connected(uuid,uuid[],uuid)`](routine-catalogue-connected-68eab5cb4c.md)
+- [`routine:catalogue.connected(uuid,uuid[],uuid[])`](routine-catalogue-connected-baabea3d5f.md)
 - [`routine:catalogue.contact_visible(uuid,uuid,text,text,text)`](routine-catalogue-contact-visible-b476830dde.md)
 - [`routine:catalogue.contacts(jsonb,uuid,uuid,uuid,boolean)`](routine-catalogue-contacts-1bd7eba4db.md)
 - [`routine:catalogue.copy_release(catalogue.releases)`](routine-catalogue-copy-release-11e10d4961.md)
