@@ -5,3 +5,5 @@
 001_platform 2026-12-30T00:00:00Z Marco <mfederici@proton.me> # Protect initial installation, establish owner and role boundaries
 002_access [001_platform] 2026-12-30T00:01:00Z Marco <mfederici@proton.me> # Verified actors, scoped grants, sessions and privacy decisions
 003_transports [002_access] 2026-12-30T00:02:00Z Marco <mfederici@proton.me> # Exact scheduled departures and realtime trip patterns for both feeds
+004_sources [002_access] 2026-12-30T00:03:00Z Marco <mfederici@proton.me> # Register sources and retain original evidence, acquisition and recovery
+005_references [004_sources] 2026-12-30T00:04:00Z Marco <mfederici@proton.me> # Reference address builds, vocabulary releases and translations

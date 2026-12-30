@@ -86,6 +86,26 @@ CREATE TABLE access.events (
  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 
+-- Installation has no rows. Once restored, never silently fall back to
+-- the primary object location while the region may be unavailable.
+CREATE TABLE access.restore_gate (
+    singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+    nonce uuid NOT NULL,
+    backup_id uuid NOT NULL,
+    closed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    opened_at timestamptz,
+    registry_digest text,
+    CHECK ((opened_at IS NULL)=(registry_digest IS NULL))
+);
+
+COMMENT ON TABLE access.restore_gate IS 'Recovery interlock. Absence means a new installation. A closed gate denies normal callers.';
+COMMENT ON COLUMN access.restore_gate.singleton IS 'Single row for the restored database.';
+COMMENT ON COLUMN access.restore_gate.nonce IS 'Independent lease on the latest secondary registry.';
+COMMENT ON COLUMN access.restore_gate.backup_id IS 'Backup on which recovery is based.';
+COMMENT ON COLUMN access.restore_gate.closed_at IS 'Time ordinary requests stopped.';
+COMMENT ON COLUMN access.restore_gate.opened_at IS 'Successful recovery commit time, absent while access is closed.';
+COMMENT ON COLUMN access.restore_gate.registry_digest IS 'Verified secondary registry SHA-256, absent while closed.';
+
 CREATE FUNCTION access.member(group_name name) RETURNS boolean
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
     SELECT EXISTS (
@@ -94,6 +114,7 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
         JOIN pg_roles u ON u.oid=m.member
         WHERE g.rolname=group_name AND u.rolname=session_user
           AND u.rolcanlogin AND NOT u.rolsuper AND m.inherit_option)
+        AND NOT EXISTS(SELECT FROM access.restore_gate WHERE opened_at IS NULL)
 $$;
 
 CREATE FUNCTION access.register_machine(login name, display text) RETURNS uuid
@@ -117,6 +138,7 @@ DECLARE actor uuid;
 BEGIN
     SELECT a.actor_id INTO actor FROM access.actors a JOIN pg_roles r ON r.oid=a.role_oid
     WHERE a.database_role=session_user AND r.rolname=session_user AND a.enabled
+      AND NOT EXISTS(SELECT FROM access.restore_gate WHERE opened_at IS NULL)
       AND r.rolcanlogin AND NOT (r.rolsuper OR r.rolcreaterole OR r.rolcreatedb OR r.rolbypassrls OR r.rolreplication)
       AND NOT pg_has_role(r.oid,'egi_core_owner','MEMBER')
       AND NOT pg_has_role(r.oid,'egi_session_broker','MEMBER')

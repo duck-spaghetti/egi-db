@@ -181,6 +181,46 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.address_activate(uuid,uuid)": [
+      "planned",
+      "Validate totals, compute metric positions and atomically switch the active build."
+    ],
+    "routine:api.address_begin(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)": [
+      "planned",
+      "Verify ANNCSU receipts and reserve or reuse a build."
+    ],
+    "routine:api.address_load_civics(uuid,jsonb)": [
+      "planned",
+      "Append civic records and original coordinates to a staging build."
+    ],
+    "routine:api.address_load_streets(uuid,jsonb)": [
+      "planned",
+      "Append up to ten thousand streets to a staging build."
+    ],
+    "routine:api.address_lookup(text,text,uuid,boolean)": [
+      "planned",
+      "Resolve one exact or free civic with optional estimates and an explicit map point."
+    ],
+    "routine:api.address_status()": [
+      "planned",
+      "Read active source hashes, licensing and transformation metadata."
+    ],
+    "routine:api.address_suggest(text,text,uuid,boolean,text)": [
+      "planned",
+      "Return bounded normalized street or civic suggestions for the active build."
+    ],
+    "routine:api.backup_begin(timestamp with time zone)": [
+      "planned",
+      "Establish a protective fence for a bounded backup."
+    ],
+    "routine:api.backup_finish(uuid,jsonb,text)": [
+      "planned",
+      "Record evidence of secondary backup against the frozen manifest."
+    ],
+    "routine:api.backup_manifest(uuid)": [
+      "planned",
+      "Pin all content in the repeatable-read dump snapshot."
+    ],
     "routine:api.close_session(text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -192,6 +232,42 @@
     "routine:api.deactivate_account(uuid)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.evidence_alias(uuid,text,text,uuid,uuid)": [
+      "planned",
+      "Resolve a historical reference or pin it exactly once."
+    ],
+    "routine:api.evidence_begin(uuid,uuid,jsonb)": [
+      "planned",
+      "Reserve a retryable acquisition or extraction intent before I/O."
+    ],
+    "routine:api.evidence_finish(uuid,jsonb)": [
+      "planned",
+      "Verify a committed intent against an object descriptor and seal its receipt."
+    ],
+    "routine:api.evidence_read(uuid,uuid,uuid)": [
+      "planned",
+      "Resolve authorized private storage for the original or an exact extraction."
+    ],
+    "routine:api.evidence_status(uuid)": [
+      "planned",
+      "Read the initiating actor’s intent, state, safe failure and receipt."
+    ],
+    "routine:api.evidence_step(uuid,text,text)": [
+      "planned",
+      "Record extraction start or an authorized safe failure."
+    ],
+    "routine:api.evidence_suppress(uuid,uuid,text)": [
+      "planned",
+      "Block use of an acquisition without erasing any retained bytes."
+    ],
+    "routine:api.evidence_use(uuid,uuid,text,text,boolean)": [
+      "planned",
+      "Place or release an operational use or retention hold."
+    ],
+    "routine:api.languages()": [
+      "planned",
+      "List registered languages and text directions."
     ],
     "routine:api.list_accounts()": [
       "planned",
@@ -217,9 +293,29 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.register_language(text,text,text,text)": [
+      "planned",
+      "Register a language name and writing direction without replacing an earlier definition."
+    ],
+    "routine:api.registry_ack(uuid,text)": [
+      "planned",
+      "Confirm publication of the exact registry digest to the secondary."
+    ],
+    "routine:api.registry_begin(uuid)": [
+      "planned",
+      "Bind the secondary pending marker to this permission transaction."
+    ],
+    "routine:api.registry_export()": [
+      "planned",
+      "Export the effective rights ceiling and suppressions for encrypted storage."
+    ],
     "routine:api.reissue_invitation(uuid,text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.retention_plan()": [
+      "planned",
+      "Inspect conservative 90-day eligibility and blockers without deleting bytes."
     ],
     "routine:api.revoke_session(uuid)": [
       "planned",
@@ -228,6 +324,42 @@
     "routine:api.set_grants(text,uuid,uuid,text[])": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.source_admit(uuid,text)": [
+      "planned",
+      "Record the first authorized publication admission for this origin."
+    ],
+    "routine:api.source_list()": [
+      "planned",
+      "List visible sources and current admission decisions."
+    ],
+    "routine:api.source_register(uuid,jsonb)": [
+      "planned",
+      "Register descriptive metadata once per actor and request key, without admitting it."
+    ],
+    "routine:api.territories()": [
+      "planned",
+      "List current territory names and their exact revision identifiers."
+    ],
+    "routine:api.territory_save(text,uuid,text,jsonb)": [
+      "planned",
+      "Save a named territory and optional boundary against its expected revision."
+    ],
+    "routine:api.translation_propose(uuid,uuid,text,text,text,text,text)": [
+      "planned",
+      "Record a human or AI wording for the currently selected original."
+    ],
+    "routine:api.translation_publish(uuid,uuid,uuid,uuid)": [
+      "planned",
+      "Advance the approved translation pointer after review and a version check."
+    ],
+    "routine:api.translation_review(uuid,uuid,boolean,text)": [
+      "planned",
+      "Approve or refuse one exact candidate with attribution."
+    ],
+    "routine:api.translation_worklist(uuid,text,integer,integer)": [
+      "planned",
+      "Inspect current original fields, proposals and fallback by catalogue and language."
     ],
     "routine:api.transport_append(uuid,text,jsonb)": [
       "planned",
@@ -256,6 +388,150 @@
     "routine:api.verify_session(text,text,uuid,uuid)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.vocabulary_axes(uuid)": [
+      "planned",
+      "List exact release and axis identifiers."
+    ],
+    "routine:api.vocabulary_mapping(uuid,uuid,uuid)": [
+      "planned",
+      "Resolve authorized source labels using a versioned mapping."
+    ],
+    "routine:api.vocabulary_release(text,text,jsonb,uuid)": [
+      "planned",
+      "Install a complete vocabulary version or fork one earlier release."
+    ],
+    "routine:api.vocabulary_terms(uuid,uuid,text,date,integer,integer)": [
+      "planned",
+      "Find effective concepts and their broader terms in a single release."
+    ],
+    "routine:geo.activate(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.address(text,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.address_source(text,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.build_key(date,text,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.check_receipt(jsonb,date)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.civic_key(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.civic_label(text,text,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.complete_build()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.load_accesses(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.load_streets(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.map_address(text,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.pin(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.require_staging(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.search_key(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.search_results(text,text,uuid,boolean,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.split_civic(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.status()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.street_candidates(uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.suggest(text,text,uuid,boolean,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:i18n.require_target(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:i18n.resolve(uuid,uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:i18n.unit(uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.add_location(uuid,jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.assert_evidence(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.available(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.content_manifest()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.describe_object(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.own_intent(uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.record_revocation()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.registry_snapshot()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.validate_descriptor(jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
     ],
     "routine:transports.check_ids(text[])": [
       "internal",
@@ -292,6 +568,22 @@
     "schema:api": [
       "internal",
       "Only supported entry points for application and importer operations."
+    ],
+    "schema:geo": [
+      "internal",
+      "Territories, frozen ANNCSU reference builds and separately reviewed geocoding."
+    ],
+    "schema:i18n": [
+      "internal",
+      "Original texts, exact translations and review history independent of delivery languages."
+    ],
+    "schema:sources": [
+      "internal",
+      "Private acquisition receipts, retained content, use and recovery fences."
+    ],
+    "schema:taxonomy": [
+      "internal",
+      "Release-scoped terms, hierarchy, original mapping labels and reviewed assignments."
     ],
     "schema:transports": [
       "internal",
@@ -341,6 +633,10 @@
       "internal",
       "One verified session binding per transaction. A request cannot switch user, purpose or target."
     ],
+    "table:access.restore_gate": [
+      "internal",
+      "Recovery interlock. Absence means a new installation. A closed gate denies normal callers."
+    ],
     "table:access.scopes": [
       "internal",
       "Registered authorization boundaries. A UUID alone never grants access."
@@ -356,6 +652,146 @@
     "table:access.visibility_policies": [
       "internal",
       "Immediate masking decisions applied to current and historical presentations."
+    ],
+    "table:geo.active_address_builds": [
+      "internal",
+      "Compare-and-swap pointer for the Rome reference dataset."
+    ],
+    "table:geo.address_builds": [
+      "internal",
+      "One Rome ANNCSU build, source receipts and transformation versions."
+    ],
+    "table:geo.civic_numbers": [
+      "internal",
+      "Source civic entry including incomplete and unlocated addresses."
+    ],
+    "table:geo.streets": [
+      "internal",
+      "One official street and its optional representative entrance."
+    ],
+    "table:geo.territories": [
+      "internal",
+      "Named area with a pointer to its currently selected shape."
+    ],
+    "table:geo.territory_revisions": [
+      "internal",
+      "One name and optional boundary at an exact version."
+    ],
+    "table:i18n.content_units": [
+      "internal",
+      "One original version of a field in one language for one entity."
+    ],
+    "table:i18n.languages": [
+      "internal",
+      "Available language and writing direction, separate from service delivery."
+    ],
+    "table:i18n.translation_heads": [
+      "internal",
+      "Current approved wording per catalogue, original text and target language."
+    ],
+    "table:i18n.translation_publications": [
+      "internal",
+      "Approved wording eligible for the next frozen catalogue selection."
+    ],
+    "table:i18n.translation_reviews": [
+      "internal",
+      "One accountable review per translation proposal."
+    ],
+    "table:i18n.translation_update_requests": [
+      "internal",
+      "Current listing fields to check for missing or stale translations."
+    ],
+    "table:i18n.translations": [
+      "internal",
+      "A human or machine candidate for an exact original in one catalogue."
+    ],
+    "table:sources.acquisitions": [
+      "internal",
+      "One observed copy of a resource. Equal bytes can have independent histories."
+    ],
+    "table:sources.backup_contents": [
+      "internal",
+      "Content membership frozen with the dump snapshot."
+    ],
+    "table:sources.backup_sets": [
+      "internal",
+      "Protective fence before export and verified secondary receipt after completion."
+    ],
+    "table:sources.cm_aliases": [
+      "internal",
+      "Immutable historical archive mapping to an acquisition and optional extraction."
+    ],
+    "table:sources.contents": [
+      "internal",
+      "Verified bytes identified by source and digest with a fixed size."
+    ],
+    "table:sources.extractions": [
+      "internal",
+      "One derived document version produced from an exact acquisition."
+    ],
+    "table:sources.intents": [
+      "internal",
+      "Durable original or extraction request with lifecycle and replay receipt."
+    ],
+    "table:sources.registry": [
+      "internal",
+      "Registered source metadata, separate from publication consent and private documents."
+    ],
+    "table:sources.registry_events": [
+      "internal",
+      "Irreversible history of revoked grants, disabled principals and suppressions."
+    ],
+    "table:sources.registry_fences": [
+      "internal",
+      "One secondary-first permission transaction and acknowledgement."
+    ],
+    "table:sources.resources": [
+      "internal",
+      "One monitored upstream document or stream belonging to a source."
+    ],
+    "table:sources.storage_locations": [
+      "internal",
+      "Private location of verified bytes, including independent recovery locations."
+    ],
+    "table:sources.suppressions": [
+      "internal",
+      "Permanent denial of ordinary access to a specific acquisition."
+    ],
+    "table:sources.uses": [
+      "internal",
+      "Retention claim by a consumer or operator, with explicit release."
+    ],
+    "table:taxonomy.axes": [
+      "internal",
+      "One dimension within a vocabulary."
+    ],
+    "table:taxonomy.broader_links": [
+      "internal",
+      "One directed edge to a broader term in the same edition. Cycles are rejected."
+    ],
+    "table:taxonomy.release_axes": [
+      "internal",
+      "Exact membership and label of an axis in a release."
+    ],
+    "table:taxonomy.releases": [
+      "internal",
+      "One sealed vocabulary release and its immutable producer inputs."
+    ],
+    "table:taxonomy.source_mappings": [
+      "internal",
+      "Original producer label mapped to an exact released term."
+    ],
+    "table:taxonomy.term_revisions": [
+      "internal",
+      "One term definition and effective interval in a release."
+    ],
+    "table:taxonomy.terms": [
+      "internal",
+      "Stable concept code within one axis."
+    ],
+    "table:taxonomy.vocabularies": [
+      "internal",
+      "Stable vocabulary independent of publication."
     ],
     "table:transports.departures": [
       "internal",

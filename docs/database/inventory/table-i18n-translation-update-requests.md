@@ -1,0 +1,31 @@
+# i18n.translation_update_requests
+
+[Home](../../README.md) · [Domain](../../domains/i18n.md) · [Contract](../../contracts/references.md) · [Index](inventory-i18n.md)
+
+Current listing fields to check for missing or stale translations.
+
+**table** · internal · `005_references`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Retain the original text. Obsolete translations cannot silently replace a new source.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
+| `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
+| `content_id` | `uuid` | no |  | Original wording identity shared by unchanged revisions of one field. |
+
+## Keys and rules
+
+- `translation_update_requests_content_id_fkey` · `FOREIGN KEY (content_id) REFERENCES i18n.content_units(content_id)`
+  - 0..many children to 1 parent · [`table:i18n.content_units`](table-i18n-content-units.md)
+- `translation_update_requests_pkey` · `PRIMARY KEY (catalogue_id, listing_id, content_id)`
+- `translation_scope` · `CREATE INDEX translation_scope ON i18n.translation_update_requests USING btree (catalogue_id, content_id)`
+- `translation_update_requests_pkey` · `CREATE UNIQUE INDEX translation_update_requests_pkey ON i18n.translation_update_requests USING btree (catalogue_id, listing_id, content_id)`
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md), [`routine:i18n.require_target(uuid,uuid)`](routine-i18n-require-target-453b73cc41.md)

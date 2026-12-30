@@ -1,0 +1,42 @@
+# sources inventory
+
+[All domains](README.md)
+
+
+## Routine
+
+- [`routine:sources.add_location(uuid,jsonb,boolean)`](routine-sources-add-location-9171c3c262.md)
+- [`routine:sources.assert_evidence(uuid,uuid,boolean)`](routine-sources-assert-evidence-51b3cf9477.md)
+- [`routine:sources.available(uuid)`](routine-sources-available-93ca378010.md)
+- [`routine:sources.content_manifest()`](routine-sources-content-manifest-d773d01aa4.md)
+- [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)
+- [`routine:sources.own_intent(uuid,boolean)`](routine-sources-own-intent-45dea2b64b.md)
+- [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)
+- [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
+- [`routine:sources.validate_descriptor(jsonb)`](routine-sources-validate-descriptor-5a7bc55c50.md)
+
+## Schema
+
+- [`schema:sources`](schema-sources.md)
+
+## Sequence
+
+- [`sequence:sources.registry_events_event_id_seq`](sequence-sources-registry-events-event-id-seq.md)
+- [`sequence:sources.uses_use_id_seq`](sequence-sources-uses-use-id-seq.md)
+
+## Table
+
+- [`table:sources.acquisitions`](table-sources-acquisitions.md)
+- [`table:sources.backup_contents`](table-sources-backup-contents.md)
+- [`table:sources.backup_sets`](table-sources-backup-sets.md)
+- [`table:sources.cm_aliases`](table-sources-cm-aliases.md)
+- [`table:sources.contents`](table-sources-contents.md)
+- [`table:sources.extractions`](table-sources-extractions.md)
+- [`table:sources.intents`](table-sources-intents.md)
+- [`table:sources.registry`](table-sources-registry.md)
+- [`table:sources.registry_events`](table-sources-registry-events.md)
+- [`table:sources.registry_fences`](table-sources-registry-fences.md)
+- [`table:sources.resources`](table-sources-resources.md)
+- [`table:sources.storage_locations`](table-sources-storage-locations.md)
+- [`table:sources.suppressions`](table-sources-suppressions.md)
+- [`table:sources.uses`](table-sources-uses.md)

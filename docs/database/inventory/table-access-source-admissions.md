@@ -22,8 +22,17 @@ Protect credentials and identities. Retain decision history separately from expi
 
 ## Keys and rules
 
+- `admitted_origin` · `FOREIGN KEY (source_id) REFERENCES sources.registry(source_id)`
+  - 0..1 children to 1 parent · [`table:sources.registry`](table-sources-registry.md)
 - `source_admissions_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
 - `source_admissions_pkey` · `PRIMARY KEY (source_id)`
 - `source_admissions_reason_check` · `CHECK (access.has_text(reason))`
 - `source_admissions_pkey` · `CREATE UNIQUE INDEX source_admissions_pkey ON access.source_admissions USING btree (source_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.source_admissions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.source_admit(uuid,text)`](routine-api-source-admit-a884a58ac2.md), [`routine:api.source_list()`](routine-api-source-list-ae47ed6e9e.md)
+- Target of writes (inferred) · [`routine:api.source_admit(uuid,text)`](routine-api-source-admit-a884a58ac2.md)

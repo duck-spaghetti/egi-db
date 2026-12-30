@@ -20,6 +20,10 @@ The SQL and database indexes describe the installed contract on this branch.
 | Accessi · Identity and grants | [access](domains/access.md) | [Sessions](contracts/access.md) |
 | Confine SQL · SQL boundary | [api](domains/api.md) | [Operations](contracts/README.md) |
 | Orari · Timetables | [transports](domains/transports.md) | [Exact editions](contracts/transports.md) |
+| Documenti · Originals | [sources](domains/sources.md) | [Receipts and retention](contracts/sources.md) |
+| Indirizzi · Addresses | [geo](domains/geo.md) | [Reference builds](contracts/references.md) |
+| Vocabolari · Vocabularies | [taxonomy](domains/taxonomy.md) | [Releases](contracts/references.md) |
+| Lingue · Wording | [i18n](domains/i18n.md) | [Translations](contracts/references.md) |
 
 ## Guide operative · How to
 

@@ -2,14 +2,18 @@
 
 [Home](../../README.md) · [Reading guide](../README.md)
 
-**340 objects** · active 0 · internal 320 · planned 20 · legacy 0 · retirement_candidate 0 · unknown 0
+**939 objects** · active 0 · internal 882 · planned 57 · legacy 0 · retirement_candidate 0 · unknown 0
 
 ## Domains
 
 - [_shared](inventory-_shared.md) · role 13
-- [access](inventory-access.md) · constraint 152, index 30, routine 29, schema 1, sequence 2, table 15, trigger 6
-- [api](inventory-api.md) · routine 20, schema 1
+- [access](inventory-access.md) · constraint 163, index 31, routine 29, schema 1, sequence 2, table 16, trigger 9
+- [api](inventory-api.md) · routine 57, schema 1
+- [geo](inventory-geo.md) · constraint 80, index 18, routine 20, schema 1, table 6, trigger 2
+- [i18n](inventory-i18n.md) · constraint 77, index 14, routine 3, schema 1, table 7, trigger 4
 - [public](inventory-public.md) · extension 2
+- [sources](inventory-sources.md) · constraint 155, index 32, routine 9, schema 1, sequence 2, table 14, trigger 7
+- [taxonomy](inventory-taxonomy.md) · constraint 69, index 13, schema 1, table 8, trigger 2
 - [transports](inventory-transports.md) · constraint 49, index 7, routine 7, schema 1, table 4, trigger 1
 
 ## Reviewed revisions

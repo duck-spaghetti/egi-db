@@ -27,6 +27,10 @@ Protect credentials and identities. Retain decision history separately from expi
 
 ## Keys and rules
 
+- `automated_area` · `FOREIGN KEY (territory_id) REFERENCES geo.territories(territory_id)`
+  - 0..many children to 0..1 parent · [`table:geo.territories`](table-geo-territories.md)
+- `automated_origin` · `FOREIGN KEY (source_id) REFERENCES sources.registry(source_id)`
+  - 0..many children to 1 parent · [`table:sources.registry`](table-sources-registry.md)
 - `automation_policies_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
 - `automation_policies_approved_by_fkey` · `FOREIGN KEY (approved_by) REFERENCES access.actors(actor_id)`

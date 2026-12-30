@@ -1,0 +1,18 @@
+# sources.available(uuid)
+
+[Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `004_sources`
+
+`(acquisition uuid) → boolean`
+
+sql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Reads (inferred) · [`table:sources.acquisitions`](table-sources-acquisitions.md), [`table:sources.suppressions`](table-sources-suppressions.md)
+- Target of calls (inferred) · [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md), [`routine:sources.assert_evidence(uuid,uuid,boolean)`](routine-sources-assert-evidence-51b3cf9477.md), [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)

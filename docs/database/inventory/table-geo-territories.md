@@ -1,0 +1,36 @@
+# geo.territories
+
+[Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
+
+Named area with a pointer to its currently selected shape.
+
+**table** · internal · `005_references`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep referenced builds and past decisions. Re-evaluate positions after address changes.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `territory_id` | `uuid` | no | gen_random_uuid() | Geographic scope. Null leaves this rule independent of territory. |
+| `code` | `text` | no |  | Stable machine-readable code in this scope. |
+| `head` | `uuid` | no |  | Currently selected immutable revision. |
+
+## Keys and rules
+
+- `territories_code_check` · `CHECK (access.has_text(code))`
+- `territories_code_key` · `UNIQUE (code)`
+- `territories_pkey` · `PRIMARY KEY (territory_id)`
+- `territory_head` · `FOREIGN KEY (territory_id, head) REFERENCES geo.territory_revisions(territory_id, revision_id) DEFERRABLE INITIALLY DEFERRED`
+  - 0..1 children to 1 parent · [`table:geo.territory_revisions`](table-geo-territory-revisions.md)
+- `territories_code_key` · `CREATE UNIQUE INDEX territories_code_key ON geo.territories USING btree (code)`
+- `territories_pkey` · `CREATE UNIQUE INDEX territories_pkey ON geo.territories USING btree (territory_id)`
+
+## Connections
+
+- Target of mentions (inferred) · [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)
+- Target of reads (inferred) · [`routine:api.territories()`](routine-api-territories-e44a44b156.md), [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)
+- Target of references (catalogue) · [`constraint:access.automation_policies.automated_area`](table-access-automation-policies.md), [`constraint:geo.territory_revisions.territory_revisions_territory_id_fkey`](table-geo-territory-revisions.md)
+- Target of writes (inferred) · [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)

@@ -1,0 +1,18 @@
+# sources.content_manifest()
+
+[Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `004_sources`
+
+`() → jsonb`
+
+sql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Reads (inferred) · [`table:sources.contents`](table-sources-contents.md), [`table:sources.storage_locations`](table-sources-storage-locations.md)
+- Target of calls (inferred) · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md)

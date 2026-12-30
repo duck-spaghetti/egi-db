@@ -9,6 +9,8 @@ Do not put a private schema in an application search path.
 
 - [Identity, session and capability checks](access.md)
 - [Scheduled transport feeds](transports.md)
+- [Sources, acquisition, retention and backup](sources.md)
+- [Territories, address builds, vocabulary and translation](references.md)
 
 ## Errors and transactions
 

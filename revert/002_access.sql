@@ -41,6 +41,7 @@ DROP FUNCTION
     access.register_machine,
     access.member;
 DROP TABLE
+    access.restore_gate,
     access.contact_protection_resolutions,
     access.contact_protection_scopes,
     access.contact_protections,

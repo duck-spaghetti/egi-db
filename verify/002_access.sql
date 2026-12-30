@@ -8,6 +8,7 @@ DO $verify$
 DECLARE obj text;
 BEGIN
     FOREACH obj IN ARRAY ARRAY[
+        'access.restore_gate',
         'access.actors',
         'access.accounts',
         'access.identities',

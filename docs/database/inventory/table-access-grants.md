@@ -33,8 +33,10 @@ Protect credentials and identities. Retain decision history separately from expi
 - `grants_pkey` · `PRIMARY KEY (actor_id, kind, resource_id, capability)`
 - `grants_by_resource` · `CREATE INDEX grants_by_resource ON access.grants USING btree (kind, resource_id)`
 - `grants_pkey` · `CREATE UNIQUE INDEX grants_pkey ON access.grants USING btree (actor_id, kind, resource_id, capability)`
+- `record_revoke` · `CREATE TRIGGER record_revoke AFTER DELETE ON access.grants FOR EACH ROW EXECUTE FUNCTION sources.record_revocation()`
+  - [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:access.allowed(uuid,text,uuid,text)`](routine-access-allowed-84b5caf35c.md), [`routine:access.need(text,uuid,text,boolean,uuid,boolean)`](routine-access-need-f387ddf0c3.md)
+- Target of reads (inferred) · [`routine:access.allowed(uuid,text,uuid,text)`](routine-access-allowed-84b5caf35c.md), [`routine:access.need(text,uuid,text,boolean,uuid,boolean)`](routine-access-need-f387ddf0c3.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
 - Target of writes (inferred) · [`routine:access.open_scope(text,uuid,uuid,text[])`](routine-access-open-scope-42e4d85b5a.md), [`routine:api.set_grants(text,uuid,uuid,text[])`](routine-api-set-grants-d36334733a.md)

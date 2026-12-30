@@ -57,6 +57,7 @@
 - [`table:access.identities`](table-access-identities.md)
 - [`table:access.invitations`](table-access-invitations.md)
 - [`table:access.request_actors`](table-access-request-actors.md)
+- [`table:access.restore_gate`](table-access-restore-gate.md)
 - [`table:access.scopes`](table-access-scopes.md)
 - [`table:access.sessions`](table-access-sessions.md)
 - [`table:access.source_admissions`](table-access-source-admissions.md)

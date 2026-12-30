@@ -1,0 +1,61 @@
+# geo.civic_numbers
+
+[Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
+
+Source civic entry including incomplete and unlocated addresses.
+
+**table** · internal · `005_references`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep referenced builds and past decisions. Re-evaluate positions after address changes.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `snapshot_id` | `uuid` | no |  | Pinned ANNCSU build identity. |
+| `access_id` | `text` | no |  | Opaque ANNCSU entry key in this snapshot. |
+| `street_id` | `text` | no |  | Opaque ANNCSU street identifier inside the build. |
+| `civic` | `text` | no |  | Original street number or empty string when unavailable. |
+| `exponent` | `text` | no | ''::text | Source suffix or empty string. |
+| `specificity` | `text` | no | ''::text | Source civic qualifier or empty string. |
+| `metric` | `text` | no | ''::text | Original metric distance token or empty string. |
+| `snc` | `text` | no | ''::text | Original unnumbered civic marker or empty string. |
+| `longitude` | `double precision` | yes |  | Source EPSG:6706 X in degrees east. Null without coordinates. |
+| `latitude` | `double precision` | yes |  | Source EPSG:6706 Y in degrees north. Null without coordinates. |
+| `method` | `text` | no | ''::text | ANNCSU coordinate method code, empty when unknown. |
+| `source_fields` | `jsonb` | no | '{}'::jsonb | Original administrative fields retained for attribution. |
+| `point_m` | `public.geometry(Point,7792)` | yes |  | Metric source point in EPSG:7792, in metres. Null without a source pair. |
+| `match_key` | `text` | yes | generated geo.civic_key(geo.civic_label(civic, exponent, specificity, metric, snc)) | Conservative case and slash folding for exact civic matches. |
+| `civic_number` | `bigint` | yes | generated  CASE     WHEN ((civic ~ '^[0-9]{1,5}$'::text) AND (exponent = ''::text) AND (specificity = ''::text) AND (metric = ''::text) AND (snc = ''::text)) THEN (civic)::bigint     ELSE NULL::bigint END | Plain integer when unqualified. Null for entries ineligible for interpolation. |
+
+## Keys and rules
+
+- `civic_numbers_access_id_check` · `CHECK ((access_id ~ '^[0-9]{1,15}$'::text))`
+- `civic_numbers_check` · `CHECK (((civic <> ''::text) OR (metric <> ''::text) OR (snc <> ''::text)))`
+- `civic_numbers_check1` · `CHECK ((((longitude IS NULL) AND (latitude IS NULL)) OR ((longitude IS NOT NULL) AND (latitude IS NOT NULL) AND ((longitude >= (11.9)::double precision) AND (longitude <= (13)::double precision)) AND ((latitude >= (41.5)::double precision) AND (latitude <= (42.3)::double precision)) AND (method <> ''::text))))`
+- `civic_numbers_civic_check` · `CHECK ((length(civic) <= 5))`
+- `civic_numbers_exponent_check` · `CHECK ((length(exponent) <= 15))`
+- `civic_numbers_method_check` · `CHECK ((method = ANY (ARRAY[''::text, '1'::text, '2'::text, '3'::text, '4'::text, '5'::text])))`
+- `civic_numbers_metric_check` · `CHECK ((length(metric) <= 6))`
+- `civic_numbers_pkey` · `PRIMARY KEY (snapshot_id, access_id)`
+- `civic_numbers_snapshot_id_street_id_civic_exponent_specific_key` · `UNIQUE (snapshot_id, street_id, civic, exponent, specificity, metric, snc)`
+- `civic_numbers_snapshot_id_street_id_fkey` · `FOREIGN KEY (snapshot_id, street_id) REFERENCES geo.streets(snapshot_id, street_id)`
+  - 0..many children to 1 parent · [`table:geo.streets`](table-geo-streets.md)
+- `civic_numbers_snc_check` · `CHECK ((length(snc) <= 5))`
+- `civic_numbers_source_fields_check` · `CHECK ((jsonb_typeof(source_fields) = 'object'::text))`
+- `civic_numbers_specificity_check` · `CHECK ((length(specificity) <= 5))`
+- `catalog_access_point` · `CREATE INDEX catalog_access_point ON geo.civic_numbers USING gist (point_m) WHERE (point_m IS NOT NULL)`
+- `catalog_access_street` · `CREATE INDEX catalog_access_street ON geo.civic_numbers USING btree (snapshot_id, street_id)`
+- `catalog_civic_anchor` · `CREATE INDEX catalog_civic_anchor ON geo.civic_numbers USING btree (snapshot_id, street_id, ((civic_number % (2)::bigint)), civic_number) WHERE ((point_m IS NOT NULL) AND (civic_number IS NOT NULL))`
+- `catalog_civic_match` · `CREATE INDEX catalog_civic_match ON geo.civic_numbers USING btree (snapshot_id, street_id, match_key text_pattern_ops)`
+- `civic_numbers_pkey` · `CREATE UNIQUE INDEX civic_numbers_pkey ON geo.civic_numbers USING btree (snapshot_id, access_id)`
+- `civic_numbers_snapshot_id_street_id_civic_exponent_specific_key` · `CREATE UNIQUE INDEX civic_numbers_snapshot_id_street_id_civic_exponent_specific_key ON geo.civic_numbers USING btree (snapshot_id, street_id, civic, exponent, specificity, metric, snc)`
+
+## Connections
+
+- Target of mentions (inferred) · [`routine:geo.address_source(text,text,uuid,boolean)`](routine-geo-address-source-a7056f890f.md)
+- Target of reads (inferred) · [`routine:geo.activate(uuid,uuid)`](routine-geo-activate-a0c1418ed6.md), [`routine:geo.address_source(text,text,uuid,boolean)`](routine-geo-address-source-a7056f890f.md), [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
+- Target of references (catalogue) · [`constraint:geo.streets.representative_access_fk`](table-geo-streets.md)
+- Target of writes (inferred) · [`routine:geo.activate(uuid,uuid)`](routine-geo-activate-a0c1418ed6.md), [`routine:geo.load_accesses(uuid,jsonb)`](routine-geo-load-accesses-90484ea0a5.md)

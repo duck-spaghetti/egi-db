@@ -1,0 +1,18 @@
+# i18n.resolve(uuid,uuid,text,uuid)
+
+[Home](../../README.md) · [Domain](../../domains/i18n.md) · [Contract](../../contracts/references.md) · [Index](inventory-i18n.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `005_references`
+
+`(scope uuid, unit uuid, requested text, pin uuid) → jsonb`
+
+sql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Reads (inferred) · [`table:i18n.content_units`](table-i18n-content-units.md), [`table:i18n.languages`](table-i18n-languages.md), [`table:i18n.translation_publications`](table-i18n-translation-publications.md), [`table:i18n.translations`](table-i18n-translations.md)
+- Target of calls (inferred) · [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md)
