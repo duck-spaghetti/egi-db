@@ -42,8 +42,10 @@ end-to-end acceptance criterion. Exploration and workspace agent documentation u
 the workspace ownership label. One milestone is one task set and reviewable branch;
 split an oversized milestone before ticketing.
 
-At approval, record the specification, task mapping, branch/worktree, mode and
-delivery grant. Whole-set is the default with one final in-depth review; stepwise
+At approval, record the specification, task mapping, branch, main checkout path,
+mode and delivery grant. Use that checkout across milestones as described in
+[workspace establishment](planning-and-collaboration.md#workspace-establishment).
+Whole-set is the default with one final in-depth review; stepwise
 pauses at the agreed task boundary. In whole-set mode continue through the approved
 sequence, stopping for a user-reserved decision or an unfixable failure. Material
 scope or acceptance changes require a new decision. An assignment can authorize

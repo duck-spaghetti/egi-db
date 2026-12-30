@@ -46,3 +46,12 @@ including private egi-planning for workspace/private planning. This local adopti
 updates tracker, workflow and collaboration references together; earlier baseline
 checkpoints above remain historical. See [tracker conventions](issue-tracker.md).
 Phase gates, task ownership, pauses, acceptance and delivery authority are unchanged.
+
+## Local workspace rule — 2026-12-30
+
+The user selected a single working copy for `egi_database`. This local exception
+to the common baseline pinned above replaces the dedicated task worktree rule
+in [workspace establishment](planning-and-collaboration.md#workspace-establishment).
+Use the main checkout across branches. Preserve existing worktrees and private
+handoff material. The branch conventions, database isolation requirements and
+approval gates remain in force. Sibling repositories retain their own policies.

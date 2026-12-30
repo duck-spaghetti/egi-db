@@ -21,3 +21,7 @@ The existing adapter pin `dd367beb` remains valid. It has the same plan
 and a different file layout. Keep its original checkout for historical
 verification. Switching checkouts never requires rewriting the registry.
 Do not apply the new project to the legacy 93-change database.
+
+**Workspace update, 2026-12-30.** The checkout guidance above records
+the original handoff. For current verification, keep the historical pin
+and follow the [single working copy rule](../agents/planning-and-collaboration.md#workspace-establishment).

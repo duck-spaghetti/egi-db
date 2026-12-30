@@ -88,8 +88,8 @@ A later change invalidates the [adapter pin](contracts/access.md#adapter-preflig
 Update the attestation and consumer pins together for the next accepted chain.
 Local trials never advance that pin.
 
-1. Save both old and proposed bodies using `render` on the corresponding
-   checkouts before adding any new files. Review each definition and
+1. In the same working copy, save the old body with `render` before editing,
+   then render the proposed body before adding new files. Review each definition and
    restore the baseline module to its released contents. Use a separately
    named path per revision, for example `sql/transports/trips_v1.sql`
    and `sql/transports/trips_v2.sql`. A released path never changes.

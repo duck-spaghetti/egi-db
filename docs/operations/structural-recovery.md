@@ -61,16 +61,42 @@ endpoints. Account for all post-cutover writes and losses of authority
 before reconnecting earlier clients. An older copy must not undo new
 restrictions. If reconciliation is incomplete keep the target closed.
 
-For the original project `egi_database`, create an independent checkout of
-the matching revision in a new directory and use that revision's own
+For the original project `egi_database`, use the matching revision's own
 tools on a **different disposable cluster**. Never rewrite a registry to
-make the project names match.
+make the project names match. For an authorized historical rehearsal, start
+on a named branch in the [main working copy](../agents/planning-and-collaboration.md#workspace-establishment).
+Confirm the checkout is clean and idle. Record the branch and commit, then
+switch in place. The older revision may list existing Obsidian settings as
+untracked. Compare status on that revision before and after the checks.
+Return to the recorded branch even on test failure if the checkout is unchanged.
 
 ```sh
-git worktree add --detach ../egi-db-original-93 0c7e111b7f7b96b40da443371ce21566322d1ae8
-cd ../egi-db-original-93
-python3 scripts/check.py --profile quick --json
-python3 scripts/sqitch_disposable.py
+(
+  set -e
+  branch=$(git symbolic-ref --short HEAD)
+  original=$(git rev-parse HEAD)
+  printf 'Starting branch %s at %s\n' "$branch" "$original"
+  state=$(git status --porcelain --untracked-files=all)
+  test -z "$state"
+  pin=0c7e111b7f7b96b40da443371ce21566322d1ae8
+  git switch --no-overwrite-ignore --detach "$pin"
+  before=$(git status --porcelain --untracked-files=all)
+  result=0
+  python3 scripts/check.py --profile quick --json &&
+    python3 scripts/sqitch_disposable.py || result=$?
+  printf 'Historical checks exited with %s\n' "$result"
+  after=$(git status --porcelain --untracked-files=all)
+  current=$(git rev-parse HEAD)
+  ref=$(git rev-parse --abbrev-ref HEAD)
+  tip=$(git rev-parse --verify "refs/heads/$branch")
+  if test "$before" != "$after" || test "$current" != "$pin" ||
+     test "$ref" != HEAD || test "$tip" != "$original"; then
+    echo 'Working copy or original branch changed. Inspect before returning.' >&2
+    exit 1
+  fi
+  git switch --no-overwrite-ignore "$branch" || exit 1
+  exit "$result"
+)
 ```
 
 The [historical record](../history.md) explains why this procedure and the
