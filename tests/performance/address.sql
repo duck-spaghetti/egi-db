@@ -16,3 +16,9 @@ RESET SESSION AUTHORIZATION;
 SELECT count(*),pg_total_relation_size('geo.civic_numbers') FROM geo.civic_numbers;
 EXPLAIN (ANALYZE,BUFFERS,COSTS OFF)
 SELECT * FROM geo.civic_numbers WHERE snapshot_id=:'snap' AND street_id='1' AND match_key='9100';
+\echo inspect_address_plans
+\ir trace-queries.sql
+BEGIN READ ONLY;
+SET LOCAL SESSION AUTHORIZATION fixture_map;
+SELECT api.address_lookup('1','9100')->>'membership';
+ROLLBACK;

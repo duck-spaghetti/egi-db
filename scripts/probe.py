@@ -17,8 +17,14 @@ from devchecks.resources import OwnedCluster
 PG = Path(os.environ.get('EGI_PG_BIN', '/Library/PostgreSQL/18/bin'))
 
 
-def release_plans(log):
-    """Show the real nested Map selections and fail a selective sequential scan."""
+def lookup_plans(log, scope):
+    """Check nested API lookups after timing, including the actual generic transport plans."""
+    targets, minimum = {
+        'release': ({'release_entries', 'service_revisions'}, 3),
+        'timetable': ({'departures', 'trips'}, 8),
+        'address': ({'civic_numbers'}, 1),
+    }[scope]
+
     def walk(node):
         """Yield all plan nodes in depth-first order."""
         yield node
@@ -26,23 +32,33 @@ def release_plans(log):
             yield from walk(child)
 
     count = 0
+    observed = []
     for part in log.split(' ms  plan:\n')[1:]:
         data, _ = json.JSONDecoder().raw_decode(part.lstrip())
-        if 'FROM catalogue.release_entries e JOIN cards.service_revisions' not in data.get('Query Text', ''):
+        nodes = list(walk(data['Plan']))
+        if not any(node.get('Relation Name') in targets for node in nodes):
+            continue
+        if scope == 'release' and 'FROM catalogue.release_entries e JOIN cards.service_revisions' not in data['Query Text']:
             continue
         count += 1
         scans = []
-        for node in walk(data['Plan']):
-            if 'Relation Name' not in node:
+        for node in nodes:
+            relation = node.get('Relation Name')
+            if not relation and 'Index Name' not in node:
                 continue
-            relation = node['Relation Name']
             scans.append([relation, node['Node Type'], node.get('Index Name'),
                           node['Actual Rows'], node['Actual Loops']])
-            if relation in ('service_revisions', 'release_entries') and node['Node Type'] == 'Seq Scan':
-                raise AssertionError(f'Unbounded release scan {scans}')
-        print(json.dumps(dict(case='release-plan', ordinal=count, scans=scans)))
-    if count < 3:
-        raise AssertionError(f'Expected page, search and point plans. Found {count}')
+            if relation in targets:
+                if node['Node Type'] == 'Seq Scan':
+                    raise AssertionError(f'Unbounded {scope} scan {scans}')
+                observed.append((relation, node['Actual Rows']))
+        print(json.dumps(dict(case=scope + '-plan', ordinal=count, scans=scans)))
+    if count < minimum:
+        raise AssertionError(f'Expected {minimum} {scope} lookups. Found {count}')
+    if scope == 'timetable':
+        expected = [('departures', 10), ('departures', 400), ('departures', 1), ('trips', 500)]
+        if sorted(observed) != sorted(expected * 2):
+            raise AssertionError(f'Unexpected nested row counts {observed}')
 
 
 def run(cluster, sql, directory=ROOT):
@@ -53,8 +69,11 @@ def run(cluster, sql, directory=ROOT):
     if result.returncode:
         print(result.stdout[-1000:], result.stderr[-3000:], file=sys.stderr)
         raise SystemExit(result.returncode)
-    if 'inspect_release_plans' in result.stdout:
-        release_plans(result.stderr)
+    for scope in ('release', 'timetable', 'address'):
+        if f'inspect_{scope}_plans' in result.stdout:
+            lookup_plans(result.stderr, scope)
+    if 'summary size|' in result.stdout and 'summary size|4' not in result.stdout.splitlines():
+        raise AssertionError('Expected four summaries from the small comparison')
     if 'WARNING:' in result.stderr:
         print(result.stderr[-600:], file=sys.stderr)
     return result.stdout.strip()

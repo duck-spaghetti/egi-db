@@ -35,11 +35,20 @@ binary. No database verification profile installs it.
 python3 scripts/probe.py --legacy tests/performance/legacy.sql
 python3 scripts/probe.py tests/contract/actors.sql tests/performance/address.sql tests/performance/small.sql
 python3 scripts/probe.py tests/contract/actors.sql tests/performance/directory.sql
-"$APP_PYTHON" -B scripts/probe.py tests/contract/actors.sql tests/performance/timetable.sql tests/performance/compare.py
+"$APP_PYTHON" -B scripts/probe.py tests/contract/actors.sql tests/performance/timetable.sql tests/performance/compare.py tests/performance/timetable-plans.sql
 ```
 
 Compare the archived and current SQL against the same small directory
-and address workloads. Use 10,000 services including multiple sites and
+and address workloads. The four-offer summary includes the header
+and counts in both cases. Check the printed summary size. In addition
+to timing, the probes use PostgreSQL's bundled `auto_explain` module
+on the private cluster to inspect nested queries from the Map, civic
+number and timetable readers. A sequential scan of the targeted large
+tables fails the probe. For timetables check both the unfiltered and
+route-filtered cases after the client benchmarks. Expect 10, 400, 1
+and 500 rows per feed. Keep this instrumentation off while timing.
+
+Use 10,000 services including multiple sites and
 remote services for absolute import, adoption, publication and read times.
 For timetables, compare every field against SQLite for each feed with
 100,000 trips, 100,000 groups and 800,000 minute values each. Include
@@ -50,7 +59,6 @@ the median and p95 of 120 hot reads after warm-up.
 Record first use separately. Cold here means the first invocation on a
 backend. The operating system cache remains intact. For transport also
 record the first lookup after connection preparation across 30 new
-connections per feed. A persistent
-connection is part of that measurement. Compare equivalent work and
+connections per feed. A persistent connection is part of that measurement. Compare equivalent work and
 investigate reproducible regressions above 20%. These local timings do
 not predict production throughput. Every benchmark discards its target.

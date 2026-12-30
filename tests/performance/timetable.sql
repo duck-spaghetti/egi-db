@@ -44,15 +44,3 @@ SELECT 'peak',relname,n_live_tup,pg_total_relation_size(relid) FROM pg_stat_user
 VACUUM (FULL,ANALYZE) transports.trips,transports.departures,transports.patterns,transports.versions;
 SELECT 'live',relname,n_live_tup,pg_total_relation_size(relid) FROM pg_stat_user_tables
     WHERE schemaname='transports' ORDER BY relname;
-SELECT version_key AS edition FROM transports.versions WHERE feed='roma_mobilita' \gset
-SELECT array_agg('S'||(i*233)) AS stops FROM generate_series(0,39) i \gset
-SELECT array_agg('T'||(i*197)) AS trips FROM generate_series(0,499) i \gset
-EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT d.stop_id,d.route_id,d.direction_id,d.headsign,d.service_id,d.minutes
-    FROM transports.departures d
-    WHERE d.version_key=:'edition' AND d.stop_id='S0';
-EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT d.stop_id,d.route_id,d.direction_id,d.headsign,d.service_id,d.minutes
-    FROM transports.departures d
-    WHERE d.version_key=:'edition' AND d.stop_id=ANY(:'stops'::text[]);
-EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT t.trip_id,t.route_id,t.direction_id,t.headsign
-    FROM transports.trips t
-    WHERE t.version_key=:'edition' AND t.trip_id=ANY(:'trips'::text[]);

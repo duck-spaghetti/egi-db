@@ -30,4 +30,10 @@ SELECT pg_temp.measure('map-4',format(
 SELECT pg_temp.measure('detail-1',format(
   $q$SELECT editorial.catalogue_detail('trial','99000000-0000-0000-0000-000000000001','99100000-0000-0000-0000-000000000001',%L::jsonb)$q$,
   :'browser'));
+SELECT pg_temp.measure('summary-4',format(
+  $q$SELECT editorial.catalogue_page('trial','99000000-0000-0000-0000-000000000001',%L::jsonb,
+    '{}',0,4)$q$,:'browser'));
+SELECT jsonb_array_length(editorial.catalogue_page('trial','99000000-0000-0000-0000-000000000001',
+    :'browser','{}',0,4)->'items') AS returned \gset
+SELECT 'summary size',:returned;
 ROLLBACK;

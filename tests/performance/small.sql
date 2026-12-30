@@ -30,4 +30,10 @@ SELECT pg_temp.measure('map-4',format(
 SELECT pg_temp.measure('detail-1',format(
   $q$SELECT api.catalogue_detail(%L::jsonb,%L::uuid)$q$,:'browser',:'target'));
 SELECT pg_temp.measure('validate',format($q$SELECT api.catalogue_check(%L::jsonb)$q$,:'browser'));
+-- The old summary page includes totals. Include the corresponding
+-- header and aggregate on the new side of the comparison as well.
+SELECT pg_temp.measure('summary-4',format(
+  $q$SELECT jsonb_build_object('items',jsonb_agg(r),'header',api.catalogue_header(%1$L::jsonb))
+     FROM api.catalogue_rows(%1$L::jsonb,'{}',4,0,'summary') r$q$,:'browser'));
+SELECT 'summary size',count(*) FROM api.catalogue_rows(:'browser','{}',4,0,'summary');
 ROLLBACK;
