@@ -2,14 +2,14 @@
 
 [Home](../../README.md) · [Reading guide](../README.md)
 
-**2762 objects** · active 0 · internal 2609 · planned 153 · legacy 0 · retirement_candidate 0 · unknown 0
+**2763 objects** · active 0 · internal 2609 · planned 154 · legacy 0 · retirement_candidate 0 · unknown 0
 
 ## Domains
 
 - [_shared](inventory-_shared.md) · role 13
 - [access](inventory-access.md) · constraint 166, index 32, routine 31, schema 1, sequence 2, table 16, trigger 9
 - [ai](inventory-ai.md) · constraint 91, index 12, routine 9, schema 1, sequence 1, table 8, trigger 4
-- [api](inventory-api.md) · routine 150, schema 1
+- [api](inventory-api.md) · routine 151, schema 1
 - [cards](inventory-cards.md) · constraint 267, index 43, routine 17, schema 1, table 28, trigger 5
 - [catalogue](inventory-catalogue.md) · constraint 435, index 87, routine 58, schema 1, sequence 5, table 39, trigger 26, view 1
 - [geo](inventory-geo.md) · constraint 155, index 30, routine 22, schema 1, sequence 2, table 11, trigger 5

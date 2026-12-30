@@ -14,4 +14,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 ## Connections
 
-- Target of calls (inferred) · [`routine:access.audit_roles()`](routine-access-audit-roles-51239e5237.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.member(name)`](routine-access-member-f0f663bfba.md), [`routine:access.register_machine(name,text)`](routine-access-register-machine-9d71708590.md), [`routine:sources.recovery_actor()`](routine-sources-recovery-actor-7af27bf62e.md)
+- Target of calls (inferred) · [`routine:access.audit_roles()`](routine-access-audit-roles-51239e5237.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.member(name)`](routine-access-member-f0f663bfba.md), [`routine:access.register_machine(name,text)`](routine-access-register-machine-9d71708590.md), [`routine:api.adapter_baseline()`](routine-api-adapter-baseline-ddfd4492ab.md), [`routine:sources.recovery_actor()`](routine-sources-recovery-actor-7af27bf62e.md)

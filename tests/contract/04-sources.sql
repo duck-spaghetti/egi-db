@@ -30,6 +30,8 @@ SELECT pg_temp.expect_error(format('SELECT api.evidence_begin(%L,%L,%L)',:'sourc
 SELECT pg_temp.expect_error(format('SELECT api.evidence_finish(%L,%L)',:'op',
     :'original'::jsonb||'{"size":3}'::jsonb),'22000','capture_mismatch');
 SELECT pg_temp.expect_error(format('SELECT api.evidence_finish(%L,%L)',:'op',
+    :'original'::jsonb||jsonb_build_object('sha256',repeat('2',64))),'22000','capture_mismatch');
+SELECT pg_temp.expect_error(format('SELECT api.evidence_finish(%L,%L)',:'op',
     :'original'::jsonb||'{"key":"../denied"}'::jsonb),'22023');
 SELECT api.evidence_finish(:'op',:'original') AS receipt \gset
 SELECT :'receipt'::jsonb->>'acquisition_id' AS acq \gset
@@ -37,7 +39,7 @@ SELECT pg_temp.assert_true(api.evidence_finish(:'op',:'original')=:'receipt'
     AND api.evidence_status(:'op')->'receipt'=:'receipt','replay exact receipt');
 SELECT pg_temp.expect_error(format('SELECT api.evidence_finish(%L,%L)',:'op',
     :'original'::jsonb||'{"key":"another"}'::jsonb),'40001');
-SELECT api.evidence_begin(:'source',gen_random_uuid(),:'body'::jsonb-'edition') AS next \gset
+SELECT api.evidence_begin(:'source',gen_random_uuid(),jsonb_set(:'body'::jsonb-'edition','{acquired_at}','null')) AS next \gset
 SELECT api.evidence_finish(:'next',:'original')->>'acquisition_id' AS later \gset
 SELECT pg_temp.assert_true(:'acq'<>:'later' AND api.evidence_read(:'source',:'acq')->'edition'->>'member'='first',
     'independent observations');
@@ -79,6 +81,8 @@ SELECT pg_temp.assert_true(api.evidence_read(:'source',:'acq')->>'source_id'=:'s
 SELECT pg_temp.expect_error(format('SELECT api.evidence_finish(%L,%L)',:'op',:'original'),'42501');
 COMMIT;
 SET SESSION AUTHORIZATION fixture_backup;
+SELECT pg_temp.assert_true((SELECT NOT eligible AND 'unknown_time'=ANY(holds)
+    FROM api.retention_plan() WHERE acquisition_id=:'later'),'unknown acquisition time preserved');
 SELECT pg_temp.assert_true((SELECT NOT eligible AND ARRAY['in_use','shared_content']<@holds
     FROM api.retention_plan() WHERE acquisition_id=:'acq'),'shared bytes protected');
 SELECT api.backup_begin(now()+interval '30 days') AS backup \gset

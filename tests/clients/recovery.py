@@ -136,6 +136,8 @@ def exercise():
     restored(reopen(head['registry'], copies[:-1]), BACKUP, '22023')
     bad = copies[:-1] + [dict(copies[-1], size=copies[-1]['size'] + 1)]
     restored(reopen(head['registry'], bad), BACKUP, '22000')
+    bad_digest = copies[:-1] + [dict(copies[-1], sha256='e' * 64)]
+    restored(reopen(head['registry'], bad_digest), BACKUP, '22000')
     require(restored('SELECT count(*) FROM sources.storage_locations WHERE recovered;') == '0',
             'Partial recovered paths escaped rollback')
     restored('SELECT api.public_sequence();', 'fixture_map', '42501')

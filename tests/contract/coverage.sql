@@ -4,11 +4,13 @@
 DO $$
 DECLARE missing text[]; total int;
 BEGIN
-    SELECT array_agg(p.proname ORDER BY p.proname) FILTER(WHERE coalesce(s.calls,0)=0),count(*)
+    SELECT array_agg(p.proname ORDER BY p.proname) FILTER(WHERE coalesce(s.calls,0)=0
+        -- A native installation must raise 55000. PostgreSQL counts completed calls only.
+        AND (p.proname<>'adapter_baseline' OR to_regclass('sqitch.changes') IS NOT NULL)),count(*)
     INTO missing,total FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
     LEFT JOIN pg_stat_user_functions s ON s.funcid=p.oid WHERE n.nspname='api'
         AND p.proname NOT IN ('restore_close','restore_open');
-    IF missing IS NOT NULL OR total<>148 THEN
+    IF missing IS NOT NULL OR total<>149 THEN
         RAISE EXCEPTION 'Missing runtime evidence (% entrypoints): %',total,missing;
     END IF;
 END $$;
@@ -23,4 +25,4 @@ BEGIN
         RAISE EXCEPTION 'Missing restore coverage in the recovered database';
     END IF;
 END $$;
-SELECT 'PASS 148 ordinary and 2 recovery entrypoints' AS coverage;
+SELECT 'PASS ordinary and recovery coverage for this installation mode' AS coverage;

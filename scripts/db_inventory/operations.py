@@ -124,7 +124,7 @@ def consumer(row, name, entry):
                 'Connect through ' + ' or '.join(f'`{role}`' for role in roles) + '. '
                 'Use the [role matrix](../../roles.md) for identity and scope requirements. '
                 'An unauthorized call fails with `42501`.', '', TRANSACTIONS[entry['transaction']]]
-    if 'egi_app_editor' in roles and name != 'api.verify_session':
+    if 'egi_app_editor' in roles and name not in ('api.verify_session', 'api.adapter_baseline'):
         yield 'Editor calls first [verify the session](../../contracts/access.md) in this transaction.'
     yield from ['', entry['retry_and_conditions'], '', '### Example', '',
                 '```sql', sql(name, entry), '```', '',

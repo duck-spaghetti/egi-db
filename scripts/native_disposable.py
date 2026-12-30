@@ -50,6 +50,7 @@ def verify():
                                        key=lambda path: (int(path.name.split("-", 1)[0]), path.name)):
                         if path.name != "00-clean.sql" and not path.with_suffix(".sh").is_file():
                             sql(path)
+                    command(sys.executable, ROOT / "tests/clients/baseline.py", "native")
                     command(sys.executable, ROOT / "tests/clients/examples.py")
                     command(sys.executable, ROOT / "tests/clients/trial.py")
                     command(sys.executable, ROOT / "tests/clients/transport.py")

@@ -44,7 +44,7 @@ Domain folders group responsibilities and can write several schemas.
 
 `sqitch deploy` does not watch included files. Editing a released file
 in place would let an old installation and a fresh installation diverge.
-The supported 13-change baseline includes one-time DDL. Keep its change
+The original 13-change baseline includes one-time DDL. Keep its change
 names and definitions intact after release. Never rework a whole mixed
 baseline step just to patch one routine.
 
@@ -84,6 +84,10 @@ or revalidating dependent data. Use a forward migration for that case.
 
 ## Deliver the edit
 
+A later change invalidates the [adapter pin](contracts/access.md#adapter-preflight).
+Update the attestation and consumer pins together for the next accepted chain.
+Local trials never advance that pin.
+
 1. Save both old and proposed bodies using `render` on the corresponding
    checkouts before adding any new files. Review each definition and
    restore the baseline module to its released contents. Use a separately
@@ -95,7 +99,7 @@ or revalidating dependent data. Use a forward migration for that case.
    name. Create the three matching scripts in the same commit.
 
 ```sh
-"$EGI_SQITCH" add 014_trip_reader -r 013_operations \
+"$EGI_SQITCH" add 015_trip_reader -r 014_adapter_baseline \
   --without deploy --without revert --without verify \
   -n 'Revise the exact trip reader'
 ```
@@ -119,10 +123,10 @@ COMMIT;
 ```sh
 "$EGI_SQITCH" tag reader_v2 -n 'Freeze the released trip reader'
 # Later, once a new revision is needed
-"$EGI_SQITCH" rework 014_trip_reader -n 'Revise the trip reader again'
+"$EGI_SQITCH" rework 015_trip_reader -n 'Revise the trip reader again'
 ```
 
-5. Keep the three `014_trip_reader@reader_v2.sql` files and their included
+5. Keep the three `015_trip_reader@reader_v2.sql` files and their included
    modules byte-identical to the release. Edit the unsuffixed wrappers.
    Point deploy to a new snapshot such as `trips_v3.sql` and revert to
    `trips_v2.sql`. Preserve the revision-specific verify assertions.

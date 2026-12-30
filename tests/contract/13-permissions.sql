@@ -78,11 +78,12 @@ INSERT INTO expected VALUES
         'transport_append','transport_begin_load','transport_finish','transport_version']),
     ('egi_transport_reader','fixture_read',ARRAY[
         'transport_departures','transport_trip_patterns','transport_version']);
+UPDATE expected SET routines=array_append(routines,'adapter_baseline');
 DO $$
 DECLARE m record; p record; visible boolean; applications text[]:=ARRAY[
     'api','access','transports','sources','cards','preparation','ai','geo','taxonomy','i18n','catalogue','hsds'];
 BEGIN
-    IF (SELECT count(*) FROM pg_proc WHERE pronamespace='api'::regnamespace)<>150 THEN
+    IF (SELECT count(*) FROM pg_proc WHERE pronamespace='api'::regnamespace)<>151 THEN
         RAISE EXCEPTION 'Unexpected routine count';
     END IF;
     FOR m IN SELECT * FROM expected LOOP
@@ -125,6 +126,6 @@ BEGIN
         EXCEPTION WHEN insufficient_privilege THEN denied:=denied+1;
         END;
     END LOOP;
-    IF denied<>150 THEN RAISE EXCEPTION 'Missing denial coverage'; END IF;
+    IF denied<>151 THEN RAISE EXCEPTION 'Missing denial coverage'; END IF;
 END $$;
 ROLLBACK;

@@ -234,3 +234,20 @@ SELECT pg_temp.expect_error(format('SELECT api.preparation_save(%L,gen_random_uu
     '[{"key":"manual","kind":"service","state":"ready","expected":null,"body":{"name":"X","original_language":"it"}}]'),
     '42501','manual_service_requires_intake');
 ROLLBACK;
+-- Check that the exact member remains subject to live authorization.
+BEGIN;
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.verify_session(repeat('a',64),'write');
+SELECT api.registry_begin(gen_random_uuid());
+SELECT api.set_grants('source',:'source',:'importer','{read}');
+SET LOCAL SESSION AUTHORIZATION fixture_importer;
+SELECT pg_temp.expect_error(format('SELECT api.edition_value(%L,%L,''locations'',''r2'',''[1]'')',:'prep',:'edition'),'42501');
+ROLLBACK;
+
+BEGIN;
+SET LOCAL SESSION AUTHORIZATION fixture_evidence;
+SELECT api.registry_begin(gen_random_uuid());
+SELECT api.evidence_suppress(:'source',:'json_acq','synthetic withdrawal');
+SET LOCAL SESSION AUTHORIZATION fixture_importer;
+SELECT pg_temp.expect_error(format('SELECT api.edition_value(%L,%L,''schools'',''r1'',''["name"]'')',:'prep',:'edition'),'42501');
+ROLLBACK;

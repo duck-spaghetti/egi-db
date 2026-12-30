@@ -8,18 +8,18 @@ Register every service login as a machine except the human editor pool and sessi
 
 | Group | Responsibility | Functions |
 | --- | --- | --- |
-| [`egi_app_editor`](database/inventory/role-egi-app-editor.md) | App · verified human, purpose and resource grants. | 107 |
-| [`egi_session_broker`](database/inventory/role-egi-session-broker.md) | App · trusted credential validation and session issuance only. | 6 |
-| [`egi_map_reader`](database/inventory/role-egi-map-reader.md) | App · public catalogue, reference and Map projections. | 17 |
-| [`egi_intake`](database/inventory/role-egi-intake.md) | App · accept submissions when enabled. No inbox access. | 2 |
-| [`egi_importer`](database/inventory/role-egi-importer.md) | Importer · scoped preparation, synchronization and delegated selection. | 45 |
-| [`egi_reference_writer`](database/inventory/role-egi-reference-writer.md) | Importer · addresses, taxonomy, translation and calendar versions. | 21 |
-| [`egi_evidence_writer`](database/inventory/role-egi-evidence-writer.md) | Importer · private receipts and retained original access. | 11 |
-| [`egi_evidence_backup`](database/inventory/role-egi-evidence-backup.md) | Operator · independent registry, protected copies and restoration. | 8 |
-| [`egi_ai_worker`](database/inventory/role-egi-ai-worker.md) | App · redacted work, short leases and provider outcomes. | 5 |
-| [`egi_maintenance`](database/inventory/role-egi-maintenance.md) | Operator · audit, bounded maintenance and cost reconciliation. | 8 |
-| [`egi_transport_loader`](database/inventory/role-egi-transport-loader.md) | Importer · probe and ingest exact timetable editions. | 4 |
-| [`egi_transport_reader`](database/inventory/role-egi-transport-reader.md) | App · probe, boardings and realtime trip resolution. | 3 |
+| [`egi_app_editor`](database/inventory/role-egi-app-editor.md) | App · verified human, purpose and resource grants. | 108 |
+| [`egi_session_broker`](database/inventory/role-egi-session-broker.md) | App · trusted credential validation and session issuance only. | 7 |
+| [`egi_map_reader`](database/inventory/role-egi-map-reader.md) | App · public catalogue, reference and Map projections. | 18 |
+| [`egi_intake`](database/inventory/role-egi-intake.md) | App · accept submissions when enabled. No inbox access. | 3 |
+| [`egi_importer`](database/inventory/role-egi-importer.md) | Importer · scoped preparation, synchronization and delegated selection. | 46 |
+| [`egi_reference_writer`](database/inventory/role-egi-reference-writer.md) | Importer · addresses, taxonomy, translation and calendar versions. | 22 |
+| [`egi_evidence_writer`](database/inventory/role-egi-evidence-writer.md) | Importer · private receipts and retained original access. | 12 |
+| [`egi_evidence_backup`](database/inventory/role-egi-evidence-backup.md) | Operator · independent registry, protected copies and restoration. | 9 |
+| [`egi_ai_worker`](database/inventory/role-egi-ai-worker.md) | App · redacted work, short leases and provider outcomes. | 6 |
+| [`egi_maintenance`](database/inventory/role-egi-maintenance.md) | Operator · audit, bounded maintenance and cost reconciliation. | 9 |
+| [`egi_transport_loader`](database/inventory/role-egi-transport-loader.md) | Importer · probe and ingest exact timetable editions. | 5 |
+| [`egi_transport_reader`](database/inventory/role-egi-transport-reader.md) | App · probe, boardings and realtime trip resolution. | 4 |
 
 ## Protected fields
 
@@ -37,20 +37,24 @@ A public reader receives only currently released and allowed service facts. A mo
 - [010_moderation](contracts/moderation.md) · [intake_setting](database/inventory/routine-api-intake-setting-55225c5d63.md), [position_impacts](database/inventory/routine-api-position-impacts-962975381f.md), [position_observe](database/inventory/routine-api-position-observe-8bedb523e8.md), [position_request](database/inventory/routine-api-position-request-5705967ce8.md), [position_review](database/inventory/routine-api-position-review-d346eb7c72.md), [reinstate_listing](database/inventory/routine-api-reinstate-listing-2959fe6530.md), [report_action](database/inventory/routine-api-report-action-3a848db00f.md), [report_detail](database/inventory/routine-api-report-detail-2db2ad9457.md), [report_inbox](database/inventory/routine-api-report-inbox-c2925d8379.md), [report_relocate](database/inventory/routine-api-report-relocate-41820fbe0e.md), [report_submit](database/inventory/routine-api-report-submit-e416ef1e5a.md), [service_area](database/inventory/routine-api-service-area-dbe6e8dde1.md), [verify_listing](database/inventory/routine-api-verify-listing-9228dd68a6.md), [withdraw_listing](database/inventory/routine-api-withdraw-listing-a4955ce5e8.md), [withdrawal_status](database/inventory/routine-api-withdrawal-status-af1901b63f.md)
 - [011_publication](contracts/publication.md) · [contact_protect](database/inventory/routine-api-contact-protect-b80f4e4d2d.md), [contact_resolve](database/inventory/routine-api-contact-resolve-5df165da48.md), [public_sequence](database/inventory/routine-api-public-sequence-4cb6fbbaf2.md), [release_activate](database/inventory/routine-api-release-activate-7485daf38e.md), [release_compare](database/inventory/routine-api-release-compare-227ea46adf.md), [release_freeze](database/inventory/routine-api-release-freeze-ba957a1017.md), [release_history](database/inventory/routine-api-release-history-613f1bfd06.md), [release_review](database/inventory/routine-api-release-review-c9e274b336.md), [visibility_set](database/inventory/routine-api-visibility-set-2d9d6ad222.md)
 - [012_readers](contracts/readers.md) · [activity](database/inventory/routine-api-activity-5662a8bfe1.md), [catalogue_check](database/inventory/routine-api-catalogue-check-5a86184c54.md), [catalogue_detail](database/inventory/routine-api-catalogue-detail-0904ebb713.md), [catalogue_export](database/inventory/routine-api-catalogue-export-123e863524.md), [catalogue_facets](database/inventory/routine-api-catalogue-facets-d8714f2ac9.md), [catalogue_field_evidence](database/inventory/routine-api-catalogue-field-evidence-6559d6c911.md), [catalogue_header](database/inventory/routine-api-catalogue-header-eabdbb425e.md), [catalogue_lineage](database/inventory/routine-api-catalogue-lineage-e1838fccba.md), [catalogue_opening](database/inventory/routine-api-catalogue-opening-5c683427c9.md), [catalogue_rows](database/inventory/routine-api-catalogue-rows-646098cfdf.md), [catalogue_snapshot](database/inventory/routine-api-catalogue-snapshot-7483e7b875.md), [catalogue_supplements](database/inventory/routine-api-catalogue-supplements-7d05067a97.md), [catalogues](database/inventory/routine-api-catalogues-e00ed06cc9.md), [contributions](database/inventory/routine-api-contributions-d596488500.md), [hsds_rows](database/inventory/routine-api-hsds-rows-7539d9c7e7.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_session_broker
 
 - [002_access](contracts/access.md) · [accept_invitation](database/inventory/routine-api-accept-invitation-f6c0f9ddf4.md), [close_session](database/inventory/routine-api-close-session-7431813bf1.md), [oidc_account](database/inventory/routine-api-oidc-account-543bfb239f.md), [open_session](database/inventory/routine-api-open-session-580b5e3c2e.md), [password_material](database/inventory/routine-api-password-material-1967e066c7.md), [read_invitation](database/inventory/routine-api-read-invitation-f4ce07fa32.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_map_reader
 
 - [005_references](contracts/references.md) · [address_lookup](database/inventory/routine-api-address-lookup-c45ea1bb1c.md), [address_status](database/inventory/routine-api-address-status-e224ac887a.md), [address_suggest](database/inventory/routine-api-address-suggest-5f46ee2f23.md), [languages](database/inventory/routine-api-languages-dd0e72b378.md), [territories](database/inventory/routine-api-territories-e44a44b156.md)
 - [011_publication](contracts/publication.md) · [public_sequence](database/inventory/routine-api-public-sequence-4cb6fbbaf2.md)
 - [012_readers](contracts/readers.md) · [catalogue_check](database/inventory/routine-api-catalogue-check-5a86184c54.md), [catalogue_detail](database/inventory/routine-api-catalogue-detail-0904ebb713.md), [catalogue_export](database/inventory/routine-api-catalogue-export-123e863524.md), [catalogue_facets](database/inventory/routine-api-catalogue-facets-d8714f2ac9.md), [catalogue_header](database/inventory/routine-api-catalogue-header-eabdbb425e.md), [catalogue_opening](database/inventory/routine-api-catalogue-opening-5c683427c9.md), [catalogue_rows](database/inventory/routine-api-catalogue-rows-646098cfdf.md), [catalogue_snapshot](database/inventory/routine-api-catalogue-snapshot-7483e7b875.md), [catalogue_supplements](database/inventory/routine-api-catalogue-supplements-7d05067a97.md), [catalogues](database/inventory/routine-api-catalogues-e00ed06cc9.md), [hsds_rows](database/inventory/routine-api-hsds-rows-7539d9c7e7.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_intake
 
 - [010_moderation](contracts/moderation.md) · [intake_setting](database/inventory/routine-api-intake-setting-55225c5d63.md), [report_submit](database/inventory/routine-api-report-submit-e416ef1e5a.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_importer
 
@@ -62,35 +66,43 @@ A public reader receives only currently released and allowed service facts. A mo
 - [010_moderation](contracts/moderation.md) · [position_observe](database/inventory/routine-api-position-observe-8bedb523e8.md), [position_request](database/inventory/routine-api-position-request-5705967ce8.md), [withdrawal_status](database/inventory/routine-api-withdrawal-status-af1901b63f.md)
 - [011_publication](contracts/publication.md) · [release_activate](database/inventory/routine-api-release-activate-7485daf38e.md), [release_compare](database/inventory/routine-api-release-compare-227ea46adf.md), [release_freeze](database/inventory/routine-api-release-freeze-ba957a1017.md), [release_history](database/inventory/routine-api-release-history-613f1bfd06.md), [release_review](database/inventory/routine-api-release-review-c9e274b336.md)
 - [012_readers](contracts/readers.md) · [contributions](database/inventory/routine-api-contributions-d596488500.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_reference_writer
 
 - [005_references](contracts/references.md) · [address_activate](database/inventory/routine-api-address-activate-2b8d67cadc.md), [address_begin](database/inventory/routine-api-address-begin-3eb39ddbc4.md), [address_load_civics](database/inventory/routine-api-address-load-civics-eba2b839f3.md), [address_load_streets](database/inventory/routine-api-address-load-streets-1e50ab3b66.md), [address_lookup](database/inventory/routine-api-address-lookup-c45ea1bb1c.md), [address_status](database/inventory/routine-api-address-status-e224ac887a.md), [address_suggest](database/inventory/routine-api-address-suggest-5f46ee2f23.md), [languages](database/inventory/routine-api-languages-dd0e72b378.md), [register_language](database/inventory/routine-api-register-language-8b6d59dd8b.md), [territories](database/inventory/routine-api-territories-e44a44b156.md), [territory_save](database/inventory/routine-api-territory-save-1a49991a5e.md), [translation_propose](database/inventory/routine-api-translation-propose-84ada4752a.md), [translation_publish](database/inventory/routine-api-translation-publish-27420a46c9.md), [translation_review](database/inventory/routine-api-translation-review-e5cb9bb2ca.md), [translation_worklist](database/inventory/routine-api-translation-worklist-7582d229b7.md), [vocabulary_axes](database/inventory/routine-api-vocabulary-axes-1b69039e0e.md), [vocabulary_mapping](database/inventory/routine-api-vocabulary-mapping-53d05abd68.md), [vocabulary_release](database/inventory/routine-api-vocabulary-release-e4ad27dada.md), [vocabulary_terms](database/inventory/routine-api-vocabulary-terms-7f1d98451b.md)
 - [006_cards](contracts/cards.md) · [calendar_publish](database/inventory/routine-api-calendar-publish-38a6761d2d.md), [calendars](database/inventory/routine-api-calendars-7aed141711.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_evidence_writer
 
 - [004_sources](contracts/sources.md) · [evidence_alias](database/inventory/routine-api-evidence-alias-eee18ecdfd.md), [evidence_begin](database/inventory/routine-api-evidence-begin-d9f7f7e471.md), [evidence_finish](database/inventory/routine-api-evidence-finish-2a7105103c.md), [evidence_read](database/inventory/routine-api-evidence-read-c0a4223164.md), [evidence_status](database/inventory/routine-api-evidence-status-8c757aebaa.md), [evidence_step](database/inventory/routine-api-evidence-step-5745a48a07.md), [evidence_suppress](database/inventory/routine-api-evidence-suppress-b2b4c9aef6.md), [evidence_use](database/inventory/routine-api-evidence-use-91f65bcf9e.md), [registry_begin](database/inventory/routine-api-registry-begin-37178c14b0.md), [source_list](database/inventory/routine-api-source-list-ae47ed6e9e.md), [source_register](database/inventory/routine-api-source-register-03b4777eb6.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_evidence_backup
 
 - [004_sources](contracts/sources.md) · [backup_begin](database/inventory/routine-api-backup-begin-24cf6f3c0d.md), [backup_finish](database/inventory/routine-api-backup-finish-3b59ad43c6.md), [backup_manifest](database/inventory/routine-api-backup-manifest-bc3e1d5d7d.md), [registry_ack](database/inventory/routine-api-registry-ack-103b5dc71f.md), [registry_export](database/inventory/routine-api-registry-export-b79c4ec05d.md), [retention_plan](database/inventory/routine-api-retention-plan-23caf2afc4.md)
 - [013_operations](contracts/operations.md) · [restore_close](database/inventory/routine-api-restore-close-8436556ce6.md), [restore_open](database/inventory/routine-api-restore-open-0f2f0631f4.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_ai_worker
 
 - [008_ai](contracts/ai.md) · [ai_claim](database/inventory/routine-api-ai-claim-52bf9f3055.md), [ai_dispatch](database/inventory/routine-api-ai-dispatch-7eb757fb13.md), [ai_fail](database/inventory/routine-api-ai-fail-70bd965161.md), [ai_finish](database/inventory/routine-api-ai-finish-4ee151fe96.md), [ai_heartbeat](database/inventory/routine-api-ai-heartbeat-b8f5cdad08.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_maintenance
 
 - [004_sources](contracts/sources.md) · [registry_begin](database/inventory/routine-api-registry-begin-37178c14b0.md), [retention_plan](database/inventory/routine-api-retention-plan-23caf2afc4.md)
 - [008_ai](contracts/ai.md) · [ai_budget](database/inventory/routine-api-ai-budget-3e5a82f479.md), [ai_configure](database/inventory/routine-api-ai-configure-d8c6cfe68a.md), [ai_reconcile](database/inventory/routine-api-ai-reconcile-e7ac9f17fb.md)
 - [013_operations](contracts/operations.md) · [maintenance_sweep](database/inventory/routine-api-maintenance-sweep-dccf7570d0.md), [operations_queue](database/inventory/routine-api-operations-queue-6e448111b1.md), [role_audit](database/inventory/routine-api-role-audit-eeb99527cc.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_transport_loader
 
 - [003_transports](contracts/transports.md) · [transport_append](database/inventory/routine-api-transport-append-647a79bbfe.md), [transport_begin_load](database/inventory/routine-api-transport-begin-load-9b2f9a2a1a.md), [transport_finish](database/inventory/routine-api-transport-finish-60150a86c8.md), [transport_version](database/inventory/routine-api-transport-version-44851407cd.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 
 ## egi_transport_reader
 
 - [003_transports](contracts/transports.md) · [transport_departures](database/inventory/routine-api-transport-departures-818cf6f693.md), [transport_trip_patterns](database/inventory/routine-api-transport-trip-patterns-eaca4d6c19.md), [transport_version](database/inventory/routine-api-transport-version-44851407cd.md)
+- [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)

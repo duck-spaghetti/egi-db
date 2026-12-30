@@ -2,6 +2,7 @@
 \ir helpers.sql
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_ops;
+SELECT count(*) FROM api.retention_plan();
 SELECT pg_temp.assert_true(NOT EXISTS(SELECT FROM api.role_audit()),'exactly separated fixture logins');
 RESET SESSION AUTHORIZATION;
 CREATE ROLE fixture_parent NOLOGIN IN ROLE egi_importer;

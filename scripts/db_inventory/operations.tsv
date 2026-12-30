@@ -119,6 +119,7 @@ restore_open	write	:nonce,:manifest,:receipt,:registry,:verified_copies	Use a di
 retention_plan	read		Inspect holds only. Re-evaluate after a use or backup changes. A row is never authorization to delete an original.	contract/04-sources.sql
 revise_listing	write	:catalogue,:listing,:version,'{"name":"Other office","original_language":"it"}','{}','Correct the title'	Compare and update the exact listing. A first independent correction may create a new listing with an alias. Use the returned identity thereafter.	contract/09-catalogue.sql
 revoke_session	write	:session	Verify the target owner or administrator scope. Re-read active sessions after a retry. Revocation is one-way.	contract/02-access.sql
+adapter_baseline	read		Compare the entire row to the authorized project, terminal change and Sqitch ID. Stop on any error or mismatch.	clients/baseline.py
 role_audit	read		An empty set is expected. Investigate every mixed or unbound login and unintended grant. Recheck after any operator correction.	contract/13-operations.sql
 service_area	write	:catalogue,:listing,:version,:territory,false,'Outside service area'	Record a decision for an exact listing and boundary. Refresh both pins after a concurrent change. The release captures eligibility separately.	contract/10-moderation.sql
 set_grants	fence	'preparation',:preparation,:actor,'{read,evidence}'	Replace the complete capability set. Validate the resource, target actor and right names. A loss can require a pending registry marker.	contract/04-sources.sql

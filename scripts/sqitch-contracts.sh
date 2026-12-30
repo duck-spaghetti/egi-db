@@ -30,6 +30,8 @@ if [ "$EGI_VERIFY_PHASE" = contracts ]; then
   "$EGI_PSQL" -XAt -v ON_ERROR_STOP=1 -c 'DROP SCHEMA transports'
   verify --to 002_access
 fi
+deploy --to 013_operations
+test "$("$EGI_PSQL" -XAt -c "SELECT to_regprocedure('api.adapter_baseline()') IS NULL")" = t
 deploy
 verify
 contract tests/contract/00-clean.sql
@@ -46,6 +48,7 @@ esac
 for file in tests/contract/[0-9][0-9]-*.sql; do
   if [ "$file" != tests/contract/00-clean.sql ]; then contract "$file"; fi
 done
+"$EGI_PYTHON" tests/clients/baseline.py sqitch
 "$EGI_PYTHON" tests/clients/examples.py
 "$EGI_PYTHON" tests/clients/trial.py
 "$EGI_PYTHON" tests/clients/transport.py

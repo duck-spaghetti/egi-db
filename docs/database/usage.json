@@ -225,6 +225,10 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.adapter_baseline()": [
+      "planned",
+      "Verify the effective login and installed Sqitch prefix before adapter work."
+    ],
     "routine:api.activity(timestamp with time zone,integer,integer)": [
       "planned",
       "Page operator event identifiers across domains without revealing credentials or original documents."

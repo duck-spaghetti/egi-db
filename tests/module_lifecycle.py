@@ -69,7 +69,7 @@ def exercise(cluster, root):
                     "current_database()='egi_probe' AND inet_server_addr() IS NULL;")
     if identity != str(cluster.data):
         raise RuntimeError('Unexpected server')
-    registry('deploy', '--verify')
+    registry('deploy', '--verify', '--to', '013_operations')
     oid = run(cluster, "SELECT 'api.transport_trip_patterns(text,text,text[])'::regprocedure::oid;")
     run(cluster, r"""
         CREATE ROLE fixture_load LOGIN IN ROLE egi_transport_loader;
@@ -86,6 +86,14 @@ def exercise(cluster, root):
         SELECT api.transport_append(:'h','trips','[{"pattern":1,"trip_id":"007"}]');
         SELECT api.transport_finish(:'h');
         COMMIT;""")
+    verify('West')
+    preflight = [PG / 'psql', '-XqAt', '-U', 'fixture_load', '-d', DATABASE,
+                 '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-c',
+                 'BEGIN READ ONLY; SELECT * FROM api.adapter_baseline(); COMMIT;']
+    command(*preflight, refusal='42883')
+    registry('deploy', '--verify')
+    if command(*preflight).strip() != 'egi_catalogue|014_adapter_baseline|6cb9cee01d76ee50eef7bd652f1a796a69cbf3b6':
+        raise AssertionError('Upgrade did not attest')
     verify('West')
     original = (root / MODULE).read_text()
     trial = [sys.executable, 'scripts/modules.py', 'trial', MODULE, '--database', DATABASE,
@@ -111,7 +119,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '013_operations', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '014_adapter_baseline', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -119,6 +127,15 @@ def exercise(cluster, root):
     command(sqitch, 'tag', 'module_v1', '-n', 'Freeze the first reader')
     registry('deploy', '--verify')
     verify('Westfirst')
+    run(cluster, """
+        SET SESSION AUTHORIZATION fixture_load;
+        DO $$
+        BEGIN
+            PERFORM api.adapter_baseline();
+            RAISE EXCEPTION 'Unapproved later change accepted';
+        EXCEPTION WHEN SQLSTATE '0A000' THEN
+            IF SQLERRM <> 'adapter_baseline_incompatible' THEN RAISE; END IF;
+        END $$;""")
     command('git', 'init', '--quiet')
     command('git', 'add', 'sqitch.plan', 'deploy', 'verify', 'revert', 'sql')
     tree = command('git', 'write-tree').strip()
@@ -145,7 +162,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '013_operations')
+    registry('revert', '-y', '--to', '014_adapter_baseline')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')

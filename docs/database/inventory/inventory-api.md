@@ -7,6 +7,7 @@
 
 - [`routine:api.accept_invitation(text,text,text,text,text,text)`](routine-api-accept-invitation-f6c0f9ddf4.md)
 - [`routine:api.activity(timestamp with time zone,integer,integer)`](routine-api-activity-5662a8bfe1.md)
+- [`routine:api.adapter_baseline()`](routine-api-adapter-baseline-ddfd4492ab.md)
 - [`routine:api.address_activate(uuid,uuid)`](routine-api-address-activate-2b8d67cadc.md)
 - [`routine:api.address_begin(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)`](routine-api-address-begin-3eb39ddbc4.md)
 - [`routine:api.address_load_civics(uuid,jsonb)`](routine-api-address-load-civics-eba2b839f3.md)
