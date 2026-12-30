@@ -83,6 +83,12 @@ operation and each current territory. For an unscoped catalogue authorize
 the null territory. A new policy is a new revision. A registered importer
 also needs the relevant resource grants and must name the source when staging.
 Only unchanged current sync heads from that source and that same importer
-actor qualify. A removal,
-manual change or case needs human review. An importer cannot decide pairs
+actor qualify. A linked provider, host or location must have its exact
+revision selected in this adoption or an already applied adoption by
+the same actor. Select the dependent organizations and locations first.
+All contributing sources, including assertions behind carried decisions,
+need their own operation policy in every territory. The importer must
+retain access to cited evidence. Check again at application, freeze,
+positive review and activation. A removal, manual change or conflict
+needs human review. An importer cannot decide pairs
 or approve a correction. Read rights to evidence remain separate.

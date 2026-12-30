@@ -48,7 +48,8 @@ no artificial source. Admission is separate from permission to read bytes.
 
 Direct importer publication additionally requires an explicit `activate`
 policy on every source and area, source access, preparation grants and
-the named service actor's own clean imports. Mixed, autonomous and
+the named service actor's own clean imports. These conditions also apply
+to the exact linked entities and to additional sources cited by fields. Mixed, autonomous and
 unresolved work requires human review.
 
 ### Restoring earlier content
