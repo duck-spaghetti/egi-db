@@ -36,6 +36,7 @@ Return complete timetable rows through an exact feed and version. Keep loader ha
 - `departures_version_key_pattern_fkey` · `FOREIGN KEY (version_key, pattern) REFERENCES transports.patterns(version_key, pattern)`
   - 0..many children to 1 parent · [`table:transports.patterns`](table-transports-patterns.md)
 - `departures_by_pattern` · `CREATE INDEX departures_by_pattern ON transports.departures USING btree (version_key, pattern)`
+- `departures_by_stop` · `CREATE INDEX departures_by_stop ON transports.departures USING btree (version_key, stop_id)`
 - `departures_pkey` · `CREATE UNIQUE INDEX departures_pkey ON transports.departures USING btree (version_key, stop_id, pattern, service_id)`
 
 ## API readers and writers

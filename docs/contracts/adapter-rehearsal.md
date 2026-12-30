@@ -19,9 +19,13 @@ private access and a damaged chain. The runner stops at 013 before 014.
 The module lifecycle test loads a timetable and registers a loader at 013,
 expects 42883, checks each prefix from 014 through the current change, checks the same login and retained timetable,
 then installs a real later change and expects rejection. Before upgrading,
-it creates a catalogue at 014. Verify that upgrade provisions its reserved
-source, including on the restored copy. The [visitor fixture](visitors.md)
-also tests individual rights and private submissions.
+it creates a catalogue at 014 and removes the creator's catalogue rights.
+The upgrade must provision the reserved source without restoring those
+catalogue rights. Verify the same prefix on the restored copy. On an empty
+installation, the test also injects missing, disabled and misconfigured
+triggers. Run the [visitor fixture](visitors.md) for scoped admissions,
+private submissions and publication decisions. The concurrent tests cover
+a policy reduction while the submitter is waiting.
 
 ## Responsibilities and grants
 

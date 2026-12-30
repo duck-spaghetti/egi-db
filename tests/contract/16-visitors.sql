@@ -160,12 +160,18 @@ SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(
 ROLLBACK TO rate;
 COMMIT;
 
--- Admit the origin, then exercise a private file through a real assertion.
--- The synthetic link below simulates a late evidence association before activation.
+\ir visitor-scopes.sql
+
+-- Admit both origins. Each case changes just one per-file condition.
 BEGIN;
 \set slug visitor-release
 \ir release-fixture.sql
-SELECT api.source_admit(:'origin','Reviewed origin');
+SELECT api.visitor_policy(:'cat')->>'source_id' AS own_source \gset
+SELECT api.set_grants('source',:'own_source',:'writer','{read,edit,evidence}');
+SELECT api.source_admit(:'own_source','Own origin');
+SELECT api.source_admit(:'origin','Neighbouring origin');
+SELECT api.visitor_configure(:'cat',0,'{"general":true,"attachments":true}','Allow synthetic files');
+SELECT api.intake_setting(:'cat',true,'Fixture only');
 SAVEPOINT revoke_writer;
 SELECT api.registry_begin(gen_random_uuid());
 SELECT api.set_grants('source',:'origin',:'writer','{read}');
@@ -180,24 +186,19 @@ SELECT pg_temp.assert_true(NOT EXISTS(SELECT FROM api.visitor_evidence(:'cid',:'
 SELECT pg_temp.expect_error(format('SELECT api.visitor_admit(%L,%L,%L,0,''{"public":false,"ai_allowed":false}'',''verified'')',
     :'cid',:'report',:'u1'),'42501');
 ROLLBACK TO suppress_file;
-SELECT api.preparation_create(gen_random_uuid(),'Visitor evidence') AS workspace \gset
-SELECT api.preparation_link(:'workspace',:'acq',0,gen_random_uuid());
-SELECT api.preparation_run(:'workspace',gen_random_uuid(),'file','1','{}','{}')->>'run_id' AS job \gset
-SELECT api.preparation_ingest(:'workspace',gen_random_uuid(),:'job',:'acq',NULL,convert_to('ok','UTF8'),
-    '[{"key":"1","start":0,"end":2,"quote":"ok","facts":{"name":"ok"}}]')
-        #>>'{records,0,assertions,name}' AS fact \gset
-RESET SESSION AUTHORIZATION;
-SELECT EXISTS(SELECT FROM ai.settings WHERE enabled) AS configured \gset
-SET LOCAL SESSION AUTHORIZATION fixture_editor;
-\if :configured
-SELECT pg_temp.expect_error(format('SELECT api.ai_request(%L,%L,gen_random_uuid())',:'workspace',:'fact'),'42501');
-\endif
-SELECT api.release_freeze(:'cat',gen_random_uuid(),6,:'r1','Recheck visitor evidence') AS r2 \gset
-SELECT api.release_review(:'cat',:'r2',true,'Review') AS approval \gset
-RESET SESSION AUTHORIZATION;
-SELECT decision_id AS decision FROM cards.value_decisions WHERE revision_id=:'org' AND present LIMIT 1 \gset
-INSERT INTO cards.value_evidence(decision_id,assertion_id,relationship) VALUES(:'decision',:'fact','supports');
-SET LOCAL SESSION AUTHORIZATION fixture_editor;
-SELECT pg_temp.expect_error(format('SELECT api.release_activate(%L,%L,%L,%L,''Publish'')',
-    :'cat',:'r2',:'approval',:'r1'),'42501');
-ROLLBACK;
+COMMIT;
+
+\set at_catalogue :cat
+\set is_public false
+\set suppress false
+\set publish false
+\ir visitor-release-case.sql
+\set is_public true
+\set at_catalogue :cid
+\ir visitor-release-case.sql
+\set at_catalogue :cat
+\set suppress true
+\ir visitor-release-case.sql
+\set suppress false
+\set publish true
+\ir visitor-release-case.sql

@@ -31,6 +31,27 @@ def visitor_retries():
     print('PASS concurrent visitor submission replay')
 
 
+def visitor_limits():
+    """A submission waiting on a policy change must recheck the selected slot."""
+    row = scalar("SELECT u.catalogue_id,u.request_key,u.upload_id,v.revision "
+                 "FROM sources.visitor_uploads u JOIN catalogue.visitor_settings v USING(catalogue_id) "
+                 "JOIN catalogue.catalogues c USING(catalogue_id) WHERE c.slug='visitor16' "
+                 "AND u.slot=5 AND u.state='clean' AND u.report_id IS NULL;")
+    cat, request, upload, revision = row.split('|')
+    form = literal({'kind': 'general'})
+    limit = literal({'max_files': 1})
+    with pair(EDITOR, 'fixture_submitter') as (manager, intake):
+        manager.query(ADMIN + f"SELECT api.visitor_configure('{cat}',{revision},{limit},'Reduce');")
+        intake.start(f"SELECT api.visitor_submit('{cat}','{request}',repeat('c',64),{form},"
+                     f"ARRAY['{upload}']::uuid[]);")
+        manager.wait_for(intake)
+        manager.query("COMMIT;")
+        if 'invalid_file_set' not in intake.finish('22023'):
+            raise AssertionError('Expected rejection on the new slot limit')
+    assert_result(scalar(f"SELECT count(*) FROM catalogue.reports WHERE request_key='{request}';"), '0')
+    print('PASS concurrent reduction rejects an earlier high slot')
+
+
 def expired_file():
     """An attachment reserved for storage removal cannot also be admitted."""
     row = scalar("SELECT u.catalogue_id,u.report_id,u.upload_id FROM sources.visitor_uploads u "
@@ -253,6 +274,7 @@ def competing_publications(cat):
 if __name__ == '__main__':
     check_target()
     visitor_retries()
+    visitor_limits()
     expired_file()
     invitations()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()

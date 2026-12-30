@@ -113,6 +113,13 @@ prediction lookup. Unknown patterns fail during append. The source of
 these values is always the edition's pattern row. A replay compares the
 resolved values, even when the local integers differ.
 
+In 017 the [departures table](../database/inventory/table-transports-departures.md)
+also has a B-tree on `(version_key,stop_id)`. It groups repeated stop keys
+across patterns and services. The wider primary key still enforces uniqueness.
+Both filtered and unfiltered stop batches can use the shorter index.
+Reserve time and space for its creation when upgrading a populated copy.
+The index adds work to loading and replay. No edition or manifest changes.
+
 Reuse the app's reader connection with prepared statements, bound text
 arrays and typed binary results. In Psycopg the measured trip query
 uses `SELECT * FROM api.transport_trip_patterns(%s,%s,%b::text[])` to

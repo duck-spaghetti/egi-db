@@ -46,7 +46,9 @@ on the private cluster to inspect nested queries from the Map, civic
 number and timetable readers. A sequential scan of the targeted large
 tables fails the probe. For timetables check both the unfiltered and
 route-filtered cases after the client benchmarks. Expect 10, 400, 1
-and 500 rows per feed. Keep this instrumentation off while timing.
+and 500 rows per feed. On the compacted 017 fixture, check that the
+three departure scans use `departures_by_stop` on each feed. Keep this
+instrumentation off while timing.
 
 Use 10,000 services including multiple sites and
 remote services for absolute import, adoption, publication and read times.

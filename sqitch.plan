@@ -18,3 +18,4 @@
 014_adapter_baseline [013_operations] 2026-12-30T00:13:00Z Marco <mfederici@proton.me> # Attest the installed project and exact Sqitch prefix for adapter logins
 015_recovery_attestation [014_adapter_baseline] 2026-12-30T00:14:00Z Marco <mfederici@proton.me> # Allow the recovery owner to attest a closed restore
 016_visitor_contributions [015_recovery_attestation] 2026-12-30T00:15:00Z Marco <mfederici@proton.me> # Track anonymous reports and review individual visitor evidence
+017_review_fixes [016_visitor_contributions] 2026-12-30T00:16:00Z Marco <mfederici@proton.me> # Enforce visitor limits and scoped grants, verify triggers and streamline departures

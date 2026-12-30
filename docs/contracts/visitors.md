@@ -5,7 +5,9 @@
 A visitor can suggest a service, correct a listing or send a general
 message. A private receipt tracks the outcome. A moderator decides whether
 to use a particular attachment. Publication still needs a reviewed catalogue
-release. The executable examples are in `tests/contract/16-visitors.sql`.
+release. The executable examples start in `tests/contract/16-visitors.sql`.
+Change 017 checks the seven visitor triggers on deployment and verification,
+including on an empty database. It preserves all SQL signatures and roles.
 
 ## Prepare one catalogue
 
@@ -14,6 +16,13 @@ and one reserved source for each existing and future catalogue. An editor
 with catalogue read can see the source UUID. The registered intake login
 sees only the effective settings. A verified manager can change the limits.
 Keep the master switch closed until consumer, storage and privacy checks pass.
+
+When upgrading through 016, the original catalogue creator receives the
+reserved source's initial read, edit, evidence, manage and backup rights.
+This does not restore lost catalogue rights. Before enabling uploads, review
+the source separately, including former creators. Remove obsolete grants
+with the [independent registry procedure](operations.md). Source rights can
+allow direct evidence operations even when catalogue moderation is denied.
 
 ```sql
 SELECT api.visitor_policy(:catalogue);
@@ -91,6 +100,14 @@ unused fields. The same payload returns the same report UUID. Any failed
 attachment rolls back the report, private item and receipt together.
 Retry with the same keys after resolving a transient failure.
 
+For a new submission, 017 checks the current policy under the report
+insertion lock. Each selected slot, the file count and byte limits must
+still fit. For example, after a reduction from five slots to one, sending
+slot five alone fails with `22023 invalid_file_set`. A clean slot one can
+still be used on the same request. The rejected upload stays private.
+Replaying an identical committed submission returns its original report
+even after the reduction.
+
 ```sql
 SELECT api.visitor_submit(:catalogue,:request,:digest,
     '{"kind":"general","text":"Sportello mobile il giovedì"}','{}'::uuid[]);
@@ -114,6 +131,16 @@ flags from entries. The app must use the tracked endpoint for new flows.
 The simple `report_submit` compatibility path issues no tracking code.
 
 ## Review and tracking
+
+In 017 bind the editor session to the report's catalogue with
+`api.verify_session(:token,'write',:catalogue)` for admission, or use
+purpose `read` for inspection. Keep the same binding throughout the
+transaction. Both calls require catalogue `moderate` and `evidence`.
+Clean quarantine files remain available for review during the review
+window. For admitted evidence SQL additionally checks the same actor's
+`evidence` on this catalogue's reserved source. Revocation or suppression
+hides the admitted file and rejects admission replay with `42501`.
+A foreign catalogue binding cannot read or admit the file.
 
 Use [report_inbox and report_detail](moderation.md) with a verified
 moderator. The detail adds `visitor_parent`, `visitor_child` and

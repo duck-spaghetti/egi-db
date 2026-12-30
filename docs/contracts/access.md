@@ -95,11 +95,19 @@ Require exactly one row with these text fields in order.
 
 | project | terminal_change | change_id |
 | --- | --- | --- |
-| egi_catalogue | 016_visitor_contributions | 1d3502181654b935a7c12d9d74713369f36e1748 |
+| egi_catalogue | 017_review_fixes | ad9ae9e16250894b8fe54c94eefd75ec04107a27 |
 
-Pin this tuple alongside the reviewed provider Git revision. The ID is
-the Sqitch change ID. Verify it with `sqitch plan --format oneline`.
-The function checks all 16 ordered names and IDs for the project in
+Pin this tuple alongside the reviewed provider Git revision. Use the exact
+commit to read the plan and inventory, even when the working copy advances.
+For example, use `git rev-parse --verify "$pin^{commit}"`, compare the output
+to the approved full SHA and read `git show "$pin:sqitch.plan"` and
+`git show "$pin:docs/database/inventory/inventory.json"`. Branch names are
+mutable. Never substitute HEAD or an uncommitted file for pinned content.
+Keep each endpoint on its own single approved tuple until coordinated cutover.
+
+Verify the Sqitch change ID with `sqitch plan --format oneline` on the
+reviewed provider revision.
+The function checks all 17 ordered names and IDs for the project in
 `sqitch.changes`. This attests registry state only. It cannot detect edits
 to deployed SQL, module contents, or a privileged operator changing the
 registry. Use the [module guard](../sql-modules.md) and Sqitch verify

@@ -99,6 +99,12 @@ Return to the recorded branch even on test failure if the checkout is unchanged.
 )
 ```
 
-The [historical record](../history.md) explains why this procedure and the
-13-change project remain independent. Successful checks on either revision
-grant no permission to alter a retained target.
+The [historical record](../history.md) separates the earlier project from
+`egi_catalogue`. The latter began with 13 changes and now has 17. On a
+verified 016 copy, pause writers for the transactional stop index build
+and check free disk space. Deploy and verify 017 before starting consumers
+pinned to [the new tuple](../contracts/access.md#adapter-preflight).
+A missing visitor trigger blocks deployment. Investigate the drift before
+retrying. Keep the original target with its matching consumers available.
+Successful checks on either revision grant no permission to alter a
+retained target.

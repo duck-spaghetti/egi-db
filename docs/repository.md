@@ -55,6 +55,7 @@ Source loading, actor registration and content publication are separate.
 | [`014_adapter_baseline`](contracts/access.md#adapter-preflight) | 013 | Verify a consumer login and the complete Sqitch prefix. |
 | [`015_recovery_attestation`](contracts/operations.md) | 014 | Allow the recovery owner to attest a closed restore. |
 | [`016_visitor_contributions`](contracts/visitors.md) | 015 | Track anonymous reports and review individual visitor evidence. |
+| [`017_review_fixes`](contracts/visitors.md) | 016 | Check attachment slots and scoped grants, verify visitor triggers and index [timetable stops](contracts/transports.md#lookup-cost-and-client-setup). |
 
 ## Choose a path
 

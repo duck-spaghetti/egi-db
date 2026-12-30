@@ -5,7 +5,7 @@
 EGI keeps source evidence, private preparation, catalogue decisions and
 public releases in PostgreSQL/PostGIS. The same database serves exact
 scheduled transport editions. Sqitch project `egi_catalogue` installs
-12 schemas through 16 ordered changes on an **empty target**.
+12 schemas through 17 ordered changes on an **empty target**.
 
 An importer can prepare source material. Community reviewers choose
 what a catalogue adopts and publishes. Map and public Community read

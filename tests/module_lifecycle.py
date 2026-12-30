@@ -69,7 +69,28 @@ def exercise(cluster, root):
                     "current_database()='egi_probe' AND inet_server_addr() IS NULL;")
     if identity != str(cluster.data):
         raise RuntimeError('Unexpected server')
-    registry('deploy', '--verify', '--to', '013_operations')
+    # On a database with no catalogues the 016 backfill check alone is vacuous.
+    registry('deploy', '--verify')
+    for fault, failure in [
+        ('DROP TRIGGER visitor_origin ON catalogue.catalogues;', 'Invalid visitor trigger visitor_origin'),
+        ('ALTER TABLE catalogue.reports DISABLE TRIGGER visitor_limits;', 'Invalid visitor trigger visitor_limits'),
+        ('CREATE OR REPLACE TRIGGER reserved_key BEFORE INSERT ON sources.storage_locations '
+         'FOR EACH ROW EXECUTE FUNCTION sources.check_visitor_origin();', 'Invalid visitor trigger reserved_key'),
+        ('CREATE OR REPLACE TRIGGER isolate_visitors AFTER UPDATE OF opened_at ON access.restore_gate '
+         'FOR EACH ROW WHEN (NEW.opened_at IS NULL) EXECUTE FUNCTION catalogue.isolate_visitor_restore();',
+         'Invalid visitor trigger isolate_visitors'),
+        ('DROP INDEX transports.departures_by_stop;', 'Invalid departure stop index'),
+    ]:
+        # The failed verify closes this connection and rolls back the injected DDL.
+        command(PG / 'psql', '-Xq', '-v', 'ON_ERROR_STOP=1', '-d', DATABASE,
+                '-c', 'BEGIN; ' + fault, '-f', 'verify/017_review_fixes.sql',
+                refusal=failure)
+    registry('verify')
+    registry('revert', '-y', '--to', '016_visitor_contributions')
+    registry('verify', '--to', '016_visitor_contributions')
+    if run(cluster, "SELECT to_regclass('transports.departures_by_stop') IS NULL;") != 't':
+        raise AssertionError('Stop index survived 017 revert')
+    registry('revert', '-y', '--to', '013_operations')
     oid = run(cluster, "SELECT 'api.transport_trip_patterns(text,text,text[])'::regprocedure::oid;")
     run(cluster, r"""
         CREATE ROLE fixture_load LOGIN IN ROLE egi_transport_loader;
@@ -104,8 +125,9 @@ def exercise(cluster, root):
             repeat('a',64),'password',true);
         SET SESSION AUTHORIZATION legacy_editor;
         BEGIN;
-        SELECT api.verify_session(repeat('a',64),'write');
-        SELECT api.catalogue_create(gen_random_uuid(),'existing','Preserved');
+        SELECT api.verify_session(repeat('a',64),'write')->>'actor_id' AS creator \\gset
+        SELECT api.catalogue_create(gen_random_uuid(),'existing','Preserved') AS cat \\gset
+        SELECT api.set_grants('catalogue',:'cat',:'creator','{}');
         COMMIT;""")
     # Include the Sqitch registry in a populated 014 export. Keep the
     # registered roles on this private cluster and upgrade only the copy.
@@ -121,14 +143,31 @@ def exercise(cluster, root):
     registry('deploy', '--verify', '--to', '015_recovery_attestation')
     if command(*preflight).strip() != 'egi_catalogue|015_recovery_attestation|9826cd93100baf9eb43b7cbc0e5559cb6c0e49eb':
         raise AssertionError('Recovery prefix did not attest')
+    registry('deploy', '--verify', '--to', '016_visitor_contributions')
+    if command(*preflight).strip() != 'egi_catalogue|016_visitor_contributions|1d3502181654b935a7c12d9d74713369f36e1748':
+        raise AssertionError('Visitor prefix did not attest')
     registry('deploy', '--verify')
     if run(cluster, "SELECT count(*) FROM catalogue.catalogues JOIN catalogue.visitor_settings "
                     "USING(catalogue_id) WHERE slug='existing';") != '1':
         raise AssertionError('Visitor policy missing for existing catalogue')
     if command(*copy_check) != command(*preflight):
         raise AssertionError('Upgraded 014 dump differs from live upgrade')
-    if command(*preflight).strip() != 'egi_catalogue|016_visitor_contributions|1d3502181654b935a7c12d9d74713369f36e1748':
+    if command(*preflight).strip() != 'egi_catalogue|017_review_fixes|ad9ae9e16250894b8fe54c94eefd75ec04107a27':
         raise AssertionError('Upgrade did not attest')
+    # Provisioning the new source must never reinstate lost catalogue grants.
+    if run(cluster, """
+        SELECT access.allowed(c.created_by,'source',v.source_id,'evidence'),
+            EXISTS(SELECT FROM access.grants g WHERE g.actor_id=c.created_by
+                AND g.kind='catalogue' AND g.resource_id=c.catalogue_id)
+        FROM catalogue.catalogues c JOIN catalogue.visitor_settings v USING(catalogue_id)
+        WHERE c.slug='existing';""") != 't|f':
+        raise AssertionError('Unexpected visitor source or catalogue grants')
+    cat = run(cluster, "SELECT catalogue_id FROM catalogue.catalogues WHERE slug='existing';")
+    command(PG / 'psql', '-Xq', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose',
+            '-d', DATABASE, '-U', 'legacy_editor', '-c',
+            f"BEGIN; SELECT api.verify_session(repeat('a',64),'read','{cat}'); "
+            f"SELECT api.visitor_policy('{cat}');", refusal='42501')
+    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 017 pins')
     verify('West')
     original = (root / MODULE).read_text()
     trial = [sys.executable, 'scripts/modules.py', 'trial', MODULE, '--database', DATABASE,
@@ -154,7 +193,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '016_visitor_contributions', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '017_review_fixes', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -197,7 +236,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '016_visitor_contributions')
+    registry('revert', '-y', '--to', '017_review_fixes')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')
