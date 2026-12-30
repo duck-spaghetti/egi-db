@@ -205,7 +205,7 @@ BEGIN
             USING(listing_id) WHERE e.release_id=r.release_id AND a.catalogue_id=r.catalogue_id
         UNION
         SELECT a.old_id,x.listing_id FROM replacements x
-            JOIN catalogue.identity_aliases a ON a.old_id=x.old_id AND a.catalogue_id=r.catalogue_id
+            JOIN catalogue.identity_aliases a ON a.listing_id=x.old_id AND a.catalogue_id=r.catalogue_id
     )
     INSERT INTO catalogue.release_aliases SELECT r.release_id,old_id,listing_id FROM replacements;
     INSERT INTO catalogue.release_coverage

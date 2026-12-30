@@ -20,7 +20,10 @@ SELECT api.public_sequence(:catalogue);
 
 - With `publish`, freeze exact adoptions, listing versions, verification
   facts, entities, bindings, reviewed points, coverage, aliases and
-  translations. Entity revisions reference immutable schedules, exception
+  translations. Each older listing ID resolves through all replacements
+  to the surviving listing in this release. Earlier releases keep their
+  own identifiers and alias targets. A link never changes catalogue.
+  Entity revisions reference immutable schedules, exception
   calendars, taxonomy terms, providers and hosts. A retried request tied to
   the same payload returns the same ID. A pending adoption, missing support,
   reopened intake or incompatible classification requires review.

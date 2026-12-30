@@ -116,6 +116,7 @@ def matrix(objects, workspace=None):
                '- `12-journey.sql` starts at evidence acquisition. It keeps two catalogues independent, '
                'adds a third input to an autonomous listing, removes support, records a negative match '
                'and tests a restoration after protection. [Follow the journey](../workflows/journey.md).',
+               '- `12-aliases.sql` follows two successive identity replacements through one public release.',
                '- `12-evidence.sql`, `12-readers.sql` and `11-publication.sql` exercise forged links, '
                'restricted sites, review failure, contact suppression, cache invalidation and HSDS references.',
                '- `10-moderation.sql` includes denial, withdrawals, reactivation and stale geocoding. '
