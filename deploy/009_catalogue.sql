@@ -782,16 +782,20 @@ $$;
 COMMENT ON FUNCTION catalogue.connected IS 'Require one connected set of comparison cases before merging source offers with current listings.';
 
 CREATE FUNCTION api.adoption_resolve(p_catalogue uuid,p_adoption uuid,p_token uuid,p_action text,
-    p_items uuid[],p_document jsonb,p_choices jsonb,p_reason text,p_target uuid DEFAULT NULL)
+    p_items uuid[],p_document jsonb,p_choices jsonb,p_reason text,p_target uuid DEFAULT NULL,
+    p_other_heads uuid[] DEFAULT '{}')
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE who uuid:=catalogue.authorize(p_catalogue,'moderate'); a catalogue.adoptions;
     pins uuid[]; groups uuid[]; independent uuid[]; lid uuid; base uuid; saved uuid; pid uuid;
-    verdict uuid; n int; changed int;
+    verdict uuid; n int; changed int; additional uuid[];
 BEGIN
     a:=catalogue.pending(p_catalogue,p_adoption,p_token,who);
     PERFORM access.check_input(p_action IN ('distinct','same','revise','retain','withdraw')
         AND access.has_text(p_reason) AND cardinality(p_items) BETWEEN 1 AND 500
         AND array_position(p_items,NULL) IS NULL,'invalid_decision');
+    PERFORM access.check_input(cardinality(p_other_heads)=0 OR
+        (p_action='same' AND p_target IS NOT NULL AND array_ndims(p_other_heads)=1
+        AND cardinality(p_other_heads) BETWEEN 1 AND 499),'invalid_other_heads');
     SELECT count(*),coalesce(array_agg(item_version ORDER BY item_id) FILTER(WHERE active),'{}'),
         coalesce(array_agg(DISTINCT listing_id) FILTER(WHERE listing_id IS NOT NULL),'{}'),
         coalesce(array_agg(DISTINCT listing_id) FILTER(WHERE autonomous),'{}')
@@ -813,8 +817,26 @@ BEGIN
             groups:=array_append(groups,p_target);
             independent:=array_append(independent,p_target);
         END IF;
+        -- No item can identify a second listing after its last support
+        -- disappears. Only the exact pending heads selected by the
+        -- moderator participate. Similarity alone never absorbs a listing.
+        IF cardinality(p_other_heads)>0 THEN
+            SELECT array_agg(DISTINCT h.listing_id) INTO additional
+            FROM catalogue.match_candidates h JOIN catalogue.listings l USING(listing_id)
+            WHERE h.adoption_id=p_adoption AND h.kind='identity' AND h.decision_id IS NULL
+                AND h.left_item=ANY(p_items) AND h.target_version=ANY(p_other_heads)
+                AND l.catalogue_id=p_catalogue AND l.head=h.target_version AND l.state='current'
+                AND l.listing_id<>p_target AND NOT EXISTS(
+                    SELECT FROM catalogue.offer_assignments WHERE listing_id=l.listing_id);
+            PERFORM access.check_version(cardinality(additional)=cardinality(p_other_heads));
+            groups:=groups||additional;
+            independent:=independent||additional;
+        END IF;
         PERFORM access.check_input(NOT EXISTS(SELECT FROM catalogue.offer_assignments
             WHERE catalogue_id=p_catalogue AND listing_id=ANY(groups) AND NOT item_id=ANY(p_items))
+            AND NOT EXISTS(SELECT FROM catalogue.match_candidates h JOIN catalogue.resolution_decisions d
+                USING(decision_id) WHERE h.adoption_id=p_adoption AND h.kind='identity'
+                AND d.action='same' AND h.listing_id=ANY(groups))
             AND NOT EXISTS(SELECT FROM catalogue.resolution_decisions d JOIN catalogue.resolution_members m
                 USING(decision_id) WHERE d.adoption_id=p_adoption AND d.action<>'distinct'
                 AND (m.item_id=ANY(p_items) OR d.listing_id=ANY(groups))),'include_complete_group_once');
@@ -977,7 +999,11 @@ BEGIN
         WHERE adoption_id=p_adoption AND decision_id IS NULL));
     FOR decision IN
         SELECT d.*,coalesce(array_agg(m.item_version) FILTER(WHERE m.active),'{}') AS pins,
-            array_agg(DISTINCT m.previous_listing) FILTER(WHERE m.previous_listing IS NOT NULL) AS former
+            ARRAY(SELECT r.previous_listing FROM catalogue.resolution_members r
+                    WHERE r.decision_id=d.decision_id AND r.previous_listing IS NOT NULL
+                UNION
+                SELECT h.listing_id FROM catalogue.match_candidates h
+                    WHERE h.adoption_id=p_adoption AND h.decision_id=d.decision_id AND h.kind='identity') AS former
         FROM catalogue.resolution_decisions d JOIN catalogue.resolution_members m USING(decision_id)
         WHERE d.adoption_id=p_adoption AND d.action<>'distinct' GROUP BY d.decision_id
     LOOP
@@ -1047,7 +1073,7 @@ COMMENT ON FUNCTION api.automation_grant IS 'Version a source, actor, operation 
 COMMENT ON FUNCTION api.adoption_stage IS 'Compare a frozen selection with existing catalogue assignments, returning a token and counts.';
 COMMENT ON FUNCTION api.adoption_cancel IS 'Retire a pending comparison, preserving all decisions and earlier assignments.';
 COMMENT ON FUNCTION api.adoption_preview IS 'Inspect one selected comparison page including proposed changes and unresolved pairs.';
-COMMENT ON FUNCTION api.adoption_resolve IS 'Record an exact moderator decision and return the next comparison token.';
+COMMENT ON FUNCTION api.adoption_resolve IS 'Reconcile a complete selection, explicitly pinning any additional unsupported identities. Return the next comparison token.';
 COMMENT ON FUNCTION api.adoption_apply IS 'Install a complete checked selection in the working catalogue without changing public data.';
 COMMENT ON FUNCTION api.revise_listing IS 'Save an independent editorial correction against an expected listing version.';
 COMMENT ON FUNCTION api.catalogue_overview IS 'Show the authorized working selection, coverage, priorities, permissions-filtered inputs and counters.';

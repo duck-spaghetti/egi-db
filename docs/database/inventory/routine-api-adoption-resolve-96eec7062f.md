@@ -1,12 +1,12 @@
-# api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)
+# api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid,uuid[])
 
 [Home](../../README.md) · [Domain](../../domains/api.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-api.md)
 
-Record an exact moderator decision and return the next comparison token.
+Reconcile a complete selection, explicitly pinning any additional unsupported identities. Return the next comparison token.
 
 **routine** · installed, consumer migration planned · `009_catalogue`
 
-`(p_catalogue uuid, p_adoption uuid, p_token uuid, p_action text, p_items uuid[], p_document jsonb, p_choices jsonb, p_reason text, p_target uuid DEFAULT NULL::uuid) → jsonb`
+`(p_catalogue uuid, p_adoption uuid, p_token uuid, p_action text, p_items uuid[], p_document jsonb, p_choices jsonb, p_reason text, p_target uuid DEFAULT NULL::uuid, p_other_heads uuid[] DEFAULT '{}'::uuid[]) → jsonb`
 
 plpgsql · definer · `search_path=pg_catalog, pg_temp`
 
@@ -19,7 +19,7 @@ Connect through `egi_app_editor`. Use the [role matrix](../../roles.md) for iden
 Use `READ COMMITTED`. Commit before advancing the caller’s state.
 Editor calls first [verify the session](../../contracts/access.md) in this transaction.
 
-Use the current staged token. Explicit decisions cover the compared pins. A later source version reopens comparison. Use the resulting token for the next command.
+Use the current staged token. Explicit decisions cover the compared pins. Pass extra unsupported target versions in p_other_heads. A later source version reopens comparison. Use the resulting token for the next command.
 
 ### Example
 

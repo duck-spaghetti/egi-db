@@ -69,6 +69,17 @@ single `same` decision closes both comparisons. `p_target` selects the
 survivor. A `distinct` decision resolves only its named pair. Never pass
 a listing ID as an item.
 
+When **several retained listings have no supporters**, choose the survivor
+as before. Pass the other unsupported listings' exact `target_version`
+values from the pending cases in the optional final `p_other_heads` array.
+For example, C matches R1 and R2 after the last inputs disappeared.
+To keep R1, use `p_items = ARRAY[C]`, `p_target = R1` and
+`p_other_heads = ARRAY[R2_version]`. The saved decision keeps both
+comparisons. Application makes R2 an alias of R1, with only C as live
+support. Omitted matches stay pending. Resolve any distinct pairs
+explicitly. A stale, repeated, already supported or unrelated extra
+version fails with `40001`. The array defaults to empty.
+
 The item array names stable items. Each `from` cites an exact item version
 supporting the selected field value. `conflicts` and `ignored` name additional
 pins. A retained value whose cited support is lost becomes an authored choice

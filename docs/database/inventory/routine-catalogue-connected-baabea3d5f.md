@@ -16,4 +16,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 - Calls (inferred) · [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
 - Reads (inferred) · [`table:catalogue.match_candidates`](table-catalogue-match-candidates.md)
-- Target of calls (inferred) · [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md)
+- Target of calls (inferred) · [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid,uuid[])`](routine-api-adoption-resolve-96eec7062f.md)

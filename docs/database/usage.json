@@ -269,9 +269,9 @@
       "planned",
       "Inspect one selected comparison page including proposed changes and unresolved pairs."
     ],
-    "routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)": [
+    "routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid,uuid[])": [
       "planned",
-      "Record an exact moderator decision and return the next comparison token."
+      "Reconcile a complete selection, explicitly pinning any additional unsupported identities. Return the next comparison token."
     ],
     "routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)": [
       "planned",
