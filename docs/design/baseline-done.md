@@ -71,15 +71,19 @@ alone never authorizes removal.
 
 ### D3. Transport parity
 
-Execute every [transport test](transports-plan.md#evidence-and-proposed-tests).
+Execute the [native database cases](transports-plan.md#evidence-and-proposed-tests)
+in this repository using local fixtures. D3 covers SQL behavior and parity.
 Compare both SQL result sets with expected rows derived independently from
 the shared SQLite fixture and synthetic NeTEx conversion. Test duplicate
 IDs across feeds, current and future versions, no-boardings trips, empty
 labels, 0, 1441, 1510 and 2879, invalid values, absent version versus zero
 rows, conflicting and reordered replays, partial commit and concurrent reads.
 Prove the old version stays queryable throughout. Supply runnable examples
-for all six functions. Bind manifest ordering, promotion and two-pointer
-rollback to importer and app integration tests.
+for all six functions. For the remaining file, calendar, realtime and
+consumer integration cases, D7 requires explicit test instructions and
+expected outcomes in the sibling tickets, including manifest ordering,
+promotion and two-pointer rollback. Running those tests with the new
+adapters is required at consumer cutover, outside this database review.
 
 ### D4. Permissions, concurrency and failure
 
@@ -130,6 +134,10 @@ Use [Diátaxis](https://diataxis.fr/) to separate the guided example,
 task guides, reference and design explanations. Prefer [Markdown note
 links](https://help.obsidian.md/links) and [Mermaid diagrams](https://help.obsidian.md/advanced-syntax)
 with a short text explanation. Keep active navigation within the vault.
+Generate a navigable glossary inside `docs/` from the single maintained
+`GLOSSARY.md` at the repository root. Check parity and link every glossary
+reference in the active vault to the internal copy. Verify that every term
+and its related domain are reachable without leaving the vault.
 Use stable unique filenames for objects and routine overloads. Avoid
 HTML-only anchors for essential navigation. Keep proposed and historical
 records clearly labelled and separate from the current contract.
@@ -153,7 +161,7 @@ notes and agreement between contracts, examples, grants and actual SQL.
 links. With documentation alone, trace a changed timetable, reconcile two
 sources, find who may read a protected field, restore a release and diagnose
 a missing feed version. Record the paths and answers. Open the Markdown
-in Obsidian for a rendering smoke test when available. Report separately
+in Obsidian on an isolated copy for a rendering smoke test when available. Report separately
 what was checked statically and what was actually viewed.
 
 ### D7. Local development tickets and handoff
