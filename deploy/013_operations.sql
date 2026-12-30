@@ -263,9 +263,8 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
     SELECT rolname,'unsafe_group' FROM roles r WHERE rolcanlogin OR rolsuper OR rolcreaterole OR rolcreatedb
         OR rolreplication OR rolbypassrls OR EXISTS(SELECT FROM pg_auth_members m WHERE m.member=r.oid)
         OR (rolname='egi_core_owner' AND EXISTS(SELECT FROM pg_auth_members m WHERE m.roleid=r.oid))
-    UNION ALL SELECT rolname,'mixed_or_privileged_login' FROM users
-        WHERE cardinality(memberships)>1 OR (cardinality(memberships)>0
-            AND (rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls))
+    UNION ALL SELECT u.rolname,'mixed_or_privileged_login' FROM users u
+        WHERE cardinality(u.memberships)>0 AND access.login_group(u.rolname,u.oid) IS NULL
     UNION ALL SELECT u.rolname,'indirect_grant' FROM users u WHERE cardinality(u.memberships)>0 AND NOT EXISTS(
         SELECT FROM pg_auth_members m JOIN roles g ON g.oid=m.roleid WHERE m.member=u.oid
             AND m.inherit_option AND NOT m.admin_option)

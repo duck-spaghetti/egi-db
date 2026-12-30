@@ -5,6 +5,9 @@ SET LOCAL SESSION AUTHORIZATION fixture_ops;
 SELECT pg_temp.assert_true(NOT EXISTS(SELECT FROM api.role_audit()),'exactly separated fixture logins');
 RESET SESSION AUTHORIZATION;
 CREATE ROLE fixture_parent NOLOGIN IN ROLE egi_importer;
+CREATE ROLE fixture_auxiliary NOLOGIN;
+CREATE ROLE fixture_extra_editor LOGIN IN ROLE egi_app_editor,fixture_auxiliary;
+CREATE ROLE fixture_extra_broker LOGIN IN ROLE egi_session_broker,fixture_auxiliary;
 CREATE ROLE fixture_indirect LOGIN IN ROLE fixture_parent;
 GRANT egi_reference_writer TO fixture_importer;
 GRANT SELECT ON access.actors TO fixture_map;
@@ -16,6 +19,9 @@ RESET SESSION AUTHORIZATION;
 SET LOCAL SESSION AUTHORIZATION fixture_ops;
 SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
     WHERE principal='fixture_indirect' AND issue='indirect_grant'),'detected indirect role');
+SELECT pg_temp.assert_true((SELECT count(*)=2 FROM api.role_audit()
+    WHERE principal IN ('fixture_extra_editor','fixture_extra_broker') AND issue='mixed_or_privileged_login'),
+    'login with an extra non-application group denied and reported');
 SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
     WHERE principal='fixture_importer' AND issue='mixed_or_privileged_login'),'detected multiple roles');
 SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()

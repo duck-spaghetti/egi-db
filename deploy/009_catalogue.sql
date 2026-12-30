@@ -499,32 +499,35 @@ BEGIN
         SELECT x,y,CASE WHEN bool_or(reason='explicit') THEN 'explicit' ELSE min(reason) END AS reason
         FROM matches GROUP BY x,y
     ), conflicts AS MATERIALIZED (
-        SELECT x,y,a.pin AS xv,b.pin AS yv,a.listing_id AS xl,b.listing_id AS yl,
-            a.editorial AS xe,b.editorial AS ye,reason
+        SELECT x,y,a.pin AS left_pin,b.pin AS right_pin,
+            a.listing_id AS left_listing,b.listing_id AS right_listing,
+            a.editorial AS left_editorial,b.editorial AS right_editorial,reason
         FROM grouped JOIN current_set a ON a.id=x JOIN current_set b ON b.id=y
         WHERE (a.changed OR b.changed OR reason='explicit')
             AND NOT (a.editorial AND b.editorial)
             AND (a.listing_id IS NULL OR b.listing_id IS DISTINCT FROM a.listing_id)
     ), ordinary AS (
-        SELECT * FROM conflicts WHERE NOT xe AND NOT ye
+        SELECT * FROM conflicts WHERE NOT left_editorial AND NOT right_editorial
     ), identities AS (
-        SELECT CASE WHEN xe THEN y ELSE x END AS item,CASE WHEN xe THEN yv ELSE xv END AS pin,
-            CASE WHEN xe THEN x ELSE y END AS lid,CASE WHEN xe THEN xv ELSE yv END AS head,reason
-        FROM conflicts WHERE xe OR ye
+        SELECT CASE WHEN left_editorial THEN y ELSE x END AS item,
+            CASE WHEN left_editorial THEN right_pin ELSE left_pin END AS pin,
+            CASE WHEN left_editorial THEN x ELSE y END AS lid,CASE WHEN left_editorial THEN left_pin ELSE right_pin END AS head,reason
+        FROM conflicts WHERE left_editorial OR right_editorial
     ), cases AS (
-        SELECT 'duplicate' AS kind,x,xv,y,yv,NULL::uuid AS lid,NULL::uuid AS head,
-            access.digest(jsonb_build_array(xv,yv)) AS key,reason FROM ordinary
+        SELECT 'duplicate' AS kind,x,left_pin,y,right_pin,NULL::uuid AS lid,NULL::uuid AS head,
+            access.digest(jsonb_build_array(left_pin,right_pin)) AS key,reason FROM ordinary
         UNION ALL
         SELECT 'identity',i.item,i.pin,NULL,NULL,i.lid,i.head,
             access.digest(jsonb_build_array('identity',i.pin,i.head)),i.reason FROM identities i
         -- An item pair with a supporter already puts this identity
         -- under review. Do not double the number of cases for that pair.
         WHERE i.reason='explicit' OR NOT EXISTS(SELECT FROM ordinary o
-            WHERE (o.x=i.item AND o.yl=i.lid) OR (o.y=i.item AND o.xl=i.lid))
+            WHERE (o.x=i.item AND o.right_listing=i.lid) OR (o.y=i.item AND o.left_listing=i.lid))
     ), opened AS (
         INSERT INTO catalogue.match_candidates(adoption_id,kind,left_item,left_version,right_item,right_version,
             listing_id,target_version,fingerprint,basis)
-        SELECT aid,c.kind,c.x,c.xv,c.y,c.yv,c.lid,c.head,c.key,c.reason FROM cases c WHERE NOT EXISTS(
+        SELECT aid,c.kind,c.x,c.left_pin,c.y,c.right_pin,c.lid,c.head,c.key,c.reason
+        FROM cases c WHERE NOT EXISTS(
             SELECT FROM catalogue.match_candidates h JOIN catalogue.adoptions old USING(adoption_id)
             JOIN catalogue.resolution_decisions d USING(decision_id)
             WHERE old.catalogue_id=cid AND old.status IN ('applied','superseded')

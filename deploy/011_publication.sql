@@ -538,19 +538,25 @@ DECLARE who uuid:=catalogue.authorize(p_catalogue,'manage'); keys text[]; value_
 BEGIN
     PERFORM access.check_version((SELECT policy_version=p_expected FROM catalogue.catalogues
         WHERE catalogue_id=p_catalogue));
-    SELECT c.revision_id,access.protection_contact_keys(c.channel,c.value,c.label) INTO rev,keys
+    -- Component keys are local to a revision. Cover every match in
+    -- the exact dependency set, including explicitly linked contacts.
+    FOR rev,keys IN
+        SELECT c.revision_id,access.protection_contact_keys(c.channel,c.value,c.label)
         FROM catalogue.listings l JOIN catalogue.listing_versions v USING(listing_id)
         CROSS JOIN LATERAL cards.closure(v.revision_id) d JOIN cards.contact_entries c ON c.revision_id=d.revision_id
         WHERE l.catalogue_id=p_catalogue AND l.listing_id=p_listing AND v.listing_version=p_version
-        AND c.component_id=p_component AND c.channel IN ('phone','whatsapp','other','fax','sms');
-    PERFORM access.authorize(FOUND);
-    IF coalesce(cardinality(keys),0)=0 THEN keys:=ARRAY[NULL::text]; END IF;
-    FOREACH value_key IN ARRAY keys LOOP
-        INSERT INTO access.contact_protections(catalogue_id,origin_id,origin_revision,phone_key,actor_id)
-            VALUES(p_catalogue,p_listing,rev,value_key,who) RETURNING protection_id INTO id;
-        INSERT INTO access.contact_protection_scopes(protection_id,subject_id) VALUES(id,p_listing);
-        ids:=array_append(ids,id);
+            AND c.component_id=p_component AND c.channel IN ('phone','whatsapp','other','fax','sms')
+        ORDER BY c.revision_id
+    LOOP
+        IF coalesce(cardinality(keys),0)=0 THEN keys:=ARRAY[NULL::text]; END IF;
+        FOREACH value_key IN ARRAY keys LOOP
+            INSERT INTO access.contact_protections(catalogue_id,origin_id,origin_revision,phone_key,actor_id)
+                VALUES(p_catalogue,p_listing,rev,value_key,who) RETURNING protection_id INTO id;
+            INSERT INTO access.contact_protection_scopes(protection_id,subject_id) VALUES(id,p_listing);
+            ids:=array_append(ids,id);
+        END LOOP;
     END LOOP;
+    PERFORM access.authorize(cardinality(ids)>0);
     PERFORM catalogue.log(p_catalogue,who,'contact_hold',p_reason,
         jsonb_build_object('protection_ids',ids,'listing_id',p_listing,'component_id',p_component),false);
     PERFORM catalogue.invalidate(p_catalogue,true);

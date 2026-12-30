@@ -65,9 +65,12 @@ A manager uses the current policy counter with `api.visibility_set`.
 Target the local listing UUID, location entity UUID, or address UUID for
 `address` or `point`. A point hold withholds coordinates. Address restrictions
 also suppress their points. For a sensitive contact use `api.contact_protect`
-with an exact listing version and component. Numeric and uncertain phone
-forms use normalized keys or a conservative hold. `api.contact_resolve`
-releases one particular hold. A later hold remains independent.
+with an exact listing version and component. If a number on the service,
+a site or a linked organization shares that component ID, the command
+covers **all** matching revisions in the listing's dependency set.
+Numeric and uncertain phone forms use normalized keys or a conservative
+hold. Store the returned array of hold IDs. Each `api.contact_resolve`
+call releases one particular hold. All other holds remain independent.
 
 Current restrictions apply across linked identities, including earlier
 releases. Recheck `api.public_sequence` outside the previous transaction

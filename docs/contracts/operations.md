@@ -74,6 +74,8 @@ SELECT api.maintenance_sweep(100,true);
 
 An empty audit is expected. Investigate mixed, indirect, privileged or
 unbound or unregistered logins and direct table or column grants before opening access.
+The login test includes additional memberships outside EGI, even for
+editors and brokers, which do not have service registrations.
 The paged queue exposes identifiers for incomplete intents, backups,
 registry updates, budget reservations and quarantined catalogues. It
 contains no submitted contact details or evidence.
