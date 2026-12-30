@@ -103,7 +103,8 @@ SELECT api.verify_session(repeat('a',64),'read') AS verified \gset
 SELECT api.catalogue_snapshot(:'cat','history',:'r1') AS older,api.catalogue_snapshot(:'cat','public') AS latest,
     api.catalogue_snapshot(:'cat','working') AS working,api.catalogue_snapshot(:'cat','preview',:'fresh') AS preview,
     api.catalogue_snapshot(:'cat','trial',NULL,:'prep') AS trial \gset
-SELECT pg_temp.assert_true(bool_and(doc::text NOT LIKE '%1234%' AND doc::text NOT LIKE '%Via Roma%'
+-- A random UUID can contain 1234. Check both rendered phone formats.
+SELECT pg_temp.assert_true(bool_and(doc::text !~ '06 1234 ?5678' AND doc::text NOT LIKE '%Via Roma%'
     AND doc::text NOT LIKE '%12.5%' AND doc->>'site_count'='1' AND doc->'contacts'='[]'
     AND doc->'linked_contacts'='[]'),'single privacy rule in historical, working and restored views')
     FROM (SELECT api.catalogue_detail(x,:'listing') doc FROM unnest(ARRAY[:'older',:'latest',:'working',:'preview']::jsonb[]) x) q;
@@ -111,13 +112,13 @@ SELECT pg_temp.assert_true(api.catalogue_detail(:'trial',(:'a'::jsonb->>'item_id
     'private trial projection respects active protection');
 SELECT pg_temp.assert_true((SELECT x->'linked_contacts' FROM api.catalogue_supplements(:'latest',ARRAY[:'listing']::uuid[]) x)='[]',
     'fresh supplements');
-SELECT pg_temp.assert_true((SELECT x::text NOT LIKE '%1234%' AND x::text NOT LIKE '%Via Roma%'
+SELECT pg_temp.assert_true((SELECT x::text !~ '06 1234 ?5678' AND x::text NOT LIKE '%Via Roma%'
     FROM api.catalogue_export(:'latest',:'pairs') x),'protected export');
 SELECT pg_temp.assert_true(api.catalogue_header(:'latest')->>'located'='0','address suppresses points');
 SELECT pg_temp.assert_true((SELECT count(*) FROM api.hsds_rows(:'latest','location'))=1
     AND (SELECT count(*) FROM api.hsds_rows(:'latest','address'))=0
     AND (SELECT count(*) FROM api.hsds_rows(:'older','service_at_location'))=1
-    AND NOT EXISTS(SELECT FROM api.hsds_rows(:'older','service') x WHERE x::text LIKE '%1234%'),'HSDS redaction');
+    AND NOT EXISTS(SELECT FROM api.hsds_rows(:'older','service') x WHERE x::text ~ '06 1234 ?5678'),'HSDS redaction');
 SELECT pg_temp.expect_error(format('SELECT api.hsds_rows(%L,''service'')',:'working'),'42501');
 COMMIT;
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
