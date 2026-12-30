@@ -20,12 +20,12 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | --- | --- | --- | --- | --- |
 | `item_version` | `uuid` | no | gen_random_uuid() | Immutable exact version of a source item. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `prior` | `uuid` | yes |  | Preceding version, absent for a new identity. |
 | `revision_id` | `uuid` | yes |  | Identifier of an exact immutable revision. |
 | `state` | `text` | no |  | Review state at this exact item version. |
 | `draft` | `jsonb` | yes |  | Private incomplete body. Null when a typed revision is present. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Editor or importer responsible for this exact input version. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `origin` | `text` | no |  | Operation that produced this version. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

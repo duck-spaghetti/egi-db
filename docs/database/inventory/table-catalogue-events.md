@@ -20,7 +20,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | --- | --- | --- | --- | --- |
 | `event_id` | `bigint` | no | identity always | Local sequence for ordering. Gaps are allowed. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or service actor responsible for this event. |
 | `action` | `text` | no |  | Recorded operation on the subject. |
 | `revision` | `bigint` | no |  | Catalogue revision when recorded, shared by pending events. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |

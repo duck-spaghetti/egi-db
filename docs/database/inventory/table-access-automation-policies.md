@@ -21,11 +21,11 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | `policy_id` | `uuid` | no | gen_random_uuid() | Identifier for one policy decision. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `source_id` | `uuid` | no |  | Registered origin of the material. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Service principal permitted to perform the named operation. |
 | `territory_id` | `uuid` | yes |  | Geographic scope. Null leaves this rule independent of territory. |
 | `operation` | `text` | no |  | Named operation within this authorization boundary. |
 | `version` | `integer` | no |  | Monotone revision number in this scope, starting at one. |
-| `enabled` | `boolean` | no |  | Whether the binding is effective. |
+| `enabled` | `boolean` | no |  | Whether the policy authorizes the operation in the selected area. |
 | `approved_by` | `uuid` | no |  | Actor authorizing this version. |
 | `approved_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of approval. |
 

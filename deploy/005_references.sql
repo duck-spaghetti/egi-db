@@ -1036,15 +1036,15 @@ COMMENT ON FUNCTION api.translation_review IS 'Approve or refuse one exact candi
 COMMENT ON FUNCTION api.translation_publish IS 'Advance the approved translation pointer after review and a version check.';
 COMMENT ON FUNCTION api.translation_worklist IS 'Inspect current original fields, proposals and fallback by catalogue and language.';
 COMMENT ON TABLE geo.territories IS 'Named area with a pointer to its currently selected shape.';
-COMMENT ON COLUMN geo.territories.territory_id IS 'Geographic scope. Null leaves this rule independent of territory.';
+COMMENT ON COLUMN geo.territories.territory_id IS 'Stable geographic area. Its boundary is versioned independently.';
 COMMENT ON COLUMN geo.territories.code IS 'Stable machine-readable code in this scope.';
 COMMENT ON COLUMN geo.territories.head IS 'Currently selected immutable revision.';
 COMMENT ON TABLE geo.territory_revisions IS 'One name and optional boundary at an exact version.';
-COMMENT ON COLUMN geo.territory_revisions.territory_id IS 'Geographic scope. Null leaves this rule independent of territory.';
+COMMENT ON COLUMN geo.territory_revisions.territory_id IS 'Stable geographic area. Its boundary is versioned independently.';
 COMMENT ON COLUMN geo.territory_revisions.revision_id IS 'Identifier of an exact immutable revision.';
 COMMENT ON COLUMN geo.territory_revisions.name IS 'Display name preserved as entered.';
 COMMENT ON COLUMN geo.territory_revisions.boundary IS 'Optional reviewed area in EPSG:4326. Absence implies no polygon inference.';
-COMMENT ON COLUMN geo.territory_revisions.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN geo.territory_revisions.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON COLUMN geo.territory_revisions.created_at IS 'Time the row was recorded, as an absolute instant.';
 COMMENT ON TABLE geo.address_builds IS 'One Rome ANNCSU build, source receipts and transformation versions.';
 COMMENT ON COLUMN geo.address_builds.snapshot_id IS 'Pinned ANNCSU build identity.';
@@ -1105,7 +1105,7 @@ COMMENT ON COLUMN taxonomy.releases.version IS 'Producer edition label scoped to
 COMMENT ON COLUMN taxonomy.releases.parent IS 'Optional exact parent release for a deliberate fork.';
 COMMENT ON COLUMN taxonomy.releases.name IS 'Display name preserved as entered.';
 COMMENT ON COLUMN taxonomy.releases.body IS 'Complete producer bundle including original terms and mappings.';
-COMMENT ON COLUMN taxonomy.releases.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN taxonomy.releases.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON COLUMN taxonomy.releases.created_at IS 'Time the row was recorded, as an absolute instant.';
 COMMENT ON TABLE taxonomy.release_axes IS 'Exact membership and label of an axis in a release.';
 COMMENT ON COLUMN taxonomy.release_axes.release_id IS 'Immutable vocabulary edition.';
@@ -1136,7 +1136,7 @@ COMMENT ON COLUMN i18n.languages.code IS 'Stable machine-readable code in this s
 COMMENT ON COLUMN i18n.languages.native_name IS 'Language name in its own script.';
 COMMENT ON COLUMN i18n.languages.english_name IS 'Language name in English.';
 COMMENT ON COLUMN i18n.languages.direction IS 'Reading direction for displaying the resolved text.';
-COMMENT ON COLUMN i18n.languages.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN i18n.languages.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON TABLE i18n.content_units IS 'One original version of a field in one language for one entity.';
 COMMENT ON COLUMN i18n.content_units.content_id IS 'Original wording identity shared by unchanged revisions of one field.';
 COMMENT ON COLUMN i18n.content_units.entity_id IS 'Stable typed entity, independent of the selected revision.';
@@ -1156,7 +1156,7 @@ COMMENT ON COLUMN i18n.translations.language IS 'Registered language code for th
 COMMENT ON COLUMN i18n.translations.translated IS 'Exact proposed translation.';
 COMMENT ON COLUMN i18n.translations.origin IS 'Declared human or AI production. Review never changes origin.';
 COMMENT ON COLUMN i18n.translations.model IS 'Provider model identifier for machine work. Absent for human authorship.';
-COMMENT ON COLUMN i18n.translations.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN i18n.translations.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON COLUMN i18n.translations.reason IS 'Rationale supplied by the responsible actor.';
 COMMENT ON COLUMN i18n.translations.created_at IS 'Time the row was recorded, as an absolute instant.';
 COMMENT ON TABLE i18n.translation_reviews IS 'One accountable review per translation proposal.';
@@ -1164,7 +1164,7 @@ COMMENT ON COLUMN i18n.translation_reviews.review_id IS 'Decision identifier bin
 COMMENT ON COLUMN i18n.translation_reviews.translation_id IS 'Exact proposed wording in the target language.';
 COMMENT ON COLUMN i18n.translation_reviews.approved IS 'Whether the candidate passed this review.';
 COMMENT ON COLUMN i18n.translation_reviews.reason IS 'Rationale supplied by the responsible actor.';
-COMMENT ON COLUMN i18n.translation_reviews.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN i18n.translation_reviews.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON COLUMN i18n.translation_reviews.created_at IS 'Time the row was recorded, as an absolute instant.';
 COMMENT ON TABLE i18n.translation_publications IS 'Approved wording eligible for the next frozen catalogue selection.';
 COMMENT ON COLUMN i18n.translation_publications.publication_id IS 'Approved translation publication, independent of catalogue activation.';
@@ -1173,7 +1173,7 @@ COMMENT ON COLUMN i18n.translation_publications.content_id IS 'Original wording 
 COMMENT ON COLUMN i18n.translation_publications.language IS 'Registered language code for the wording.';
 COMMENT ON COLUMN i18n.translation_publications.translation_id IS 'Exact proposed wording in the target language.';
 COMMENT ON COLUMN i18n.translation_publications.review_id IS 'Decision identifier binding a review to an exact candidate.';
-COMMENT ON COLUMN i18n.translation_publications.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN i18n.translation_publications.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON COLUMN i18n.translation_publications.created_at IS 'Time the row was recorded, as an absolute instant.';
 COMMENT ON TABLE i18n.translation_heads IS 'Current approved wording per catalogue, original text and target language.';
 COMMENT ON COLUMN i18n.translation_heads.catalogue_id IS 'Local catalogue identity. A reference does not confer access.';

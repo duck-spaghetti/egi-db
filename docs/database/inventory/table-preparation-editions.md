@@ -23,7 +23,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `source_id` | `uuid` | no |  | Registered origin of the material. |
 | `delivery_id` | `uuid` | no |  | Producer retry identity, scoped by source and workspace. |
 | `manifest` | `jsonb` | no |  | Declared delivery scope and ordered member pins including expected record counts. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `received_at` | `timestamp with time zone` | no | clock_timestamp() | Instant the database accepted the observation. |
 
 ## Keys and rules

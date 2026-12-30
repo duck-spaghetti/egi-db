@@ -20,7 +20,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | --- | --- | --- | --- | --- |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `version_id` | `uuid` | no |  | Exact frozen selection of item versions within a workspace. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
 | `ordinal` | `integer` | no |  | One-based position in the ordered collection. |
 

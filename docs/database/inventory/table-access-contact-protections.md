@@ -23,7 +23,7 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | `origin_id` | `uuid` | no |  | Identity where a restriction was raised. |
 | `origin_revision` | `uuid` | no |  | Exact revision containing the sensitive value. |
 | `phone_key` | `text` | yes |  | Null means the private number could not be disambiguated. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Actor who made the privacy decision. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

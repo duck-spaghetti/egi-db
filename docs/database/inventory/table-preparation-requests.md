@@ -19,7 +19,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Principal whose request key determines the replay scope. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `operation` | `text` | no |  | Receipt type bound to the exact request digest. |
 | `digest` | `text` | no |  | SHA-256 of canonical JSONB text in UTF-8. |

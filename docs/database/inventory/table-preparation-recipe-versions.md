@@ -22,7 +22,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `recipe_id` | `uuid` | no |  | Reusable recipe in one preparation. |
 | `version` | `text` | no |  | Caller-defined recipe revision label. |
 | `rules` | `jsonb` | no |  | Immutable column mappings, transform rules and vocabulary pins. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

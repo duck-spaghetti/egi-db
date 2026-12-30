@@ -19,8 +19,8 @@ The complete body is private. Public output requires an authorized projection, f
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `entity_id` | `uuid` | no | gen_random_uuid() | Stable typed entity, independent of the selected revision. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
-| `created_by` | `uuid` | no |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `kind` | `text` | no |  | Stable entity type, either organization, location or service. |
+| `created_by` | `uuid` | no |  | Actor who opened the stable entity identity. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

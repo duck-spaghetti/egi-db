@@ -20,13 +20,13 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | --- | --- | --- | --- | --- |
 | `preparation_id` | `uuid` | no | gen_random_uuid() | Private workspace identity. No cross-workspace rights are implied. |
 | `title` | `text` | no |  | Human-readable workspace title. |
-| `created_by` | `uuid` | no |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `created_by` | `uuid` | no |  | Creator of this workspace and owner of its initial grants. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `revision` | `bigint` | no | 0 | Monotone workspace revision guarding confirmation. |
 | `latest_version` | `uuid` | yes |  | Last frozen selection. Null before the first freeze. |
 | `intake_for` | `uuid` | yes |  | Owning catalogue of the protected Segnalazioni workspace. Null for reusable workspaces. |
-| `expires_at` | `timestamp with time zone` | yes |  | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | yes |  | End of access to a temporary preparation. Null for an ordinary persistent workspace. |
 | `trashed_at` | `timestamp with time zone` | yes |  | Time the workspace left normal use. Null while active. |
 | `purged_at` | `timestamp with time zone` | yes |  | Time maintenance retired the workspace. Null while still recoverable. |
 

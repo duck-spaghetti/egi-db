@@ -18,9 +18,9 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `content_id` | `uuid` | no |  | Identity of verified bytes inside a sharing domain. |
+| `content_id` | `uuid` | no |  | Original text unit whose translation is pinned for this catalogue release. |
 | `language` | `text` | no |  | Registered language code for the wording. |
 | `publication_id` | `uuid` | no |  | Approved translation publication, independent of catalogue activation. |
 

@@ -21,7 +21,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `interpretation_id` | `uuid` | no | gen_random_uuid() | Attributed interpretation of one normalized subject. |
 | `run_id` | `uuid` | no |  | Attributed processing run. |
 | `subject_id` | `uuid` | no |  | Local normalized subject being interpreted. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `body` | `jsonb` | no |  | Private interpretation with its mapping context. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

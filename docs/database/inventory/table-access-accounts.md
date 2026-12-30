@@ -18,13 +18,13 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `account_id` | `uuid` | no | gen_random_uuid() | Editorial sign-in account. Omitted on system events without an account. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `account_id` | `uuid` | no | gen_random_uuid() | Editorial sign-in account for this record. |
+| `actor_id` | `uuid` | no |  | Principal assigned to this account and shared by its sessions. |
 | `login_name` | `text` | no |  | Unique normalized account name. |
 | `role` | `text` | no |  | Editorial account role. Resource rights are checked independently. |
 | `state` | `text` | no | 'pending'::text | Current invitation and account lifecycle state. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
-| `created_by` | `uuid` | yes |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `created_by` | `uuid` | yes |  | Administrator who created this account. Null for the bootstrap account. |
 
 ## Keys and rules
 

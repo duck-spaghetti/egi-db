@@ -22,7 +22,7 @@ A candidate text remains private until reviewed, published and selected for the 
 | `native_name` | `text` | no |  | Language name in its own script. |
 | `english_name` | `text` | no |  | Language name in English. |
 | `direction` | `text` | no |  | Reading direction for displaying the resolved text. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 
 ## Keys and rules
 

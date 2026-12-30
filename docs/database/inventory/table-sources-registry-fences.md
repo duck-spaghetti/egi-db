@@ -19,7 +19,7 @@ Treat receipts, paths, original bytes and independent registry data as private. 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `nonce` | `uuid` | no |  | Unique coordination key also recorded on the secondary. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Principal responsible for opening the registry update. |
 | `origin_xid` | `xid8` | no | pg_current_xact_id() | Full PostgreSQL transaction identifier of the creating operation. |
 | `requested_at` | `timestamp with time zone` | no | clock_timestamp() | Time the coordinator registered the pending secondary change. |
 | `acknowledged_at` | `timestamp with time zone` | yes |  | Time the coordinator verified secondary publication. Null while unconfirmed. |

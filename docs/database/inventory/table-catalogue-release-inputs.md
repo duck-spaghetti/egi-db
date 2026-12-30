@@ -18,7 +18,7 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `adoption_id` | `uuid` | no |  | Immutable identity of a particular version and subset selection. |

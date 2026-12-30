@@ -18,11 +18,11 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `decision_id` | `uuid` | no | gen_random_uuid() | Attributed field-level decision. |
-| `report_id` | `uuid` | no |  | Stable receipt shared by all routed copies of a report. |
+| `decision_id` | `uuid` | no | gen_random_uuid() | Moderation action at one report revision. |
+| `report_id` | `uuid` | no |  | Report affected by the moderation action. |
 | `entry_id` | `uuid` | yes |  | Reviewed entry. Null for a routing change affecting every entry. |
-| `revision` | `bigint` | no |  | Monotone workspace revision guarding confirmation. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `revision` | `bigint` | no |  | Report revision produced by the recorded moderation decision. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `action` | `text` | no |  | Recorded operation on the subject. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `details` | `jsonb` | no |  | Additional event facts. Never store credentials. |

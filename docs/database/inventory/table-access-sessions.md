@@ -19,13 +19,13 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `session_id` | `uuid` | no | gen_random_uuid() | Internal session identifier, never the bearer credential. |
-| `account_id` | `uuid` | no |  | Editorial sign-in account. Omitted on system events without an account. |
+| `account_id` | `uuid` | no |  | Editorial sign-in account for this record. |
 | `token_hash` | `text` | no |  | Hexadecimal SHA-256 digest of the opaque client token. Store no bearer token. |
 | `method` | `text` | no |  | Authentication method attested by the broker. |
 | `second_factor` | `boolean` | no |  | Whether the broker verified a second factor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `last_seen_at` | `timestamp with time zone` | no | clock_timestamp() | Most recent successful session verification, for idle expiry. |
-| `expires_at` | `timestamp with time zone` | no |  | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no |  | Absolute deadline 14 days after creation. The idle timeout is checked separately. |
 | `revoked_at` | `timestamp with time zone` | yes |  | Time access ended, null until explicit revocation. |
 
 ## Keys and rules

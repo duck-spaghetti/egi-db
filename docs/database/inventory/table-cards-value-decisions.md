@@ -26,7 +26,7 @@ The complete body is private. Public output requires an authorized projection, f
 | `value` | `jsonb` | yes |  | Selected JSON value, SQL null only when absent. |
 | `mode` | `text` | no |  | Provenance of this choice including explicit clear, recovery and original authorship. |
 | `basis` | `uuid` | yes |  | Prior or selected decision retaining exact lineage. Null for an independent value. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

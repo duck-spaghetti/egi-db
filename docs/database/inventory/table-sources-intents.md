@@ -20,7 +20,7 @@ Treat receipts, paths, original bytes and independent registry data as private. 
 | --- | --- | --- | --- | --- |
 | `operation_id` | `uuid` | no | gen_random_uuid() | Durable request identity, committed before external work. |
 | `source_id` | `uuid` | no |  | Registered origin of the material. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `operation` | `text` | no |  | Original capture or an extraction of an existing capture. |
 | `body` | `jsonb` | no |  | Original validated request for exact replay comparison. |

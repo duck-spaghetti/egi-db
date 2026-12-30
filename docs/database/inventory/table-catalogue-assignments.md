@@ -19,10 +19,10 @@ Assignments, submissions, decisions and support are private. Public release data
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `assignment_id` | `bigint` | no | identity always | Durable routing event, retained after relocation. |
-| `report_id` | `uuid` | no |  | Stable receipt shared by all routed copies of a report. |
-| `revision` | `bigint` | no |  | Monotone workspace revision guarding confirmation. |
-| `territory_id` | `uuid` | yes |  | Geographic scope. Null leaves this rule independent of territory. |
-| `revision_id` | `uuid` | yes |  | Identifier of an exact immutable revision. |
+| `report_id` | `uuid` | no |  | Report routed to this inbox. |
+| `revision` | `bigint` | no |  | Report revision at the time of this inbox routing. |
+| `territory_id` | `uuid` | yes |  | Destination territory of this inbox assignment. Null for the general inbox. |
+| `revision_id` | `uuid` | yes |  | Territory revision used for routing. Null for the general inbox. |
 | `assigned_at` | `timestamp with time zone` | no | clock_timestamp() | When this destination was assigned. |
 | `retired_at` | `timestamp with time zone` | yes |  | Superseded route time or null for a current inbox. |
 

@@ -19,7 +19,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
 
 ## Keys and rules

@@ -18,11 +18,11 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
 | `listing_version` | `uuid` | no |  | Exact listing revision identifier. |
-| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `revision_id` | `uuid` | no |  | Service revision carried by the exact published listing version. |
 | `verification_id` | `uuid` | yes |  | Pinned editorial attestation, null when no check was recorded. |
 | `sort_name` | `text` | no |  | Deterministic ordering prefix, up to 400 lowercase characters in C collation. |
 

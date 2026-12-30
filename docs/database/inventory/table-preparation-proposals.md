@@ -22,7 +22,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `interpretation_id` | `uuid` | yes |  | Attributed interpretation of one normalized subject. |
 | `job_id` | `uuid` | yes |  | Durable AI job identity, absent for ordinary interpretations. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `body` | `jsonb` | no |  | Untrusted candidate for explicit selection. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `selected_version` | `uuid` | yes |  | Item version produced by selection. Null while unselected. |

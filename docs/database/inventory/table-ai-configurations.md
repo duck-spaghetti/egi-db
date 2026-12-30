@@ -26,7 +26,7 @@ Restrict payloads, leases, charges and redaction information to authorized actor
 | `input_rate` | `bigint` | no |  | Uncached input charge in micro-USD per million tokens. |
 | `output_rate` | `bigint` | no |  | Output charge in micro-USD per million tokens. |
 | `cached_rate` | `bigint` | no |  | Cached input charge in micro-USD per million tokens. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

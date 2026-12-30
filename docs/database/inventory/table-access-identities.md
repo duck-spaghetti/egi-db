@@ -19,8 +19,8 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `identity_id` | `uuid` | no | gen_random_uuid() | Credential binding identifier. |
-| `account_id` | `uuid` | no |  | Editorial sign-in account. Omitted on system events without an account. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `account_id` | `uuid` | no |  | Editorial sign-in account for this record. |
+| `kind` | `text` | no |  | Password verifier, OIDC issuer and subject, or TOTP material. |
 | `secret` | `text` | yes |  | Password verifier or TOTP material. Never returned to editorial roles. |
 | `issuer` | `text` | yes |  | Exact OIDC provider. Null for local factors. |
 | `subject` | `text` | yes |  | Issuer-local OIDC subject. Null for local factors. |

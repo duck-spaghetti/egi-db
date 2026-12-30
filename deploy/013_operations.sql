@@ -299,10 +299,10 @@ COMMENT ON FUNCTION api.role_audit IS 'Identify indirect mixed or privileged log
 COMMENT ON TABLE sources.restore_attempts IS 'One-use lease authorizing controlled recovery of a previously exported backup.';
 COMMENT ON COLUMN sources.restore_attempts.nonce IS 'Unique coordination key also recorded on the secondary.';
 COMMENT ON COLUMN sources.restore_attempts.backup_id IS 'Private backup snapshot identifier.';
-COMMENT ON COLUMN sources.restore_attempts.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
+COMMENT ON COLUMN sources.restore_attempts.actor_id IS 'Registered operator who closed the restored database and owns this lease.';
 COMMENT ON COLUMN sources.restore_attempts.origin_xid IS 'Full PostgreSQL transaction identifier of the creating operation.';
 COMMENT ON COLUMN sources.restore_attempts.created_at IS 'Time the row was recorded, as an absolute instant.';
-COMMENT ON COLUMN sources.restore_attempts.expires_at IS 'Absolute expiry, exclusive.';
+COMMENT ON COLUMN sources.restore_attempts.expires_at IS 'End of the independent recovery lease. Maximum duration is one hour.';
 COMMENT ON COLUMN sources.restore_attempts.expected_digest IS 'Expected digest obtained from the independently leased secondary registry.';
 COMMENT ON COLUMN sources.restore_attempts.completed_at IS 'Time work finished. Absent while incomplete.';
 COMMENT ON COLUMN sources.restore_attempts.result IS 'Counts recorded on a successful recovery or null while closed.';

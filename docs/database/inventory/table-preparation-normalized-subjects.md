@@ -20,7 +20,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | --- | --- | --- | --- | --- |
 | `subject_id` | `uuid` | no | gen_random_uuid() | Local normalized subject identity for this observation. |
 | `record_version` | `uuid` | no |  | Exact captured instance of a record. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | no |  | Type assigned during interpretation of a source record. |
 | `normalized` | `jsonb` | no |  | Structured interpretation input independent of the original claim. |
 
 ## Keys and rules

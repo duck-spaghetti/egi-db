@@ -44,7 +44,7 @@ def local(path, keys, trips):
 
 def remote(cursor, root, keys, trips):
     """Use a pooled connection and the pinned app driver's typed binary rows."""
-    statement = ('SELECT * FROM api.transport_trip_patterns(%s,%s,%s::text[])' if trips else
+    statement = ('SELECT * FROM api.transport_trip_patterns(%s,%s,%b::text[])' if trips else
                  'SELECT * FROM api.transport_departures(%s,%s,%s::text[])')
     rows = cursor.execute(statement, (root, 'e' * 64 + '-6', keys), prepare=True).fetchall()
     return {r[0]: r[1:] for r in rows} if trips else rows
@@ -52,8 +52,10 @@ def remote(cursor, root, keys, trips):
 
 def ready(path, root):
     """Time the first typed request on a fresh connection after readiness checks."""
+    connecting = perf_counter_ns()
     with psycopg.connect(user='fixture_read', autocommit=True) as pool, pool.cursor(binary=True) as db:
         started = perf_counter_ns()
+        connection_ms = (started - connecting) / 1e6
         db.execute('SELECT * FROM api.transport_version(%s,%s)', (root, 'e' * 64 + '-6'))
         if db.fetchone()[2:] != (1000, 100000, 100000, 800000):
             raise AssertionError('Unexpected edition totals')
@@ -64,7 +66,7 @@ def ready(path, root):
         previous = [f'T{i * 197 + 41}' for i in range(500)]
         if len(remote(db, root, previous, True)) != len(previous):
             raise AssertionError('Startup trip coverage')
-        print(json.dumps(dict(case='startup', root=root, ms=(perf_counter_ns() - started) / 1e6)))
+        print(json.dumps(dict(case='startup', root=root, connection_ms=connection_ms, ms=(perf_counter_ns() - started) / 1e6)))
         for size in (1, 40, 500):
             trips = size == 500
             keys = [f'T{i * 197}' if trips else f'S{i * 233}' for i in range(size)]
@@ -111,5 +113,5 @@ if __name__ == '__main__':
             target = Path(tmp) / (feed + '.sqlite')
             seed(target)
             compare(target, feed)
-            for _ in range(3):
+            for _ in range(30):
                 ready(target, feed)

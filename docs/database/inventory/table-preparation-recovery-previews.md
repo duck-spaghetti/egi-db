@@ -20,12 +20,12 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | --- | --- | --- | --- | --- |
 | `preview_id` | `uuid` | no | gen_random_uuid() | Time-limited same-item recovery handle for its creator. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
 | `origin` | `uuid` | no |  | Exact older version of the same item supplying the fields. |
 | `fields` | `text[]` | no |  | Top-level field names to restore, preserving absence and explicit clears. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
-| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '00:15:00'::interval) | Absolute expiry, exclusive. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
+| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '00:15:00'::interval) | Exclusive deadline for applying this recovery preview, 15 minutes after creation. |
 | `result` | `uuid` | yes |  | New item version after successful recovery. Null until applied. |
 
 ## Keys and rules

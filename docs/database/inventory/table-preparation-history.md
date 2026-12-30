@@ -21,7 +21,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `event_id` | `bigint` | no | identity always | Local sequence for ordering. Gaps are allowed. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `revision` | `bigint` | no |  | Monotone workspace revision guarding confirmation. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `action` | `text` | no |  | Recorded operation on the subject. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `details` | `jsonb` | no |  | Additional event facts. Never store credentials. |

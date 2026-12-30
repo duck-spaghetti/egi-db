@@ -18,13 +18,13 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `item_id` | `uuid` | no | gen_random_uuid() | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no | gen_random_uuid() | Stable item identity within the preparation. Later edits change its version only. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `item_key` | `text` | no |  | Stable record key in this workspace. Preserve case and leading zeroes. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | no |  | Service, organization, location or untyped record. Record items cannot become ready. |
 | `head` | `uuid` | no |  | Currently selected immutable revision. |
-| `source_id` | `uuid` | yes |  | Registered origin of the material. |
-| `manual` | `boolean` | no |  | True after a human or recovery change. A reload cannot replace it automatically. |
+| `source_id` | `uuid` | yes |  | Registered producer for a synchronized item. Null for an item created without a producer. |
+| `manual` | `boolean` | no |  | Whether an editorial change prevents automatic replacement by a source refresh. |
 
 ## Keys and rules
 

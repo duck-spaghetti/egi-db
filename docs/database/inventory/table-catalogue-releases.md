@@ -18,14 +18,14 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no | gen_random_uuid() | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no | gen_random_uuid() | Immutable identity of this catalogue snapshot. Visibility requires an activation. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
+| `configuration_id` | `uuid` | no |  | Frozen catalogue configuration used by all readers of the release. |
 | `previous` | `uuid` | yes |  | Expected active release when frozen. Null for the first publication. |
 | `restored_from` | `uuid` | yes |  | Earlier activated release copied verbatim, absent for a working freeze. |
 | `revision` | `bigint` | no |  | Catalogue revision at freeze, including the current revision when restoring. |
 | `policy_version` | `bigint` | no |  | Local policy counter for consumer cache keys. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `request_digest` | `text` | no |  | Canonical input digest checked against a retried request. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |

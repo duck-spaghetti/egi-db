@@ -20,7 +20,7 @@ The complete body is private. Public output requires an authorized projection, f
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
 | `component_id` | `uuid` | no |  | Stable component identifier within a revision. |
-| `binding_id` | `uuid` | yes |  | Service-to-location binding key. Null on a common service fact. |
+| `binding_id` | `uuid` | yes |  | Site at which this fact overrides the common value. Null for a common component. |
 | `field` | `text` | no |  | Field path within the described entity. |
 | `ordinal` | `integer` | no |  | One-based position in the ordered collection. |
 

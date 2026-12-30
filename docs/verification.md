@@ -49,7 +49,8 @@ the median and p95 of 120 hot reads after warm-up.
 
 Record first use separately. Cold here means the first invocation on a
 backend. The operating system cache remains intact. For transport also
-record the first lookup after connection preparation. A persistent
+record the first lookup after connection preparation across 30 new
+connections per feed. A persistent
 connection is part of that measurement. Compare equivalent work and
 investigate reproducible regressions above 20%. These local timings do
 not predict production throughput. Every benchmark discards its target.

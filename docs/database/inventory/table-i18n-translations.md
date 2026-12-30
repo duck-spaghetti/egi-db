@@ -25,7 +25,7 @@ A candidate text remains private until reviewed, published and selected for the 
 | `translated` | `text` | no |  | Exact proposed translation. |
 | `origin` | `text` | no |  | Declared human or AI production. Review never changes origin. |
 | `model` | `text` | yes |  | Provider model identifier for machine work. Absent for human authorship. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

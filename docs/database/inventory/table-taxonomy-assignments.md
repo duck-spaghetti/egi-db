@@ -18,7 +18,7 @@ Review source mappings privately. Expose eligible labels through selected releas
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `revision_id` | `uuid` | no |  | Exact entity revision classified with this pinned taxonomy term. |
 | `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
 | `axis_id` | `uuid` | no |  | Exact classification dimension within a vocabulary. |
 | `term_id` | `uuid` | no |  | Stable term identifier within an axis. |

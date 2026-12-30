@@ -20,7 +20,7 @@ Restrict payloads, leases, charges and redaction information to authorized actor
 | --- | --- | --- | --- | --- |
 | `singleton` | `boolean` | no | true | At most one currently selected configuration. |
 | `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
-| `enabled` | `boolean` | no |  | Whether the binding is effective. |
+| `enabled` | `boolean` | no |  | Whether AI processing is enabled for the selected configuration. |
 | `changed_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of the most recent decision. |
 
 ## Keys and rules

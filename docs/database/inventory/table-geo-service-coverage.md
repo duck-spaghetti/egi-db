@@ -22,11 +22,11 @@ Keep requests, raw observations and attribution private. Project only authorized
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
 | `listing_version` | `uuid` | no |  | Exact listing revision identifier. |
-| `territory_id` | `uuid` | no |  | Geographic scope. Null leaves this rule independent of territory. |
-| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `territory_id` | `uuid` | no |  | Stable geographic area. Its boundary is versioned independently. |
+| `revision_id` | `uuid` | no |  | Exact geographic boundary revision used for this coverage decision. |
 | `eligible` | `boolean` | no |  | Whether this specific service version may be shown for the selected territory. |
 | `explanation` | `text` | no |  | Reason for an independent decision about geographic eligibility. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `sequence` | `bigint` | no | identity always | Server-assigned ordering independent of the wall clock. |
 

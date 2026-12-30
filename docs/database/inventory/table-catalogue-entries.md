@@ -19,7 +19,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `entry_id` | `uuid` | no | gen_random_uuid() | One independently reviewable entry in a report. |
-| `report_id` | `uuid` | no |  | Stable receipt shared by all routed copies of a report. |
+| `report_id` | `uuid` | no |  | Parent report controlling this entry and its decision history. |
 | `ordinal` | `integer` | no |  | One-based position in the ordered collection. |
 | `body` | `jsonb` | no |  | Original validated request for exact replay comparison. |
 | `state` | `text` | no | 'open'::text | Current review state, independent of publication. |

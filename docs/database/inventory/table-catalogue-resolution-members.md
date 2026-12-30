@@ -18,8 +18,8 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `decision_id` | `uuid` | no |  | Attributed field-level decision. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `decision_id` | `uuid` | no |  | Resolution that reviewed this input and its prior assignment. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
 | `active` | `boolean` | no |  | False for an input that the proposed selection removes. |
 | `previous_listing` | `uuid` | yes |  | Existing working assignment, absent for a new offer. |

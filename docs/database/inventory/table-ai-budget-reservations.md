@@ -18,7 +18,7 @@ Restrict payloads, leases, charges and redaction information to authorized actor
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `job_id` | `uuid` | no |  | Durable AI job identity, absent for ordinary interpretations. |
+| `job_id` | `uuid` | no |  | AI interpretation job tied to the exact input and cost configuration. |
 | `month` | `date` | no |  | UTC month of reservation, identified by its first day. |
 | `amount` | `bigint` | no |  | Non-negative micro-USD, rounded upward after applying all token rates. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

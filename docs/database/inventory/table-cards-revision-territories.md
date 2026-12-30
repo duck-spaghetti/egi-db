@@ -19,7 +19,7 @@ The complete body is private. Public output requires an authorized projection, f
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
-| `territory_id` | `uuid` | no |  | Geographic scope. Null leaves this rule independent of territory. |
+| `territory_id` | `uuid` | no |  | Stable geographic area. Its boundary is versioned independently. |
 
 ## Keys and rules
 

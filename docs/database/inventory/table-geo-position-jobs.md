@@ -18,22 +18,22 @@ Keep requests, raw observations and attribution private. Project only authorized
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `job_id` | `uuid` | no | gen_random_uuid() | Durable AI job identity, absent for ordinary interpretations. |
-| `domain` | `text` | no |  | Registered scope type that owns the revision. |
-| `resource_id` | `uuid` | no |  | Scoped object key. If omitted on a request, check each operation independently. |
+| `job_id` | `uuid` | no | gen_random_uuid() | Geographic request for the exact target, location, address and method. |
+| `domain` | `text` | no |  | Preparation or catalogue that owns this position request. |
+| `resource_id` | `uuid` | no |  | Preparation or catalogue in which the position is requested. |
 | `target_id` | `uuid` | no |  | Stable item or catalogue listing within the specified scope. |
 | `target_version` | `uuid` | no |  | Expected item or listing version for the requested work. |
 | `binding_id` | `uuid` | yes |  | Service-to-location binding key. Null on a common service fact. |
 | `binding_version` | `uuid` | yes |  | Exact binding and overrides, preserved across unrelated service edits. |
 | `location_revision` | `uuid` | no |  | Pinned location revision supplying the site. |
 | `address_id` | `uuid` | no |  | Stable address identity inside a location. |
-| `method` | `text` | no |  | Algorithm or extraction method name. |
+| `method` | `text` | no |  | Geocoding method used to derive this exact address request. |
 | `snapshot_id` | `uuid` | yes |  | Pinned ANNCSU build identity. |
 | `input_digest` | `text` | no |  | Digest of exact address, method version and reference build. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Actor who requested verification of this position. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
-| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '24:00:00'::interval) | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '24:00:00'::interval) | Exclusive expiry of the request to observe this position. |
 
 ## Keys and rules
 

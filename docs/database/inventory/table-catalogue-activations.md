@@ -20,9 +20,9 @@ Assignments, submissions, decisions and support are private. Public release data
 | --- | --- | --- | --- | --- |
 | `activation_id` | `uuid` | no | gen_random_uuid() | Immutable publication fact tying the public change to a reviewed selection. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `approval_id` | `uuid` | no |  | Attributed decision required to publish an exact release. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `public_sequence` | `bigint` | no |  | Monotonic catalogue cache generation, including late restrictions. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

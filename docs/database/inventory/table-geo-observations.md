@@ -19,12 +19,12 @@ Keep requests, raw observations and attribution private. Project only authorized
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `observation_id` | `uuid` | no | gen_random_uuid() | Exact position observation, including a result without a match. |
-| `job_id` | `uuid` | no |  | Durable AI job identity, absent for ordinary interpretations. |
+| `job_id` | `uuid` | no |  | Geographic request for which the provider returned this observation. |
 | `point` | `public.geometry(Point,4326)` | yes |  | Proposed longitude and latitude in WGS84. Null for no match. |
 | `accuracy` | `text` | no |  | Precision category or explicit no-match result. |
 | `attribution` | `text` | no |  | Text naming the source of the proposed coordinates. |
 | `confidence` | `numeric` | yes |  | Optional score from zero to one. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

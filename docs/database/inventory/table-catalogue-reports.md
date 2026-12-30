@@ -18,8 +18,8 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `report_id` | `uuid` | no | gen_random_uuid() | Stable receipt shared by all routed copies of a report. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `report_id` | `uuid` | no | gen_random_uuid() | Internal report identity shared by its entries and inbox assignments. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `request_digest` | `text` | no |  | Canonical input digest checked against a retried request. |
 | `kind` | `text` | no |  | Intake channel or internal reason for review. |
@@ -27,8 +27,8 @@ Assignments, submissions, decisions and support are private. Public release data
 | `preparation_id` | `uuid` | yes |  | Private workspace for item reports. Null for catalogue reports. |
 | `listing_id` | `uuid` | yes |  | Catalogue-local identity with its own selection history. |
 | `listing_version` | `uuid` | yes |  | Exact listing revision identifier. |
-| `binding_id` | `uuid` | yes |  | Service-to-location binding key. Null on a common service fact. |
-| `item_id` | `uuid` | yes |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `binding_id` | `uuid` | yes |  | Site concerned by this report. Null for a whole listing or an unrelated report. |
+| `item_id` | `uuid` | yes |  | Affected preparation item for a source change, if applicable. |
 | `item_version` | `uuid` | yes |  | Immutable exact version of a source item. |
 | `candidate_id` | `uuid` | yes |  | Pending adoption comparison that originated this report, if applicable. |
 | `sync_version` | `uuid` | yes |  | Confirmed source batch, including individual refusal outcomes. |

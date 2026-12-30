@@ -21,7 +21,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `old_id` | `uuid` | no |  | Superseded local listing retained for existing links. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Actor responsible for the identity replacement. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

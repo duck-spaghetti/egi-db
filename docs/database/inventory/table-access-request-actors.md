@@ -24,7 +24,7 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | `resource_id` | `uuid` | yes |  | Scoped object key. If omitted on a request, check each operation independently. |
 | `item_id` | `uuid` | yes |  | Stable item within its preparation. May be absent for a whole-resource request. |
 | `session_id` | `uuid` | no |  | Internal session identifier, never the bearer credential. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human principal of the verified session for this transaction. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

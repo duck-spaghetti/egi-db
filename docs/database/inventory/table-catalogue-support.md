@@ -20,7 +20,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | --- | --- | --- | --- | --- |
 | `listing_version` | `uuid` | no |  | Exact listing revision identifier. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
 
 ## Keys and rules

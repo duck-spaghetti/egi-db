@@ -20,10 +20,10 @@ Treat receipts, paths, original bytes and independent registry data as private. 
 | --- | --- | --- | --- | --- |
 | `nonce` | `uuid` | no |  | Unique coordination key also recorded on the secondary. |
 | `backup_id` | `uuid` | no |  | Private backup snapshot identifier. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Registered operator who closed the restored database and owns this lease. |
 | `origin_xid` | `xid8` | no | pg_current_xact_id() | Full PostgreSQL transaction identifier of the creating operation. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
-| `expires_at` | `timestamp with time zone` | no |  | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no |  | End of the independent recovery lease. Maximum duration is one hour. |
 | `expected_digest` | `text` | no |  | Expected digest obtained from the independently leased secondary registry. |
 | `completed_at` | `timestamp with time zone` | yes |  | Time work finished. Absent while incomplete. |
 | `result` | `jsonb` | yes |  | Counts recorded on a successful recovery or null while closed. |

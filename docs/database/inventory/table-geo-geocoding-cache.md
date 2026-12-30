@@ -18,11 +18,11 @@ Keep requests, raw observations and attribution private. Project only authorized
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `domain` | `text` | no |  | Registered scope type that owns the revision. |
-| `resource_id` | `uuid` | no |  | Scoped object key. If omitted on a request, check each operation independently. |
+| `domain` | `text` | no |  | Owner type isolating cached observations across resource scopes. |
+| `resource_id` | `uuid` | no |  | Preparation or catalogue authorized to reuse this cached result. |
 | `input_digest` | `text` | no |  | Fingerprint of the exact eligible, redacted request context. |
 | `observation_id` | `uuid` | no |  | Exact position observation, including a result without a match. |
-| `expires_at` | `timestamp with time zone` | no |  | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no |  | Exclusive expiry of this reusable geocoding result. |
 
 ## Keys and rules
 

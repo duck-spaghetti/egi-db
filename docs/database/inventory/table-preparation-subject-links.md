@@ -23,8 +23,8 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `left_item` | `uuid` | no |  | First item in UUID order. |
 | `right_item` | `uuid` | no |  | Second item in UUID order. |
 | `relation` | `text` | no |  | Current assertion on the pair, independent of catalogue reconciliation. |
-| `revision` | `bigint` | no |  | Monotone workspace revision guarding confirmation. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `revision` | `bigint` | no |  | Preparation counter at the time the relation between these items was recorded. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

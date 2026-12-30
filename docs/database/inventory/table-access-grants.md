@@ -18,8 +18,8 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `actor_id` | `uuid` | no |  | Recipient of this capability on this resource. |
+| `kind` | `text` | no |  | Resource type of the grant. It must match the registered scope. |
 | `resource_id` | `uuid` | no |  | Scoped object key. If omitted on a request, check each operation independently. |
 | `capability` | `text` | no |  | Single operation allowed on this resource. |
 | `granted_by` | `uuid` | no |  | Actor who issued this grant. |

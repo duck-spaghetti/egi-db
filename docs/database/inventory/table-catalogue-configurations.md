@@ -20,7 +20,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | --- | --- | --- | --- | --- |
 | `configuration_id` | `uuid` | no | gen_random_uuid() | Identifier of an immutable catalogue settings selection. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

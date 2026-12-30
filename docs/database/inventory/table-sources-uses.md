@@ -20,9 +20,9 @@ Treat receipts, paths, original bytes and independent registry data as private. 
 | --- | --- | --- | --- | --- |
 | `use_id` | `bigint` | no | identity always | Individual claim on a retained original. |
 | `acquisition_id` | `uuid` | no |  | Exact observation of an original, independent of byte identity. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | no |  | Reason an original is referenced by a downstream consumer. |
 | `reference` | `text` | no |  | Consumer reference or hold identifier. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `released_at` | `timestamp with time zone` | yes |  | Time a use ended. Null while active. |
 | `released_by` | `uuid` | yes |  | Actor ending this use. Null while active. |

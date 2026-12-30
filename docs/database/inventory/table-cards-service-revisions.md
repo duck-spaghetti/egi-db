@@ -19,7 +19,7 @@ The complete body is private. Public output requires an authorized projection, f
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
-| `kind` | `text` | yes | generated 'service'::text | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | yes | generated 'service'::text | Constant service type of this typed revision. |
 | `delivery_mode` | `text` | no |  | Delivery channel. Unknown conveys no physical-site guarantee. |
 | `operational_status` | `text` | no |  | Declared service state. Temporary closure overrides weekly hours. |
 | `eligibility` | `text` | yes |  | Original eligibility wording, separate from typed conditions. |

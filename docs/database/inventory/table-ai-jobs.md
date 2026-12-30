@@ -18,9 +18,9 @@ Restrict payloads, leases, charges and redaction information to authorized actor
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `job_id` | `uuid` | no | gen_random_uuid() | Durable AI job identity, absent for ordinary interpretations. |
+| `job_id` | `uuid` | no | gen_random_uuid() | AI interpretation job tied to the exact input and cost configuration. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Principal who requested the AI interpretation. |
 | `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
 | `assertion_id` | `uuid` | yes |  | Documentary claim tied to a locator. |
 | `input_digest` | `text` | no |  | Fingerprint of the exact eligible, redacted request context. |

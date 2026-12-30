@@ -24,7 +24,7 @@ Review source mappings privately. Expose eligible labels through selected releas
 | `parent` | `uuid` | yes |  | Optional exact parent release for a deliberate fork. |
 | `name` | `text` | no |  | Display name preserved as entered. |
 | `body` | `jsonb` | no |  | Complete producer bundle including original terms and mappings. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

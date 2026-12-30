@@ -18,12 +18,12 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `actor_id` | `uuid` | no | gen_random_uuid() | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no | gen_random_uuid() | Stable principal identifier used for scope grants and attributed decisions. |
 | `database_role` | `name` | yes |  | Service login name. Null for humans. |
 | `role_oid` | `oid` | yes |  | Original PostgreSQL login identifier. Recreating the name cannot restore authority. |
 | `database_group` | `name` | yes |  | Single inherited group at service registration. A different grant requires operator reconciliation. Null for humans. |
 | `display_name` | `text` | no |  | Human-readable attribution label. |
-| `enabled` | `boolean` | no | true | Whether the binding is effective. |
+| `enabled` | `boolean` | no | true | Whether requests may act as this principal. |
 
 ## Keys and rules
 

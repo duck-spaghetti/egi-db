@@ -19,8 +19,8 @@ Assignments, submissions, decisions and support are private. Public release data
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `approval_id` | `uuid` | no | gen_random_uuid() | Attributed decision required to publish an exact release. |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `approved` | `boolean` | no |  | Whether the candidate passed this review. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

@@ -18,7 +18,7 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
+| `configuration_id` | `uuid` | no |  | Catalogue configuration owning this language preference order. |
 | `language` | `text` | no |  | Registered language code for the wording. |
 | `priority` | `integer` | no |  | Position starting at one. Lower values take precedence. |
 

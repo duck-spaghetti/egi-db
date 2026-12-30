@@ -18,9 +18,9 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
-| `territory_id` | `uuid` | no |  | Geographic scope. Null leaves this rule independent of territory. |
-| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `configuration_id` | `uuid` | no |  | Settings selection pinning this exact territorial revision. |
+| `territory_id` | `uuid` | no |  | Stable geographic area. Its boundary is versioned independently. |
+| `revision_id` | `uuid` | no |  | Exact territorial boundary revision selected in the catalogue configuration. |
 
 ## Keys and rules
 

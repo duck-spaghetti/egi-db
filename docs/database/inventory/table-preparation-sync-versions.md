@@ -23,7 +23,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `source_id` | `uuid` | no |  | Registered origin of the material. |
 | `revision` | `bigint` | no |  | Monotone workspace revision guarding confirmation. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `selection` | `text[]` | yes |  | Producer keys selected for confirmation. Null includes the full plan. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

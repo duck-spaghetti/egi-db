@@ -18,12 +18,12 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `decision_id` | `uuid` | no | gen_random_uuid() | Attributed field-level decision. |
+| `decision_id` | `uuid` | no | gen_random_uuid() | Attributed resolution of one group of matches or changes. |
 | `adoption_id` | `uuid` | no |  | Immutable identity of a particular version and subset selection. |
-| `action` | `text` | no |  | Recorded operation on the subject. |
+| `action` | `text` | no |  | Review outcome for a candidate group, such as a match, distinction, retention or withdrawal. |
 | `listing_id` | `uuid` | yes |  | Future identity, not yet installed. Distinct pairs do not have one. |
 | `revision_id` | `uuid` | yes |  | Optional staged replacement. Distinct and withdrawal choices have none. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

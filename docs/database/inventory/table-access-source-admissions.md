@@ -20,7 +20,7 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | --- | --- | --- | --- | --- |
 | `source_id` | `uuid` | no |  | Registered origin of the material. |
 | `approved` | `boolean` | no |  | Current permission to use this source for publication. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Administrator who admitted this source for publication. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `changed_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of the most recent decision. |
 

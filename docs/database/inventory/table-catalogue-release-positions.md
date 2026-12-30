@@ -18,9 +18,9 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
-| `binding_id` | `uuid` | no |  | Service-to-location binding key. Null on a common service fact. |
+| `binding_id` | `uuid` | no |  | Service site to which this frozen position assessment belongs. |
 | `binding_version` | `uuid` | no |  | Exact binding and overrides, preserved across unrelated service edits. |
 | `address_id` | `uuid` | no |  | Stable address identity inside a location. |
 | `review_id` | `uuid` | no |  | Decision identifier binding a review to an exact candidate. |

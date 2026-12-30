@@ -19,7 +19,7 @@ The complete body is private. Public output requires an authorized projection, f
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
-| `kind` | `text` | yes | generated 'location'::text | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | yes | generated 'location'::text | Constant location type of this typed revision. |
 | `location_type` | `text` | yes |  | Kind of facility, independent of service delivery. |
 | `accessibility` | `text` | yes |  | Original accessibility information. |
 

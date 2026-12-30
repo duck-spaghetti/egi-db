@@ -20,7 +20,7 @@ Treat receipts, paths, original bytes and independent registry data as private. 
 | --- | --- | --- | --- | --- |
 | `source_id` | `uuid` | no | gen_random_uuid() | Registered origin of the material. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
-| `created_by` | `uuid` | no |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `created_by` | `uuid` | no |  | Actor responsible for the first registration of this origin. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `name` | `text` | no |  | Display name preserved as entered. |
 | `source_kind` | `text` | no |  | Origin classification supplied at registration. |

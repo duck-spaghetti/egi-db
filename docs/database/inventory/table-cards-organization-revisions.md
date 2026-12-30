@@ -19,7 +19,7 @@ The complete body is private. Public output requires an authorized projection, f
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
-| `kind` | `text` | yes | generated 'organization'::text | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | yes | generated 'organization'::text | Constant organization type of this typed revision. |
 | `organization_type` | `text` | yes |  | Organization form or category, if supplied. |
 | `website` | `text` | yes |  | Supplied website, absent if unknown. |
 | `tax_identifier` | `text` | yes |  | Optional private fiscal identifier. Omit from public presentation. |

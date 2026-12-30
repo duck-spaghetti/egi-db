@@ -19,8 +19,8 @@ Restrict payloads, leases, charges and redaction information to authorized actor
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `event_id` | `bigint` | no | identity always | Local sequence for ordering. Gaps are allowed. |
-| `job_id` | `uuid` | yes |  | Durable AI job identity, absent for ordinary interpretations. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `job_id` | `uuid` | yes |  | AI job affected by this event. Null for configuration changes. |
+| `actor_id` | `uuid` | no |  | Human or service actor responsible for this event. |
 | `action` | `text` | no |  | Recorded operation on the subject. |
 | `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

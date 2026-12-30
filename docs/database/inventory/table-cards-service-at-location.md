@@ -19,7 +19,7 @@ The complete body is private. Public output requires an authorized projection, f
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
-| `binding_id` | `uuid` | no |  | Service-to-location binding key. Null on a common service fact. |
+| `binding_id` | `uuid` | no |  | Stable site identifier within one service, independent of the chosen location revision. |
 | `binding_version` | `uuid` | no |  | Exact binding and overrides, preserved across unrelated service edits. |
 | `ordinal` | `integer` | no |  | One-based position in the ordered collection. |
 | `location_revision` | `uuid` | no |  | Pinned location revision supplying the site. |

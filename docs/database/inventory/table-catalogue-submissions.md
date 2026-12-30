@@ -18,9 +18,9 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `report_id` | `uuid` | no |  | Stable receipt shared by all routed copies of a report. |
+| `report_id` | `uuid` | no |  | Report to which the private submission details belong. |
 | `details` | `jsonb` | no |  | Private submitter contact metadata, accessible only with additional evidence permission. |
-| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '90 days'::interval) | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '90 days'::interval) | Exclusive deadline for access to private submission details, 90 days after receipt. |
 
 ## Keys and rules
 

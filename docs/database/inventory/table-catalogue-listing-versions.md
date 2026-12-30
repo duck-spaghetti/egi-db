@@ -22,7 +22,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
 | `prior` | `uuid` | yes |  | Prior version of this listing or null on creation. |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

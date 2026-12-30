@@ -20,7 +20,7 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | --- | --- | --- | --- | --- |
 | `event_id` | `bigint` | no | identity always | Local account event sequence. Gaps do not denote deleted history. |
 | `account_id` | `uuid` | yes |  | Editorial sign-in account. Omitted on system events without an account. |
-| `actor_id` | `uuid` | yes |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | yes |  | Actor responsible for the event. Null for system events without an authenticated actor. |
 | `action` | `text` | no |  | Recorded operation on the subject. |
 | `details` | `jsonb` | no | '{}'::jsonb | Additional event facts. Never store credentials. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

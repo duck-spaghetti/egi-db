@@ -19,9 +19,9 @@ Treat receipts, paths, original bytes and independent registry data as private. 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `backup_id` | `uuid` | no | gen_random_uuid() | Private backup snapshot identifier. |
-| `created_by` | `uuid` | no |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `created_by` | `uuid` | no |  | Backup operator who reserved this snapshot. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
-| `expires_at` | `timestamp with time zone` | no |  | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no |  | End of protection by this backup, as an absolute instant. |
 | `origin_xid` | `xid8` | no | pg_current_xact_id() | Full PostgreSQL transaction identifier of the creating operation. |
 | `manifest` | `jsonb` | yes |  | Frozen membership of a backup. Null until the export transaction. |
 | `secondary_receipt` | `text` | yes |  | Verified encrypted secondary copy reference. Null until complete. |

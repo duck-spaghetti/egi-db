@@ -20,11 +20,11 @@ The complete body is private. Public output requires an authorized projection, f
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no | gen_random_uuid() | Identifier of an exact immutable revision. |
 | `entity_id` | `uuid` | no |  | Stable typed entity, independent of the selected revision. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | no |  | Type of the exact entity. The revision must agree with the permanent entity type. |
 | `prior` | `uuid` | yes |  | Preceding version, absent for a new identity. |
 | `domain` | `text` | no |  | Registered scope type that owns the revision. |
 | `resource_id` | `uuid` | no |  | Preparation or catalogue in which this revision was recorded. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `name` | `text` | no |  | Display name preserved as entered. |

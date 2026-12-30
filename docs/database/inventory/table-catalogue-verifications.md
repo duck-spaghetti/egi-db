@@ -20,9 +20,9 @@ Assignments, submissions, decisions and support are private. Public release data
 | --- | --- | --- | --- | --- |
 | `verification_id` | `uuid` | no | gen_random_uuid() | Exact attributed verification of a listing version. |
 | `listing_version` | `uuid` | no |  | Exact listing revision identifier. |
-| `status` | `text` | no |  | Current lifecycle state. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
-| `method` | `text` | no |  | Algorithm or extraction method name. |
+| `status` | `text` | no |  | Assessment of the exact listing version, including disputes and withdrawals. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
+| `method` | `text` | no |  | How the listing was checked, for example by calling its provider. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `valid_until` | `timestamp with time zone` | yes |  | Optional exclusive expiry of the attestation. |

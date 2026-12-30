@@ -19,11 +19,11 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `invitation_id` | `uuid` | no | gen_random_uuid() | Single-use invitation identity. |
-| `account_id` | `uuid` | no |  | Editorial sign-in account. Omitted on system events without an account. |
+| `account_id` | `uuid` | no |  | Editorial sign-in account for this record. |
 | `token_hash` | `text` | no |  | Hexadecimal SHA-256 digest of the opaque client token. Store no bearer token. |
-| `created_by` | `uuid` | yes |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `created_by` | `uuid` | yes |  | Issuer of the invitation. Null for the bootstrap invitation. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
-| `expires_at` | `timestamp with time zone` | no |  | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no |  | Redemption deadline, 48 hours after issuance. |
 | `used_at` | `timestamp with time zone` | yes |  | Instant of acceptance. Null until redeemed. |
 | `revoked_at` | `timestamp with time zone` | yes |  | Time access ended, null until explicit revocation. |
 

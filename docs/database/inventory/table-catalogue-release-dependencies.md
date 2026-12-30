@@ -18,8 +18,8 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
-| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
+| `revision_id` | `uuid` | no |  | Immutable service, organization or location revision needed by this release. |
 | `standalone` | `boolean` | no |  | True when an entity was also independently selected without a listing. |
 
 ## Keys and rules

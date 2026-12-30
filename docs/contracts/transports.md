@@ -114,7 +114,10 @@ these values is always the edition's pattern row. A replay compares the
 resolved values, even when the local integers differ.
 
 Reuse the app's reader connection with prepared statements, bound text
-arrays and typed binary results. At startup, check `transport_version`
+arrays and typed binary results. In Psycopg the measured trip query
+uses `SELECT * FROM api.transport_trip_patterns(%s,%s,%b::text[])` to
+send the trip array in binary. The stop query uses `%s::text[]`.
+At startup, check `transport_version`
 and issue the two data calls with empty ID arrays using the same prepared
 statements. This prepares generic plans and verifies the selected pair.
 If a realtime batch already exists, resolve its first 500 trip IDs during

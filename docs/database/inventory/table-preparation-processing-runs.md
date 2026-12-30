@@ -22,7 +22,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `recipe_version` | `uuid` | no |  | Exact recipe revision pinned by this run. |
 | `parameters` | `jsonb` | no |  | Execution settings including the parser delimiter when used. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

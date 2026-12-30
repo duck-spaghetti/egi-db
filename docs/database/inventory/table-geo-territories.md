@@ -18,7 +18,7 @@ Keep requests, raw observations and attribution private. Project only authorized
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `territory_id` | `uuid` | no | gen_random_uuid() | Geographic scope. Null leaves this rule independent of territory. |
+| `territory_id` | `uuid` | no | gen_random_uuid() | Stable geographic area. Its boundary is versioned independently. |
 | `code` | `text` | no |  | Stable machine-readable code in this scope. |
 | `head` | `uuid` | no |  | Currently selected immutable revision. |
 

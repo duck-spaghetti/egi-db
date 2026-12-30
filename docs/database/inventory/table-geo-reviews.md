@@ -20,7 +20,7 @@ Keep requests, raw observations and attribution private. Project only authorized
 | --- | --- | --- | --- | --- |
 | `review_id` | `uuid` | no | gen_random_uuid() | Decision identifier binding a review to an exact candidate. |
 | `observation_id` | `uuid` | no |  | Exact position observation, including a result without a match. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `approved` | `boolean` | no |  | Whether the candidate passed this review. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |

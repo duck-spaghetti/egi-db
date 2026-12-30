@@ -18,11 +18,11 @@ Keep requests, raw observations and attribution private. Project only authorized
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `territory_id` | `uuid` | no |  | Geographic scope. Null leaves this rule independent of territory. |
+| `territory_id` | `uuid` | no |  | Stable geographic area. Its boundary is versioned independently. |
 | `revision_id` | `uuid` | no | gen_random_uuid() | Identifier of an exact immutable revision. |
 | `name` | `text` | no |  | Display name preserved as entered. |
 | `boundary` | `public.geometry(MultiPolygon,4326)` | yes |  | Optional reviewed area in EPSG:4326. Absence implies no polygon inference. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

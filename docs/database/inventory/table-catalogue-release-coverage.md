@@ -18,9 +18,9 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
-| `territory_id` | `uuid` | no |  | Geographic scope. Null leaves this rule independent of territory. |
+| `territory_id` | `uuid` | no |  | Stable geographic area. Its boundary is versioned independently. |
 | `membership_id` | `uuid` | no |  | Attributed geographic membership decision. |
 
 ## Keys and rules

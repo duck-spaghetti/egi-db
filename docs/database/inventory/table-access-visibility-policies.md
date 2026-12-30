@@ -20,10 +20,10 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | --- | --- | --- | --- | --- |
 | `policy_id` | `bigint` | no | identity always | Identifier for one policy decision. |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | no |  | Kind of resource to withhold from readers of the selected catalogue. |
 | `target_id` | `uuid` | no |  | Object to mask in this catalogue. |
 | `hidden` | `boolean` | no |  | True for a restriction and false for a later lifting decision. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `changed_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of the most recent decision. |
 

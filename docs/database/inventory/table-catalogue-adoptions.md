@@ -29,7 +29,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | `token` | `uuid` | no | gen_random_uuid() | Comparison token rotated after every decision. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `request_digest` | `text` | no |  | Canonical input digest checked against a retried request. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `source_id` | `uuid` | yes |  | Source authorized to automate, absent for ordinary manual work. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `applied_at` | `timestamp with time zone` | yes |  | Successful selection time, absent while pending or cancelled. |

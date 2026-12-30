@@ -18,7 +18,7 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
+| `configuration_id` | `uuid` | no |  | Catalogue configuration using this vocabulary edition for the named axis. |
 | `axis_id` | `uuid` | no |  | Exact classification dimension within a vocabulary. |
 | `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
 | `valid_from` | `date` | no | '-infinity'::date | Inclusive first effective date. Null for an open start. |

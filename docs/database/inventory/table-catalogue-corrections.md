@@ -18,7 +18,7 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `decision_id` | `uuid` | no |  | Attributed field-level decision. |
+| `decision_id` | `uuid` | no |  | Moderation decision that produced the corrected item or listing version. |
 | `listing_version` | `uuid` | yes |  | Exact listing revision identifier. |
 | `item_version` | `uuid` | yes |  | Immutable exact version of a source item. |
 

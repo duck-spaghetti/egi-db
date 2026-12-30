@@ -19,7 +19,7 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `scope_id` | `uuid` | no |  | Individual application of one restriction. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Actor who explicitly resolved the earlier restriction. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `resolved_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of the decision closing this case. |
 

@@ -24,7 +24,7 @@ A candidate text remains private until reviewed, published and selected for the 
 | `language` | `text` | no |  | Registered language code for the wording. |
 | `translation_id` | `uuid` | no |  | Exact proposed wording in the target language. |
 | `review_id` | `uuid` | no |  | Decision identifier binding a review to an exact candidate. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 
 ## Keys and rules

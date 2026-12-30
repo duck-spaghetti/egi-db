@@ -30,7 +30,9 @@ binary cursor. The first call, hot reads and startup are separate samples.
 Cold means the first invocation on a backend for that case. No system
 cache is flushed. `ready` times the first full lookup after a real
 metadata probe, empty-list checks and a disjoint 500-trip startup batch.
-Startup is measured on three additional fresh connections per feed.
+Startup is measured on 30 additional fresh connections per feed. The trip
+array uses Psycopg binary parameters. Stop parameters use automatic selection.
+Time connection setup separately from queries.
 
 Treat peak post-trial allocation and a compacted dataset as different
 quantities. Only these private benchmark tables are compacted to measure

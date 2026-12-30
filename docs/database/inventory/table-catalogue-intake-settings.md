@@ -19,8 +19,8 @@ Assignments, submissions, decisions and support are private. Public release data
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
-| `enabled` | `boolean` | no |  | Whether the binding is effective. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `enabled` | `boolean` | no |  | Whether the intake operation accepts new submissions. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `changed_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of the most recent decision. |
 

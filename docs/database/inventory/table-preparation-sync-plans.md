@@ -21,12 +21,12 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `token` | `uuid` | no | gen_random_uuid() | Random single-plan identifier bound to the authenticated actor and observed workspace revision. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `source_id` | `uuid` | no |  | Registered origin of the material. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `revision` | `bigint` | no |  | Monotone workspace revision guarding confirmation. |
 | `body` | `jsonb` | no |  | Original validated request for exact replay comparison. |
 | `preview` | `jsonb` | no |  | Exact predicted actions by producer key. |
-| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '00:30:00'::interval) | Absolute expiry, exclusive. |
+| `expires_at` | `timestamp with time zone` | no | (clock_timestamp() + '00:30:00'::interval) | Exclusive deadline for first confirmation, 30 minutes from staging. |
 
 ## Keys and rules
 

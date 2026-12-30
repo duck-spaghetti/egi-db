@@ -21,7 +21,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | `adoption_id` | `uuid` | no |  | Immutable identity of a particular version and subset selection. |
 | `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
 | `version_id` | `uuid` | no |  | Exact frozen selection of item versions within a workspace. |
-| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_id` | `uuid` | no |  | Stable identity of the related preparation item. |
 | `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
 
 ## Keys and rules

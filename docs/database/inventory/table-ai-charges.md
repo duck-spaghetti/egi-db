@@ -18,10 +18,10 @@ Restrict payloads, leases, charges and redaction information to authorized actor
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `job_id` | `uuid` | no |  | Durable AI job identity, absent for ordinary interpretations. |
+| `job_id` | `uuid` | no |  | AI interpretation job tied to the exact input and cost configuration. |
 | `amount` | `bigint` | no |  | Non-negative micro-USD, rounded upward after applying all token rates. |
 | `usage` | `jsonb` | no |  | Verified input, output and cached token counts, optionally reasoning counts. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

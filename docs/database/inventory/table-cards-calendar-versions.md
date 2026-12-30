@@ -20,7 +20,7 @@ The complete body is private. Public output requires an authorized projection, f
 | --- | --- | --- | --- | --- |
 | `version_id` | `uuid` | no | gen_random_uuid() | Exact frozen edition of the exception calendar. |
 | `calendar_id` | `uuid` | no |  | Stable exception calendar identity. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 

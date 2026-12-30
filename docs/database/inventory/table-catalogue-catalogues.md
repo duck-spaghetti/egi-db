@@ -20,18 +20,18 @@ Assignments, submissions, decisions and support are private. Public release data
 | --- | --- | --- | --- | --- |
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `slug` | `text` | no |  | Stable human-readable key unique across catalogues. |
-| `title` | `text` | no |  | Human-readable workspace title. |
-| `created_by` | `uuid` | no |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `title` | `text` | no |  | Display title of the catalogue shown to its readers. |
+| `created_by` | `uuid` | no |  | Actor who created the catalogue and its intake preparation. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
 | `request_digest` | `text` | no |  | Canonical input digest checked against a retried request. |
 | `intake_id` | `uuid` | no |  | Protected private preparation for reports about new services. |
-| `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
-| `revision` | `bigint` | no | 0 | Monotone workspace revision guarding confirmation. |
+| `configuration_id` | `uuid` | no |  | Current configuration, including territory revisions, languages and taxonomy editions. |
+| `revision` | `bigint` | no | 0 | Working catalogue revision. Applying a selection or changing settings advances this counter. |
 | `public_sequence` | `bigint` | no | 0 | Monotonic catalogue cache generation, including late restrictions. |
 | `policy_version` | `bigint` | no | 0 | Local policy counter for consumer cache keys. |
 | `active_release` | `uuid` | yes |  | Currently visible immutable release, null before the first activation. |
-| `enabled` | `boolean` | no | true | Whether the binding is effective. |
+| `enabled` | `boolean` | no | true | Whether this catalogue may participate in normal operations. Restore can quarantine it. |
 
 ## Keys and rules
 

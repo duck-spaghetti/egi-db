@@ -20,7 +20,7 @@ A candidate text remains private until reviewed, published and selected for the 
 | --- | --- | --- | --- | --- |
 | `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
 | `field` | `text` | no |  | Field path within the described entity. |
-| `content_id` | `uuid` | no |  | Identity of verified bytes inside a sharing domain. |
+| `content_id` | `uuid` | no |  | Original text unit for one field, reused when the original wording stays unchanged. |
 
 ## Keys and rules
 

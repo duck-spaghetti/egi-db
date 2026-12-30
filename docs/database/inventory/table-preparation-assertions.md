@@ -22,7 +22,7 @@ Private editorial work. Release only the reviewed projection. Evidence access re
 | `locator_id` | `uuid` | no |  | Verifiable byte span in an exact original or extraction. |
 | `field` | `text` | no |  | Field path within the described entity. |
 | `literal` | `jsonb` | no |  | Source claim before interpretation or editorial correction. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 
 ## Keys and rules
 

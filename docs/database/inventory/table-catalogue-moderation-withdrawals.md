@@ -22,7 +22,7 @@ Assignments, submissions, decisions and support are private. Public release data
 | `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
 | `listing_version` | `uuid` | no |  | Exact listing revision identifier. |
-| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
 | `reinstated_by` | `uuid` | yes |  | Reviewer authorizing the reversal. Absent for a current exclusion. |

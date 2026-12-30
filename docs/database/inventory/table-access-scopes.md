@@ -18,9 +18,9 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `kind` | `text` | no |  | Discriminator constrained to the supported kinds in this domain. |
+| `kind` | `text` | no |  | Domain owning the resource and its available capabilities. |
 | `id` | `uuid` | no |  | UUID of the registered target in this scope kind. |
-| `created_by` | `uuid` | no |  | Creating actor. The first invitation is issued by the administrator before an actor exists. |
+| `created_by` | `uuid` | no |  | Actor who registered this grant scope. |
 
 ## Keys and rules
 

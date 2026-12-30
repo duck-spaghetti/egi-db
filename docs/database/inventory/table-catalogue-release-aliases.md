@@ -18,7 +18,7 @@ Assignments, submissions, decisions and support are private. Public release data
 
 | Column | Type | Nullable | Default or identity | Meaning |
 | --- | --- | --- | --- | --- |
-| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `release_id` | `uuid` | no |  | Exact catalogue release to which this selection or decision belongs. |
 | `old_id` | `uuid` | no |  | Superseded listing key valid for this release only. |
 | `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
 
