@@ -72,14 +72,24 @@ api.transport_trip_patterns(p_feed text, p_version text, p_trip_ids text[])
 
 ## Payload and transaction
 
-The importer selects route types 0, 1, 2 and 3, strips the headsign as today,
+Today the importer selects route types 0, 1, 2 and 3, strips the headsign as today,
 uses departure time or arrival time, skips missing times, the maximum stop
-sequence per trip and `pickup_type=1`, and drops seconds. It supplies **all**
-exported trip mappings, including trips with zero boardings. Each pattern
+sequence per trip and `pickup_type=1`, and drops seconds. Its
+`gtfs_minutes` already rejects totals outside 0–2879. The proposed loader
+must independently check those bounds and accept **all** exported trip
+mappings, including trips with zero boardings. Each pattern
 number is a positive, batch-local handle for a unique tuple
 `(route_id, direction_id, headsign)`. Supply non-null strings. Use integer
 minutes from 0 to 2879 inclusive. The producer groups, deduplicates and sorts
 before transmission. Reject invalid arrays instead of silently losing data.
+
+`p_expected` must contain exactly four JSON integer counts from 0 to
+9223372036854775807 (PostgreSQL bigint). Require `patterns`, `trips`,
+`departure_rows` and `minute_count`. `p_part` accepts exactly `patterns`,
+`trips` or `departures`. Each nonempty `p_rows` array uses the corresponding
+object shown below with exactly the listed fields. Use JSON strings for all
+labels and IDs, a positive integer handle up to 2147483647 for `pattern`
+and a nonempty integer array for `minutes`. Omit calls for empty sections.
 
 The smallest example below uses one fictional row of each kind. Bind the
 UUID returned by begin as `$1` in each subsequent parameterized statement.
@@ -113,9 +123,10 @@ COMMIT;
    5,000 rows per call, reduce by byte size in the client). Load referenced
    patterns first. The return is the number accepted in this chunk.
 3. Reject unknown fields, type coercion, duplicate keys across rows or
-   chunks, referenced patterns outside this load, unused patterns, incorrect
-   counts and invalid minutes. An empty departure set with explicitly zero
-   totals and exported trips is valid. Finish must validate the full set.
+   chunks, referenced patterns outside this load, incorrect counts and invalid minutes.
+   Every pattern must have at least one trip, even if a departure already
+   references that pattern. An empty departure set with zero `departure_rows`
+   and `minute_count` and exported trips is valid. Finish must validate the full set.
    Any failure requires rollback. A deferred constraint trigger on begin
    checks the final state and prevents committing unfinished work.
 4. Return `created` after sealing a new version or `replayed` after discarding
@@ -154,16 +165,26 @@ document would couple peak client and backend memory to the largest export.
 2. **Commit SQL before exposure.** Confirm the exact version and metadata
    after commit, then atomically install its complete directory and switch
    the appropriate manifest. Before promotion of pending, probe again.
-   A failed SQL transaction leaves both pointers unchanged. A failure after
-   SQL commit leaves a complete unreferenced version that can be reused.
-   A rollback selects a previous matching network and manifest.
+   A failed load cannot change either pointer. Rome promotes due pending
+   before download, so a later failure in that poll preserves the successful
+   promotion. A failure between SQL commit and installation can leave a
+   complete unreferenced SQL version that can be reused.
 3. **Repair shortcuts.** Rome's `is_current`, `install_version` for an
    existing directory, `promote_pending` and rail's unchanged-capture path
    must all check SQL readiness. Backfill missing rows before claiming
    success. A missing selected version means unavailable for that feed.
    Never fall through to a different SQL version. Disk pruning has no
    authority to remove SQL versions.
-4. **Switch together later.** Removing `departures.sqlite` breaks the
+4. **Roll back both pointers.** Under the root's poll lock, record the
+   desired pair and confirm SQL and network availability for each target.
+   Atomically replace active first, then replace pending with the intended
+   staged version or remove it. Exclude the withdrawn version from both.
+   A due pending still wins until that second step. File updates are
+   individually atomic. Readers do not take the writer lock. After any
+   interruption resume from the recorded pair and verify the actual
+   `load_active` result for today and the next switch date before declaring
+   success. Keep version directories available for in-flight readers.
+5. **Switch together later.** Removing `departures.sqlite` breaks the
    importer’s documented format 6. Coordinate a format and suffix bump,
    support for both pairs during transition, a regenerated shared fixture
    and updated importer and app readers before removing files. Rehearse
@@ -187,9 +208,23 @@ headsign `West`, service `svc`. Terminal `s2` has no groups.
 | tm | metro | 1 | [1441] |
 | tt | tram | 0 | [750] |
 
-The importer's synthetic NeTEx example converted to GTFS also produced
+The importer's `tests/test_netex.py:document` converted to GTFS also produced
 `J1` and `J2` for route `0083_10083`, direction `''`, headsign
 `ROMA TUSCOLANA` and minutes `[480,1430]` at stop `1`.
+
+Reference checks on the [inspected revisions](baseline-consumers.md#evidence-boundary)
+passed with the importer’s `.venv` (Python 3.12.7, SQLite 3.45.3,
+`tests.test_transport.DepartureTests`, `ContractFixtureTests` and
+`tests.test_netex.NetexTests`, eight tests) and the app’s
+`.local/refactor-venv` (`tests.test_departures`, nine tests). Run via
+`python -B -m unittest` from the respective checkout. Another SQLite version
+(3.49.1) changed the file header in the byte regeneration test while preserving
+the SQL dump. Compare logical query results for PostgreSQL parity.
+
+Two temporary copies of the shared root passed to `next_departures_all`
+at 07:50 Rome on 5 January 2026 returned two `s1` bus rows without feed IDs.
+With one root missing, aggregate availability remained `available`.
+These observations motivate separate per-feed readiness and result keys.
 
 Future database tests on isolated PostgreSQL must compare both result sets
 against SQLite, including empty results, then add the following cases.
@@ -199,6 +234,7 @@ against SQLite, including empty results, then add the following cases.
 | Identical IDs and version across both feeds, different values | Every route filter and trip lookup stays inside its pair. Include leading zeros, blank direction and headsign and a trip with no boardings. |
 | Active A, future B, missing C, invalid filter | B is readable before selection. C raises `P0002` even with empty arrays. An empty route array on A returns no rows. |
 | Midnight, seconds, duplicate observations, bounds | Preserve 0, 1441, 1510 and 2879. Reject −1 and 2880. On 6 January 2026 at 00:00 in Europe/Rome the previous day's metro is one minute away. `25:10:00` becomes 1510. |
+| A departure references a pattern with no trip, totals correct | Finish rejects the load. A trip with no departure remains valid. |
 | Two sessions, interrupted load, commit without finish, retry | No staged rows leak. Previous versions remain unchanged. Identical concurrent loads produce one copy. A changed trip or minute with unchanged counts and digest fails. |
 | Privileges and lifecycle | Exercise each role, unauthorized calls, handle theft, direct DML and malformed chunks. Verify keys and grants without fixture data. Revert on empty, refuse populated revert and recheck all versions. |
 
@@ -206,3 +242,6 @@ During integration test today's and yesterday's services from the same
 network, pending selection before promotion, DST boundaries, local route
 filtering, exhausted directions, stale realtime, alerts, partial root
 failure, interrupted manifest writes and retries through all shortcuts.
+Roll back while pending already serves today's date, interrupt between
+pointer writes and resume. Also fail the next download after promotion and
+verify the promoted version remains selected.
