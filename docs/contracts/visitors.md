@@ -142,6 +142,12 @@ window. For admitted evidence SQL additionally checks the same actor's
 hides the admitted file and rejects admission replay with `42501`.
 A foreign catalogue binding cannot read or admit the file.
 
+If an exclusive registry operation is in progress, admission can return
+`40001 registry_busy` before changing the upload. Roll back, wait for the
+coordinator to finish and retry in a fresh verified transaction. Recheck
+the current rights and revision. Never bypass the registry or rebind the
+editor session to the source.
+
 Use [report_inbox and report_detail](moderation.md) with a verified
 moderator. The detail adds `visitor_parent`, `visitor_child` and
 `listing_changed`. Compare the pinned listing and site with the current
@@ -207,6 +213,6 @@ of a temporary object or an earlier grant is authorized.
 | --- | --- |
 | 42501 | Deny access. Return the same generic response for unknown and expired codes. |
 | 22023 / 22000 | Correct input or investigate mismatched bytes. |
-| 40001 | Refresh and review a stale revision, expired slot or conflicting replay. |
+| 40001 | Retry registry contention in a fresh transaction. Review stale revisions, expired slots and conflicting replays before retrying. |
 | 54000 | Throttle. A retry of an identical successful submission is free. |
 | 55000 | Wait for every selected upload to be clean or restart the failed workflow. |

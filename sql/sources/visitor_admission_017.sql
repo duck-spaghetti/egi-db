@@ -23,8 +23,6 @@ DECLARE r catalogue.reports;
     fp text:=access.digest(jsonb_build_array(p_policy,p_reason)); content uuid; resource uuid;
     acquisition uuid:=gen_random_uuid(); provenance jsonb; intent jsonb; receipt jsonb;
 BEGIN
-    -- Follow registry_begin's lock order before taking any grant locks.
-    PERFORM pg_advisory_xact_lock_shared(704,1);
     r:=catalogue.report_access(p_catalogue,p_report,true);
     who:=catalogue.authorize(p_catalogue,'evidence');
     SELECT source_id INTO origin FROM catalogue.visitor_settings WHERE catalogue_id=p_catalogue;
@@ -37,6 +35,12 @@ BEGIN
     PERFORM access.check_input(access.has_text(p_reason) AND access.shape(p_policy,ARRAY['public','ai_allowed'])
         AND jsonb_typeof(p_policy->'public')='boolean' AND jsonb_typeof(p_policy->'ai_allowed')='boolean'
         AND (p_policy->'public'='true' OR p_policy->'ai_allowed'='false'),'invalid_evidence_policy');
+    -- Policy changes may lock the catalogue before the registry. A
+    -- coordinator may already own the registry and be waiting for our
+    -- grant locks. Never wait for the registry while holding either.
+    IF NOT pg_try_advisory_xact_lock_shared(704,1) THEN
+        RAISE EXCEPTION 'registry_busy' USING ERRCODE='40001';
+    END IF;
     SELECT * INTO u FROM sources.visitor_uploads WHERE upload_id=p_upload AND catalogue_id=p_catalogue
         AND report_id=p_report FOR UPDATE;
     PERFORM access.authorize(FOUND);

@@ -52,6 +52,35 @@ def visitor_limits():
     print('PASS concurrent reduction rejects an earlier high slot')
 
 
+def visitor_fence():
+    """Admission must not hold the registry lock while waiting for the catalogue."""
+    row = scalar("SELECT u.catalogue_id,u.report_id,u.upload_id FROM sources.visitor_uploads u "
+                 "JOIN catalogue.catalogues c USING(catalogue_id) WHERE c.slug='visitor16' "
+                 "AND u.state='clean' AND u.report_id IS NOT NULL ORDER BY u.slot LIMIT 1;")
+    cat, report, upload = row.split('|')
+    account = scalar("SELECT account_id FROM access.accounts WHERE login_name='testadmin';")
+    scalar(f"SELECT api.open_session('{account}',repeat('8',64),'password',true);", 'fixture_broker')
+    policy = literal({'public': False, 'ai_allowed': False})
+    admission = (f"BEGIN; SELECT api.verify_session(repeat('8',64),'write','{cat}'); "
+                 f"SELECT api.visitor_admit('{cat}','{report}','{upload}',0,{policy},'Review');")
+    with pair(EDITOR, EDITOR) as (manager, editor):
+        manager.query(ADMIN + f"SELECT api.intake_setting('{cat}',true,'Open');")
+        editor.start(admission)
+        manager.wait_for(editor)
+        manager.query("SELECT api.registry_begin(gen_random_uuid()); ROLLBACK;")
+        editor.finish()
+        editor.query('ROLLBACK;')
+    # A coordinator can also start first, before attempting any grant change.
+    with pair('fixture_ops', EDITOR) as (coordinator, editor):
+        coordinator.query("BEGIN; SELECT api.registry_begin(gen_random_uuid());")
+        editor.start(admission)
+        if 'registry_busy' not in editor.finish('40001'):
+            raise AssertionError('Expected retry on an exclusive registry operation')
+        coordinator.query('ROLLBACK;')
+    scalar(admission + " ROLLBACK;", EDITOR)
+    print('PASS visitor admission and registry coordination in both lock orders')
+
+
 def expired_file():
     """An attachment reserved for storage removal cannot also be admitted."""
     row = scalar("SELECT u.catalogue_id,u.report_id,u.upload_id FROM sources.visitor_uploads u "
@@ -275,6 +304,7 @@ if __name__ == '__main__':
     check_target()
     visitor_retries()
     visitor_limits()
+    visitor_fence()
     expired_file()
     invitations()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()

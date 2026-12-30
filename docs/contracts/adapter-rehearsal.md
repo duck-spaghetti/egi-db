@@ -25,7 +25,8 @@ catalogue rights. Verify the same prefix on the restored copy. On an empty
 installation, the test also injects missing, disabled and misconfigured
 triggers. Run the [visitor fixture](visitors.md) for scoped admissions,
 private submissions and publication decisions. The concurrent tests cover
-a policy reduction while the submitter is waiting.
+a policy reduction while the submitter is waiting and both lock orders
+between catalogue review and the independent registry.
 
 ## Responsibilities and grants
 
