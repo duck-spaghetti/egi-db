@@ -44,7 +44,9 @@ SELECT pg_temp.assert_true(api.catalogue_opening(:'mon',:'simple')->>'status'='o
 SELECT api.public_sequence(:'south')->>'public_sequence' AS initial_south \gset
 COMMIT;
 \set edition B1
+\set defer_guide_admission true
 \ir journey-input.sql
+\unset defer_guide_admission
 SELECT :'pid' AS b,:'item' AS bi,:'pin' AS b1,:'version' AS vb \gset
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
@@ -64,6 +66,10 @@ SELECT pg_temp.assert_true(:'r'<>:'simple','new autonomous identity');
 SELECT api.adoption_apply(:'north',(:'merged'::jsonb->>'adoption_id')::uuid,
     (:'merged'::jsonb->>'token')::uuid,'Install R');
 SELECT pg_temp.assert_true(api.public_sequence(:'north')->>'release_id'=:'n1','A1 still public');
+SELECT pg_temp.expect_error(format('SELECT api.release_freeze(%L,gen_random_uuid(),2,%L,''unapproved B'')',
+    :'north',:'n1'),'42501');
+SELECT pg_temp.assert_true(api.public_sequence(:'north')->>'release_id'=:'n1','denied B keeps A1 public');
+SELECT api.source_admit(:'source','Cleared for distribution');
 SELECT api.release_freeze(:'north',gen_random_uuid(),2,:'n1','R') AS n2 \gset
 SELECT api.release_review(:'north',:'n2',true,'Checked') AS approval \gset
 SELECT api.release_activate(:'north',:'n2',:'approval',:'n1','Publish R');

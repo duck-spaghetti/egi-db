@@ -65,6 +65,7 @@ A manager uses `api.automation_grant` for the admitted source, service actor,
 operation and each current territory. For an unscoped catalogue authorize
 the null territory. A new policy is a new revision. A registered importer
 also needs the relevant resource grants and must name the source when staging.
-Only unchanged current sync heads from that source qualify. A removal,
+Only unchanged current sync heads from that source and that same importer
+actor qualify. A removal,
 manual change or case needs human review. An importer cannot decide pairs
 or approve a correction. Read rights to evidence remain separate.

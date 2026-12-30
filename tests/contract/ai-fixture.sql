@@ -16,7 +16,10 @@ BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.verify_session(repeat('a',64),'write') AS verified \gset
 SELECT api.register_language('it','Italiano','Italian','ltr');
+\if :{?defer_ai_admission}
+\else
 SELECT api.source_admit(:'source','reviewed') AS approval \gset
+\endif
 SELECT api.set_grants('source',:'source',:'admin','{read,evidence}');
 SELECT api.preparation_create(gen_random_uuid(),'AI') AS prep \gset
 SELECT api.preparation_link(:'prep',:'acq',0,gen_random_uuid());

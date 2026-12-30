@@ -1033,6 +1033,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.release_origins(uuid)": [
+      "internal",
+      "Check publication rights on all contributing sources"
+    ],
     "routine:catalogue.refresh_requests(uuid)": [
       "internal",
       "Internal operation under the domain owner"

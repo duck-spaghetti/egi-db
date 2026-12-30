@@ -29,6 +29,12 @@ SELECT pg_temp.assert_true(:'detail'::jsonb->>'name'='Help Centre'
     AND :'detail' NOT LIKE '%private%' AND :'detail' NOT LIKE '%not for visitors%'
     AND :'detail' NOT LIKE '%actor_id%' AND :'detail' NOT LIKE '%request_key%'
     AND jsonb_array_length(:'detail'::jsonb->'contacts')=1,'field allowlist and fallback');
+SELECT pg_temp.assert_true(:'detail'::jsonb#>>'{places,0,specific,schedules,0,contact_id}'=:'component'
+    AND NOT (:'detail'::jsonb#>'{places,0,specific}')?'contacts'
+    AND api.catalogue_opening(:'snapshot',:'listing',:'first_site','contact',:'component')->>'status'='open',
+    'site hours for an inherited common contact');
+SELECT pg_temp.expect_error(format('SELECT api.catalogue_opening(%L,%L,%L,''contact'',%L)',
+    :'snapshot',:'listing',:'last_site',:'component'),'42501');
 SELECT pg_temp.assert_true(api.catalogue_facets(:'snapshot')#>>'{prestations,food}'='1'
     AND api.catalogue_facets(:'snapshot','{"conditions":["local"]}')#>>'{prestations,clothing}' IS NULL,
     'distinct facets');

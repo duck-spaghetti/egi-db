@@ -22,7 +22,10 @@ RESET SESSION AUTHORIZATION;
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.verify_session(repeat('a',64),'write') AS verified \gset
+\if :{?defer_guide_admission}
+\else
 SELECT api.source_admit(:'source','Authorized guide');
+\endif
 SELECT api.set_grants('source',:'source',:'importer','{read,evidence}');
 SELECT api.set_grants('source',:'source',:'admin','{read,evidence}');
 SELECT api.preparation_create(gen_random_uuid(),:'edition') AS pid \gset

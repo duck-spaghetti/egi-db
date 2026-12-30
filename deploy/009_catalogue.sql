@@ -529,7 +529,7 @@ BEGIN
         AND NOT EXISTS(SELECT FROM catalogue.adoption_members m JOIN preparation.items i USING(item_id)
             JOIN preparation.item_versions v ON v.item_version=m.item_version
             WHERE m.adoption_id=a.adoption_id AND (i.source_id IS DISTINCT FROM a.source_id
-                OR i.manual OR v.origin<>'sync' OR i.head<>m.item_version))
+                OR i.manual OR v.origin<>'sync' OR v.actor_id<>who OR i.head<>m.item_version))
         AND NOT EXISTS(SELECT FROM catalogue.adoption_members m WHERE m.adoption_id=a.prior
             AND NOT EXISTS(SELECT FROM catalogue.adoption_members k WHERE k.adoption_id=a.adoption_id
                 AND k.item_id=m.item_id)));

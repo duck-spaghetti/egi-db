@@ -43,6 +43,20 @@ SELECT pg_temp.expect_error($q$SELECT access.register_machine('fixture_indirect'
 ROLLBACK;
 
 BEGIN;
+SELECT actor_id AS actor FROM access.accounts WHERE login_name='testadmin' \gset
+INSERT INTO sources.registry_fences(nonce,actor_id) VALUES(gen_random_uuid(),:'actor') RETURNING nonce \gset
+INSERT INTO sources.registry_events(nonce,action,details) VALUES(:'nonce','activity_check','{}') RETURNING event_id AS registry_event \gset
+INSERT INTO ai.events(actor_id,action,configuration_id) SELECT :'actor','activity_check',configuration_id FROM ai.settings
+    RETURNING event_id AS ai_event \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.verify_session(repeat('a',64),'read') AS verified \gset
+SELECT pg_temp.assert_true((SELECT count(*)=2 FROM api.activity('-infinity',500) e
+    WHERE e->>'actor_id'=:'actor' AND e->>'action'='activity_check'
+        AND ((e->>'domain'='ai' AND e->>'id'=:'ai_event')
+            OR (e->>'domain'='registry' AND e->>'id'=:'registry_event'))),'attributed registry and AI events');
+ROLLBACK;
+
+BEGIN;
 UPDATE access.request_actors SET created_at=now()-interval '2 days';
 UPDATE ai.jobs SET completed_at=now()-interval '31 days' WHERE status='succeeded';
 INSERT INTO ai.jobs(preparation_id,actor_id,configuration_id,input_digest,input_text,status,

@@ -42,6 +42,7 @@
 - [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
 - [`routine:catalogue.record_withdrawal()`](routine-catalogue-record-withdrawal-2651de1870.md)
 - [`routine:catalogue.refresh_requests(uuid)`](routine-catalogue-refresh-requests-3e1608131c.md)
+- [`routine:catalogue.release_origins(uuid)`](routine-catalogue-release-origins-78af6e0918.md)
 - [`routine:catalogue.report_access(uuid,uuid,boolean)`](routine-catalogue-report-access-1abb09a723.md)
 - [`routine:catalogue.report_log(catalogue.reports,uuid,uuid,text,text,jsonb)`](routine-catalogue-report-log-6e2a8e7c6e.md)
 - [`routine:catalogue.route(catalogue.reports)`](routine-catalogue-route-dbf2a1f2be.md)

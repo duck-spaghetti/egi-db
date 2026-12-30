@@ -22,6 +22,7 @@ DROP FUNCTION
     api.release_review,
     api.release_freeze,
     catalogue.assert_releasable,
+    catalogue.release_origins,
     catalogue.copy_release,
     catalogue.pin_work,
     catalogue.translation_changed,

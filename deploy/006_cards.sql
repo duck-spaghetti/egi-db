@@ -553,6 +553,9 @@ BEGIN
         name,description,original_language,body,digest)
     VALUES(rev,subject,subtype,base,context,resource,who,note,doc->>'name',doc->>'description',
         doc->>'original_language',doc,access.digest(doc));
+    -- A site can supply hours for a common contact. Register those
+    -- contact components before validating any dependent site schedule.
+    PERFORM cards.capture_components(rev,NULL,doc);
     IF doc?'territories' THEN
         INSERT INTO cards.revision_territories SELECT rev,tid::uuid
             FROM jsonb_array_elements_text(doc->'territories') tid;
@@ -596,7 +599,6 @@ BEGIN
                 (ref->>'component_id')::uuid);
         END LOOP;
     END IF;
-    PERFORM cards.capture_components(rev,NULL,doc);
     FOREACH path IN ARRAY ARRAY['name','description','eligibility','application_process','fees','accessibility'] LOOP
         IF access.has_text(doc->>path) THEN
             INSERT INTO i18n.revision_content_links VALUES(rev,path,
@@ -621,9 +623,17 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
         WHEN s.delivery_mode IN ('in_person','itinerant') THEN
             EXISTS(SELECT FROM cards.service_at_location WHERE revision_id=rev)
         WHEN s.delivery_mode IN ('telephone','online') THEN
-            EXISTS(SELECT FROM cards.contact_entries c WHERE c.revision_id=rev AND c.is_public
-                AND CASE s.delivery_mode WHEN 'telephone' THEN channel IN ('phone','whatsapp')
-                    ELSE channel IN ('web','email') END)
+            EXISTS(SELECT FROM (
+                SELECT contact.revision_id,contact.component_id
+                    FROM cards.contact_entries contact WHERE contact.revision_id=rev
+                UNION ALL
+                SELECT link.owner_revision,link.component_id
+                    FROM cards.service_contact_links link WHERE link.revision_id=rev
+            ) direct_or_linked JOIN cards.contact_entries c USING(revision_id,component_id)
+            JOIN cards.components component USING(revision_id,component_id)
+            WHERE c.is_public AND component.binding_id IS NULL
+                AND CASE s.delivery_mode WHEN 'telephone' THEN c.channel IN ('phone','whatsapp')
+                    ELSE c.channel IN ('web','email') END)
         ELSE true END FROM cards.entity_revisions r
     LEFT JOIN cards.service_revisions s USING(revision_id) WHERE r.revision_id=rev
 $$;
@@ -687,13 +697,20 @@ BEGIN
     FOR s IN SELECT * FROM cards.schedule_set(rev,binding,category,contact) LOOP
         civil:=instant AT TIME ZONE s.timezone;
         IF s.valid_from>civil::date OR s.valid_to<civil::date THEN CONTINUE; END IF;
-        seen:=seen+1;
-        zone:=s.timezone;
-        appt:=s.appointment;
+        -- On valid_to only yesterday's overnight tail can contribute.
+        -- It is not a second set of rules for today's start times.
+        IF s.valid_to IS NULL OR civil::date<s.valid_to THEN
+            seen:=seen+1;
+            zone:=s.timezone;
+            appt:=s.appointment;
+        ELSIF seen=0 THEN
+            zone:=s.timezone;
+            appt:=s.appointment;
+        END IF;
         FOR i IN 0..1 LOOP
             day:=civil::date-i;
             IF s.valid_from>day THEN CONTINUE; END IF;
-            IF s.valid_to<=day THEN incomplete:=true; CONTINUE; END IF;
+            IF s.valid_to<=day THEN CONTINUE; END IF;
             exception:=NULL;
             IF NOT weekly THEN
                 SELECT count(*),min(coalesce(e.effect,'unknown')) INTO event_count,exception
@@ -726,6 +743,7 @@ BEGIN
                 AND civil>=day+x.opens AND civil<day+x.end_day_offset+x.closes) THEN active:=true; END IF;
         END LOOP;
     END LOOP;
+    IF seen=0 AND active THEN seen:=1; END IF;
     status:=CASE WHEN seen<>1 OR warning THEN 'unknown' WHEN active THEN 'open'
         WHEN incomplete THEN 'unknown' ELSE 'closed' END;
     RETURN jsonb_build_object('status',status,'timezone',CASE WHEN seen=1 THEN zone END,

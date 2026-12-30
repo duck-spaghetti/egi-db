@@ -80,7 +80,9 @@ binding for an offer without places. The app owns CSV escaping.
 Authorized editors use `api.catalogue_lineage` for the pinned support and
 decision chain and `api.contributions` for the adopted items of an exact
 release. Importers can use the latter within their granted preparation
-and catalogue. `api.activity` is an administrator's cross-domain index.
+and catalogue. `api.activity` is an administrator's cross-domain index. It includes access,
+preparation, catalogue, reporting, registry, AI and geographic review events.
+For registry events the responsible actor is the one who opened the fence.
 
 `api.catalogue_field_evidence` checks the selected version, binding,
 catalogue evidence grant, input read and evidence permissions and source

@@ -1,4 +1,6 @@
+\set defer_ai_admission true
 \ir ai-fixture.sql
+\unset defer_ai_admission
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.verify_session(repeat('a',64),'write') AS verified \gset
@@ -11,6 +13,12 @@ SELECT :'saved'::jsonb#>>'{items,0,item_id}' AS item,:'saved'::jsonb#>>'{items,0
 SELECT api.preparation_freeze(:'prep',gen_random_uuid(),(:'saved'::jsonb->>'revision')::int,'Prepared') AS frozen \gset
 SELECT api.adoption_stage(:'cat',:'prep',:'frozen',gen_random_uuid(),0) AS staged \gset
 SELECT api.adoption_apply(:'cat',(:'staged'::jsonb->>'adoption_id')::uuid,(:'staged'::jsonb->>'token')::uuid,'Install');
+-- This is an editor-authored item with no producer ID. Its field
+-- decision still points to an observation of an unadmitted source.
+SELECT pg_temp.expect_error(format('SELECT api.release_freeze(%L,gen_random_uuid(),1,NULL,''forbidden source'')',
+    :'cat'),'42501');
+SELECT api.source_admit(:'source','Reviewed observation rights');
+SELECT api.release_freeze(:'cat',gen_random_uuid(),1,NULL,'Authorized observation');
 COMMIT;
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;

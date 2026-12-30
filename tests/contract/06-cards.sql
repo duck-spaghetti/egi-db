@@ -68,5 +68,36 @@ SELECT cards.save('preparation',:'prep',:'who','service',NULL,
 SELECT pg_temp.assert_true((cards.opening(:'spring',NULL,'2026-03-29 01:30+01')->>'seconds_until_close')::numeric=3600
     AND (cards.opening(:'spring',NULL,'2026-10-25 01:30+02')->>'seconds_until_close')::numeric=10800,
     'real elapsed time across both DST jumps');
+-- A remote service can use an explicitly linked provider phone. A
+-- phone declared only at a physical site is invisible in that projection.
+SELECT cards.save('preparation',:'prep',:'who','service',NULL,
+    (:'doc'::jsonb-'places'-'contacts')||'{"delivery_mode":"telephone"}','provider line') AS linked_phone \gset
+SELECT cards.save('preparation',:'prep',:'who','service',NULL,
+    jsonb_set((:'doc'::jsonb-'linked_contacts')||'{"delivery_mode":"telephone"}',
+        '{places,0,specific,contacts}','[{"channel":"phone","value":"06 1234567","is_public":true}]'),
+    'site line') AS hidden_phone \gset
+SELECT pg_temp.assert_true(cards.eligible(:'linked_phone') AND NOT cards.eligible(:'hidden_phone'),
+    'remote eligibility matches the displayed contact channels');
+
+SELECT cards.save('preparation',:'prep',:'who','service',NULL,
+    '{"name":"Winter and spring","original_language":"it","schedules":[
+        {"timezone":"Europe/Rome","valid_to":"2026-03-31","days":[
+          {"weekday":1,"state":"intervals","intervals":[{"opens":"22:00","closes":"02:00","end_day_offset":1}]}]},
+        {"timezone":"Europe/Rome","valid_from":"2026-03-31","days":[
+          {"weekday":2,"state":"intervals","intervals":[{"opens":"09:00","closes":"14:00"}]}]}]}',
+    'contiguous seasons') AS seasons \gset
+SELECT pg_temp.assert_true(cards.open_state(:'seasons',NULL,'2026-03-31 01:59+02','service',NULL,false)->>'status'='open'
+    AND cards.open_state(:'seasons',NULL,'2026-03-31 02:00+02','service',NULL,false)->>'status'='closed'
+    AND cards.open_state(:'seasons',NULL,'2026-03-31 12:00+02','service',NULL,false)->>'status'='open'
+    AND cards.open_state(:'seasons',NULL,'2026-03-31 14:00+02','service',NULL,false)->>'status'='closed',
+    'exclusive upper date preserves the previous night without conflicting with current hours');
+SELECT cards.save('preparation',:'prep',:'who','service',NULL,
+    '{"name":"Last night","original_language":"it","schedules":[
+        {"timezone":"Europe/Rome","valid_to":"2026-03-31","days":[
+          {"weekday":1,"state":"intervals","intervals":[{"opens":"22:00","closes":"02:00","end_day_offset":1}]}]}]}',
+    'last overnight interval') AS last_night \gset
+SELECT pg_temp.assert_true(cards.open_state(:'last_night',NULL,'2026-03-31 01:00+02','service',NULL,false)->>'status'='open'
+    AND cards.open_state(:'last_night',NULL,'2026-03-31 02:00+02','service',NULL,false)->>'status'='unknown',
+    'last overnight tail gives no guarantees beyond end of validity');
 SET CONSTRAINTS ALL IMMEDIATE;
 ROLLBACK;

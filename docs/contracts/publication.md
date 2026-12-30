@@ -36,6 +36,13 @@ SELECT api.public_sequence(:catalogue);
   only once. The public pointer, report targets, local counter and global
   generation move atomically. Partial activation has no public effect.
 
+A source can supply private work before its publication is admitted.
+At freeze, positive review and activation the database checks the exact
+supporting sources, including observation evidence, carried field decisions,
+linked entities and selected interpretations. Missing approval raises
+`42501` for both people and machines. Purely editorial entries require
+no artificial source. Admission is separate from permission to read bytes.
+
 Direct importer publication additionally requires an explicit `activate`
 policy on every source and area, source access, preparation grants and
 the named service actor's own clean imports. Mixed, autonomous and

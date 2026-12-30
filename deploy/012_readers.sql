@@ -200,7 +200,9 @@ RETURNS jsonb LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
                 ON a.revision_id=k.owner_revision AND a.component_id=k.component_id
                 WHERE linked AND k.revision_id=rev
         ) c JOIN cards.components x USING(revision_id,component_id)
-        WHERE c.is_public AND x.binding_id IS NOT DISTINCT FROM bid
+        WHERE c.is_public AND x.binding_id IS NOT DISTINCT FROM (
+            SELECT b.binding_id FROM cards.service_at_location b
+            WHERE b.revision_id=rev AND b.binding_id=bid AND b.specific?'contacts')
         AND CASE WHEN ctx->>'mode'='trial' THEN
             catalogue.trial_allowed((ctx->>'catalogue_id')::uuid,lid,c.channel,c.value,c.label)
             ELSE catalogue.contact_visible((ctx->>'catalogue_id')::uuid,lid,c.channel,c.value,c.label) END
@@ -232,8 +234,10 @@ DECLARE result jsonb; contact_list jsonb:='[]';
 BEGIN
     SELECT coalesce(jsonb_object_agg(key,value),'{}') INTO result FROM jsonb_each(facts)
         WHERE key IN ('directions','conditions','costs','prestations');
-    IF facts?'contacts' OR bid IS NULL THEN
+    IF facts?'contacts' OR facts?'schedules' OR bid IS NULL THEN
         contact_list:=catalogue.contacts(ctx,lid,rev,bid);
+    END IF;
+    IF facts?'contacts' OR bid IS NULL THEN
         result:=result||jsonb_build_object('contacts',contact_list);
     END IF;
     IF facts?'schedules' THEN
@@ -856,7 +860,9 @@ BEGIN
         UNION ALL SELECT 'preparation',event_id::text,actor_id,action,created_at FROM preparation.history
         UNION ALL SELECT 'catalogue',event_id::text,actor_id,action,created_at FROM catalogue.events
         UNION ALL SELECT 'reports',decision_id::text,actor_id,action,created_at FROM catalogue.decisions
-        UNION ALL SELECT 'registry',event_id::text,NULL,action,created_at FROM sources.registry_events
+        UNION ALL SELECT 'registry',e.event_id::text,f.actor_id,e.action,e.created_at
+            FROM sources.registry_events e JOIN sources.registry_fences f USING(nonce)
+        UNION ALL SELECT 'ai',event_id::text,actor_id,action,created_at FROM ai.events
         UNION ALL SELECT 'position',review_id::text,actor_id,'review',created_at FROM geo.reviews
     )
     SELECT to_jsonb(e) FROM events e WHERE e.created_at>=p_since

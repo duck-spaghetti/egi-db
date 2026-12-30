@@ -17,7 +17,8 @@ SELECT api.catalogue_create(gen_random_uuid(),'south-09','Sud') AS south \gset
 RESET SESSION AUTHORIZATION;
 SELECT intake_id AS intake FROM catalogue.catalogues WHERE catalogue_id=:'cat' \gset
 SELECT latest_version AS init FROM preparation.preparations WHERE preparation_id=:'intake' \gset
-SELECT pg_temp.offer(:'pa',:'admin','1','{"name":"Help Desk","original_language":"it"}') AS f1,
+SELECT actor_id AS importer FROM access.actors WHERE database_role='fixture_importer' \gset
+SELECT pg_temp.offer(:'pa',:'importer','1','{"name":"Help Desk","original_language":"it"}') AS f1,
     pg_temp.offer(:'pa',:'admin','2','{"name":"Help Desk","original_language":"it"}') AS f2,
     pg_temp.offer(:'pa',:'admin','3','{"name":"Partial"}','partial') AS f3,
     pg_temp.offer(:'pb',:'admin','B','{"name":"Help desk","original_language":"it","description":"First floor"}') AS g1 \gset
@@ -69,7 +70,6 @@ SELECT pg_temp.assert_true((SELECT count(*) FROM catalogue.offer_assignments WHE
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT pg_temp.expect_error(format('SELECT api.catalogue_overview(%L)',gen_random_uuid()),'42501');
 RESET SESSION AUTHORIZATION;
-SELECT actor_id AS importer FROM access.actors WHERE database_role='fixture_importer' \gset
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.preparation_create(gen_random_uuid(),'Just a provider') AS pc \gset
 SELECT api.preparation_save(:'pc',gen_random_uuid(),'[{"key":"org","expected":null,"kind":"organization",
@@ -89,7 +89,7 @@ SELECT api.set_grants('catalogue',:'south',:'importer','{read,adopt}');
 SELECT api.set_grants('preparation',:'pa',:'importer','{read,adopt}');
 SELECT api.set_grants('source',:'origin',:'importer','{read}');
 RESET SESSION AUTHORIZATION;
-UPDATE preparation.items SET source_id=:'origin' WHERE item_id=:'a';
+UPDATE preparation.items SET source_id=:'origin' WHERE item_id IN (:'a',:'d');
 SET LOCAL SESSION AUTHORIZATION fixture_importer;
 SELECT pg_temp.expect_error(format('SELECT api.adoption_stage(%L,%L,%L,gen_random_uuid(),1,ARRAY[%L]::uuid[],false,''[]'',%L)',
     :'south',:'pa',:'va',:'av',:'origin'),'42501');
@@ -98,6 +98,10 @@ SELECT api.automation_grant(:'south',:'origin',:'importer',NULL,'adopt',true,'Ap
 SET LOCAL SESSION AUTHORIZATION fixture_importer;
 SELECT pg_temp.expect_error(format('SELECT api.adoption_stage(%L,%L,%L,gen_random_uuid(),2,NULL,false,''[]'',%L)',
     :'south',:'pa',:'va',:'origin'),'42501');
+-- D has the same source, ready state and sync origin, but was imported
+-- by a different actor. An automation grant does not transfer authorship.
+SELECT pg_temp.expect_error(format('SELECT api.adoption_stage(%L,%L,%L,gen_random_uuid(),2,ARRAY[%L]::uuid[],false,''[]'',%L)',
+    :'south',:'pa',:'va',:'dv',:'origin'),'42501');
 SELECT api.adoption_stage(:'south',:'pa',:'va',gen_random_uuid(),2,ARRAY[:'av']::uuid[],false,'[]',:'origin') AS staged \gset
 SELECT api.adoption_apply(:'south',(:'staged'::jsonb->>'adoption_id')::uuid,
     (:'staged'::jsonb->>'token')::uuid,'Clean import');

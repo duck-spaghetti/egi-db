@@ -29,6 +29,7 @@ BEGIN
         'catalogue.translation_changed',
         'catalogue.pin_work',
         'catalogue.copy_release',
+        'catalogue.release_origins',
         'catalogue.assert_releasable',
         'api.release_freeze',
         'api.release_review',

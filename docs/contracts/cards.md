@@ -41,7 +41,9 @@ classification carries `release_id`, `axis_id`, `term_id`.
 
 Use a real authorized location revision for the second UUID. `in_person`
 and `itinerant` need a site for eligibility. `telephone` and `online`
-need a public communication channel of the relevant type. Physical
+need a public communication channel of the relevant type, either common
+to the service or explicitly linked from an organization. A site-only
+channel cannot qualify a remote service. Physical
 addresses are excluded from remote presentation. A service can explicitly
 use `unknown` when the source has no delivery information.
 
@@ -77,7 +79,9 @@ Use ISO weekday numbers, local half-open intervals up to 24 hours and
 a start-day validity range `[valid_from,valid_to)`. Missing days, partial
 coverage outside a known interval or conflicting rules yield uncertainty.
 `scope` also covers intake, contact (with `contact_id`), organization
-or location. `appointment` is independent of being open.
+or location. A site may set a schedule for an inherited public contact.
+An explicit empty contacts array removes that contact at the site.
+`appointment` is independent of being open.
 
 A schedule can include `calendars` with a `version_id` and `effects`.
 Only events in that edition qualify. Interpret a confirmed `event_id`
@@ -87,7 +91,9 @@ A new calendar does not mutate older releases. A declared temporary
 closure takes precedence over weekly hours.
 
 Evaluate against the requested instant, the current and prior civil
-dates and the next eight elapsed days for transitions. Repeated local
+dates and the next eight elapsed days for transitions. On the exclusive
+end date, an interval starting the previous night can still finish.
+A new season can start on that day without overlap. Repeated local
 times occur twice. Skipped times do not occur. For Rome, 01:30 to 03:30
 spans one elapsed hour on the spring change day and three in autumn.
 Countdowns use elapsed seconds. No current opening flag is stored.
