@@ -10,11 +10,11 @@ SELECT api.catalogue_create(gen_random_uuid(),:'slug','Local services',ARRAY[:'z
 SELECT api.catalogue_settings(:'cat',0,'{it,en}','[]',ARRAY[:'zone']::uuid[],'Italian, English');
 SELECT api.preparation_create(gen_random_uuid(),'Services') AS prep \gset
 SELECT api.preparation_save(:'prep',gen_random_uuid(),'[
-    {"key":"A","kind":"organization","state":"ready","expected":null,"body":{"name":"Office","original_language":"it",
+    {"key":"A","kind":"organization","state":"ready","expected":null,"body":{"name":"Office","original_language":"it","description":"Advice provider",
         "contacts":[{"channel":"phone","value":"06 12345678","is_public":true}]}},
-    {"key":"L1","kind":"location","state":"ready","expected":null,"body":{"name":"North","original_language":"it",
-        "addresses":[{"address_id":"00000000-0000-0000-0000-000000000001","line1":"Via Roma 1","city":"Roma"}]}},
-    {"key":"L2","kind":"location","state":"ready","expected":null,"body":{"name":"South","original_language":"it",
+    {"key":"L1","kind":"location","state":"ready","expected":null,"body":{"name":"North","original_language":"it","location_type":"physical",
+        "addresses":[{"address_id":"00000000-0000-0000-0000-000000000001","line1":"Via Roma 1","city":"Roma","province":"RM","country":"IT","postal_code":"00100"}]}},
+    {"key":"L2","kind":"location","state":"ready","expected":null,"body":{"name":"South","original_language":"it","location_type":"physical",
         "addresses":[{"address_id":"00000000-0000-0000-0000-000000000002","line1":"Via Roma 2","city":"Roma"}]}}
 ]','Save provider and sites') AS refs \gset
 SELECT :'refs'::jsonb#>>'{items,0,revision_id}' AS org,:'refs'::jsonb#>>'{items,1,revision_id}' AS north,

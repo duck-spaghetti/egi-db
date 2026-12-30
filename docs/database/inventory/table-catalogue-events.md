@@ -39,5 +39,5 @@ Keep historical selection and decisions. Recheck current visibility on every out
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:catalogue.events_event_id_seq`](sequence-catalogue-events-event-id-seq.md)
-- Target of reads (inferred) · [`routine:api.catalogue_history(uuid,bigint,integer)`](routine-api-catalogue-history-2a620576be.md)
+- Target of reads (inferred) · [`routine:api.activity(timestamp with time zone,integer,integer)`](routine-api-activity-5662a8bfe1.md), [`routine:api.catalogue_history(uuid,bigint,integer)`](routine-api-catalogue-history-2a620576be.md)
 - Target of writes (inferred) · [`routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)`](routine-catalogue-log-43570fb8ab.md)

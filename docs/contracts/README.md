@@ -17,6 +17,7 @@ Do not put a private schema in an application search path.
 - [Catalogue selection and reconciliation](catalogue.md)
 - [Intake, reports, withdrawal and position review](moderation.md)
 - [Publication, republication and privacy](publication.md)
+- [Map, Community, evidence and HSDS readers](readers.md)
 
 ## Errors and transactions
 

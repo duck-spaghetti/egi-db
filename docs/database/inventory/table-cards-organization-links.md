@@ -36,5 +36,5 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 ## Connections
 
 - Target of reads (catalogue) · [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
-- Target of reads (inferred) · [`routine:cards.closure(uuid)`](routine-cards-closure-b1d343c260.md), [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md)
+- Target of reads (inferred) · [`routine:cards.closure(uuid)`](routine-cards-closure-b1d343c260.md), [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md), [`routine:catalogue.organizations(jsonb,uuid)`](routine-catalogue-organizations-98c68d567b.md), [`routine:hsds.graph(jsonb)`](routine-hsds-graph-f640ecc1dd.md)
 - Target of writes (inferred) · [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md)

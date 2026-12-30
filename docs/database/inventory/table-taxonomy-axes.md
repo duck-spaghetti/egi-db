@@ -30,6 +30,6 @@ Keep adopted vocabulary versions and referenced assignments.
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.vocabulary_axes(uuid)`](routine-api-vocabulary-axes-1b69039e0e.md), [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
+- Target of reads (inferred) · [`routine:api.vocabulary_axes(uuid)`](routine-api-vocabulary-axes-1b69039e0e.md), [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md), [`routine:catalogue.taxonomy(jsonb,uuid)`](routine-catalogue-taxonomy-e81e7a8d28.md)
 - Target of references (catalogue) · [`constraint:taxonomy.release_axes.release_axes_axis_id_fkey`](table-taxonomy-release-axes.md), [`constraint:taxonomy.terms.terms_axis_id_fkey`](table-taxonomy-terms.md)
 - Target of writes (inferred) · [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)

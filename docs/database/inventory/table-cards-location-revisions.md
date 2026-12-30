@@ -28,6 +28,6 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:cards.one_subtype()`](routine-cards-one-subtype-694809c311.md)
+- Target of reads (inferred) · [`routine:cards.one_subtype()`](routine-cards-one-subtype-694809c311.md), [`routine:catalogue.places(jsonb,uuid,uuid,boolean)`](routine-catalogue-places-f78287aa35.md), [`routine:hsds.graph(jsonb)`](routine-hsds-graph-f640ecc1dd.md), [`routine:hsds.project(jsonb,text,uuid,uuid,uuid,uuid)`](routine-hsds-project-16f1207555.md)
 - Target of references (catalogue) · [`constraint:cards.addresses.addresses_revision_id_fkey`](table-cards-addresses.md), [`constraint:cards.service_at_location.service_at_location_location_revision_fkey`](table-cards-service-at-location.md)
 - Target of writes (inferred) · [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md)

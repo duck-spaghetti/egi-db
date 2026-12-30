@@ -217,6 +217,10 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.activity(timestamp with time zone,integer,integer)": [
+      "planned",
+      "Page operator event identifiers across domains without revealing credentials or original documents."
+    ],
     "routine:api.address_activate(uuid,uuid)": [
       "planned",
       "Validate totals, compute metric positions and atomically switch the active build."
@@ -337,21 +341,69 @@
       "planned",
       "List current exception calendars or an exact historical edition."
     ],
+    "routine:api.catalogue_check(jsonb)": [
+      "planned",
+      "Revalidate the cache identity in a fresh consistent transaction without authorizing the old token."
+    ],
     "routine:api.catalogue_create(uuid,text,text,uuid[])": [
       "planned",
       "Create an empty catalogue with its protected intake and first empty adoption."
+    ],
+    "routine:api.catalogue_detail(jsonb,uuid,uuid,jsonb)": [
+      "planned",
+      "Resolve an authorized exact listing, identity alias or trial item with current redactions."
+    ],
+    "routine:api.catalogue_export(jsonb,jsonb)": [
+      "planned",
+      "Resolve exact service and binding selections for a consumer-owned CSV serializer."
+    ],
+    "routine:api.catalogue_facets(jsonb,jsonb)": [
+      "planned",
+      "Count distinct matching services for each effective fact, term, language and delivery mode."
+    ],
+    "routine:api.catalogue_field_evidence(jsonb,uuid,uuid,uuid,text)": [
+      "planned",
+      "Discover authorized version-bound evidence and retrieve a bounded private fragment separately."
+    ],
+    "routine:api.catalogue_header(jsonb,jsonb)": [
+      "planned",
+      "Count distinct services and matching places and compute a digest of listing and version pairs."
     ],
     "routine:api.catalogue_history(uuid,bigint,integer)": [
       "planned",
       "Page attributed working events by descending event key."
     ],
+    "routine:api.catalogue_lineage(jsonb,uuid,uuid)": [
+      "planned",
+      "Inspect the current or historical authorized support and decision identities for one listing."
+    ],
+    "routine:api.catalogue_opening(jsonb,uuid,uuid,text,uuid,boolean)": [
+      "planned",
+      "Resolve approved weekly or exception-aware opening status at the snapshot instant."
+    ],
     "routine:api.catalogue_overview(uuid)": [
       "planned",
       "Show the authorized working selection, coverage, priorities, permissions-filtered inputs and counters."
     ],
+    "routine:api.catalogue_rows(jsonb,jsonb,integer,integer,text)": [
+      "planned",
+      "Page distinct matching offers with thin markers or richer summaries."
+    ],
     "routine:api.catalogue_settings(uuid,bigint,text[],jsonb,uuid[],text)": [
       "planned",
       "Replace the pinned language, vocabulary and territory choices against a working revision."
+    ],
+    "routine:api.catalogue_snapshot(uuid,text,uuid,uuid,uuid,text,timestamp with time zone,uuid)": [
+      "planned",
+      "Bind one read mode, catalogue, version, actor, policy, language and instant to this transaction."
+    ],
+    "routine:api.catalogue_supplements(jsonb,uuid[])": [
+      "planned",
+      "Read fresh provider and visible linked contact data for a bounded set."
+    ],
+    "routine:api.catalogues(boolean)": [
+      "planned",
+      "List visible catalogue choices and their exact territory options without inferring a default."
     ],
     "routine:api.close_session(text)": [
       "planned",
@@ -364,6 +416,10 @@
     "routine:api.contact_resolve(uuid,uuid,bigint,text)": [
       "planned",
       "Lift one precise hold without affecting newer or independent protections."
+    ],
+    "routine:api.contributions(uuid,uuid,uuid,integer,integer)": [
+      "planned",
+      "Resolve exact adopted preparation members and visible assignments in a named release."
     ],
     "routine:api.create_account(text,text,text,text)": [
       "planned",
@@ -416,6 +472,10 @@
     "routine:api.evidence_use(uuid,uuid,text,text,boolean)": [
       "planned",
       "Place or release an operational use or retention hold."
+    ],
+    "routine:api.hsds_rows(jsonb,text,integer,integer)": [
+      "planned",
+      "Page one read-only release projection or inspect exclusions with no private values."
     ],
     "routine:api.intake_setting(uuid,boolean,text)": [
       "planned",
@@ -801,11 +861,31 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.\"position\"(jsonb,uuid,uuid,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.addresses(jsonb,uuid,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)": [
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.area_allowed(jsonb,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.assert_releasable(catalogue.releases,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.assert_snapshot(jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.attribution(jsonb,uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -829,6 +909,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.contacts(jsonb,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.copy_release(catalogue.releases)": [
       "internal",
       "Internal operation under the domain owner"
@@ -838,6 +922,14 @@
       "Internal operation under the domain owner"
     ],
     "routine:catalogue.coverage(uuid,uuid,uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.details(jsonb,uuid,uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.filters(jsonb)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -865,7 +957,19 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.label(jsonb,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.matching(jsonb,uuid,uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.organizations(jsonb,uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -877,7 +981,19 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.pick(jsonb,uuid,jsonb,integer,integer)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.pin_work(catalogue.releases)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.places(jsonb,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.present(jsonb,uuid,uuid,uuid,uuid,uuid[],text)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -909,6 +1025,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.same_site(jsonb,jsonb,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.settle_comparison()": [
       "internal",
       "Internal operation under the domain owner"
@@ -929,6 +1049,14 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.subject(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.taxonomy(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.track_public_change()": [
       "internal",
       "Internal operation under the domain owner"
@@ -937,7 +1065,19 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.trial_allowed(uuid,uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.visible(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.weekly(uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.wording(jsonb,uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -1032,6 +1172,18 @@
     "routine:geo.suggest(text,text,uuid,boolean,text)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:hsds.graph(jsonb)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:hsds.project(jsonb,text,uuid,uuid,uuid,uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:hsds.related_id(uuid,uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
     ],
     "routine:i18n.require_target(uuid,uuid)": [
       "internal",
@@ -1200,6 +1352,10 @@
     "schema:geo": [
       "internal",
       "Territories, frozen ANNCSU reference builds and separately reviewed geocoding."
+    ],
+    "schema:hsds": [
+      "internal",
+      "Read-only release projections and exclusions reached through api.hsds_rows. No canonical state."
     ],
     "schema:i18n": [
       "internal",

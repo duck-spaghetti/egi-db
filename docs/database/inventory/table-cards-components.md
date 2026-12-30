@@ -35,6 +35,6 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:cards.schedule_set(uuid,uuid,text,uuid)`](routine-cards-schedule-set-9102281b0a.md)
+- Target of reads (inferred) · [`routine:cards.schedule_set(uuid,uuid,text,uuid)`](routine-cards-schedule-set-9102281b0a.md), [`routine:catalogue.contacts(jsonb,uuid,uuid,uuid,boolean)`](routine-catalogue-contacts-1bd7eba4db.md), [`routine:catalogue.weekly(uuid,uuid,jsonb)`](routine-catalogue-weekly-9d13a0a893.md)
 - Target of references (catalogue) · [`constraint:cards.access_conditions.access_conditions_revision_id_component_id_fkey`](table-cards-access-conditions.md), [`constraint:cards.contact_entries.contact_entries_revision_id_component_id_fkey`](table-cards-contact-entries.md), [`constraint:cards.costs.costs_revision_id_component_id_fkey`](table-cards-costs.md), [`constraint:cards.directions.directions_revision_id_component_id_fkey`](table-cards-directions.md), [`constraint:cards.offering_facts.offering_facts_revision_id_component_id_fkey`](table-cards-offering-facts.md), [`constraint:cards.schedules.schedules_revision_id_component_id_fkey`](table-cards-schedules.md)
 - Target of writes (inferred) · [`routine:cards.capture_components(uuid,uuid,jsonb)`](routine-cards-capture-components-886c4837a3.md)

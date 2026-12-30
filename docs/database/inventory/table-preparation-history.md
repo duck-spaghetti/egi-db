@@ -40,5 +40,5 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:preparation.history_event_id_seq`](sequence-preparation-history-event-id-seq.md)
-- Target of reads (inferred) · [`routine:api.preparation_history(uuid,uuid,integer,integer)`](routine-api-preparation-history-32fbdcbc17.md)
+- Target of reads (inferred) · [`routine:api.activity(timestamp with time zone,integer,integer)`](routine-api-activity-5662a8bfe1.md), [`routine:api.preparation_history(uuid,uuid,integer,integer)`](routine-api-preparation-history-32fbdcbc17.md)
 - Target of writes (inferred) · [`routine:preparation.create_private(uuid,uuid,text,timestamp with time zone,uuid)`](routine-preparation-create-private-fa32fec6b3.md), [`routine:preparation.note(uuid,uuid,text,text,jsonb)`](routine-preparation-note-eede0d6308.md)

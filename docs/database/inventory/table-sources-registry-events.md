@@ -33,5 +33,5 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:sources.registry_events_event_id_seq`](sequence-sources-registry-events-event-id-seq.md)
-- Target of reads (inferred) · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md), [`routine:api.registry_begin(uuid)`](routine-api-registry-begin-37178c14b0.md), [`routine:api.registry_export()`](routine-api-registry-export-b79c4ec05d.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
+- Target of reads (inferred) · [`routine:api.activity(timestamp with time zone,integer,integer)`](routine-api-activity-5662a8bfe1.md), [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md), [`routine:api.registry_begin(uuid)`](routine-api-registry-begin-37178c14b0.md), [`routine:api.registry_export()`](routine-api-registry-export-b79c4ec05d.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
 - Target of writes (inferred) · [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)

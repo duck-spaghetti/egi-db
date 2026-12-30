@@ -33,6 +33,6 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 ## Connections
 
 - Target of mentions (inferred) · [`routine:cards.open_state(uuid,uuid,timestamp with time zone,text,uuid,boolean)`](routine-cards-open-state-54df405ddd.md)
-- Target of reads (inferred) · [`routine:cards.open_state(uuid,uuid,timestamp with time zone,text,uuid,boolean)`](routine-cards-open-state-54df405ddd.md)
+- Target of reads (inferred) · [`routine:cards.open_state(uuid,uuid,timestamp with time zone,text,uuid,boolean)`](routine-cards-open-state-54df405ddd.md), [`routine:catalogue.weekly(uuid,uuid,jsonb)`](routine-catalogue-weekly-9d13a0a893.md)
 - Target of references (catalogue) · [`constraint:cards.schedule_intervals.schedule_intervals_revision_id_schedule_id_weekday_fkey`](table-cards-schedule-intervals.md)
 - Target of writes (inferred) · [`routine:cards.hours(uuid,uuid,jsonb)`](routine-cards-hours-4363f6dec7.md)

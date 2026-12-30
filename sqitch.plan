@@ -13,3 +13,4 @@
 009_catalogue [007_preparation] 2026-12-30T00:08:00Z Marco <mfederici@proton.me> # Selected adoptions, identity resolution and catalogue support
 010_moderation [008_ai 009_catalogue] 2026-12-30T00:09:00Z Marco <mfederici@proton.me> # Reports, decisions, geographic review and withdrawal
 011_publication [010_moderation] 2026-12-30T00:10:00Z Marco <mfederici@proton.me> # Freeze and activate approved releases, invalidate and restore
+012_readers [011_publication] 2026-12-30T00:11:00Z Marco <mfederici@proton.me> # Scoped Map, Community and HSDS projections

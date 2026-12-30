@@ -28,6 +28,7 @@ The SQL and database indexes describe the installed contract on this branch.
 | Preparazioni · Private work | [preparation](domains/preparation.md) | [Versioned sync](contracts/preparation.md) |
 | Interpretazione · AI jobs | [ai](domains/ai.md) | [Leases and budget](contracts/ai.md) |
 | Cataloghi · Selections | [catalogue](domains/catalogue.md) | [Reconciliation](contracts/catalogue.md) |
+| Scambio · Exchange | [hsds](domains/hsds.md) | [Read-only projections](contracts/readers.md) |
 
 ## Guide operative · How to
 
