@@ -1,0 +1,47 @@
+# catalogue.resolution_decisions
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
+
+Moderator decision on the exact candidate set, kept even after cancellation.
+
+**table** · internal · `009_catalogue`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `decision_id` | `uuid` | no | gen_random_uuid() | Attributed field-level decision. |
+| `adoption_id` | `uuid` | no |  | Immutable identity of a particular version and subset selection. |
+| `action` | `text` | no |  | Recorded operation on the subject. |
+| `listing_id` | `uuid` | yes |  | Future identity, not yet installed. Distinct pairs do not have one. |
+| `revision_id` | `uuid` | yes |  | Optional staged replacement. Distinct and withdrawal choices have none. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+
+## Keys and rules
+
+- `resolution_decisions_action_check` · `CHECK ((action = ANY (ARRAY['distinct'::text, 'same'::text, 'revise'::text, 'retain'::text, 'withdraw'::text])))`
+- `resolution_decisions_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `resolution_decisions_adoption_id_fkey` · `FOREIGN KEY (adoption_id) REFERENCES catalogue.adoptions(adoption_id)`
+  - 0..many children to 1 parent · [`table:catalogue.adoptions`](table-catalogue-adoptions.md)
+- `resolution_decisions_check` · `CHECK (((action = 'distinct'::text) = (listing_id IS NULL)))`
+- `resolution_decisions_check1` · `CHECK (((action = ANY (ARRAY['distinct'::text, 'withdraw'::text])) = (revision_id IS NULL)))`
+- `resolution_decisions_pkey` · `PRIMARY KEY (decision_id)`
+- `resolution_decisions_reason_check` · `CHECK (access.has_text(reason))`
+- `resolution_decisions_revision_id_fkey` · `FOREIGN KEY (revision_id) REFERENCES cards.service_revisions(revision_id)`
+  - 0..many children to 0..1 parent · [`table:cards.service_revisions`](table-cards-service-revisions.md)
+- `resolution_decisions_pkey` · `CREATE UNIQUE INDEX resolution_decisions_pkey ON catalogue.resolution_decisions USING btree (decision_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.resolution_decisions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
+- Target of references (catalogue) · [`constraint:catalogue.match_candidates.match_candidates_decision_id_fkey`](table-catalogue-match-candidates.md), [`constraint:catalogue.resolution_members.resolution_members_decision_id_fkey`](table-catalogue-resolution-members.md)
+- Target of writes (inferred) · [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md)

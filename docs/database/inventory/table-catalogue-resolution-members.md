@@ -1,0 +1,41 @@
+# catalogue.resolution_members
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
+
+One included or removed comparison item at decision time.
+
+**table** · internal · `009_catalogue`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `decision_id` | `uuid` | no |  | Attributed field-level decision. |
+| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
+| `active` | `boolean` | no |  | False for an input that the proposed selection removes. |
+| `previous_listing` | `uuid` | yes |  | Existing working assignment, absent for a new offer. |
+
+## Keys and rules
+
+- `resolution_members_decision_id_fkey` · `FOREIGN KEY (decision_id) REFERENCES catalogue.resolution_decisions(decision_id)`
+  - 0..many children to 1 parent · [`table:catalogue.resolution_decisions`](table-catalogue-resolution-decisions.md)
+- `resolution_members_item_id_fkey` · `FOREIGN KEY (item_id) REFERENCES preparation.items(item_id)`
+  - 0..many children to 1 parent · [`table:preparation.items`](table-preparation-items.md)
+- `resolution_members_item_version_fkey` · `FOREIGN KEY (item_version) REFERENCES preparation.item_versions(item_version)`
+  - 0..many children to 1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `resolution_members_pkey` · `PRIMARY KEY (decision_id, item_id)`
+- `resolution_members_previous_listing_fkey` · `FOREIGN KEY (previous_listing) REFERENCES catalogue.listings(listing_id)`
+  - 0..many children to 0..1 parent · [`table:catalogue.listings`](table-catalogue-listings.md)
+- `resolution_members_pkey` · `CREATE UNIQUE INDEX resolution_members_pkey ON catalogue.resolution_members USING btree (decision_id, item_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.resolution_members FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md)
+- Target of writes (inferred) · [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md)

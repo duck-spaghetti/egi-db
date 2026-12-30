@@ -1,0 +1,45 @@
+# catalogue.listings
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
+
+Stable identity for one offer in one catalogue. Autonomous listings outlive their inputs.
+
+**table** · internal · `009_catalogue`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `listing_id` | `uuid` | no | gen_random_uuid() | Catalogue-local identity with its own selection history. |
+| `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
+| `anchor` | `uuid` | yes |  | Source item for a simple listing. Null for an autonomous identity. |
+| `state` | `text` | no | 'current'::text | Current working assignment, superseded alias or reviewed withdrawal. |
+| `head` | `uuid` | no |  | Exact working listing version. Old releases have their own pins. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+
+## Keys and rules
+
+- `listing_head` · `FOREIGN KEY (listing_id, head) REFERENCES catalogue.listing_versions(listing_id, listing_version) DEFERRABLE INITIALLY DEFERRED`
+  - 0..1 children to 1 parent · [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md)
+- `listings_anchor_fkey` · `FOREIGN KEY (anchor) REFERENCES preparation.items(item_id)`
+  - 0..many children to 0..1 parent · [`table:preparation.items`](table-preparation-items.md)
+- `listings_catalogue_id_fkey` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id)`
+  - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
+- `listings_catalogue_id_listing_id_key` · `UNIQUE (catalogue_id, listing_id)`
+- `listings_pkey` · `PRIMARY KEY (listing_id)`
+- `listings_state_check` · `CHECK ((state = ANY (ARRAY['current'::text, 'superseded'::text, 'withdrawn'::text])))`
+- `current_listings` · `CREATE INDEX current_listings ON catalogue.listings USING btree (catalogue_id, state, listing_id)`
+- `listings_catalogue_id_listing_id_key` · `CREATE UNIQUE INDEX listings_catalogue_id_listing_id_key ON catalogue.listings USING btree (catalogue_id, listing_id)`
+- `listings_pkey` · `CREATE UNIQUE INDEX listings_pkey ON catalogue.listings USING btree (listing_id)`
+- `one_simple` · `CREATE UNIQUE INDEX one_simple ON catalogue.listings USING btree (catalogue_id, anchor) WHERE ((state = 'current'::text) AND (anchor IS NOT NULL))`
+
+## Connections
+
+- Target of reads (catalogue) · [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
+- Target of reads (inferred) · [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)`](routine-api-revise-listing-59d4b2c406.md), [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md), [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
+- Target of references (catalogue) · [`constraint:catalogue.exclusions.exclusions_catalogue_id_listing_id_fkey`](table-catalogue-exclusions.md), [`constraint:catalogue.identity_aliases.identity_aliases_catalogue_id_listing_id_fkey`](table-catalogue-identity-aliases.md), [`constraint:catalogue.identity_aliases.identity_aliases_catalogue_id_old_id_fkey`](table-catalogue-identity-aliases.md), [`constraint:catalogue.listing_versions.listing_versions_listing_id_fkey`](table-catalogue-listing-versions.md), [`constraint:catalogue.match_candidates.match_candidates_listing_id_fkey`](table-catalogue-match-candidates.md), [`constraint:catalogue.offer_assignments.offer_assignments_catalogue_id_listing_id_fkey`](table-catalogue-offer-assignments.md), [`constraint:catalogue.resolution_members.resolution_members_previous_listing_fkey`](table-catalogue-resolution-members.md), [`constraint:i18n.translation_update_requests.requested_listing`](table-i18n-translation-update-requests.md)
+- Target of writes (inferred) · [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md)

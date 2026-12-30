@@ -30,4 +30,5 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 
 ## Connections
 
+- Target of reads (inferred) · [`routine:catalogue.refresh_requests(uuid)`](routine-catalogue-refresh-requests-3e1608131c.md)
 - Target of writes (inferred) · [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md)

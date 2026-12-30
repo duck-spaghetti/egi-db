@@ -28,6 +28,8 @@ Protect credentials and identities. Retain decision history separately from expi
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
 - `contact_protections_catalogue_id_origin_id_origin_revision__key` · `UNIQUE NULLS NOT DISTINCT (catalogue_id, origin_id, origin_revision, phone_key)`
 - `contact_protections_pkey` · `PRIMARY KEY (protection_id)`
+- `protection_catalogue` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id)`
+  - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
 - `contact_protections_catalogue_id_origin_id_origin_revision__key` · `CREATE UNIQUE INDEX contact_protections_catalogue_id_origin_id_origin_revision__key ON access.contact_protections USING btree (catalogue_id, origin_id, origin_revision, phone_key) NULLS NOT DISTINCT`
 - `contact_protections_pkey` · `CREATE UNIQUE INDEX contact_protections_pkey ON access.contact_protections USING btree (protection_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.contact_protections FOR EACH ROW EXECUTE FUNCTION access.immutable()`

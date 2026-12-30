@@ -36,4 +36,5 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 
 ## Connections
 
+- Target of reads (inferred) · [`routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)`](routine-catalogue-corrected-fec44733b7.md)
 - Target of writes (inferred) · [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)

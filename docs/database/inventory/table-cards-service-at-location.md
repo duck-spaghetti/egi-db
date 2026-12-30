@@ -38,6 +38,7 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:cards.closure(uuid)`](routine-cards-closure-b1d343c260.md), [`routine:cards.eligible(uuid)`](routine-cards-eligible-3fa6831200.md), [`routine:cards.save_locations(uuid,uuid,uuid,text,uuid,jsonb)`](routine-cards-save-locations-b5381f87d9.md), [`routine:cards.schedule_set(uuid,uuid,text,uuid)`](routine-cards-schedule-set-9102281b0a.md)
+- Target of reads (catalogue) · [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
+- Target of reads (inferred) · [`routine:cards.closure(uuid)`](routine-cards-closure-b1d343c260.md), [`routine:cards.eligible(uuid)`](routine-cards-eligible-3fa6831200.md), [`routine:cards.save_locations(uuid,uuid,uuid,text,uuid,jsonb)`](routine-cards-save-locations-b5381f87d9.md), [`routine:cards.schedule_set(uuid,uuid,text,uuid)`](routine-cards-schedule-set-9102281b0a.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
 - Target of references (catalogue) · [`constraint:cards.components.components_revision_id_binding_id_fkey`](table-cards-components.md)
 - Target of writes (inferred) · [`routine:cards.save_locations(uuid,uuid,uuid,text,uuid,jsonb)`](routine-cards-save-locations-b5381f87d9.md)

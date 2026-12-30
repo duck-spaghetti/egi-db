@@ -20,6 +20,8 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 
 ## Keys and rules
 
+- `requested_listing` · `FOREIGN KEY (catalogue_id, listing_id) REFERENCES catalogue.listings(catalogue_id, listing_id) DEFERRABLE INITIALLY DEFERRED`
+  - 0..many children to 1 parent · [`table:catalogue.listings`](table-catalogue-listings.md)
 - `translation_update_requests_content_id_fkey` · `FOREIGN KEY (content_id) REFERENCES i18n.content_units(content_id)`
   - 0..many children to 1 parent · [`table:i18n.content_units`](table-i18n-content-units.md)
 - `translation_update_requests_pkey` · `PRIMARY KEY (catalogue_id, listing_id, content_id)`
@@ -29,3 +31,4 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md), [`routine:i18n.require_target(uuid,uuid)`](routine-i18n-require-target-453b73cc41.md)
+- Target of writes (inferred) · [`routine:catalogue.refresh_requests(uuid)`](routine-catalogue-refresh-requests-3e1608131c.md)

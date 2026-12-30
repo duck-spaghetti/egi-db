@@ -27,6 +27,8 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 
 ## Keys and rules
 
+- `translation_catalogue` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id) DEFERRABLE INITIALLY DEFERRED`
+  - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
 - `translations_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
 - `translations_catalogue_id_content_id_language_translation_i_key` · `UNIQUE (catalogue_id, content_id, language, translation_id)`

@@ -723,7 +723,7 @@ CREATE FUNCTION cards.decide(rev uuid,base uuid,who uuid,note text,choices jsonb
     members uuid[] DEFAULT '{}',recovery uuid DEFAULT NULL,recovered_fields text[] DEFAULT '{}')
 RETURNS void LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE current_row cards.entity_revisions; entry record; choice jsonb; target cards.value_decisions;
-    origin uuid; pin uuid; raw uuid; other uuid; sel text; why text; earlier cards.value_decisions;
+    origin_pin uuid; pin uuid; raw uuid; other uuid; sel text; why text; earlier cards.value_decisions;
 BEGIN
     SELECT * INTO STRICT current_row FROM cards.entity_revisions WHERE revision_id=rev;
     PERFORM access.check_input(jsonb_typeof(choices)='object','invalid_decisions');
@@ -755,7 +755,7 @@ BEGIN
             AND choice->>'mode' IN ('authored','source','observed','cleared','omitted'),'invalid_choice');
         sel:=choice->>'mode';
         why:=coalesce(choice->>'reason',note);
-        origin:=(choice->>'from')::uuid;
+        origin_pin:=(choice->>'from')::uuid;
         SELECT f.path,f.value,f.binding INTO target.field,target.value,target.binding_id
             FROM cards.fields(current_row.body) f WHERE f.path=entry.key;
         target.present:=FOUND;
@@ -765,21 +765,21 @@ BEGIN
                 JOIN cards.value_decisions d USING(revision_id) WHERE v.item_version=ANY(members)
                 AND d.field=entry.key))),'invalid_choice_field');
         PERFORM access.check_input((sel<>'cleared' OR target.value IN ('null','[]'))
-            AND (sel='source' OR origin IS NULL) AND (sel<>'source' OR origin IS NOT NULL
+            AND (sel='source' OR origin_pin IS NULL) AND (sel<>'source' OR origin_pin IS NOT NULL
             OR jsonb_array_length(choice->'assertions')>0),'invalid_choice_source');
         pin:=NULL;
-        IF origin IS NOT NULL THEN
-            PERFORM access.authorize(origin=ANY(members));
+        IF origin_pin IS NOT NULL THEN
+            PERFORM access.authorize(origin_pin=ANY(members));
             SELECT d.* INTO earlier FROM preparation.item_versions v JOIN cards.value_decisions d USING(revision_id)
-                WHERE v.item_version=origin AND d.field=entry.key AND d.present;
+                WHERE v.item_version=origin_pin AND d.field=entry.key AND d.present;
             PERFORM access.check_input(FOUND AND earlier.value=target.value,'source_value_mismatch');
             pin:=earlier.decision_id;
         END IF;
         INSERT INTO cards.value_decisions(revision_id,field,binding_id,present,value,mode,basis,actor_id,reason)
             VALUES(rev,entry.key,target.binding_id,target.present,target.value,sel,pin,who,why)
             RETURNING decision_id INTO target.decision_id;
-        IF origin IS NOT NULL THEN
-            INSERT INTO cards.value_evidence VALUES(target.decision_id,NULL,origin,'supports');
+        IF origin_pin IS NOT NULL THEN
+            INSERT INTO cards.value_evidence VALUES(target.decision_id,NULL,origin_pin,'supports');
         END IF;
         FOR raw IN SELECT jsonb_array_elements_text(choice->'assertions')::uuid LOOP
             PERFORM access.check_input(current_row.domain='preparation','use_supporting_item');

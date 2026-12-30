@@ -15,4 +15,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Calls (inferred) · [`routine:access.protection_phone_text(text)`](routine-access-protection-phone-text-e1b69d811d.md)
-- Target of calls (inferred) · [`routine:access.protection_phone_keys(text)`](routine-access-protection-phone-keys-a8d5a5bb0d.md)
+- Target of calls (inferred) · [`routine:access.protection_phone_keys(text)`](routine-access-protection-phone-keys-a8d5a5bb0d.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)

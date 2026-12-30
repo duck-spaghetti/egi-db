@@ -43,5 +43,5 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 ## Connections
 
 - Target of reads (inferred) · [`routine:preparation.check_pin(uuid,uuid)`](routine-preparation-check-pin-71dde4bebc.md)
-- Target of references (catalogue) · [`constraint:preparation.members.members_preparation_id_version_id_fkey`](table-preparation-members.md), [`constraint:preparation.preparations.preparation_head`](table-preparation-preparations.md), [`constraint:preparation.versions.versions_preparation_id_prior_fkey`](table-preparation-versions.md)
+- Target of references (catalogue) · [`constraint:catalogue.adoptions.adoptions_preparation_id_version_id_fkey`](table-catalogue-adoptions.md), [`constraint:preparation.members.members_preparation_id_version_id_fkey`](table-preparation-members.md), [`constraint:preparation.preparations.preparation_head`](table-preparation-preparations.md), [`constraint:preparation.versions.versions_preparation_id_prior_fkey`](table-preparation-versions.md)
 - Target of writes (inferred) · [`routine:preparation."freeze"(uuid,uuid,text,uuid[])`](routine-preparation-freeze-5dc6572950.md)

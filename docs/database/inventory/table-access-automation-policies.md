@@ -31,6 +31,8 @@ Protect credentials and identities. Retain decision history separately from expi
   - 0..many children to 0..1 parent · [`table:geo.territories`](table-geo-territories.md)
 - `automated_origin` · `FOREIGN KEY (source_id) REFERENCES sources.registry(source_id)`
   - 0..many children to 1 parent · [`table:sources.registry`](table-sources-registry.md)
+- `automation_catalogue` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id)`
+  - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
 - `automation_policies_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
 - `automation_policies_approved_by_fkey` · `FOREIGN KEY (approved_by) REFERENCES access.actors(actor_id)`
@@ -43,3 +45,8 @@ Protect credentials and identities. Retain decision history separately from expi
 - `automation_policies_pkey` · `CREATE UNIQUE INDEX automation_policies_pkey ON access.automation_policies USING btree (policy_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.automation_policies FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.automation_grant(uuid,uuid,uuid,uuid,text,boolean,text)`](routine-api-automation-grant-e93dcf4b36.md), [`routine:catalogue.automated(uuid,uuid,uuid,text)`](routine-catalogue-automated-5e424dc598.md)
+- Target of writes (inferred) · [`routine:api.automation_grant(uuid,uuid,uuid,uuid,text,boolean,text)`](routine-api-automation-grant-e93dcf4b36.md)

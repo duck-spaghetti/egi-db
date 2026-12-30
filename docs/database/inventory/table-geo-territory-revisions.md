@@ -39,5 +39,5 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.territories()`](routine-api-territories-e44a44b156.md)
-- Target of references (catalogue) · [`constraint:geo.territories.territory_head`](table-geo-territories.md)
+- Target of references (catalogue) · [`constraint:catalogue.territories.territories_territory_id_revision_id_fkey`](table-catalogue-territories.md), [`constraint:geo.territories.territory_head`](table-geo-territories.md)
 - Target of writes (inferred) · [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)

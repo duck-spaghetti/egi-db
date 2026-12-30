@@ -1,0 +1,37 @@
+# catalogue.support
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
+
+One contributing item version for a listing version. Sources have equal standing.
+
+**table** · internal · `009_catalogue`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `listing_version` | `uuid` | no |  | Exact listing revision identifier. |
+| `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
+| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
+
+## Keys and rules
+
+- `support_listing_version_fkey` · `FOREIGN KEY (listing_version) REFERENCES catalogue.listing_versions(listing_version)`
+  - 0..many children to 1 parent · [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md)
+- `support_pkey` · `PRIMARY KEY (listing_version, item_id)`
+- `support_preparation_id_item_id_item_version_fkey` · `FOREIGN KEY (preparation_id, item_id, item_version) REFERENCES preparation.item_versions(preparation_id, item_id, item_version)`
+  - 0..many children to 1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `support_pkey` · `CREATE UNIQUE INDEX support_pkey ON catalogue.support USING btree (listing_version, item_id)`
+- `supported_item` · `CREATE INDEX supported_item ON catalogue.support USING btree (item_version, listing_version)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.support FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)`](routine-api-revise-listing-59d4b2c406.md), [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md), [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
+- Target of writes (inferred) · [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md)

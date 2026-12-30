@@ -25,6 +25,8 @@ Protect credentials and identities. Retain decision history separately from expi
 
 ## Keys and rules
 
+- `visibility_catalogue` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id)`
+  - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
 - `visibility_policies_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
 - `visibility_policies_kind_check` · `CHECK ((kind = ANY (ARRAY['listing'::text, 'location'::text, 'address'::text, 'point'::text])))`

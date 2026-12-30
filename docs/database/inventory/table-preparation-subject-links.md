@@ -44,5 +44,5 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.preparation_relations(uuid)`](routine-api-preparation-relations-c6122ffb3c.md)
+- Target of reads (inferred) · [`routine:api.preparation_relations(uuid)`](routine-api-preparation-relations-c6122ffb3c.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
 - Target of writes (inferred) · [`routine:api.preparation_relate(uuid,uuid,uuid,text,bigint,text)`](routine-api-preparation-relate-48ec87c0e7.md)

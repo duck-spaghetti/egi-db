@@ -1,0 +1,65 @@
+# catalogue.adoptions
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
+
+Versioned selection from one preparation into one catalogue. Keep old and rejected choices.
+
+**table** · internal · `009_catalogue`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `adoption_id` | `uuid` | no | gen_random_uuid() | Immutable identity of a particular version and subset selection. |
+| `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
+| `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
+| `version_id` | `uuid` | no |  | Exact frozen selection of item versions within a workspace. |
+| `prior` | `uuid` | yes |  | Previously applied adoption for this pair, absent on first selection. |
+| `detached` | `boolean` | no | false | True for an explicit empty replacement retaining the prior version reference. |
+| `status` | `text` | no |  | Selection state. One applied selection and at most one candidate per pair. |
+| `revision` | `bigint` | no |  | Working catalogue counter captured at staging. |
+| `token` | `uuid` | no | gen_random_uuid() | Comparison token rotated after every decision. |
+| `request_key` | `uuid` | no |  | Caller-assigned retry identifier within the actor and target. |
+| `request_digest` | `text` | no |  | Canonical input digest checked against a retried request. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `source_id` | `uuid` | yes |  | Source authorized to automate, absent for ordinary manual work. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+| `applied_at` | `timestamp with time zone` | yes |  | Successful selection time, absent while pending or cancelled. |
+
+## Keys and rules
+
+- `adoptions_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `adoptions_adoption_id_preparation_id_version_id_key` · `UNIQUE (adoption_id, preparation_id, version_id)`
+- `adoptions_catalogue_id_actor_id_request_key_key` · `UNIQUE (catalogue_id, actor_id, request_key)`
+- `adoptions_catalogue_id_fkey` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id)`
+  - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
+- `adoptions_catalogue_id_preparation_id_adoption_id_key` · `UNIQUE (catalogue_id, preparation_id, adoption_id)`
+- `adoptions_catalogue_id_preparation_id_prior_fkey` · `FOREIGN KEY (catalogue_id, preparation_id, prior) REFERENCES catalogue.adoptions(catalogue_id, preparation_id, adoption_id)`
+  - 0..many children to 0..1 parent · [`table:catalogue.adoptions`](table-catalogue-adoptions.md)
+- `adoptions_pkey` · `PRIMARY KEY (adoption_id)`
+- `adoptions_preparation_id_fkey` · `FOREIGN KEY (preparation_id) REFERENCES preparation.preparations(preparation_id)`
+  - 0..many children to 1 parent · [`table:preparation.preparations`](table-preparation-preparations.md)
+- `adoptions_preparation_id_version_id_fkey` · `FOREIGN KEY (preparation_id, version_id) REFERENCES preparation.versions(preparation_id, version_id)`
+  - 0..many children to 1 parent · [`table:preparation.versions`](table-preparation-versions.md)
+- `adoptions_source_id_fkey` · `FOREIGN KEY (source_id) REFERENCES sources.registry(source_id)`
+  - 0..many children to 0..1 parent · [`table:sources.registry`](table-sources-registry.md)
+- `adoptions_status_check` · `CHECK ((status = ANY (ARRAY['pending'::text, 'applied'::text, 'superseded'::text, 'cancelled'::text])))`
+- `adoptions_adoption_id_preparation_id_version_id_key` · `CREATE UNIQUE INDEX adoptions_adoption_id_preparation_id_version_id_key ON catalogue.adoptions USING btree (adoption_id, preparation_id, version_id)`
+- `adoptions_catalogue_id_actor_id_request_key_key` · `CREATE UNIQUE INDEX adoptions_catalogue_id_actor_id_request_key_key ON catalogue.adoptions USING btree (catalogue_id, actor_id, request_key)`
+- `adoptions_catalogue_id_preparation_id_adoption_id_key` · `CREATE UNIQUE INDEX adoptions_catalogue_id_preparation_id_adoption_id_key ON catalogue.adoptions USING btree (catalogue_id, preparation_id, adoption_id)`
+- `adoptions_pkey` · `CREATE UNIQUE INDEX adoptions_pkey ON catalogue.adoptions USING btree (adoption_id)`
+- `one_adoption` · `CREATE UNIQUE INDEX one_adoption ON catalogue.adoptions USING btree (catalogue_id, preparation_id) WHERE (status = 'applied'::text)`
+- `one_candidate` · `CREATE UNIQUE INDEX one_candidate ON catalogue.adoptions USING btree (catalogue_id, preparation_id) WHERE (status = 'pending'::text)`
+
+## Connections
+
+- Target of mentions (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)`](routine-api-adoption-stage-daecdbc7ce.md), [`routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)`](routine-catalogue-pending-2d9ce4e06e.md)
+- Target of reads (catalogue) · [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
+- Target of reads (inferred) · [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)`](routine-api-adoption-stage-daecdbc7ce.md), [`routine:api.catalogue_overview(uuid)`](routine-api-catalogue-overview-487dbca362.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md), [`routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)`](routine-catalogue-pending-2d9ce4e06e.md), [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
+- Target of references (catalogue) · [`constraint:catalogue.adoption_members.adoption_members_adoption_id_preparation_id_version_id_fkey`](table-catalogue-adoption-members.md), [`constraint:catalogue.adoptions.adoptions_catalogue_id_preparation_id_prior_fkey`](table-catalogue-adoptions.md), [`constraint:catalogue.match_candidates.match_candidates_adoption_id_fkey`](table-catalogue-match-candidates.md), [`constraint:catalogue.resolution_decisions.resolution_decisions_adoption_id_fkey`](table-catalogue-resolution-decisions.md)
+- Target of writes (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.adoption_cancel(uuid,uuid,uuid,text)`](routine-api-adoption-cancel-269379db83.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)`](routine-api-adoption-stage-daecdbc7ce.md), [`routine:api.catalogue_create(uuid,text,text,uuid[])`](routine-api-catalogue-create-1805723796.md)

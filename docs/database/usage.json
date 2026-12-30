@@ -245,6 +245,26 @@
       "planned",
       "Return bounded normalized street or civic suggestions for the active build."
     ],
+    "routine:api.adoption_apply(uuid,uuid,uuid,text)": [
+      "planned",
+      "Install a complete checked selection in the working catalogue without changing public data."
+    ],
+    "routine:api.adoption_cancel(uuid,uuid,uuid,text)": [
+      "planned",
+      "Retire a pending comparison, preserving all decisions and earlier assignments."
+    ],
+    "routine:api.adoption_preview(uuid,uuid,integer,integer)": [
+      "planned",
+      "Inspect one selected comparison page including proposed changes and unresolved pairs."
+    ],
+    "routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)": [
+      "planned",
+      "Record an exact moderator decision and return the next comparison token."
+    ],
+    "routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)": [
+      "planned",
+      "Compare a frozen selection with existing catalogue assignments, returning a token and counts."
+    ],
     "routine:api.ai_budget()": [
       "planned",
       "Report the current UTC month totals and selected non-secret configuration."
@@ -293,6 +313,10 @@
       "planned",
       "Explicitly select a suggestion as held private work and retain existing values."
     ],
+    "routine:api.automation_grant(uuid,uuid,uuid,uuid,text,boolean,text)": [
+      "planned",
+      "Version a source, actor, operation and area authorization for clean changes."
+    ],
     "routine:api.backup_begin(timestamp with time zone)": [
       "planned",
       "Establish a protective fence for a bounded backup."
@@ -312,6 +336,22 @@
     "routine:api.calendars(uuid)": [
       "planned",
       "List current exception calendars or an exact historical edition."
+    ],
+    "routine:api.catalogue_create(uuid,text,text,uuid[])": [
+      "planned",
+      "Create an empty catalogue with its protected intake and first empty adoption."
+    ],
+    "routine:api.catalogue_history(uuid,bigint,integer)": [
+      "planned",
+      "Page attributed working events by descending event key."
+    ],
+    "routine:api.catalogue_overview(uuid)": [
+      "planned",
+      "Show the authorized working selection, coverage, priorities, permissions-filtered inputs and counters."
+    ],
+    "routine:api.catalogue_settings(uuid,bigint,text[],jsonb,uuid[],text)": [
+      "planned",
+      "Replace the pinned language, vocabulary and territory choices against a working revision."
     ],
     "routine:api.close_session(text)": [
       "planned",
@@ -493,6 +533,10 @@
       "planned",
       "Inspect conservative 90-day eligibility and blockers without deleting bytes."
     ],
+    "routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)": [
+      "planned",
+      "Save an independent editorial correction against an expected listing version."
+    ],
     "routine:api.revoke_session(uuid)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -658,6 +702,66 @@
       "Internal operation under the domain owner"
     ],
     "routine:cards.schedule_set(uuid,uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.authorize(uuid,text,boolean,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.automated(uuid,uuid,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.check_machine(catalogue.adoptions,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.compare(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.coverage(uuid,uuid,uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.input_access(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pairable(uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.proposed(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.refresh_requests(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.stage_result(catalogue.adoptions)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -901,6 +1005,10 @@
       "internal",
       "Typed immutable descriptions and their exact relationships. An aggregate card has no extra identity."
     ],
+    "schema:catalogue": [
+      "internal",
+      "Local adoptions, reconciliation, decisions and release selections shared by Map and Community."
+    ],
     "schema:geo": [
       "internal",
       "Territories, frozen ANNCSU reference builds and separately reviewed geocoding."
@@ -1132,6 +1240,74 @@
     "table:cards.value_evidence": [
       "internal",
       "Original assertion or selected source item supporting or disputing a choice."
+    ],
+    "table:catalogue.adoption_members": [
+      "internal",
+      "One ready member from the selected version, including non-service records."
+    ],
+    "table:catalogue.adoptions": [
+      "internal",
+      "Versioned selection from one preparation into one catalogue. Keep old and rejected choices."
+    ],
+    "table:catalogue.catalogues": [
+      "internal",
+      "One local editorial boundary, its intake and independent working and public pointers."
+    ],
+    "table:catalogue.configurations": [
+      "internal",
+      "Territory, language and vocabulary selection authored at one point in time."
+    ],
+    "table:catalogue.events": [
+      "internal",
+      "Attributed decisions in the catalogue, including staging, cancellation and settings."
+    ],
+    "table:catalogue.exclusions": [
+      "internal",
+      "Explicit withdrawal prevents an import from restoring an offer without review."
+    ],
+    "table:catalogue.identity_aliases": [
+      "internal",
+      "One reviewed link from an earlier listing to its replacement in the same catalogue."
+    ],
+    "table:catalogue.language_priorities": [
+      "internal",
+      "One language priority in a pinned configuration."
+    ],
+    "table:catalogue.listing_versions": [
+      "internal",
+      "Immutable service revision selected for one version of a listing."
+    ],
+    "table:catalogue.listings": [
+      "internal",
+      "Stable identity for one offer in one catalogue. Autonomous listings outlive their inputs."
+    ],
+    "table:catalogue.match_candidates": [
+      "internal",
+      "Required review of a possible duplicate, missing input, changed source or lost site."
+    ],
+    "table:catalogue.offer_assignments": [
+      "internal",
+      "Unique current catalogue destination for one source item."
+    ],
+    "table:catalogue.resolution_decisions": [
+      "internal",
+      "Moderator decision on the exact candidate set, kept even after cancellation."
+    ],
+    "table:catalogue.resolution_members": [
+      "internal",
+      "One included or removed comparison item at decision time."
+    ],
+    "table:catalogue.support": [
+      "internal",
+      "One contributing item version for a listing version. Sources have equal standing."
+    ],
+    "table:catalogue.taxonomy_adoptions": [
+      "internal",
+      "Selected axis release during a half-open date interval for one configuration."
+    ],
+    "table:catalogue.territories": [
+      "internal",
+      "One exact coverage boundary for a catalogue configuration."
     ],
     "table:geo.active_address_builds": [
       "internal",
@@ -1404,6 +1580,10 @@
     "table:transports.versions": [
       "internal",
       "One captured feed edition. Totals declared at begin become verified counts on successful finish."
+    ],
+    "view:catalogue.shared_entities": [
+      "internal",
+      "Current typed dependency closure. Null listing means an independently selected entity."
     ]
   },
   "gaps": [

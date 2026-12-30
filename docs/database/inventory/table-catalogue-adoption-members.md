@@ -1,0 +1,39 @@
+# catalogue.adoption_members
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
+
+One ready member from the selected version, including non-service records.
+
+**table** · internal · `009_catalogue`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `adoption_id` | `uuid` | no |  | Immutable identity of a particular version and subset selection. |
+| `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
+| `version_id` | `uuid` | no |  | Exact frozen selection of item versions within a workspace. |
+| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
+
+## Keys and rules
+
+- `adoption_members_adoption_id_preparation_id_version_id_fkey` · `FOREIGN KEY (adoption_id, preparation_id, version_id) REFERENCES catalogue.adoptions(adoption_id, preparation_id, version_id)`
+  - 0..many children to 1 parent · [`table:catalogue.adoptions`](table-catalogue-adoptions.md)
+- `adoption_members_pkey` · `PRIMARY KEY (adoption_id, item_id)`
+- `adoption_members_preparation_id_version_id_item_id_item_ve_fkey` · `FOREIGN KEY (preparation_id, version_id, item_id, item_version) REFERENCES preparation.members(preparation_id, version_id, item_id, item_version)`
+  - 0..many children to 1 parent · [`table:preparation.members`](table-preparation-members.md)
+- `adopted_versions` · `CREATE INDEX adopted_versions ON catalogue.adoption_members USING btree (item_version, adoption_id)`
+- `adoption_members_pkey` · `CREATE UNIQUE INDEX adoption_members_pkey ON catalogue.adoption_members USING btree (adoption_id, item_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.adoption_members FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (catalogue) · [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
+- Target of reads (inferred) · [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md), [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md), [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
+- Target of writes (inferred) · [`routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)`](routine-api-adoption-stage-daecdbc7ce.md)

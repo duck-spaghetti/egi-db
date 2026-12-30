@@ -1,0 +1,70 @@
+# Selecting preparations and reconciling services
+
+[Catalogue model](../domains/catalogue.md) · [Cards](cards.md) · [Preparation](preparation.md) · [Identity](access.md)
+
+Use an editor session for one transaction at a time. An admin calls
+`api.catalogue_create` with a unique request key, slug, title and optional
+territories. Retrying identical input returns the same catalogue. The owner
+gets grants and an initial empty Segnalazioni adoption. It cannot be shared,
+trashed or detached. Read `api.catalogue_overview` for current revision,
+selection, intake ID, counters and visible adoptions. `api.catalogue_settings`
+takes replacement language priorities, axis releases and areas against this
+revision. Axis entries carry `axis_id`, `release_id` and optional half-open
+`valid_from` and `valid_to` dates. Overlapping periods fail.
+
+## One comparison
+
+1. Freeze the [preparation](preparation.md). With `adopt` on both resources
+   and input read rights, call `api.adoption_stage`. Omit pins to select all
+   ready members or supply an array of exact item versions. Explicit empty
+   selects none. For detachment supply the previous version, null pins and
+   `true`. The previous working set remains in use.
+2. Store the returned adoption ID and token. `api.adoption_preview` returns
+   counts and pages of changes and comparison cases. Compare held, partial
+   and suspended items with `api.preparation_compare`. Match candidates
+   include normalized names, shared public contact keys, positive links and
+   explicit item pairs. Shared locations alone do not prove identity. A
+   signal covering over 500 items requires a narrower reviewed selection.
+   The database cannot identify arbitrary semantic duplicates. Supply any
+   additional pairs as an array of two-item UUID arrays.
+3. With `moderate`, use `api.adoption_resolve` on the exact token. Declare
+   two offers `distinct`, combine a complete group with `same`, or
+   `revise`, `retain` or `withdraw` a changed group. Include removed item IDs
+   in that group. A surviving autonomous identity wins unless several are
+   present, in which case choose one explicitly. Each decision rotates the
+   token. Resolve all conflicting pairs before applying. A negative decision
+   belongs to the two exact item versions. Changed inputs are compared again.
+4. Call `api.adoption_apply` against the final token for atomic installation.
+   Any unresolved case, competing application, stale token or catalogue
+   revision produces `40001`. Refresh the comparison. Use `api.adoption_cancel`
+   with the most recent token to retire an obsolete comparison and start
+   again. Read `api.catalogue_history` for the attributed decision trail.
+
+```sql
+SELECT api.adoption_stage(:catalogue,:preparation,:version,:request,:revision);
+SELECT api.adoption_preview(:catalogue,:adoption);
+SELECT api.adoption_resolve(:catalogue,:adoption,:token,'same',
+  ARRAY[:a,:b]::uuid[],
+  '{"name":"Help Desk","original_language":"it","description":"First floor"}',
+  jsonb_build_object('name',jsonb_build_object('mode','source','from',:a_pin),
+    'description',jsonb_build_object('mode','source','from',:b_pin)),
+  'Checked independent evidence');
+SELECT api.adoption_apply(:catalogue,:adoption,:new_token,'All pairs reviewed');
+```
+
+The item array names stable items. Each `from` cites an exact item version
+supporting the selected field value. `conflicts` and `ignored` name additional
+pins. A retained value whose cited support is lost becomes an authored choice
+with the supplied reason. The historical decision chain stays available.
+`api.revise_listing` makes a direct correction against an expected listing
+version. An explicit withdrawal excludes those items on later import.
+
+## Automation
+
+A manager uses `api.automation_grant` for the admitted source, service actor,
+operation and each current territory. For an unscoped catalogue authorize
+the null territory. A new policy is a new revision. A registered importer
+also needs the relevant resource grants and must name the source when staging.
+Only unchanged current sync heads from that source qualify. A removal,
+manual change or case needs human review. An importer cannot decide pairs
+or approve a correction. Read rights to evidence remain separate.
