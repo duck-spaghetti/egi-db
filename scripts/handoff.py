@@ -118,6 +118,7 @@ def matrix(objects, workspace=None):
                'and tests a restoration after protection. [Follow the journey](../workflows/journey.md).',
                '- `12-aliases.sql` reconciles retained identities without live supporters and checks two successive replacements through a release.',
                '- `12-automation.sql` exercises selection and independent policy for a second source.',
+               '- `12-review-rights.sql` checks cross-input grant loss, closed selections and protected reports.',
                '- `12-terminology.sql` traces an adopted label through linguistic verification and two releases.',
                '- `12-contact-keys.sql` checks a shared identifier on a service and its provider.',
                '- `12-evidence.sql`, `12-readers.sql` and `11-publication.sql` exercise forged links, '

@@ -40,6 +40,12 @@ Moderators need `moderate` on the catalogue. Editors of the private
 preparation handle preparation reports. A single receipt revision protects
 the whole decision history against concurrent changes.
 
+A reviewer can still see the event and listing for a source change,
+comparison or synchronization gap after losing preparation read access.
+The receipt then omits private item identifiers, sync identifiers and
+both the previous and proposed item versions. Reopen the comparison only
+with [all relevant grants](catalogue.md#who-may-review-a-comparison).
+
 ### Decisions and corrections
 
 Resume a deferred entry before acting. Record `dismiss` with a reason,

@@ -32,6 +32,7 @@ DROP FUNCTION
     catalogue.compare,
     catalogue.pairable,
     catalogue.proposed,
+    catalogue.review_inputs,
     catalogue.input_access,
     catalogue.automated,
     api.automation_grant,

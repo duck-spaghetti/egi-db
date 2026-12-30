@@ -39,6 +39,7 @@ BEGIN
         'api.automation_grant',
         'catalogue.automated',
         'catalogue.input_access',
+        'catalogue.review_inputs',
         'catalogue.proposed',
         'catalogue.pairable',
         'catalogue.compare',

@@ -17,6 +17,8 @@ The owner must remain enabled for ordinary writes. A manager with
 editor login can call `api.preparation_trash(:workspace,:revision,true,:reason)`.
 Use false for restoration within 30 days. Trash blocks all ordinary reads
 and writes. Segnalazioni and expired workspaces cannot be trashed.
+An existing selection remains in its catalogue until an authorized
+[detachment](catalogue.md#who-may-review-a-comparison).
 
 ## 2. Capture and interpret
 

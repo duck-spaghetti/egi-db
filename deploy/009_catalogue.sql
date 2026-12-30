@@ -394,7 +394,8 @@ $$;
 
 -- A resource-bound catalogue session may use an input only with its own
 -- grants. Do not bind a second session to reach the preparation.
-CREATE FUNCTION catalogue.input_access(pid uuid,who uuid,writing boolean) RETURNS void
+CREATE FUNCTION catalogue.input_access(pid uuid,who uuid,writing boolean,
+    retiring_from uuid DEFAULT NULL) RETURNS void
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 BEGIN
     IF writing THEN
@@ -402,8 +403,43 @@ BEGIN
             AND capability IN ('read','adopt') FOR SHARE;
         PERFORM FROM preparation.preparations WHERE preparation_id=pid FOR SHARE;
     END IF;
-    PERFORM access.authorize(preparation.live(pid) AND access.allowed(who,'preparation',pid,'read')
-        AND (NOT writing OR access.allowed(who,'preparation',pid,'adopt')));
+    -- Only a moderator with the original grants may review removal of an
+    -- already installed selection after its workspace closes. This does
+    -- not reopen ordinary reads, edits or a new selection.
+    PERFORM access.authorize(access.allowed(who,'preparation',pid,'read')
+        AND (NOT writing OR access.allowed(who,'preparation',pid,'adopt'))
+        AND (preparation.live(pid) OR (retiring_from IS NOT NULL AND access.member('egi_app_editor')
+            AND access.allowed(who,'catalogue',retiring_from,'moderate')
+            AND access.allowed(who,'preparation',pid,'adopt')
+            AND EXISTS(SELECT FROM catalogue.adoptions WHERE catalogue_id=retiring_from
+                AND preparation_id=pid AND status='applied' AND NOT detached))));
+END $$;
+
+-- Reading one adoption must not reveal other preparations' private
+-- versions. Check both ends of each comparison and any additional
+-- supporters included by the moderator, including on a later apply.
+CREATE FUNCTION catalogue.review_inputs(a catalogue.adoptions,who uuid,writing boolean) RETURNS void
+LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
+DECLARE pid uuid;
+BEGIN
+    FOR pid IN
+        WITH compared AS (
+            SELECT unnest(ARRAY[h.left_item,h.right_item]) AS item_id
+                FROM catalogue.match_candidates h WHERE h.adoption_id=a.adoption_id
+            UNION
+            SELECT m.item_id FROM catalogue.resolution_decisions d JOIN catalogue.resolution_members m USING(decision_id)
+                WHERE d.adoption_id=a.adoption_id
+        )
+        SELECT DISTINCT i.preparation_id FROM compared JOIN preparation.items i USING(item_id)
+            WHERE i.preparation_id<>a.preparation_id ORDER BY i.preparation_id
+    LOOP
+        IF writing THEN
+            PERFORM FROM access.grants WHERE actor_id=who AND kind='preparation' AND resource_id=pid
+                AND capability='read' FOR SHARE;
+            PERFORM FROM preparation.preparations WHERE preparation_id=pid FOR SHARE;
+        END IF;
+        PERFORM catalogue.input_access(pid,who,false,CASE WHEN a.detached THEN a.catalogue_id END);
+    END LOOP;
 END $$;
 
 -- Compute the entire proposed set. Removed inputs remain visible to the
@@ -626,7 +662,8 @@ DECLARE who uuid:=catalogue.authorize(p_catalogue,'adopt'); prep preparation.pre
     old catalogue.adoptions; a catalogue.adoptions; n bigint;
     digest text:=access.digest(jsonb_build_array(p_preparation,p_version,p_expected,p_pins,p_detach,p_pairs,p_source));
 BEGIN
-    PERFORM catalogue.input_access(p_preparation,who,true);
+    PERFORM catalogue.input_access(p_preparation,who,true,
+        CASE WHEN p_detach AND p_pairs='[]' THEN p_catalogue END);
     SELECT * INTO prep FROM preparation.preparations WHERE preparation_id=p_preparation;
     PERFORM access.authorize(prep.intake_for IS NULL OR (prep.intake_for=p_catalogue AND NOT p_detach
         AND access.member('egi_app_editor') AND access.allowed(who,'catalogue',p_catalogue,'moderate')));
@@ -643,7 +680,8 @@ BEGIN
         AND NOT EXISTS(SELECT FROM catalogue.adoptions WHERE catalogue_id=p_catalogue
             AND preparation_id=p_preparation AND status='pending'));
     PERFORM access.check_input(p_request IS NOT NULL AND jsonb_typeof(p_pairs)='array'
-        AND (NOT p_detach OR (old.adoption_id IS NOT NULL AND p_version=old.version_id AND p_pins IS NULL)),
+        AND (NOT p_detach OR (old.adoption_id IS NOT NULL AND NOT old.detached
+            AND p_version=old.version_id AND p_pins IS NULL)),
         'invalid_adoption');
     PERFORM preparation.check_pin(p_preparation,p_version);
     INSERT INTO catalogue.adoptions(catalogue_id,preparation_id,version_id,prior,detached,status,
@@ -663,6 +701,7 @@ BEGIN
         PERFORM catalogue.check_machine(a,who,'adopt');
     END IF;
     PERFORM catalogue.compare(a.adoption_id,p_pairs);
+    IF p_pairs<>'[]' THEN PERFORM catalogue.review_inputs(a,who,true); END IF;
     PERFORM catalogue.log(p_catalogue,who,'stage','Pending selection',catalogue.stage_result(a),false);
     RETURN catalogue.stage_result(a);
 END $$;
@@ -674,7 +713,9 @@ BEGIN
     SELECT * INTO a FROM catalogue.adoptions WHERE catalogue_id=cid AND adoption_id=aid FOR UPDATE;
     PERFORM access.check_version(FOUND AND a.status='pending' AND a.token=expected AND (stale_ok OR
         a.revision=(SELECT revision FROM catalogue.catalogues WHERE catalogue_id=cid)));
-    IF NOT stale_ok THEN PERFORM catalogue.input_access(a.preparation_id,who,true); END IF;
+    IF NOT stale_ok THEN
+        PERFORM catalogue.input_access(a.preparation_id,who,true,CASE WHEN a.detached THEN cid END);
+    END IF;
     RETURN a;
 END $$;
 
@@ -693,7 +734,8 @@ DECLARE who uuid:=catalogue.authorize(p_catalogue,'read',false); a catalogue.ado
 BEGIN
     SELECT * INTO a FROM catalogue.adoptions WHERE catalogue_id=p_catalogue AND adoption_id=p_adoption;
     PERFORM access.authorize(FOUND);
-    PERFORM catalogue.input_access(a.preparation_id,who,false);
+    PERFORM catalogue.input_access(a.preparation_id,who,false,CASE WHEN a.detached THEN p_catalogue END);
+    PERFORM catalogue.review_inputs(a,who,false);
     PERFORM access.check_input(p_limit BETWEEN 1 AND 500 AND p_offset>=0,'invalid_page');
     candidate:=a.revision=(SELECT revision FROM catalogue.catalogues WHERE catalogue_id=p_catalogue);
     RETURN catalogue.stage_result(a)||jsonb_build_object('current',candidate AND a.status='pending',
@@ -802,7 +844,7 @@ BEGIN
         INTO n,pins,groups,independent FROM catalogue.proposed(p_adoption) WHERE item_id=ANY(p_items);
     PERFORM access.check_version(n=cardinality(p_items));
     FOR pid IN SELECT DISTINCT preparation_id FROM preparation.items WHERE item_id=ANY(p_items) LOOP
-        PERFORM catalogue.input_access(pid,who,false);
+        PERFORM catalogue.input_access(pid,who,false,CASE WHEN a.detached THEN p_catalogue END);
     END LOOP;
     IF p_action='distinct' THEN
         PERFORM access.check_input(p_document IS NULL AND p_choices='{}' AND cardinality(pins)=n
@@ -994,6 +1036,7 @@ BEGIN
         OR EXISTS(SELECT FROM catalogue.catalogues WHERE catalogue_id=p_catalogue AND intake_id=a.preparation_id)
     THEN
         PERFORM access.need('catalogue',p_catalogue,'moderate');
+        PERFORM catalogue.review_inputs(a,who,true);
     END IF;
     PERFORM access.check_version(NOT EXISTS(SELECT FROM catalogue.match_candidates
         WHERE adoption_id=p_adoption AND decision_id IS NULL));
@@ -1055,10 +1098,15 @@ END $$;
 
 CREATE FUNCTION api.catalogue_history(p_catalogue uuid,p_before bigint DEFAULT NULL,p_limit int DEFAULT 100)
 RETURNS SETOF jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE who uuid:=catalogue.authorize(p_catalogue,'moderate',false);
 BEGIN
-    PERFORM catalogue.authorize(p_catalogue,'moderate',false);
     PERFORM access.check_input(p_limit BETWEEN 1 AND 500,'invalid_page');
-    RETURN QUERY SELECT to_jsonb(x) FROM catalogue.events x WHERE x.catalogue_id=p_catalogue
+    RETURN QUERY SELECT CASE WHEN x.action='stage' AND NOT EXISTS(
+        SELECT FROM catalogue.adoptions a WHERE a.adoption_id=(x.details->>'adoption_id')::uuid
+            AND preparation.live(a.preparation_id)
+            AND access.allowed(who,'preparation',a.preparation_id,'read'))
+        THEN jsonb_set(to_jsonb(x),'{details}','{}') ELSE to_jsonb(x) END
+        FROM catalogue.events x WHERE x.catalogue_id=p_catalogue
         AND (p_before IS NULL OR x.event_id<p_before) ORDER BY x.event_id DESC LIMIT p_limit;
 END $$;
 
@@ -1218,7 +1266,8 @@ COMMENT ON FUNCTION catalogue.check_machine IS 'Verify explicit automation right
 COMMENT ON FUNCTION catalogue.compare IS 'Identify unresolved duplicates inside the proposed selection, respecting earlier exact decisions.';
 COMMENT ON FUNCTION catalogue.corrected IS 'Save an independently authored service revision with decisions and exact supporting inputs.';
 COMMENT ON FUNCTION catalogue.coverage IS 'Require authorized territory references and retain the boundaries for a catalogue configuration.';
-COMMENT ON FUNCTION catalogue.input_access IS 'Require a live, accessible source preparation for an editorial selection.';
+COMMENT ON FUNCTION catalogue.input_access IS 'Require current preparation rights. Only an authorized detachment may refer to a closed selection.';
+COMMENT ON FUNCTION catalogue.review_inputs IS 'Recheck rights to compared items and recorded supporters before displaying or installing a decision.';
 COMMENT ON FUNCTION catalogue.install_group IS 'Install a resolved listing version, preserve its support and record predecessor aliases.';
 COMMENT ON FUNCTION catalogue.log IS 'Append a local attributed event and optionally advance the working revision.';
 COMMENT ON FUNCTION catalogue.pairable IS 'Guard against an unbounded pairwise comparison of an ambiguous group.';

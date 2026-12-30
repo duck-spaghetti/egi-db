@@ -87,6 +87,24 @@ with the supplied reason. The historical decision chain stays available.
 `api.revise_listing` makes a direct correction against an expected listing
 version. An explicit withdrawal excludes those items on later import.
 
+## Who may review a comparison?
+
+Staging can report a pending count before another moderator takes over.
+A preview requires read access to every preparation represented in the
+comparison or the decisions. An explicit comparison and installation
+check those rights again. After revocation expect `42501`, even with
+a current token. The authorized team can still finish the same decision.
+Catalogue history keeps the action and actor but withholds staging details
+for preparations the caller can no longer read.
+
+A closed workspace cannot supply a new selection. To detach an existing
+selection after trash or expiry, a verified moderator needs the original
+`read` and `adopt` grants and catalogue adoption rights. Use the
+previously adopted version, null pins, `p_detach = true` and no extra
+pairs. Review each lost support, then keep, revise or withdraw the listing.
+The comparison refers to installed identities only. Private workspace
+reads stay closed. Each other catalogue requires a separate decision.
+
 ## Automation
 
 A manager uses `api.automation_grant` for the admitted source, service actor,
