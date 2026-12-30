@@ -395,12 +395,14 @@ $$;
 -- A resource-bound catalogue session may use an input only with its own
 -- grants. Do not bind a second session to reach the preparation.
 CREATE FUNCTION catalogue.input_access(pid uuid,who uuid,writing boolean,
-    retiring_from uuid DEFAULT NULL) RETURNS void
+    retiring_from uuid DEFAULT NULL,lock_reader boolean DEFAULT false) RETURNS void
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 BEGIN
-    IF writing THEN
+    -- Installing B can depend on read rights to A. Hold those grants
+    -- through commit without requiring the right to adopt A again.
+    IF writing OR lock_reader THEN
         PERFORM FROM access.grants WHERE actor_id=who AND kind='preparation' AND resource_id=pid
-            AND capability IN ('read','adopt') FOR SHARE;
+            AND (capability='read' OR (capability='adopt' AND (writing OR retiring_from IS NOT NULL))) FOR SHARE;
         PERFORM FROM preparation.preparations WHERE preparation_id=pid FOR SHARE;
     END IF;
     -- Only a moderator with the original grants may review removal of an
@@ -418,12 +420,18 @@ END $$;
 -- Reading one adoption must not reveal other preparations' private
 -- versions. Check both ends of each comparison and any additional
 -- supporters included by the moderator, including on a later apply.
-CREATE FUNCTION catalogue.review_inputs(a catalogue.adoptions,who uuid,writing boolean) RETURNS void
+CREATE FUNCTION catalogue.review_inputs(a catalogue.adoptions,who uuid,writing boolean,
+    pairs jsonb DEFAULT '[]') RETURNS void
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE pid uuid;
 BEGIN
     FOR pid IN
         WITH compared AS (
+            -- A previous distinction can suppress a pair in the case
+            -- list. Still check read rights to explicitly requested items.
+            SELECT member::uuid AS item_id FROM jsonb_array_elements(pairs) AS p(pair)
+                CROSS JOIN LATERAL jsonb_array_elements_text(p.pair) AS v(member)
+            UNION
             SELECT unnest(ARRAY[h.left_item,h.right_item]) AS item_id
                 FROM catalogue.match_candidates h WHERE h.adoption_id=a.adoption_id
             UNION
@@ -433,12 +441,8 @@ BEGIN
         SELECT DISTINCT i.preparation_id FROM compared JOIN preparation.items i USING(item_id)
             WHERE i.preparation_id<>a.preparation_id ORDER BY i.preparation_id
     LOOP
-        IF writing THEN
-            PERFORM FROM access.grants WHERE actor_id=who AND kind='preparation' AND resource_id=pid
-                AND capability='read' FOR SHARE;
-            PERFORM FROM preparation.preparations WHERE preparation_id=pid FOR SHARE;
-        END IF;
-        PERFORM catalogue.input_access(pid,who,false,CASE WHEN a.detached THEN a.catalogue_id END);
+        PERFORM catalogue.input_access(pid,who,false,CASE WHEN a.detached THEN a.catalogue_id END,
+            lock_reader => writing);
     END LOOP;
 END $$;
 
@@ -671,6 +675,7 @@ BEGIN
         WHERE catalogue_id=p_catalogue AND actor_id=who AND request_key=p_request;
     IF FOUND THEN
         PERFORM access.check_version(a.request_digest=digest);
+        IF p_pairs<>'[]' THEN PERFORM catalogue.review_inputs(a,who,true,p_pairs); END IF;
         IF NOT access.member('egi_app_editor') THEN PERFORM catalogue.check_machine(a,who,'adopt'); END IF;
         RETURN catalogue.stage_result(a);
     END IF;
@@ -701,7 +706,7 @@ BEGIN
         PERFORM catalogue.check_machine(a,who,'adopt');
     END IF;
     PERFORM catalogue.compare(a.adoption_id,p_pairs);
-    IF p_pairs<>'[]' THEN PERFORM catalogue.review_inputs(a,who,true); END IF;
+    IF p_pairs<>'[]' THEN PERFORM catalogue.review_inputs(a,who,true,p_pairs); END IF;
     PERFORM catalogue.log(p_catalogue,who,'stage','Pending selection',catalogue.stage_result(a),false);
     RETURN catalogue.stage_result(a);
 END $$;
@@ -844,7 +849,8 @@ BEGIN
         INTO n,pins,groups,independent FROM catalogue.proposed(p_adoption) WHERE item_id=ANY(p_items);
     PERFORM access.check_version(n=cardinality(p_items));
     FOR pid IN SELECT DISTINCT preparation_id FROM preparation.items WHERE item_id=ANY(p_items) LOOP
-        PERFORM catalogue.input_access(pid,who,false,CASE WHEN a.detached THEN p_catalogue END);
+        PERFORM catalogue.input_access(pid,who,false,CASE WHEN a.detached THEN p_catalogue END,
+            lock_reader => true);
     END LOOP;
     IF p_action='distinct' THEN
         PERFORM access.check_input(p_document IS NULL AND p_choices='{}' AND cardinality(pins)=n

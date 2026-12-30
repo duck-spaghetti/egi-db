@@ -969,7 +969,7 @@
       "internal",
       "Internal operation under the domain owner"
     ],
-    "routine:catalogue.input_access(uuid,uuid,boolean,uuid)": [
+    "routine:catalogue.input_access(uuid,uuid,boolean,uuid,boolean)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -1053,7 +1053,7 @@
       "internal",
       "Internal operation under the domain owner"
     ],
-    "routine:catalogue.review_inputs(catalogue.adoptions,uuid,boolean)": [
+    "routine:catalogue.review_inputs(catalogue.adoptions,uuid,boolean,jsonb)": [
       "internal",
       "Internal operation under the domain owner"
     ],

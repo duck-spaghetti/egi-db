@@ -1,22 +1,14 @@
 # Repeat the local measurements
 
-Run these commands sequentially from the repository root with the
-development environment described in `docs/development.md`. Each probe owns
-one new socket-only cluster. A failure is fatal. The older case uses the
-archived plan and fixtures. The pre-existing app Python environment is
-only used for the last comparison. The database and its verification
-profiles require no Python driver.
+Follow the [measurement commands](../../docs/verification.md#reproduce-the-scale-measurements)
+in order with the [development environment](../../docs/development.md).
+Each probe owns one new socket-only cluster. A failure is fatal.
+The older cases use the archived plan and fixtures. Only the timetable
+comparison uses the pre-existing app Python environment with Psycopg.
+The database and its verification profiles require no Python driver.
+The Map, address and timetable probes validate actual nested plans through
+PostgreSQL's bundled `auto_explain` module after timing.
 
-```sh
-python3 scripts/probe.py --legacy tests/performance/legacy.sql
-python3 scripts/probe.py tests/contract/actors.sql tests/performance/address.sql tests/performance/small.sql
-python3 scripts/probe.py tests/contract/actors.sql tests/performance/directory.sql
-"$APP_PYTHON" -B scripts/probe.py tests/contract/actors.sql tests/performance/timetable.sql tests/performance/compare.py
-```
-
-The last probe uses Psycopg 3.3.8 binary as pinned by the consumer.
-The directory probe uses PostgreSQL's bundled `auto_explain` to inspect
-the actual page, selective search and detail queries inside the API.
 The wrappers measure reads in a backend after the first invocation and
 nine warm-ups. Each SQL trial supplies the same synthetic population.
 Bulk samples include validation through the last function call. Payload

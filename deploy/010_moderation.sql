@@ -348,7 +348,7 @@ BEGIN
         ELSE
             SELECT preparation_id INTO pid FROM preparation.items WHERE item_id=r.item_id;
         END IF;
-        restricted:=NOT (preparation.live(pid) AND access.allowed(access.actor(false),'preparation',pid,'read'));
+        restricted:=NOT (preparation.live(pid) AND access.allowed(access.actor(false,p_scope),'preparation',pid,'read'));
     END IF;
     RETURN (to_jsonb(r)-'request_key'-'request_digest'-'point'-
         CASE WHEN restricted THEN ARRAY['item_id','item_version','sync_version'] ELSE '{}'::text[] END)||jsonb_build_object(

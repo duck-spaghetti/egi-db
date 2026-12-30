@@ -91,8 +91,8 @@ version. An explicit withdrawal excludes those items on later import.
 
 Staging can report a pending count before another moderator takes over.
 A preview requires read access to every preparation represented in the
-comparison or the decisions. An explicit comparison and installation
-check those rights again. After revocation expect `42501`, even with
+comparison or the decisions. Explicit comparisons, identical retries
+with explicit pairs and installation check those rights again. After revocation expect `42501`, even with
 a current token. The authorized team can still finish the same decision.
 Catalogue history keeps the action and actor but withholds staging details
 for preparations the caller can no longer read.

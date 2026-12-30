@@ -22,12 +22,15 @@ SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.adoption_stage(:'cat',:'pa',:'va',gen_random_uuid(),0) AS staged \gset
 SELECT api.adoption_apply(:'cat',(:'staged'::jsonb->>'adoption_id')::uuid,
     (:'staged'::jsonb->>'token')::uuid,'Install A');
-SELECT api.adoption_stage(:'cat',:'pb',:'vb',gen_random_uuid(),1) AS staged \gset
-SELECT :'staged'::jsonb->>'adoption_id' AS aid,:'staged'::jsonb->>'token' AS token \gset
 COMMIT;
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
-SELECT api.verify_session(repeat('b',64),'write') AS verified \gset
+SELECT api.verify_session(repeat('b',64),'write',:'cat') AS verified \gset
+SELECT gen_random_uuid() AS key,jsonb_build_array(jsonb_build_array(:'ai',:'bi')) AS pairs \gset
+SELECT api.adoption_stage(:'cat',:'pb',:'vb',:'key',1,NULL,false,:'pairs') AS staged \gset
+SELECT :'staged'::jsonb->>'adoption_id' AS aid,:'staged'::jsonb->>'token' AS token \gset
+SELECT pg_temp.assert_true(api.adoption_stage(:'cat',:'pb',:'vb',:'key',1,NULL,false,:'pairs')=:'staged'::jsonb,
+    'identical request for a permitted pair');
 SELECT pg_temp.assert_true(strpos(api.adoption_preview(:'cat',:'aid')::text,:'a1')>0,'both inputs available');
 SELECT api.adoption_resolve(:'cat',:'aid',:'token','same',ARRAY[:'ai',:'bi']::uuid[],:'doc','{}','One desk') AS merged \gset
 SELECT :'merged'::jsonb->>'token' AS reviewed,:'merged'::jsonb->>'listing_id' AS r \gset
@@ -44,7 +47,9 @@ SELECT api.registry_ack(:'fence',api.registry_export()->>'digest');
 RESET SESSION AUTHORIZATION;
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
-SELECT api.verify_session(repeat('b',64),'write') AS verified \gset
+SELECT api.verify_session(repeat('b',64),'write',:'cat') AS verified \gset
+SELECT pg_temp.expect_error(format('SELECT api.adoption_stage(%L,%L,%L,%L,1,NULL,false,%L)',
+    :'cat',:'pb',:'vb',:'key',:'pairs'),'42501');
 SELECT pg_temp.expect_error(format('SELECT api.adoption_preview(%L,%L)',:'cat',:'aid'),'42501');
 SELECT pg_temp.expect_error(format('SELECT api.adoption_apply(%L,%L,%L,''After revocation'')',
     :'cat',:'aid',:'reviewed'),'42501');
@@ -63,7 +68,7 @@ SELECT pg_temp.assert_true(api.report_detail(:'cat',:'report')#>>'{entries,0,bod
 COMMIT;
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
-SELECT api.verify_session(repeat('b',64),'read') AS verified \gset
+SELECT api.verify_session(repeat('b',64),'read',:'cat') AS verified \gset
 SELECT api.report_detail(:'cat',:'report') AS redacted \gset
 SELECT pg_temp.assert_true(:'redacted'::jsonb#>>'{entries,0,body,event}'='input_changed'
     AND strpos(:'redacted',:'a2')=0 AND strpos(:'redacted',:'a1')=0 AND strpos(:'redacted',:'ai')=0,
