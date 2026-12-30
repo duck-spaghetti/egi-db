@@ -23,7 +23,7 @@ def verify():
     # Keep committed concurrency fixtures separate from clean structural reversion.
     for phase in ("contracts", "revert-redeploy"):
         with OwnedCluster(ROOT, binary, 65432, 'egi_contract') as cluster:
-            environment = {**cluster.environment, 'EGI_VERIFY_PHASE': phase, 'EGI_SQITCH': str(sqitch), 'EGI_PSQL': str(binary / 'psql')}
+            environment = {**cluster.environment, 'EGI_VERIFY_PHASE': phase, 'EGI_PYTHON': sys.executable, 'EGI_SQITCH': str(sqitch), 'EGI_PSQL': str(binary / 'psql')}
             subprocess.run(['sh', ROOT / 'scripts/sqitch-contracts.sh'], cwd=ROOT,
                            env=environment, check=True, timeout=540)
 

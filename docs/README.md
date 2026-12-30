@@ -1,0 +1,31 @@
+# EGI · PostgreSQL and PostGIS
+
+## Percorso italiano
+
+Apri questa cartella come vault. Per capire chi possiede i dati parti
+dall’[architettura](architecture.it.md) e dal [glossario](glossary.md).
+Per seguire un caso pratico apri [il percorso guidato](workflows/journey.md).
+Le definizioni tecniche sono in inglese. I collegamenti nella tabella
+portano dal dominio al contratto e poi alle singole colonne e funzioni.
+
+## English navigation
+
+Start with the [architecture](architecture.md) and [glossary](glossary.md).
+Follow the [worked example](workflows/journey.md) from an observation to
+a public release. The domain notes explain ownership and invariants.
+The SQL and database indexes describe the installed contract on this branch.
+
+| Percorso · Topic | Modello · Explanation | Riferimento · Reference |
+| --- | --- | --- |
+| Accessi · Identity and grants | [access](domains/access.md) | [Sessions](contracts/access.md) |
+| Confine SQL · SQL boundary | [api](domains/api.md) | [Operations](contracts/README.md) |
+| Orari · Timetables | [transports](domains/transports.md) | [Exact editions](contracts/transports.md) |
+
+## Guide operative · How to
+
+- [Build and test](development.md) · [Recovery](operations/structural-recovery.md)
+- [Read the dictionary](database/README.md) · [Find an object](database/inventory/README.md)
+- [Repository conventions](contributing.md) · [Transition from the old installation](transition/decisions.md)
+
+The examples use fictitious data. No reader needs an external repository,
+an SQL shell or a plugin to follow these notes.

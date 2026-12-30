@@ -1,0 +1,39 @@
+# access.contact_protections
+
+[Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
+
+One normalized private number or an uncertainty hold on behalf of one origin.
+
+**table** · internal · `002_access`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Protect credentials and identities. Retain decision history separately from expired request state.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `protection_id` | `uuid` | no | gen_random_uuid() | Identifier of the original contact restriction. |
+| `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
+| `origin_id` | `uuid` | no |  | Identity where a restriction was raised. |
+| `origin_revision` | `uuid` | no |  | Exact revision containing the sensitive value. |
+| `phone_key` | `text` | yes |  | Null means the private number could not be disambiguated. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+
+## Keys and rules
+
+- `contact_protections_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `contact_protections_catalogue_id_origin_id_origin_revision__key` · `UNIQUE NULLS NOT DISTINCT (catalogue_id, origin_id, origin_revision, phone_key)`
+- `contact_protections_pkey` · `PRIMARY KEY (protection_id)`
+- `contact_protections_catalogue_id_origin_id_origin_revision__key` · `CREATE UNIQUE INDEX contact_protections_catalogue_id_origin_id_origin_revision__key ON access.contact_protections USING btree (catalogue_id, origin_id, origin_revision, phone_key) NULLS NOT DISTINCT`
+- `contact_protections_pkey` · `CREATE UNIQUE INDEX contact_protections_pkey ON access.contact_protections USING btree (protection_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.contact_protections FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md)
+- Target of references (catalogue) · [`constraint:access.contact_protection_scopes.contact_protection_scopes_protection_id_fkey`](table-access-contact-protection-scopes.md)

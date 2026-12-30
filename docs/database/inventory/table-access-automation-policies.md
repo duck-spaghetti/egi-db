@@ -1,0 +1,41 @@
+# access.automation_policies
+
+[Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
+
+Versioned, explicit delegation for one machine, source, catalogue, operation and territory.
+
+**table** · internal · `002_access`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Protect credentials and identities. Retain decision history separately from expired request state.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `policy_id` | `uuid` | no | gen_random_uuid() | Identifier for one policy decision. |
+| `catalogue_id` | `uuid` | no |  | Local catalogue identity. A reference does not confer access. |
+| `source_id` | `uuid` | no |  | Registered origin of the material. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `territory_id` | `uuid` | yes |  | Geographic scope. Null leaves this rule independent of territory. |
+| `operation` | `text` | no |  | Named operation within this authorization boundary. |
+| `version` | `integer` | no |  | Monotone revision number in this scope, starting at one. |
+| `enabled` | `boolean` | no |  | Whether the binding is effective. |
+| `approved_by` | `uuid` | no |  | Actor authorizing this version. |
+| `approved_at` | `timestamp with time zone` | no | clock_timestamp() | Instant of approval. |
+
+## Keys and rules
+
+- `automation_policies_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `automation_policies_approved_by_fkey` · `FOREIGN KEY (approved_by) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `automation_policies_catalogue_id_source_id_actor_id_territo_key` · `UNIQUE NULLS NOT DISTINCT (catalogue_id, source_id, actor_id, territory_id, operation, version)`
+- `automation_policies_operation_check` · `CHECK ((operation = ANY (ARRAY['adopt'::text, 'activate'::text])))`
+- `automation_policies_pkey` · `PRIMARY KEY (policy_id)`
+- `automation_policies_version_check` · `CHECK ((version > 0))`
+- `automation_policies_catalogue_id_source_id_actor_id_territo_key` · `CREATE UNIQUE INDEX automation_policies_catalogue_id_source_id_actor_id_territo_key ON access.automation_policies USING btree (catalogue_id, source_id, actor_id, territory_id, operation, version) NULLS NOT DISTINCT`
+- `automation_policies_pkey` · `CREATE UNIQUE INDEX automation_policies_pkey ON access.automation_policies USING btree (policy_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.automation_policies FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)

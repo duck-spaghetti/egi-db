@@ -1,0 +1,38 @@
+# access.actors
+
+[Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
+
+One human or service principal. A machine login must match both its name and its original role OID.
+
+**table** · internal · `002_access`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Protect credentials and identities. Retain decision history separately from expired request state.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `actor_id` | `uuid` | no | gen_random_uuid() | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `database_role` | `name` | yes |  | Service login name. Null for humans. |
+| `role_oid` | `oid` | yes |  | Original PostgreSQL login identifier. Recreating the name cannot restore authority. |
+| `display_name` | `text` | no |  | Human-readable attribution label. |
+| `enabled` | `boolean` | no | true | Whether the binding is effective. |
+
+## Keys and rules
+
+- `actors_check` · `CHECK (((database_role IS NULL) = (role_oid IS NULL)))`
+- `actors_database_role_key` · `UNIQUE (database_role)`
+- `actors_display_name_check` · `CHECK (access.has_text(display_name))`
+- `actors_pkey` · `PRIMARY KEY (actor_id)`
+- `actors_role_oid_key` · `UNIQUE (role_oid)`
+- `actors_database_role_key` · `CREATE UNIQUE INDEX actors_database_role_key ON access.actors USING btree (database_role)`
+- `actors_pkey` · `CREATE UNIQUE INDEX actors_pkey ON access.actors USING btree (actor_id)`
+- `actors_role_oid_key` · `CREATE UNIQUE INDEX actors_role_oid_key ON access.actors USING btree (role_oid)`
+
+## Connections
+
+- Target of reads (inferred) · [`routine:access.actor(boolean,uuid,uuid,boolean)`](routine-access-actor-5eefcded15.md), [`routine:access.allowed(uuid,text,uuid,text)`](routine-access-allowed-84b5caf35c.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.need(text,uuid,text,boolean,uuid,boolean)`](routine-access-need-f387ddf0c3.md), [`routine:api.list_accounts()`](routine-api-list-accounts-bdafcdf52a.md), [`routine:api.read_invitation(text)`](routine-api-read-invitation-f4ce07fa32.md), [`routine:api.set_grants(text,uuid,uuid,text[])`](routine-api-set-grants-d36334733a.md), [`routine:api.verify_session(text,text,uuid,uuid)`](routine-api-verify-session-75b24ba8f7.md)
+- Target of references (catalogue) · [`constraint:access.accounts.accounts_actor_id_fkey`](table-access-accounts.md), [`constraint:access.accounts.accounts_created_by_fkey`](table-access-accounts.md), [`constraint:access.automation_policies.automation_policies_actor_id_fkey`](table-access-automation-policies.md), [`constraint:access.automation_policies.automation_policies_approved_by_fkey`](table-access-automation-policies.md), [`constraint:access.contact_protection_resolutions.contact_protection_resolutions_actor_id_fkey`](table-access-contact-protection-resolutions.md), [`constraint:access.contact_protections.contact_protections_actor_id_fkey`](table-access-contact-protections.md), [`constraint:access.events.events_actor_id_fkey`](table-access-events.md), [`constraint:access.grants.grants_actor_id_fkey`](table-access-grants.md), [`constraint:access.grants.grants_granted_by_fkey`](table-access-grants.md), [`constraint:access.invitations.invitations_created_by_fkey`](table-access-invitations.md), [`constraint:access.request_actors.request_actors_actor_id_fkey`](table-access-request-actors.md), [`constraint:access.scopes.scopes_created_by_fkey`](table-access-scopes.md), [`constraint:access.source_admissions.source_admissions_actor_id_fkey`](table-access-source-admissions.md), [`constraint:access.visibility_policies.visibility_policies_actor_id_fkey`](table-access-visibility-policies.md), [`constraint:transports.versions.versions_loaded_by_fkey`](table-transports-versions.md)
+- Target of writes (inferred) · [`routine:access.create_person(text,text,text,text,uuid)`](routine-access-create-person-f52701bf29.md), [`routine:access.register_machine(name,text)`](routine-access-register-machine-9d71708590.md), [`routine:api.deactivate_account(uuid)`](routine-api-deactivate-account-1908033d3f.md)

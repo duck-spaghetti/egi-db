@@ -29,16 +29,16 @@ CREATE TEMP VIEW relations AS
 
 CREATE TEMP VIEW objects AS
  SELECT 'schema:'||n.oid AS address, 'schema:'||n.nspname AS id, n.nspname AS domain,
-        jsonb_build_object('owner',pg_temp.principal(n.nspowner),
+        jsonb_build_object('owner',pg_temp.principal(n.nspowner),'comment',obj_description(n.oid,'pg_namespace'),
           'acl',pg_temp.rights(coalesce(n.nspacl,acldefault('n',n.nspowner)))) AS props
  FROM pg_catalog.pg_namespace n JOIN domains d USING (oid)
  UNION ALL
  SELECT 'relation:'||r.oid, r.kind||':'||r.qualified, r.domain,
-        jsonb_build_object('owner',pg_temp.principal(r.relowner),
+        jsonb_build_object('owner',pg_temp.principal(r.relowner),'comment',obj_description(r.oid,'pg_class'),
           'acl',pg_temp.rights(coalesce(r.relacl,acldefault(
             CASE WHEN r.relkind='S' THEN 's' ELSE 'r' END::"char",r.relowner))),
           'columns',(SELECT jsonb_agg(jsonb_build_object(
-            'name',a.attname,'type',format_type(a.atttypid,a.atttypmod),
+            'name',a.attname,'comment',col_description(r.oid,a.attnum),'type',format_type(a.atttypid,a.atttypmod),
             'nullable',NOT a.attnotnull,'identity',a.attidentity,'generated',a.attgenerated,
             'expression',pg_get_expr(ad.adbin,ad.adrelid),'acl',pg_temp.rights(a.attacl)) ORDER BY a.attnum)
             FROM pg_catalog.pg_attribute a LEFT JOIN pg_catalog.pg_attrdef ad ON ad.adrelid=a.attrelid AND ad.adnum=a.attnum
@@ -97,13 +97,7 @@ CREATE TEMP VIEW objects AS
           'arguments',pg_get_function_arguments(p.oid),'result',pg_get_function_result(p.oid),
           'language',l.lanname,'definer',p.prosecdef,'settings',p.proconfig,
           'sha256',encode(sha256(convert_to(pg_get_functiondef(p.oid),'UTF8')),'hex'),
-          '_body',p.prosrc,
-          'handlers',CASE WHEN p.oid='governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)'::regprocedure
-            THEN (SELECT jsonb_agg(DISTINCT save_handler::text ORDER BY save_handler::text)
-                  FROM governance.revision_extensions) END,
-          'restores',CASE WHEN p.oid='governance.restore_revision(uuid,uuid,uuid,text)'::regprocedure
-            THEN (SELECT jsonb_agg(DISTINCT name ORDER BY name)
-                  FROM governance.revision_extensions, unnest(restore_tables) name) END)
+          '_body',p.prosrc,'comment',obj_description(p.oid,'pg_proc'))
  FROM pg_catalog.pg_proc p JOIN domains d ON d.oid=p.pronamespace JOIN pg_catalog.pg_language l ON l.oid=p.prolang
  UNION ALL
  SELECT 'type:'||t.oid,'type:'||t.oid::regtype::text,d.nspname,
@@ -122,7 +116,7 @@ CREATE TEMP VIEW objects AS
              FROM pg_catalog.pg_auth_members WHERE member=r.oid))
  FROM pg_catalog.pg_roles r WHERE r.rolname ~ '^egi_'
  UNION ALL
- SELECT 'extension:'||e.oid,'extension:'||e.extname,'_shared',jsonb_build_object('schema',n.nspname)
+ SELECT 'extension:'||e.oid,'extension:'||e.extname,'_shared',jsonb_build_object('schema',n.nspname,'version',e.extversion)
  FROM pg_catalog.pg_extension e JOIN pg_catalog.pg_namespace n ON e.extnamespace=n.oid WHERE extname <> 'plpgsql';
 
 SELECT jsonb_build_object('id',id,'address',address,'schema',domain) || jsonb_strip_nulls(props)

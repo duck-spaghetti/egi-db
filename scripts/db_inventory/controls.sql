@@ -12,6 +12,12 @@ UNION ALL SELECT 'sequence:'||schemaname||'.'||sequencename FROM pg_catalog.pg_s
 UNION ALL SELECT 'index:'||schemaname||'.'||indexname FROM pg_catalog.pg_indexes JOIN ns ON s=schemaname
 UNION ALL SELECT 'constraint:'||table_schema||'.'||table_name||'.'||constraint_name
  FROM information_schema.table_constraints JOIN ns ON s=table_schema
+-- SQL information_schema excludes deferred constraint triggers. Resolve
+-- these via the trigger identities and cross-check the constraint names.
+UNION ALL SELECT 'constraint:'||s||'.'||c.relname||'.'||t.tgname
+ FROM pg_catalog.pg_trigger t JOIN pg_catalog.pg_class c ON c.oid=t.tgrelid
+ JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace JOIN ns ON s=n.nspname
+ WHERE t.tgconstraint<>0 AND NOT t.tgisinternal
 UNION ALL SELECT DISTINCT 'trigger:'||event_object_schema||'.'||event_object_table||'.'||trigger_name
  FROM information_schema.triggers JOIN ns ON s=event_object_schema
 UNION ALL SELECT 'routine:'||p.oid::regprocedure::text FROM information_schema.routines i JOIN ns ON s=i.routine_schema

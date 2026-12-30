@@ -81,7 +81,7 @@ class InventoryTests(unittest.TestCase):
 
     def test_map_optional_calls(self):
         """Keep provider-guarded examples distinct from ordinary directory calls."""
-        calls = json.loads((DOCS / 'usage.json').read_text())['calls']
+        calls = json.loads((ROOT / 'legacy/docs/database/usage.json').read_text())['calls']
         for name in ('catalogue_field_evidence', 'map_report_targets', 'submit_contextual_private_report',
                      'read_contextual_private_report', 'read_private_report_management'):
             matches = [v['map'] for k, v in calls.items() if k.startswith('routine:editorial.' + name + '(')]
@@ -129,57 +129,44 @@ class InventoryTests(unittest.TestCase):
                 self.assertEqual(evidence.read_bytes(), (DOCS / 'usage.json').read_bytes())
                 files = {f.name: f.read_bytes() for f in (docs / 'inventory').iterdir()}
                 catalog = json.loads(files['inventory.json'])['objects']
-                contacts = catalog['view:api.service_contacts']
-                self.assertEqual(contacts['options'], ['security_barrier=true'])
-                self.assertIn(['calls', 'routine:api.service_contact_visible(uuid,uuid,uuid,uuid)',
-                               'catalogue'], contacts['links'])
-                self.assertIn(['calls', 'routine:governance.public_content(uuid)', 'catalogue'],
-                              catalog['view:governance.translation_work']['links'])
-                self.assertIn('routine:preparation.fail_extraction(uuid,text)', catalog)
-                self.assertIn('routine:preparation.fail_extraction(uuid,text,jsonb)', catalog)
-                helper = catalog['routine:editorial.catalogue_detail_before_published_sites(text,uuid,uuid,jsonb,text)']
-                self.assertEqual(helper['changes'][0]['name'], 'catalogue_detail')
-                self.assertIn('trigger:data.service_revisions.immutable', catalog)
-                fk = catalog['constraint:community.catalogues.catalogues_id_public_version_fkey']
-                self.assertEqual(fk['target_columns'], ['id', 'version'])
-                self.assertEqual(fk['columns'], ['id', 'public_version'])
-                self.assertEqual(fk['cardinality'], '0..1 children to 0..1 parent')
-                self.assertIn(['egi_sync', 'EXECUTE', 'egi_writer'],
-                              catalog['routine:governance.save_revision(text,uuid,uuid,uuid,jsonb,text)']['inherited'])
+                version = catalog['table:transports.versions']
+                self.assertEqual(version['owner'], 'egi_core_owner')
+                self.assertEqual(version['changes'][0]['change'], '003_transports')
+                lookup = catalog['routine:api.transport_departures(text,text,text[],text[])']
+                self.assertIn(['egi_transport_reader', 'EXECUTE', False], lookup['acl'])
+                self.assertIn(['calls', 'routine:transports.exact(text,text)', 'inferred'], lookup['links'])
+                self.assertIn('trigger:transports.versions.finish_required', catalog)
+                fk = catalog['constraint:transports.departures.departures_version_key_pattern_fkey']
+                self.assertEqual(fk['target_columns'], ['version_key', 'pattern'])
+                self.assertEqual(fk['columns'], ['version_key', 'pattern'])
+                self.assertEqual(fk['cardinality'], '0..many children to 1 parent')
+                self.assertIn('2879', catalog['table:transports.departures']['columns'][-1]['comment'])
                 self.assertNotIn(str(cluster.data).encode(), files['inventory.json'])
                 self.assertEqual(run(live.read_catalogue(cluster, history), docs, False), 0)
                 live.query(cluster, """
-                    ALTER VIEW api.service_contacts SET (security_barrier=false);
-                    ALTER TABLE community.rules ADD COLUMN example integer DEFAULT 1;
-                    GRANT SELECT ON community.history TO egi_reader;
-                    CREATE OR REPLACE FUNCTION community.new_inbox() RETURNS trigger
-                    LANGUAGE plpgsql SET search_path=pg_catalog AS $probe$
-                    BEGIN
-                     INSERT INTO community.inboxes VALUES('inbox-'||NEW.id,NEW.id,'Inbox '||NEW.name);
-                     RETURN NEW;
-                    END $probe$;
+                    ALTER TABLE transports.trips ADD COLUMN example integer DEFAULT 1;
+                    GRANT SELECT ON transports.versions TO egi_map_reader;
+                    CREATE OR REPLACE FUNCTION transports.sorted_minutes(times integer[]) RETURNS boolean
+                    LANGUAGE plpgsql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $probe$
+                    BEGIN RETURN false; END $probe$;
                 """)
                 errors = StringIO()
                 with redirect_stderr(errors):
                     self.assertEqual(run(live.read_catalogue(cluster, history), docs, False), 1)
-                for change in ('view:api.service_contacts (options)', 'table:community.rules (columns)', 'routine:community.new_inbox() (sha256)',
-                               'table:community.history (acl)'):
+                for change in ('table:transports.trips (columns)', 'routine:transports.sorted_minutes(integer[]) (sha256)',
+                               'table:transports.versions (acl)'):
                     self.assertIn(change, errors.getvalue())
                 self.assertEqual(files, {f.name: f.read_bytes() for f in (docs / 'inventory').iterdir()})
-                self.assertIn(['dispatches', 'routine:governance.save_service_sites(uuid,uuid,text,jsonb,jsonb,text)',
-                               'registration'], catalog[
-                                   'routine:governance.apply_revision_extensions(uuid,uuid,text,jsonb,jsonb,text)'
-                               ]['links'])
                 self.check_invalid_changes(cluster, history, docs, files)
             self.assertFalse(cluster.path.exists())
 
     def check_invalid_changes(self, cluster, history, docs, files):
         """Verify a real rename, new types and unrelated drift in one failed review."""
         live.query(cluster, '''
-            ALTER TABLE community.rules RENAME TO new_rules;
-            CREATE TYPE community.review_state AS ENUM ('later', 'now');
-            CREATE TYPE community.review_pair AS (name text, value integer);
-            CREATE DOMAIN community.review_tags AS text[];
+            ALTER TABLE transports.trips RENAME TO new_trips;
+            CREATE TYPE transports.review_state AS ENUM ('later', 'now');
+            CREATE TYPE transports.review_pair AS (name text, value integer);
+            CREATE DOMAIN transports.review_tags AS text[];
         ''')
         trace = (live.HERE / 'history.sql').read_text()
         for line in live.query(cluster, r'\set change 168_probe' + '\n' + trace):
@@ -187,17 +174,17 @@ class InventoryTests(unittest.TestCase):
             history.setdefault(address, [(xid, name, label)])
         for write in (False, True):
             rows, bounds = live.read_catalogue(cluster, history)
-            types = {row['id']: row for row in rows if row['id'].startswith('type:community.')}
-            self.assertEqual(set(types), {'type:community.review_state', 'type:community.review_pair',
-                                          'type:community.review_tags'})
-            self.assertEqual(types['type:community.review_state']['labels'], ['later', 'now'])
+            types = {row['id']: row for row in rows if row['id'].startswith('type:transports.')}
+            self.assertEqual(set(types), {'type:transports.review_state', 'type:transports.review_pair',
+                                          'type:transports.review_tags'})
+            self.assertEqual(types['type:transports.review_state']['labels'], ['later', 'now'])
             errors = StringIO()
             with redirect_stderr(errors):
                 self.assertEqual(run((rows, bounds), docs, write), 1)
-            for message in ('removed table:community.rules', 'added table:community.new_rules',
-                            'Orphaned annotations: table:community.rules',
-                            'Missing classification: table:community.new_rules',
-                            'added type:community.review_state', 'changed view:api.service_contacts (options)'):
+            for message in ('removed table:transports.trips', 'added table:transports.new_trips',
+                            'Orphaned annotations: table:transports.trips',
+                            'Missing classification: table:transports.new_trips',
+                            'added type:transports.review_state', 'changed table:transports.versions (acl)'):
                 self.assertIn(message, errors.getvalue())
             self.assertEqual(files, {f.name: f.read_bytes() for f in (docs / 'inventory').iterdir()})
 

@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 from devtools_source import source
@@ -49,11 +50,11 @@ def verify():
                                        key=lambda path: (int(path.name.split("-", 1)[0]), path.name)):
                         if path.name != "00-clean.sql" and not path.with_suffix(".sh").is_file():
                             sql(path)
-                    for path in sorted((ROOT / "tests/contract").glob("[0-9][0-9]-*.sh")):
-                        command("sh", path)
+                    command(sys.executable, ROOT / "tests/clients/transport.py")
 
                 for name in names:
                     sql(ROOT / "deploy" / (name + ".sql"))
+                    sql(ROOT / "verify" / (name + ".sql"))
                 for name in names:
                     sql(ROOT / "verify" / (name + ".sql"))
                 if phase == "revert-redeploy":

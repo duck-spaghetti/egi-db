@@ -1,33 +1,65 @@
 #!/bin/sh
-# SQL/registry contract sequence; invoked only with an owned cluster environment.
+# This runner is called only from sqitch_disposable.py with a socket it owns.
 set -eu
+test "$PGDATABASE" = egi_contract
+test -f "$PGHOST/resource.json"
+test "$("$EGI_PSQL" -XAt -c "SELECT current_setting('data_directory') WHERE inet_server_addr() IS NULL")" = "$PGHOST/data"
 "$EGI_SQITCH" --version
-"$EGI_PSQL" -X -v ON_ERROR_STOP=1 -c "SELECT current_database(),current_setting('data_directory') AS data_directory,current_setting('port') AS port,inet_server_addr() AS tcp_address,version();"
-"$EGI_SQITCH" deploy --to 003_governance --db-client "$EGI_PSQL" db:pg:egi_contract
-for EGI_CHECK in tests/contract/01-foundation.sql tests/contract/02-evidence.sql tests/contract/03-canonical.sql tests/contract/04-publication.sql; do
-  "$EGI_PSQL" -X -v ON_ERROR_STOP=1 -f "$EGI_CHECK"
-done
-"$EGI_SQITCH" deploy --db-client "$EGI_PSQL" db:pg:egi_contract
-"$EGI_SQITCH" verify --db-client "$EGI_PSQL" db:pg:egi_contract
-"$EGI_PSQL" -X -v ON_ERROR_STOP=1 -f tests/contract/00-clean.sql
+deploy() {
+  "$EGI_SQITCH" deploy --verify --db-client "$EGI_PSQL" "$@" db:pg:egi_contract
+}
+verify() {
+  "$EGI_SQITCH" verify --db-client "$EGI_PSQL" "$@" db:pg:egi_contract
+}
+contract() {
+  "$EGI_PSQL" -Xq -v ON_ERROR_STOP=1 -f "$1"
+}
+
+# Stop at an intermediate registry state and prove a new process resumes it.
+deploy --to 002_access
+verify --to 002_access
+if [ "$EGI_VERIFY_PHASE" = contracts ]; then
+  # Force a real transaction failure at the next change, then resume.
+  "$EGI_PSQL" -XAt -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA transports'
+  if interruption=$(deploy --to 003_transports 2>&1); then
+    echo 'Unexpectedly installed into an occupied schema' >&2
+    exit 1
+  fi
+  printf '%s\n' "$interruption" | grep -q transports || { echo "$interruption" >&2; exit 1; }
+  test "$("$EGI_PSQL" -XAt -c 'SELECT count(*) FROM sqitch.changes')" = 2
+  "$EGI_PSQL" -XAt -v ON_ERROR_STOP=1 -c 'DROP SCHEMA transports'
+  verify --to 002_access
+fi
+deploy
+verify
+contract tests/contract/00-clean.sql
 case "${EGI_VERIFY_PHASE:?Owned verification phase required}" in
- contracts) ;;
- revert-redeploy)
-"$EGI_SQITCH" revert -y --db-client "$EGI_PSQL" db:pg:egi_contract
-"$EGI_SQITCH" deploy --db-client "$EGI_PSQL" db:pg:egi_contract
-"$EGI_SQITCH" verify --db-client "$EGI_PSQL" db:pg:egi_contract
-"$EGI_PSQL" -X -v ON_ERROR_STOP=1 -f tests/contract/00-clean.sql
- ;;
- *) echo 'Unknown verification phase' >&2; exit 1 ;;
+  contracts) ;;
+  revert-redeploy)
+    "$EGI_SQITCH" revert -y --db-client "$EGI_PSQL" db:pg:egi_contract
+    deploy
+    verify
+    contract tests/contract/00-clean.sql
+    ;;
+  *) echo 'Unknown verification phase' >&2; exit 1 ;;
 esac
-for EGI_CHECK in tests/contract/[0-9][0-9]-*.sql tests/contract/[0-9][0-9][0-9]-*.sql; do
-  [ -f "$EGI_CHECK" ] || continue
-  [ "${EGI_CHECK##*/}" = "00-clean.sql" ] && continue
-  [ -f "${EGI_CHECK%.sql}.sh" ] && continue
-  "$EGI_PSQL" -X -v ON_ERROR_STOP=1 -f "$EGI_CHECK"
+for file in tests/contract/[0-9][0-9]-*.sql; do
+  if [ "$file" != tests/contract/00-clean.sql ]; then contract "$file"; fi
 done
-for EGI_CONCURRENT in tests/contract/[0-9][0-9]-*.sh; do
-  sh "$EGI_CONCURRENT"
-done
-"$EGI_PSQL" -X -v ON_ERROR_STOP=1 -c "SELECT postgis_full_version();"
-printf '%s\n' 'Checkpoint #10: fresh deploy, structural verify, SQL contracts, concurrency and revert/redeploy passed.'
+"$EGI_PYTHON" tests/clients/transport.py
+
+# A refused first step must leave both registry and application rows unchanged.
+state() {
+  "$EGI_PSQL" -XAt -v ON_ERROR_STOP=1 -c \
+    "SELECT (SELECT array_agg(change_id ORDER BY change_id) FROM sqitch.changes),
+            (SELECT array_agg(version_key ORDER BY version_key) FROM transports.versions);"
+}
+before=$(state)
+if refusal=$("$EGI_SQITCH" revert -y --db-client "$EGI_PSQL" db:pg:egi_contract 2>&1); then
+  echo 'Unexpectedly reverted populated provider' >&2
+  exit 1
+fi
+printf '%s\n' "$refusal" | grep -q retained_data || { echo "$refusal" >&2; exit 1; }
+test "$before" = "$(state)"
+verify
+echo 'PASS registry, versioned readers and populated refusal'

@@ -1,0 +1,17 @@
+# access.member(name)
+
+[Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `002_access`
+
+`(group_name name) → boolean`
+
+sql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Target of calls (inferred) · [`routine:access.actor(boolean,uuid,uuid,boolean)`](routine-access-actor-5eefcded15.md), [`routine:api.accept_invitation(text,text,text,text,text,text)`](routine-api-accept-invitation-f6c0f9ddf4.md), [`routine:api.close_session(text)`](routine-api-close-session-7431813bf1.md), [`routine:api.oidc_account(text,text)`](routine-api-oidc-account-543bfb239f.md), [`routine:api.open_session(uuid,text,text,boolean)`](routine-api-open-session-580b5e3c2e.md), [`routine:api.password_material(text)`](routine-api-password-material-1967e066c7.md), [`routine:api.read_invitation(text)`](routine-api-read-invitation-f4ce07fa32.md), [`routine:api.verify_session(text,text,uuid,uuid)`](routine-api-verify-session-75b24ba8f7.md)
