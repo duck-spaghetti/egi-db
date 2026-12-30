@@ -8,6 +8,11 @@ CREATE ROLE fixture_parent NOLOGIN IN ROLE egi_importer;
 CREATE ROLE fixture_indirect LOGIN IN ROLE fixture_parent;
 GRANT egi_reference_writer TO fixture_importer;
 GRANT SELECT ON access.actors TO fixture_map;
+GRANT SELECT(display_name) ON access.actors TO fixture_denied;
+CREATE ROLE fixture_unregistered LOGIN IN ROLE egi_map_reader;
+SET LOCAL SESSION AUTHORIZATION fixture_importer;
+SELECT pg_temp.expect_error('SELECT api.preparation_list()','42501');
+RESET SESSION AUTHORIZATION;
 SET LOCAL SESSION AUTHORIZATION fixture_ops;
 SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
     WHERE principal='fixture_indirect' AND issue='indirect_grant'),'detected indirect role');
@@ -15,6 +20,26 @@ SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
     WHERE principal='fixture_importer' AND issue='mixed_or_privileged_login'),'detected multiple roles');
 SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
     WHERE principal='fixture_map' AND issue='direct_relation_access'),'detected direct private grant');
+SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
+    WHERE principal='fixture_denied' AND issue='direct_relation_access'),'detected stray column grant');
+SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
+    WHERE principal='fixture_unregistered' AND issue='unregistered_machine'),'missing machine registration');
+RESET SESSION AUTHORIZATION;
+REVOKE egi_map_reader FROM fixture_map;
+GRANT egi_transport_reader TO fixture_map;
+SET LOCAL SESSION AUTHORIZATION fixture_map;
+SELECT pg_temp.expect_error($q$SELECT api.transport_version('roma_mobilita',repeat('a',64)||'-6')$q$,'42501');
+SET LOCAL SESSION AUTHORIZATION fixture_ops;
+SELECT pg_temp.assert_true(EXISTS(SELECT FROM api.role_audit()
+    WHERE principal='fixture_map' AND issue='unbound_actor'),'registration pinned to the original group');
+RESET SESSION AUTHORIZATION;
+GRANT egi_session_broker TO fixture_editor;
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT pg_temp.expect_error($q$SELECT api.verify_session(repeat('a',64),'write')$q$,'42501');
+SELECT pg_temp.assert_true(NOT EXISTS(SELECT FROM api.password_material('testadmin')),'mixed editor denied');
+RESET SESSION AUTHORIZATION;
+SELECT pg_temp.expect_error($q$SELECT access.register_machine('fixture_denied','No group')$q$,'42501');
+SELECT pg_temp.expect_error($q$SELECT access.register_machine('fixture_indirect','Indirect')$q$,'42501');
 ROLLBACK;
 
 BEGIN;

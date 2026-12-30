@@ -14,5 +14,6 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 ## Connections
 
+- Calls (inferred) · [`routine:access.login_group(name,oid)`](routine-access-login-group-400e97d789.md)
 - Reads (inferred) · [`table:access.actors`](table-access-actors.md)
 - Target of calls (inferred) · [`routine:api.role_audit()`](routine-api-role-audit-eeb99527cc.md)

@@ -39,7 +39,8 @@ DROP FUNCTION
     api.verify_session,
     access.machine,
     access.register_machine,
-    access.member;
+    access.member,
+    access.login_group;
 DROP TABLE
     access.restore_gate,
     access.contact_protection_resolutions,

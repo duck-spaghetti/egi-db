@@ -121,6 +121,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:access.login_group(name,oid)": [
+      "internal",
+      "Check effective role separation and recorded service identity"
+    ],
     "routine:access.machine()": [
       "internal",
       "Internal operation under the domain owner"

@@ -5,7 +5,7 @@
 ## Who may reopen a database?
 
 The designated `egi_evidence_backup` login must still be a direct,
-unprivileged member and match the registered name **and OID**. Restore
+unprivileged member and match the registered name, OID and group. Restore
 into an isolated, disconnected database. Keep network access closed
 throughout the procedure. A rebuild on a different cluster needs an
 explicitly reviewed operator reconciliation of identities offline before
@@ -73,7 +73,7 @@ SELECT api.maintenance_sweep(100,true);
 ```
 
 An empty audit is expected. Investigate mixed, indirect, privileged or
-unbound logins and direct relation grants before opening access.
+unbound or unregistered logins and direct table or column grants before opening access.
 The paged queue exposes identifiers for incomplete intents, backups,
 registry updates, budget reservations and quarantined catalogues. It
 contains no submitted contact details or evidence.

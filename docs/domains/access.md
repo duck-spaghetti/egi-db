@@ -22,7 +22,7 @@ erDiagram
 
 A person can have many sessions. Verification binds exactly one actor,
 purpose and optional resource per transaction. A service login is checked
-by name and OID. Disabled principals, expired credentials and absent
+by name, OID and its single registered group. Disabled principals, expired credentials and absent
 grants deny access. Revocation does not erase decisions or authorship.
 
 The owner bootstraps the first administrator. Domain creators register

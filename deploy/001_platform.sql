@@ -14,24 +14,36 @@ BEGIN
     END IF;
     IF EXISTS (SELECT FROM pg_namespace
                 WHERE nspname !~ '^pg_' AND nspname NOT IN ('information_schema','public','sqitch'))
-       OR EXISTS (SELECT FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-                  WHERE n.nspname='public' AND c.relkind IN ('r','p','v','m','S','f') AND NOT EXISTS (
-                     SELECT FROM pg_depend d WHERE d.classid='pg_class'::regclass
-                     AND d.objid=c.oid AND d.deptype='e'))
-       OR EXISTS (SELECT FROM pg_proc p WHERE p.pronamespace='public'::regnamespace
-                  AND NOT EXISTS (SELECT FROM pg_depend d WHERE d.classid='pg_proc'::regclass
-                                    AND d.objid=p.oid AND d.deptype='e'))
-       OR EXISTS (SELECT FROM pg_type t WHERE t.typnamespace='public'::regnamespace
-                  AND t.typrelid=0 AND t.typelem=0 AND NOT EXISTS (
-                     SELECT FROM pg_depend d WHERE d.classid='pg_type'::regclass
-                     AND d.objid=t.oid AND d.deptype='e')) THEN
+       -- Include standalone composites, collations, text search objects
+       -- and operators as well as relations and routines. Only objects
+       -- installed by the two structural extensions can predate the plan.
+       OR EXISTS (SELECT FROM pg_depend d
+                  WHERE d.refclassid='pg_namespace'::regclass
+                    AND d.refobjid='public'::regnamespace
+                    AND NOT EXISTS (
+                        SELECT FROM pg_extension ext
+                        WHERE ext.extname IN ('postgis','pg_trgm') AND (
+                            (d.classid='pg_extension'::regclass AND d.objid=ext.oid)
+                            OR EXISTS (SELECT FROM pg_depend e WHERE e.classid=d.classid
+                                AND e.objid=d.objid AND e.deptype='e'
+                                AND e.refclassid='pg_extension'::regclass AND e.refobjid=ext.oid)))) THEN
         RAISE EXCEPTION USING ERRCODE='55000', MESSAGE='empty_database_required';
     END IF;
     IF to_regnamespace('sqitch') IS NOT NULL THEN
-        IF to_regclass('sqitch.projects') IS NULL THEN
+        IF EXISTS (SELECT FROM (VALUES ('changes'),('events'),('tags'),('projects'),
+                                    ('releases'),('dependencies')) expected(rel)
+                   WHERE NOT EXISTS (SELECT FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+                       WHERE n.nspname='sqitch' AND c.relname=expected.rel AND c.relkind='r'))
+           OR EXISTS (SELECT FROM pg_depend d JOIN pg_namespace n ON d.refobjid=n.oid
+                      WHERE d.refclassid='pg_namespace'::regclass AND n.nspname='sqitch'
+                        AND NOT EXISTS (SELECT FROM pg_class c WHERE d.classid='pg_class'::regclass
+                            AND d.objid=c.oid AND c.relname IN
+                            ('changes','events','tags','projects','releases','dependencies'))) THEN
             RAISE EXCEPTION USING ERRCODE='55000', MESSAGE='foreign_registry';
         END IF;
-        IF EXISTS (SELECT FROM sqitch.projects WHERE project <> 'egi_catalogue') THEN
+        IF EXISTS (SELECT FROM sqitch.projects p WHERE p.project IS DISTINCT FROM 'egi_catalogue'
+                      OR to_jsonb(p)->>'uri' IS DISTINCT FROM 'https://github.com/duck-spaghetti/egi-db/catalogue')
+           OR EXISTS (SELECT FROM sqitch.changes) THEN
             RAISE EXCEPTION USING ERRCODE='55000', MESSAGE='foreign_registry';
         END IF;
     END IF;

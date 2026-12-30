@@ -14,5 +14,5 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md)
+- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.login_group(name,oid)`](routine-access-login-group-400e97d789.md)
 - Writes (inferred) · [`table:access.actors`](table-access-actors.md)

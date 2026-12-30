@@ -32,7 +32,7 @@ Bind the named parameters to the types in the signature above. The provider exer
 
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
-- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.identities`](table-access-identities.md), [`table:access.restore_gate`](table-access-restore-gate.md)
+- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.identities`](table-access-identities.md), [`table:access.restore_gate`](table-access-restore-gate.md)
 - Write · [`table:access.events`](table-access-events.md), [`table:access.sessions`](table-access-sessions.md)
 
 ## Connections

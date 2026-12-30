@@ -15,6 +15,27 @@ def assert_result(actual, expected):
         raise AssertionError(f'Expected {expected!r}, got {actual!r}')
 
 
+def invitations():
+    """Two independent administrator sessions cannot leave two invitations valid."""
+    target = scalar(ADMIN + "SELECT api.create_account('newmember','New','moderator',repeat('3',64)); COMMIT;",
+                    EDITOR).splitlines()[-1]
+    account = scalar("SELECT account_id FROM access.accounts WHERE login_name='testadmin';")
+    scalar(f"SELECT api.open_session('{account}',repeat('9',64),'password',true);", 'fixture_broker')
+    with pair(EDITOR, EDITOR) as (first, second):
+        first.query(ADMIN + f"SELECT api.reissue_invitation('{target}',repeat('4',64));")
+        second.start("BEGIN; SELECT api.verify_session(repeat('9',64),'write'); "
+                     f"SELECT api.reissue_invitation('{target}',repeat('5',64));")
+        first.wait_for(second)
+        first.query('COMMIT;')
+        second.finish()
+        second.query('COMMIT;')
+    assert_result(scalar(f"SELECT count(*) FROM access.invitations WHERE account_id='{target}' "
+                         "AND used_at IS NULL AND revoked_at IS NULL;"), '1')
+    assert_result(scalar("SELECT count(*) FROM api.read_invitation(repeat('4',64));", 'fixture_broker'), '0')
+    assert_result(scalar("SELECT account_id FROM api.read_invitation(repeat('5',64));", 'fixture_broker'), target)
+    print('PASS serialized invitation replacement')
+
+
 def setup():
     """Grant separate editor and importer roles a single synthetic workspace."""
     info = scalar(r"\i '" + str(ROOT / 'tests/contract/ai-fixture.sql') + "'\n"
@@ -196,6 +217,7 @@ def competing_publications(cat):
 
 if __name__ == '__main__':
     check_target()
+    invitations()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()
     budget(workspace, first_fact, second_fact)
     revoke(workspace, third_fact, principal)

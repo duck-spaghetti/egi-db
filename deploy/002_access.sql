@@ -11,11 +11,13 @@ CREATE TABLE access.actors (
     actor_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     database_role name UNIQUE,
     role_oid oid UNIQUE,
+    database_group name,
     display_name text NOT NULL CHECK (access.has_text(display_name)),
     enabled boolean NOT NULL DEFAULT true,
-    CHECK ((database_role IS NULL) = (role_oid IS NULL))
+    CHECK ((database_role IS NULL) = (role_oid IS NULL)),
+    CHECK ((database_role IS NULL) = (database_group IS NULL))
 );
-COMMENT ON TABLE access.actors IS 'One human or service principal. A machine login must match both its name and its original role OID.';
+COMMENT ON TABLE access.actors IS 'One human or service principal. A machine login must match its name, original role OID and registered group.';
 
 CREATE TABLE access.accounts (
  account_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -51,6 +53,8 @@ CREATE TABLE access.invitations (
  revoked_at timestamptz,
  CHECK(expires_at>created_at)
 );
+CREATE UNIQUE INDEX invitations_one_outstanding ON access.invitations(account_id)
+    WHERE used_at IS NULL AND revoked_at IS NULL;
 CREATE TABLE access.sessions (
  session_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  account_id uuid NOT NULL REFERENCES access.accounts,
@@ -106,29 +110,40 @@ COMMENT ON COLUMN access.restore_gate.closed_at IS 'Time ordinary requests stopp
 COMMENT ON COLUMN access.restore_gate.opened_at IS 'Successful recovery commit time, absent while access is closed.';
 COMMENT ON COLUMN access.restore_gate.registry_digest IS 'Verified secondary registry SHA-256, absent while closed.';
 
+CREATE FUNCTION access.login_group(login name,original oid DEFAULT NULL) RETURNS name
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+    -- A login has exactly one direct, inherited, non-administrative grant.
+    -- Do not let a role switch reuse a prior service registration.
+    SELECT g.rolname FROM pg_roles u JOIN pg_auth_members m ON m.member=u.oid
+        JOIN pg_roles g ON g.oid=m.roleid
+    WHERE u.rolname=login AND (original IS NULL OR original=u.oid)
+        AND u.rolcanlogin AND NOT (u.rolsuper OR u.rolcreaterole OR u.rolcreatedb OR u.rolbypassrls OR u.rolreplication)
+        AND m.inherit_option AND NOT m.admin_option AND NOT g.rolcanlogin
+        AND NOT (g.rolsuper OR g.rolcreaterole OR g.rolcreatedb OR g.rolbypassrls OR g.rolreplication)
+        AND g.rolname IN ('egi_app_editor','egi_session_broker','egi_map_reader','egi_intake',
+            'egi_importer','egi_reference_writer','egi_evidence_writer','egi_evidence_backup',
+            'egi_ai_worker','egi_maintenance','egi_transport_loader','egi_transport_reader')
+        AND NOT EXISTS(SELECT FROM pg_auth_members extra
+            WHERE (extra.member=u.oid AND extra.oid<>m.oid) OR extra.member=g.oid)
+$$;
+
 CREATE FUNCTION access.member(group_name name) RETURNS boolean
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
-    SELECT EXISTS (
-        SELECT FROM pg_auth_members m
-        JOIN pg_roles g ON g.oid=m.roleid
-        JOIN pg_roles u ON u.oid=m.member
-        WHERE g.rolname=group_name AND u.rolname=session_user
-          AND u.rolcanlogin AND NOT u.rolsuper AND m.inherit_option)
+    SELECT coalesce(access.login_group(session_user)=group_name,false)
         AND NOT EXISTS(SELECT FROM access.restore_gate WHERE opened_at IS NULL)
+        AND (group_name NOT IN ('egi_app_editor','egi_session_broker')
+             OR NOT EXISTS(SELECT FROM access.actors WHERE database_role=session_user))
 $$;
 
 CREATE FUNCTION access.register_machine(login name, display text) RETURNS uuid
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
-DECLARE principal oid; actor uuid;
+DECLARE principal oid; actor uuid; binding name;
 BEGIN
-    SELECT oid INTO principal FROM pg_roles WHERE rolname=login AND rolcanlogin
-        AND NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls OR rolreplication)
-        AND NOT pg_has_role(oid,'egi_core_owner','MEMBER')
-        AND NOT pg_has_role(oid,'egi_session_broker','MEMBER')
-        AND NOT pg_has_role(oid,'egi_app_editor','MEMBER');
-    PERFORM access.authorize(principal IS NOT NULL);
-    INSERT INTO access.actors(database_role, role_oid, display_name) VALUES (login, principal, display)
-        RETURNING actor_id INTO actor;
+    SELECT oid INTO principal FROM pg_roles WHERE rolname=login;
+    binding:=access.login_group(login,principal);
+    PERFORM access.authorize(binding NOT IN ('egi_session_broker','egi_app_editor'));
+    INSERT INTO access.actors(database_role,role_oid,database_group,display_name)
+        VALUES(login,principal,binding,display) RETURNING actor_id INTO actor;
     RETURN actor;
 END $$;
 
@@ -136,13 +151,10 @@ CREATE FUNCTION access.machine() RETURNS uuid
 LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp AS $$
 DECLARE actor uuid;
 BEGIN
-    SELECT a.actor_id INTO actor FROM access.actors a JOIN pg_roles r ON r.oid=a.role_oid
-    WHERE a.database_role=session_user AND r.rolname=session_user AND a.enabled
+    SELECT a.actor_id INTO actor FROM access.actors a
+    WHERE a.database_role=session_user AND a.enabled
       AND NOT EXISTS(SELECT FROM access.restore_gate WHERE opened_at IS NULL)
-      AND r.rolcanlogin AND NOT (r.rolsuper OR r.rolcreaterole OR r.rolcreatedb OR r.rolbypassrls OR r.rolreplication)
-      AND NOT pg_has_role(r.oid,'egi_core_owner','MEMBER')
-      AND NOT pg_has_role(r.oid,'egi_session_broker','MEMBER')
-      AND NOT pg_has_role(r.oid,'egi_app_editor','MEMBER');
+      AND a.database_group=access.login_group(session_user,a.role_oid);
     PERFORM access.authorize(actor IS NOT NULL);
     RETURN actor;
 END $$;
@@ -286,10 +298,12 @@ DECLARE i access.invitations; a access.accounts;
 BEGIN
  PERFORM access.authorize(access.member('egi_session_broker'));
  PERFORM access.require_write();
- SELECT * INTO i FROM access.invitations WHERE invitations.token_hash=accept_invitation.token_hash FOR UPDATE;
- IF i.invitation_id IS NOT NULL THEN
-  SELECT * INTO a FROM access.accounts WHERE account_id=i.account_id FOR UPDATE;
- END IF;
+ -- Account first, then the still-current invitation. Reissue and
+ -- deactivation take the same locks in the same order.
+ SELECT target.* INTO a FROM access.accounts target JOIN access.invitations request USING(account_id)
+  WHERE request.token_hash=accept_invitation.token_hash FOR UPDATE OF target;
+ SELECT * INTO i FROM access.invitations WHERE invitations.token_hash=accept_invitation.token_hash
+  AND account_id=a.account_id FOR UPDATE;
  IF i.invitation_id IS NULL OR i.used_at IS NOT NULL OR i.revoked_at IS NOT NULL OR clock_timestamp()>=i.expires_at
   OR a.state='deactivated' THEN
   RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='invitation_invalid';
@@ -363,7 +377,8 @@ CREATE FUNCTION api.reissue_invitation(account uuid,token_hash text) RETURNS uui
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE admin access.accounts:=access.require_admin();
 BEGIN
- IF NOT EXISTS(SELECT FROM access.accounts WHERE account_id=account AND state<>'deactivated') THEN
+ PERFORM FROM access.accounts WHERE account_id=account AND state<>'deactivated' FOR UPDATE;
+ IF NOT FOUND THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='account_not_reissuable';
  END IF;
  RETURN access.create_invitation(account,token_hash,admin.actor_id);
@@ -716,6 +731,7 @@ COMMENT ON FUNCTION api.list_sessions IS 'Inspect session metadata for a named a
 COMMENT ON FUNCTION api.set_grants IS 'Replace the exact capability set for an actor on a single scope.';
 COMMENT ON COLUMN access.actors.actor_id IS 'Human or registered machine responsible for this row. An unauthenticated event has no actor.';
 COMMENT ON COLUMN access.actors.database_role IS 'Service login name. Null for humans.';
+COMMENT ON COLUMN access.actors.database_group IS 'Single inherited group at service registration. A different grant requires operator reconciliation. Null for humans.';
 COMMENT ON COLUMN access.actors.role_oid IS 'Original PostgreSQL login identifier. Recreating the name cannot restore authority.';
 COMMENT ON COLUMN access.actors.display_name IS 'Human-readable attribution label.';
 COMMENT ON COLUMN access.actors.enabled IS 'Whether the binding is effective.';
@@ -818,7 +834,8 @@ COMMENT ON FUNCTION access.contact_allowed IS 'Apply unresolved contact restrict
 COMMENT ON FUNCTION access.create_invitation IS 'Issue a replacement invitation for one account and retain its actor.';
 COMMENT ON FUNCTION access.create_person IS 'Create an account and related identity information under an authorized issuer.';
 COMMENT ON FUNCTION access.hidden IS 'Read the effective visibility decision for one typed target inside the catalogue.';
-COMMENT ON FUNCTION access.machine IS 'Verify the calling login by name, role OID, privilege level, active registration and recovery status.';
+COMMENT ON FUNCTION access.login_group IS 'Return the single direct inherited group of an unprivileged login. Mixed roles have no effective identity.';
+COMMENT ON FUNCTION access.machine IS 'Verify the calling login by name, role OID, pinned group, privilege level, active registration and recovery status.';
 COMMENT ON FUNCTION access.member IS 'Check the session login''s effective group membership without trusting a supplied actor ID.';
 COMMENT ON FUNCTION access.need IS 'Resolve the caller and require a capability in the specified resource scope.';
 COMMENT ON FUNCTION access.open_scope IS 'Register a new resource and grant the creator an explicit set of initial capabilities.';

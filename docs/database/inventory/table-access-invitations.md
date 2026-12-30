@@ -37,6 +37,7 @@ Operator and identity data. Never forward hashes, invitations, session bindings 
 - `invitations_pkey` · `PRIMARY KEY (invitation_id)`
 - `invitations_token_hash_check` · `CHECK ((token_hash ~ '^[0-9a-f]{64}$'::text))`
 - `invitations_token_hash_key` · `UNIQUE (token_hash)`
+- `invitations_one_outstanding` · `CREATE UNIQUE INDEX invitations_one_outstanding ON access.invitations USING btree (account_id) WHERE ((used_at IS NULL) AND (revoked_at IS NULL))`
 - `invitations_pkey` · `CREATE UNIQUE INDEX invitations_pkey ON access.invitations USING btree (invitation_id)`
 - `invitations_token_hash_key` · `CREATE UNIQUE INDEX invitations_token_hash_key ON access.invitations USING btree (token_hash)`
 

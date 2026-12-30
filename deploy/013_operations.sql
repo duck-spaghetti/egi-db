@@ -64,14 +64,9 @@ LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE who uuid;
 BEGIN
     PERFORM access.require_write();
-    SELECT a.actor_id INTO who FROM access.actors a JOIN pg_roles u ON u.oid=a.role_oid
-        JOIN pg_auth_members m ON m.member=u.oid JOIN pg_roles g ON g.oid=m.roleid
-    WHERE a.enabled AND a.database_role=session_user AND u.rolname=session_user
-        AND g.rolname='egi_evidence_backup' AND m.inherit_option AND u.rolcanlogin
-        AND NOT (u.rolsuper OR u.rolcreaterole OR u.rolcreatedb OR u.rolreplication OR u.rolbypassrls)
-        AND NOT EXISTS(SELECT FROM pg_roles x WHERE x.rolname LIKE 'egi\_%' ESCAPE '\'
-            AND x.rolname NOT IN ('egi_evidence_backup',session_user)
-            AND pg_has_role(u.oid,x.oid,'MEMBER'));
+    SELECT a.actor_id INTO who FROM access.actors a
+    WHERE a.enabled AND a.database_role=session_user AND a.database_group='egi_evidence_backup'
+        AND access.login_group(session_user,a.role_oid)=a.database_group;
     PERFORM access.authorize(FOUND);
     RETURN who;
 END $$;
@@ -276,12 +271,16 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
             AND m.inherit_option AND NOT m.admin_option)
     UNION ALL SELECT a.database_role,'unbound_actor' FROM access.actors a LEFT JOIN users u ON u.oid=a.role_oid
         WHERE a.database_role IS NOT NULL AND a.enabled AND (u.rolname IS DISTINCT FROM a.database_role
-            OR cardinality(u.memberships)<>1)
-    UNION ALL SELECT u.rolname,'direct_relation_access' FROM users u WHERE cardinality(u.memberships)>0
-        AND EXISTS(SELECT FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+            OR a.database_group IS DISTINCT FROM access.login_group(u.rolname,u.oid))
+    UNION ALL SELECT u.rolname,'unregistered_machine' FROM users u
+        WHERE cardinality(u.memberships)=1 AND u.memberships[1] NOT IN ('egi_app_editor','egi_session_broker')
+            AND NOT EXISTS (SELECT FROM access.actors a WHERE a.database_role=u.rolname AND a.role_oid=u.oid)
+    UNION ALL SELECT u.rolname,'direct_relation_access' FROM users u
+        WHERE EXISTS(SELECT FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
             WHERE n.nspname IN ('api','access','sources','cards','preparation','catalogue','transports',
                 'taxonomy','i18n','ai','geo','hsds') AND c.relkind IN ('v','m','r','p')
-            AND has_table_privilege(u.oid,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'))
+            AND (has_table_privilege(u.oid,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+                OR has_any_column_privilege(u.oid,c.oid,'SELECT,INSERT,UPDATE,REFERENCES')))
 $$;
 
 CREATE FUNCTION api.role_audit() RETURNS TABLE(principal name,issue text)

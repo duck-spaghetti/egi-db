@@ -30,6 +30,7 @@ BEGIN
         END IF;
     END LOOP;
     FOREACH obj IN ARRAY ARRAY[
+        'access.login_group',
         'access.member',
         'access.register_machine',
         'access.machine',

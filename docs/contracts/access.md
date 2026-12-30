@@ -11,6 +11,9 @@ Record the returned actor and account UUIDs. The bootstrap digest is a
 one-time invitation. Deliver the raw secret out of band. Never register
 a human login or broker as a machine. Dropping and recreating a service
 login requires deliberate reconciliation of the actor and grants.
+The group is pinned at registration. Replacing it, adding another membership,
+granting administration or using an intermediary disables the binding.
+Use a dedicated login for each service. Do not mix editor and broker roles.
 
 ## Sign in
 
@@ -61,7 +64,8 @@ COMMIT;
 ```
 
 These are independent administration examples. Creation returns an
-account key. Reissue revokes outstanding invitations. Verify the current
+account key. Reissue locks the account before replacing the one outstanding
+invitation. With concurrent reissues only the last committed token remains valid. Verify the current
 state before retrying an account change. Listing and account management
 require a verified administrator. Revoking a session ends subsequent
 access. The last active administrator cannot be disabled (`55000`).

@@ -20,6 +20,7 @@
 - [`routine:access.has_text(text)`](routine-access-has-text-c8f8055835.md)
 - [`routine:access.hidden(uuid,text,uuid)`](routine-access-hidden-c06bf960ff.md)
 - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+- [`routine:access.login_group(name,oid)`](routine-access-login-group-400e97d789.md)
 - [`routine:access.machine()`](routine-access-machine-b10234dd39.md)
 - [`routine:access.member(name)`](routine-access-member-f0f663bfba.md)
 - [`routine:access.need(text,uuid,text,boolean,uuid,boolean)`](routine-access-need-f387ddf0c3.md)

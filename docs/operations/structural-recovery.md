@@ -25,6 +25,13 @@ SELECT current_database(), session_user, current_setting('server_version'),
        inet_server_addr(), current_setting('data_directory');
 ```
 
+The first change requires a clean target. It checks dependencies on
+the public schema, including composite types, collations and sequences.
+Only PostGIS and pg_trgm objects can predate installation there. A Sqitch
+registry must contain only the expected registry tables with no deployed
+change and no foreign project or URI. Normal continuation uses Sqitch's
+recorded prefix. Never rerun the first deploy file to resume a prefix.
+
 For a direct development rehearsal, inspect the assigned target and the
 project named `egi_catalogue`. These commands illustrate a pause after
 `002_access` on a fresh isolated database.
