@@ -1,0 +1,60 @@
+# preparation.item_versions
+
+[Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
+
+One immutable work version, with a private draft or exact typed revision.
+
+**table** · internal · `007_preparation`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `item_version` | `uuid` | no | gen_random_uuid() | Immutable exact version of a source item. |
+| `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
+| `item_id` | `uuid` | no |  | Stable item within its preparation. May be absent for a whole-resource request. |
+| `prior` | `uuid` | yes |  | Preceding version, absent for a new identity. |
+| `revision_id` | `uuid` | yes |  | Identifier of an exact immutable revision. |
+| `state` | `text` | no |  | Review state at this exact item version. |
+| `draft` | `jsonb` | yes |  | Private incomplete body. Null when a typed revision is present. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
+| `origin` | `text` | no |  | Operation that produced this version. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+
+## Keys and rules
+
+- `item_versions_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `item_versions_check` · `CHECK (((revision_id IS NULL) = (draft IS NOT NULL)))`
+- `item_versions_check1` · `CHECK (((state <> 'ready'::text) OR (revision_id IS NOT NULL)))`
+- `item_versions_draft_check` · `CHECK (((draft IS NULL) OR ((jsonb_typeof(draft) = 'object'::text) AND (octet_length((draft)::text) <= 2097152))))`
+- `item_versions_origin_check` · `CHECK ((origin = ANY (ARRAY['editor'::text, 'sync'::text, 'recovery'::text, 'proposal'::text, 'intake'::text, 'geography'::text])))`
+- `item_versions_pkey` · `PRIMARY KEY (item_version)`
+- `item_versions_preparation_id_item_id_fkey` · `FOREIGN KEY (preparation_id, item_id) REFERENCES preparation.items(preparation_id, item_id)`
+  - 0..many children to 1 parent · [`table:preparation.items`](table-preparation-items.md)
+- `item_versions_preparation_id_item_id_item_version_key` · `UNIQUE (preparation_id, item_id, item_version)`
+- `item_versions_preparation_id_item_id_prior_fkey` · `FOREIGN KEY (preparation_id, item_id, prior) REFERENCES preparation.item_versions(preparation_id, item_id, item_version)`
+  - 0..many children to 0..1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `item_versions_reason_check` · `CHECK (access.has_text(reason))`
+- `item_versions_revision_id_fkey` · `FOREIGN KEY (revision_id) REFERENCES cards.entity_revisions(revision_id)`
+  - 0..1 children to 0..1 parent · [`table:cards.entity_revisions`](table-cards-entity-revisions.md)
+- `item_versions_revision_id_key` · `UNIQUE (revision_id)`
+- `item_versions_state_check` · `CHECK ((state = ANY (ARRAY['partial'::text, 'ready'::text, 'held'::text, 'suspended'::text, 'trash'::text])))`
+- `item_chronology` · `CREATE INDEX item_chronology ON preparation.item_versions USING btree (item_id, created_at DESC, item_version)`
+- `item_versions_pkey` · `CREATE UNIQUE INDEX item_versions_pkey ON preparation.item_versions USING btree (item_version)`
+- `item_versions_preparation_id_item_id_item_version_key` · `CREATE UNIQUE INDEX item_versions_preparation_id_item_id_item_version_key ON preparation.item_versions USING btree (preparation_id, item_id, item_version)`
+- `item_versions_revision_id_key` · `CREATE UNIQUE INDEX item_versions_revision_id_key ON preparation.item_versions USING btree (revision_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON preparation.item_versions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of mentions (inferred) · [`routine:api.preparation_recover(uuid,uuid,text)`](routine-api-preparation-recover-725feefce0.md)
+- Target of reads (inferred) · [`routine:api.preparation_compare(uuid,uuid,uuid)`](routine-api-preparation-compare-d065781271.md), [`routine:api.preparation_history(uuid,uuid,integer,integer)`](routine-api-preparation-history-32fbdcbc17.md), [`routine:api.preparation_read(uuid,uuid,integer,integer)`](routine-api-preparation-read-a4d542bdbc.md), [`routine:api.preparation_recover(uuid,uuid,text)`](routine-api-preparation-recover-725feefce0.md), [`routine:api.preparation_recovery_preview(uuid,uuid,uuid,text[])`](routine-api-preparation-recovery-preview-d8ad69ca05.md), [`routine:api.sync_stage(uuid,uuid,jsonb)`](routine-api-sync-stage-9beab0fda4.md), [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md), [`routine:preparation."freeze"(uuid,uuid,text,uuid[])`](routine-preparation-freeze-5dc6572950.md), [`routine:preparation.body(uuid)`](routine-preparation-body-06dcf5dcb1.md), [`routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])`](routine-preparation-write-item-6b0e87cf6a.md)
+- Target of references (catalogue) · [`constraint:cards.value_evidence.value_evidence_item_version_fkey`](table-cards-value-evidence.md), [`constraint:preparation.item_versions.item_versions_preparation_id_item_id_prior_fkey`](table-preparation-item-versions.md), [`constraint:preparation.items.item_head`](table-preparation-items.md), [`constraint:preparation.members.members_preparation_id_item_id_item_version_fkey`](table-preparation-members.md), [`constraint:preparation.proposals.proposals_selected_version_fkey`](table-preparation-proposals.md), [`constraint:preparation.recovery_origins.recovery_origins_item_version_fkey`](table-preparation-recovery-origins.md), [`constraint:preparation.recovery_origins.recovery_origins_origin_fkey`](table-preparation-recovery-origins.md), [`constraint:preparation.recovery_previews.recovery_previews_preparation_id_item_id_item_version_fkey`](table-preparation-recovery-previews.md), [`constraint:preparation.recovery_previews.recovery_previews_preparation_id_item_id_origin_fkey`](table-preparation-recovery-previews.md), [`constraint:preparation.recovery_previews.recovery_previews_result_fkey`](table-preparation-recovery-previews.md), [`constraint:preparation.sync_entries.sync_entries_item_version_fkey`](table-preparation-sync-entries.md)
+- Target of writes (inferred) · [`routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])`](routine-preparation-write-item-6b0e87cf6a.md)

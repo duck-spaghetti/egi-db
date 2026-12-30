@@ -25,6 +25,7 @@ The SQL and database indexes describe the installed contract on this branch.
 | Vocabolari · Vocabularies | [taxonomy](domains/taxonomy.md) | [Releases](contracts/references.md) |
 | Lingue · Wording | [i18n](domains/i18n.md) | [Translations](contracts/references.md) |
 | Schede · Service descriptions | [cards](domains/cards.md) | [Payload and hours](contracts/cards.md) |
+| Preparazioni · Private work | [preparation](domains/preparation.md) | [Versioned sync](contracts/preparation.md) |
 
 ## Guide operative · How to
 

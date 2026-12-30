@@ -1,0 +1,21 @@
+# preparation.create_private(uuid,uuid,text,timestamp with time zone,uuid)
+
+[Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `007_preparation`
+
+`(who uuid, key uuid, title text, expiry timestamp with time zone, intake uuid) → uuid`
+
+plpgsql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Calls (inferred) · [`routine:access.allowed(uuid,text,uuid,text)`](routine-access-allowed-84b5caf35c.md), [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.has_text(text)`](routine-access-has-text-c8f8055835.md), [`routine:access.open_scope(text,uuid,uuid,text[])`](routine-access-open-scope-42e4d85b5a.md), [`routine:preparation.live(uuid)`](routine-preparation-live-817b6653a9.md)
+- Mentions (inferred) · [`table:preparation.preparations`](table-preparation-preparations.md)
+- Reads (inferred) · [`table:preparation.preparations`](table-preparation-preparations.md)
+- Target of calls (inferred) · [`routine:api.preparation_create(uuid,text,timestamp with time zone)`](routine-api-preparation-create-27eac0beb1.md)
+- Writes (inferred) · [`table:preparation.history`](table-preparation-history.md), [`table:preparation.preparations`](table-preparation-preparations.md)

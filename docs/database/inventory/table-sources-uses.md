@@ -42,4 +42,4 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 
 - Target of owned by (catalogue) · [`sequence:sources.uses_use_id_seq`](sequence-sources-uses-use-id-seq.md)
 - Target of reads (inferred) · [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md)
-- Target of writes (inferred) · [`routine:api.evidence_use(uuid,uuid,text,text,boolean)`](routine-api-evidence-use-91f65bcf9e.md)
+- Target of writes (inferred) · [`routine:api.evidence_use(uuid,uuid,text,text,boolean)`](routine-api-evidence-use-91f65bcf9e.md), [`routine:api.preparation_link(uuid,uuid,bigint,uuid)`](routine-api-preparation-link-af6eb61a1a.md)

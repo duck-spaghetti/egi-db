@@ -1,0 +1,18 @@
+# preparation.live(uuid)
+
+[Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `007_preparation`
+
+`(pid uuid) → boolean`
+
+sql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Reads (inferred) · [`table:preparation.preparations`](table-preparation-preparations.md)
+- Target of calls (inferred) · [`routine:preparation.authorize(uuid,text,boolean,uuid,boolean)`](routine-preparation-authorize-91ca275bb4.md), [`routine:preparation.create_private(uuid,uuid,text,timestamp with time zone,uuid)`](routine-preparation-create-private-fa32fec6b3.md)

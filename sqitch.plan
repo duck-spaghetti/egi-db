@@ -8,3 +8,4 @@
 004_sources [002_access] 2026-12-30T00:03:00Z Marco <mfederici@proton.me> # Register sources and retain original evidence, acquisition and recovery
 005_references [004_sources] 2026-12-30T00:04:00Z Marco <mfederici@proton.me> # Reference address builds, vocabulary releases and translations
 006_cards [005_references] 2026-12-30T00:05:00Z Marco <mfederici@proton.me> # Typed organization, location and service revisions and site bindings
+007_preparation [006_cards] 2026-12-30T00:06:00Z Marco <mfederici@proton.me> # Versioned preparation, evidence, replay, sync and recovery

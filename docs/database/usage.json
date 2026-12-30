@@ -241,6 +241,18 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.edition_receipts(uuid,uuid)": [
+      "planned",
+      "List complete receipts visible under current rights."
+    ],
+    "routine:api.edition_seal(uuid,uuid,uuid,jsonb)": [
+      "planned",
+      "Pin verified parsed members and counts into one idempotent delivery receipt."
+    ],
+    "routine:api.edition_value(uuid,uuid,text,text,jsonb)": [
+      "planned",
+      "Resolve a typed JSON or CSV selector against the exact captured record."
+    ],
     "routine:api.evidence_alias(uuid,text,text,uuid,uuid)": [
       "planned",
       "Resolve a historical reference or pin it exactly once."
@@ -297,6 +309,78 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.preparation_compare(uuid,uuid,uuid)": [
+      "planned",
+      "Compare two frozen selections by stable item identity."
+    ],
+    "routine:api.preparation_create(uuid,text,timestamp with time zone)": [
+      "planned",
+      "Create or replay an empty preparation and grant its creator scoped capabilities."
+    ],
+    "routine:api.preparation_freeze(uuid,uuid,bigint,text,uuid[])": [
+      "planned",
+      "Pin the requested working versions, including non-service items."
+    ],
+    "routine:api.preparation_history(uuid,uuid,integer,integer)": [
+      "planned",
+      "Read attributed actions or the exact versions of one item."
+    ],
+    "routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)": [
+      "planned",
+      "Verify transient bytes, passages and assertions before storing observations and proposals."
+    ],
+    "routine:api.preparation_inputs(uuid,uuid,integer,integer)": [
+      "planned",
+      "Inspect authorized acquisitions and runs or exact observations and proposals."
+    ],
+    "routine:api.preparation_link(uuid,uuid,bigint,uuid)": [
+      "planned",
+      "Link a verified original under separate workspace and source evidence grants."
+    ],
+    "routine:api.preparation_list(boolean)": [
+      "planned",
+      "List live workspaces accessible to the verified caller, optionally including recoverable trash."
+    ],
+    "routine:api.preparation_original(uuid,uuid,uuid)": [
+      "planned",
+      "Read an authorized original or exact named derivative from this workspace."
+    ],
+    "routine:api.preparation_passage(uuid,uuid)": [
+      "planned",
+      "Retrieve one authorized assertion with exact record, source and recipe context."
+    ],
+    "routine:api.preparation_read(uuid,uuid,integer,integer)": [
+      "planned",
+      "Page through a private workspace or one exact selection."
+    ],
+    "routine:api.preparation_recover(uuid,uuid,text)": [
+      "planned",
+      "Create one new private version from a still-current preview."
+    ],
+    "routine:api.preparation_recovery_preview(uuid,uuid,uuid,text[])": [
+      "planned",
+      "Compare selected historical fields on the same item before restoration."
+    ],
+    "routine:api.preparation_relate(uuid,uuid,uuid,text,bigint,text)": [
+      "planned",
+      "Record a source-level pair decision against the expected revision."
+    ],
+    "routine:api.preparation_relations(uuid)": [
+      "planned",
+      "List the latest scoped assertions about producer identity pairs."
+    ],
+    "routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)": [
+      "planned",
+      "Pin a recipe and parameters for an attributed run."
+    ],
+    "routine:api.preparation_save(uuid,uuid,jsonb,text)": [
+      "planned",
+      "Save an atomic batch of selected typed or partial items against exact heads."
+    ],
+    "routine:api.preparation_trash(uuid,bigint,boolean,text)": [
+      "planned",
+      "Trash or restore a managed ordinary workspace against an expected revision."
+    ],
     "routine:api.read_invitation(text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -344,6 +428,18 @@
     "routine:api.source_register(uuid,jsonb)": [
       "planned",
       "Register descriptive metadata once per actor and request key, without admitting it."
+    ],
+    "routine:api.sync_confirm(uuid,uuid,text[])": [
+      "planned",
+      "Confirm a live comparison once, recording individual input errors without discarding valid rows."
+    ],
+    "routine:api.sync_history(uuid,uuid,integer)": [
+      "planned",
+      "Inspect confirmed batches, retained discrepancies and selective retries."
+    ],
+    "routine:api.sync_stage(uuid,uuid,jsonb)": [
+      "planned",
+      "Stage an importer comparison of source keys and exact prior heads."
     ],
     "routine:api.territories()": [
       "planned",
@@ -429,11 +525,19 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:cards.elements(jsonb,integer)": [
       "internal",
       "Internal operation under the domain owner"
     ],
     "routine:cards.eligible(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.fields(jsonb)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -565,6 +669,74 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:preparation.\"freeze\"(uuid,uuid,text,uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.assertion_source(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.authorize(uuid,text,boolean,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.body(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.check_pin(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.create_private(uuid,uuid,text,timestamp with time zone,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.csv_fields(text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.edition_receipt(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.live(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.note(uuid,uuid,text,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.observe(uuid,uuid,uuid,uuid,uuid,uuid,integer,jsonb,bytea,text,text,jsonb,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.remember(uuid,uuid,uuid,text,jsonb,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.replayed(uuid,uuid,uuid,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.require_acquisition(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.resolve_path(jsonb,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.sync_result(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:sources.add_location(uuid,jsonb,boolean)": [
       "internal",
       "Internal operation under the domain owner"
@@ -648,6 +820,10 @@
     "schema:i18n": [
       "internal",
       "Original texts, exact translations and review history independent of delivery languages."
+    ],
+    "schema:preparation": [
+      "internal",
+      "Private workspaces, exact evidence, versioned selections, recovery and importer confirmation."
     ],
     "schema:sources": [
       "internal",
@@ -829,6 +1005,14 @@
       "internal",
       "Delivery, declared status and editorial fields of a service revision."
     ],
+    "table:cards.value_decisions": [
+      "internal",
+      "Field-level choice, including the basis for unchanged or recovered values."
+    ],
+    "table:cards.value_evidence": [
+      "internal",
+      "Original assertion or selected source item supporting or disputing a choice."
+    ],
     "table:geo.active_address_builds": [
       "internal",
       "Compare-and-swap pointer for the Rome reference dataset."
@@ -884,6 +1068,114 @@
     "table:i18n.translations": [
       "internal",
       "A human or machine candidate for an exact original in one catalogue."
+    ],
+    "table:preparation.acquisition_links": [
+      "internal",
+      "Authorized reuse of an original, independent of all other workspaces."
+    ],
+    "table:preparation.acquisition_records": [
+      "internal",
+      "Exact original or named extraction used for an observation."
+    ],
+    "table:preparation.assertions": [
+      "internal",
+      "One literal claim supported by a precise passage."
+    ],
+    "table:preparation.edition_members": [
+      "internal",
+      "A parsed acquisition and exact index run within a delivery."
+    ],
+    "table:preparation.editions": [
+      "internal",
+      "Complete receipt for a verified ordered delivery in one preparation."
+    ],
+    "table:preparation.history": [
+      "internal",
+      "Attributed workspace events in revision order, without original documents."
+    ],
+    "table:preparation.interpretations": [
+      "internal",
+      "An attributed, version-specific reading of a normalized claim."
+    ],
+    "table:preparation.item_versions": [
+      "internal",
+      "One immutable work version, with a private draft or exact typed revision."
+    ],
+    "table:preparation.items": [
+      "internal",
+      "Stable item and its working head. An item can precede a typed description."
+    ],
+    "table:preparation.locators": [
+      "internal",
+      "A verified byte range and optional typed JSON path in the observed file."
+    ],
+    "table:preparation.members": [
+      "internal",
+      "One item version per item included in a frozen preparation version."
+    ],
+    "table:preparation.normalized_subjects": [
+      "internal",
+      "One normalized subject from a source record. No entity is implied."
+    ],
+    "table:preparation.preparations": [
+      "internal",
+      "Flexible private container, possibly empty or limited to originals and partial records."
+    ],
+    "table:preparation.processing_runs": [
+      "internal",
+      "Attributed execution of a pinned recipe with its exact parameters."
+    ],
+    "table:preparation.proposals": [
+      "internal",
+      "A selectable suggestion from an interpretation or authorized job."
+    ],
+    "table:preparation.recipe_versions": [
+      "internal",
+      "Frozen parsing, normalization and mapping rules."
+    ],
+    "table:preparation.recipes": [
+      "internal",
+      "Stable code for a reusable processing recipe."
+    ],
+    "table:preparation.record_versions": [
+      "internal",
+      "Observed raw value of one record within one run."
+    ],
+    "table:preparation.records": [
+      "internal",
+      "Stable producer record identity in a workspace."
+    ],
+    "table:preparation.recovery_origins": [
+      "internal",
+      "Historical item version supplying a selectively restored field."
+    ],
+    "table:preparation.recovery_previews": [
+      "internal",
+      "Bounded field-level recovery comparison for one unchanged item head."
+    ],
+    "table:preparation.requests": [
+      "internal",
+      "Immutable request digests and receipts scoped to workspace and actor."
+    ],
+    "table:preparation.subject_links": [
+      "internal",
+      "Attributed source link, separation or removal of a link between two service items."
+    ],
+    "table:preparation.sync_entries": [
+      "internal",
+      "Outcome for one producer key, including missing and rejected observations."
+    ],
+    "table:preparation.sync_plans": [
+      "internal",
+      "Time-limited importer comparison bound to the current workspace revision."
+    ],
+    "table:preparation.sync_versions": [
+      "internal",
+      "Confirmed source input and exact optional key selection."
+    ],
+    "table:preparation.versions": [
+      "internal",
+      "One frozen selection in the preparation history."
     ],
     "table:sources.acquisitions": [
       "internal",

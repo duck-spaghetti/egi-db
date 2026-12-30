@@ -49,6 +49,6 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 ## Connections
 
 - Target of mentions (inferred) · [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)
-- Target of reads (inferred) · [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md), [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)
-- Target of references (catalogue) · [`constraint:sources.cm_aliases.cm_aliases_acquisition_id_extraction_id_fkey`](table-sources-cm-aliases.md)
+- Target of reads (inferred) · [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md), [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)
+- Target of references (catalogue) · [`constraint:preparation.acquisition_records.acquisition_records_acquisition_id_extraction_id_fkey`](table-preparation-acquisition-records.md), [`constraint:sources.cm_aliases.cm_aliases_acquisition_id_extraction_id_fkey`](table-sources-cm-aliases.md)
 - Target of writes (inferred) · [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md)

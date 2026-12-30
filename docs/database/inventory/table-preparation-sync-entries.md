@@ -1,0 +1,38 @@
+# preparation.sync_entries
+
+[Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
+
+Outcome for one producer key, including missing and rejected observations.
+
+**table** · internal · `007_preparation`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `sync_version` | `uuid` | no |  | Confirmed source batch, including individual refusal outcomes. |
+| `item_key` | `text` | no |  | Stable record key in this workspace. Preserve case and leading zeroes. |
+| `item_version` | `uuid` | yes |  | Immutable exact version of a source item. |
+| `status` | `text` | no |  | Current lifecycle state. |
+| `failure` | `text` | yes |  | Safe SQLSTATE or discrepancy code. Null for success. |
+
+## Keys and rules
+
+- `sync_entries_item_version_fkey` · `FOREIGN KEY (item_version) REFERENCES preparation.item_versions(item_version)`
+  - 0..many children to 0..1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `sync_entries_pkey` · `PRIMARY KEY (sync_version, item_key)`
+- `sync_entries_status_check` · `CHECK ((status = ANY (ARRAY['applied'::text, 'unchanged'::text, 'missing'::text, 'conflict'::text, 'rejected'::text, 'skipped'::text])))`
+- `sync_entries_sync_version_fkey` · `FOREIGN KEY (sync_version) REFERENCES preparation.sync_versions(sync_version)`
+  - 0..many children to 1 parent · [`table:preparation.sync_versions`](table-preparation-sync-versions.md)
+- `sync_entries_pkey` · `CREATE UNIQUE INDEX sync_entries_pkey ON preparation.sync_entries USING btree (sync_version, item_key)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON preparation.sync_entries FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:preparation.sync_result(uuid)`](routine-preparation-sync-result-5f8948742d.md)
+- Target of writes (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)

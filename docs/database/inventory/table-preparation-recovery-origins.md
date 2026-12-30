@@ -1,0 +1,32 @@
+# preparation.recovery_origins
+
+[Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
+
+Historical item version supplying a selectively restored field.
+
+**table** · internal · `007_preparation`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `item_version` | `uuid` | no |  | Immutable exact version of a source item. |
+| `field` | `text` | no |  | Field path within the described entity. |
+| `origin` | `uuid` | no |  | Item version that supplied this recovered field. |
+
+## Keys and rules
+
+- `recovery_origins_item_version_fkey` · `FOREIGN KEY (item_version) REFERENCES preparation.item_versions(item_version)`
+  - 0..many children to 1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `recovery_origins_origin_fkey` · `FOREIGN KEY (origin) REFERENCES preparation.item_versions(item_version)`
+  - 0..many children to 1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `recovery_origins_pkey` · `PRIMARY KEY (item_version, field)`
+- `recovery_origins_pkey` · `CREATE UNIQUE INDEX recovery_origins_pkey ON preparation.recovery_origins USING btree (item_version, field)`
+
+## Connections
+
+- Target of writes (inferred) · [`routine:api.preparation_recover(uuid,uuid,text)`](routine-api-preparation-recover-725feefce0.md)

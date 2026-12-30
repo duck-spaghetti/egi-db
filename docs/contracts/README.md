@@ -12,6 +12,7 @@ Do not put a private schema in an application search path.
 - [Sources, acquisition, retention and backup](sources.md)
 - [Territories, address builds, vocabulary and translation](references.md)
 - [Typed card payloads and hours](cards.md)
+- [Private work, recovery and importer confirmation](preparation.md)
 
 ## Errors and transactions
 

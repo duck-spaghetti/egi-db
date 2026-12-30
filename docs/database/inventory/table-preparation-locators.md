@@ -1,0 +1,38 @@
+# preparation.locators
+
+[Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
+
+A verified byte range and optional typed JSON path in the observed file.
+
+**table** · internal · `007_preparation`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `locator_id` | `uuid` | no | gen_random_uuid() | Verifiable byte span in an exact original or extraction. |
+| `record_version` | `uuid` | no |  | Exact captured instance of a record. |
+| `acquisition_id` | `uuid` | no |  | Exact observation of an original, independent of byte identity. |
+| `start_byte` | `bigint` | no |  | Inclusive zero-based offset into the verified bytes. |
+| `end_byte` | `bigint` | no |  | Exclusive byte offset, never beyond the end of the file. |
+| `path` | `jsonb` | yes |  | Typed absolute JSON path with numeric array indices. Null for CSV or text. |
+| `quote` | `text` | no |  | Exact decoded excerpt, private to authorized evidence readers. |
+
+## Keys and rules
+
+- `locators_check` · `CHECK ((end_byte > start_byte))`
+- `locators_pkey` · `PRIMARY KEY (locator_id)`
+- `locators_record_version_acquisition_id_fkey` · `FOREIGN KEY (record_version, acquisition_id) REFERENCES preparation.acquisition_records(record_version, acquisition_id)`
+  - 0..many children to 1 parent · [`table:preparation.acquisition_records`](table-preparation-acquisition-records.md)
+- `locators_start_byte_check` · `CHECK ((start_byte >= 0))`
+- `locators_pkey` · `CREATE UNIQUE INDEX locators_pkey ON preparation.locators USING btree (locator_id)`
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.edition_value(uuid,uuid,text,text,jsonb)`](routine-api-edition-value-affe1abf53.md), [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.preparation_passage(uuid,uuid)`](routine-api-preparation-passage-001998925f.md), [`routine:preparation.assertion_source(uuid,uuid,boolean)`](routine-preparation-assertion-source-d46a87c09e.md)
+- Target of references (catalogue) · [`constraint:preparation.assertions.assertions_locator_id_fkey`](table-preparation-assertions.md)
+- Target of writes (inferred) · [`routine:preparation.observe(uuid,uuid,uuid,uuid,uuid,uuid,integer,jsonb,bytea,text,text,jsonb,text)`](routine-preparation-observe-0c0f22df42.md)

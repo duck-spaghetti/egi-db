@@ -1,0 +1,53 @@
+# cards.value_decisions
+
+[Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-cards.md)
+
+Field-level choice, including the basis for unchanged or recovered values.
+
+**table** · internal · `007_preparation`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Immutable revisions preserve explicit clears, sites and evidence for older releases.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `decision_id` | `uuid` | no | gen_random_uuid() | Attributed field-level decision. |
+| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `field` | `text` | no |  | Field path within the described entity. |
+| `binding_id` | `uuid` | yes |  | Service-to-location binding key. Null on a common service fact. |
+| `present` | `boolean` | no |  | False for an omitted field. JSON null remains a present value. |
+| `value` | `jsonb` | yes |  | Selected JSON value, SQL null only when absent. |
+| `mode` | `text` | no |  | Provenance of this choice including explicit clear, recovery and original authorship. |
+| `basis` | `uuid` | yes |  | Prior or selected decision retaining exact lineage. Null for an independent value. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+
+## Keys and rules
+
+- `value_decisions_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `value_decisions_basis_fkey` · `FOREIGN KEY (basis) REFERENCES cards.value_decisions(decision_id)`
+  - 0..many children to 0..1 parent · [`table:cards.value_decisions`](table-cards-value-decisions.md)
+- `value_decisions_check` · `CHECK ((present = (value IS NOT NULL)))`
+- `value_decisions_field_check` · `CHECK (access.has_text(field))`
+- `value_decisions_mode_check` · `CHECK ((mode = ANY (ARRAY['authored'::text, 'source'::text, 'carried'::text, 'cleared'::text, 'omitted'::text, 'recovered'::text, 'observed'::text])))`
+- `value_decisions_pkey` · `PRIMARY KEY (decision_id)`
+- `value_decisions_reason_check` · `CHECK (access.has_text(reason))`
+- `value_decisions_revision_id_field_key` · `UNIQUE (revision_id, field)`
+- `value_decisions_revision_id_fkey` · `FOREIGN KEY (revision_id) REFERENCES cards.entity_revisions(revision_id)`
+  - 0..many children to 1 parent · [`table:cards.entity_revisions`](table-cards-entity-revisions.md)
+- `value_decisions_pkey` · `CREATE UNIQUE INDEX value_decisions_pkey ON cards.value_decisions USING btree (decision_id)`
+- `value_decisions_revision_id_field_key` · `CREATE UNIQUE INDEX value_decisions_revision_id_field_key ON cards.value_decisions USING btree (revision_id, field)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON cards.value_decisions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of mentions (inferred) · [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)
+- Target of reads (inferred) · [`routine:api.preparation_history(uuid,uuid,integer,integer)`](routine-api-preparation-history-32fbdcbc17.md), [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)
+- Target of references (catalogue) · [`constraint:cards.value_decisions.value_decisions_basis_fkey`](table-cards-value-decisions.md), [`constraint:cards.value_evidence.value_evidence_decision_id_fkey`](table-cards-value-evidence.md)
+- Target of writes (inferred) · [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)
