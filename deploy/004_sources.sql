@@ -538,11 +538,17 @@ BEGIN
         VALUES(p_acquisition,who,p_reason) ON CONFLICT DO NOTHING;
 END $$;
 
+-- Extended by operations after the catalogue contracts are installed.
+CREATE FUNCTION sources.registry_policy() RETURNS jsonb
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+    SELECT '{"catalogues":{},"preparations":{}}'::jsonb
+$$;
+
 -- Snapshot is an allow-list, not a series of instructions to grant access.
 -- Recovery may remove rights present in an older dump but never add them.
 CREATE FUNCTION sources.registry_snapshot() RETURNS jsonb
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
-    SELECT jsonb_build_object('format','egi-registry/3','high',
+    SELECT jsonb_build_object('format','egi-registry/3','policy',sources.registry_policy(),'high',
         (SELECT coalesce(max(event_id),0) FROM sources.registry_events),
         'grants',(SELECT coalesce(jsonb_agg(to_jsonb(g)-'granted_by'-'granted_at'
             ORDER BY kind,resource_id,actor_id,capability),'[]') FROM access.grants g),
@@ -608,7 +614,7 @@ BEGIN
     IF frozen.manifest IS NOT NULL THEN RETURN frozen.manifest; END IF;
     INSERT INTO sources.backup_contents SELECT p_backup,content_id FROM sources.contents;
     UPDATE sources.backup_sets SET manifest=jsonb_build_object('backup_id',p_backup,
-        'contents',sources.content_manifest(),'registry_high',
+        'contents',sources.content_manifest(),'policy',sources.registry_policy(),'registry_high',
         (SELECT coalesce(max(event_id),0) FROM sources.registry_events)) WHERE backup_id=p_backup
         RETURNING manifest INTO frozen.manifest;
     RETURN frozen.manifest;

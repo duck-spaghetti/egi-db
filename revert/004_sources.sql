@@ -21,6 +21,7 @@ DROP FUNCTION
     api.registry_ack,
     api.registry_export,
     sources.registry_snapshot,
+    sources.registry_policy,
     api.evidence_suppress,
     sources.record_revocation,
     api.registry_begin,

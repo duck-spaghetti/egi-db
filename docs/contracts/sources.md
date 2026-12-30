@@ -106,3 +106,13 @@ head pending **before** revocation, disabling a principal or suppression.
 
 The restore process treats this registry as a ceiling on recovered rights.
 Keep clients disconnected throughout [structural recovery](../operations/structural-recovery.md).
+
+## Restrictions after backup
+
+An unexpired backup also protects each included catalogue and preparation.
+Use the same pending marker and `api.registry_begin` in the transaction
+that changes visibility, protects contacts or trashes the preparation.
+An unfinished backup protects all resources. The registry records policy
+versions so [restoration](operations.md) can quarantine a catalogue
+whose saved data predates a new restriction. Failure to acquire a fence
+raises `55000`. Prepare a new nonce, never reuse an acknowledged marker.

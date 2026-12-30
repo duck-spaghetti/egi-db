@@ -69,6 +69,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:access.audit_roles()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:access.authorize(boolean)": [
       "internal",
       "Internal operation under the domain owner"
@@ -493,6 +497,10 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.maintenance_sweep(integer,boolean)": [
+      "planned",
+      "Inspect or retire bounded batches of expired private data and uncertain work."
+    ],
     "routine:api.oidc_account(text,text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -500,6 +508,10 @@
     "routine:api.open_session(uuid,text,text,boolean)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.operations_queue(integer,integer)": [
+      "planned",
+      "List identifiers of outstanding operations without evidence, contacts or inputs."
     ],
     "routine:api.password_material(text)": [
       "planned",
@@ -665,6 +677,14 @@
       "planned",
       "Save a private submission against an exact target or create a draft in Segnalazioni."
     ],
+    "routine:api.restore_close(uuid,uuid,text,timestamp with time zone)": [
+      "planned",
+      "Close all normal entrypoints against a trusted secondary digest and retire outstanding sessions."
+    ],
+    "routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)": [
+      "planned",
+      "Validate the leased registry, manifest and copies, then reduce recovered authority and invalidate releases."
+    ],
     "routine:api.retention_plan()": [
       "planned",
       "Inspect conservative 90-day eligibility and blockers without deleting bytes."
@@ -676,6 +696,10 @@
     "routine:api.revoke_session(uuid)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.role_audit()": [
+      "planned",
+      "Identify indirect mixed or privileged logins and unintended relation grants."
     ],
     "routine:api.service_area(uuid,uuid,uuid,uuid,boolean,text)": [
       "planned",
@@ -1289,7 +1313,19 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:sources.policy_loss()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:sources.record_revocation()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.recovery_actor()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.registry_policy()": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -1968,6 +2004,10 @@
     "table:sources.resources": [
       "internal",
       "One monitored upstream document or stream belonging to a source."
+    ],
+    "table:sources.restore_attempts": [
+      "internal",
+      "One-use lease authorizing controlled recovery of a previously exported backup."
     ],
     "table:sources.storage_locations": [
       "internal",

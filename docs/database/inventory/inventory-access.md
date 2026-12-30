@@ -7,6 +7,7 @@
 
 - [`routine:access.actor(boolean,uuid,uuid,boolean)`](routine-access-actor-5eefcded15.md)
 - [`routine:access.allowed(uuid,text,uuid,text)`](routine-access-allowed-84b5caf35c.md)
+- [`routine:access.audit_roles()`](routine-access-audit-roles-51239e5237.md)
 - [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md)
 - [`routine:access.bootstrap_admin(text,text,text)`](routine-access-bootstrap-admin-16edad18f6.md)
 - [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md)

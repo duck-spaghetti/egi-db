@@ -33,6 +33,6 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.registry_ack(uuid,text)`](routine-api-registry-ack-103b5dc71f.md), [`routine:api.registry_begin(uuid)`](routine-api-registry-begin-37178c14b0.md), [`routine:api.registry_export()`](routine-api-registry-export-b79c4ec05d.md), [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)
+- Target of reads (inferred) · [`routine:api.operations_queue(integer,integer)`](routine-api-operations-queue-6e448111b1.md), [`routine:api.registry_ack(uuid,text)`](routine-api-registry-ack-103b5dc71f.md), [`routine:api.registry_begin(uuid)`](routine-api-registry-begin-37178c14b0.md), [`routine:api.registry_export()`](routine-api-registry-export-b79c4ec05d.md), [`routine:sources.policy_loss()`](routine-sources-policy-loss-807f430815.md), [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)
 - Target of references (catalogue) · [`constraint:sources.registry_events.registry_events_nonce_fkey`](table-sources-registry-events.md)
-- Target of writes (inferred) · [`routine:api.registry_ack(uuid,text)`](routine-api-registry-ack-103b5dc71f.md), [`routine:api.registry_begin(uuid)`](routine-api-registry-begin-37178c14b0.md)
+- Target of writes (inferred) · [`routine:api.registry_ack(uuid,text)`](routine-api-registry-ack-103b5dc71f.md), [`routine:api.registry_begin(uuid)`](routine-api-registry-begin-37178c14b0.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)

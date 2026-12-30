@@ -36,4 +36,4 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 ## Connections
 
 - Target of reads (inferred) · [`routine:sources.available(uuid)`](routine-sources-available-93ca378010.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
-- Target of writes (inferred) · [`routine:api.evidence_suppress(uuid,uuid,text)`](routine-api-evidence-suppress-b2b4c9aef6.md)
+- Target of writes (inferred) · [`routine:api.evidence_suppress(uuid,uuid,text)`](routine-api-evidence-suppress-b2b4c9aef6.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)

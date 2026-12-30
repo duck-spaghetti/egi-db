@@ -30,4 +30,4 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md)
-- Target of writes (inferred) · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md)
+- Target of writes (inferred) · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)

@@ -1,0 +1,18 @@
+# access.audit_roles()
+
+[Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/operations.md) · [Index](inventory-access.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `013_operations`
+
+`() → TABLE(principal name, issue text)`
+
+sql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Reads (inferred) · [`table:access.actors`](table-access-actors.md)
+- Target of calls (inferred) · [`routine:api.role_audit()`](routine-api-role-audit-eeb99527cc.md)

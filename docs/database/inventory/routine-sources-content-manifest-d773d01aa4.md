@@ -15,4 +15,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Reads (inferred) · [`table:sources.contents`](table-sources-contents.md), [`table:sources.storage_locations`](table-sources-storage-locations.md)
-- Target of calls (inferred) · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md)
+- Target of calls (inferred) · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)

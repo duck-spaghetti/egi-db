@@ -1,0 +1,88 @@
+# Recover a snapshot and run maintenance
+
+[Home](../README.md) · [Backup protocol](sources.md) · [Operator guide](../operations/structural-recovery.md) · [Permissions](access.md)
+
+## Who may reopen a database?
+
+The designated `egi_evidence_backup` login must still be a direct,
+unprivileged member and match the registered name **and OID**. Restore
+into an isolated, disconnected database. Keep network access closed
+throughout the procedure. A rebuild on a different cluster needs an
+explicitly reviewed operator reconciliation of identities offline before
+first access. An unrecognized login fails closed. Never equate two actors
+by a reused role name.
+
+Use the current **independent** secondary head. The secondary store must
+prevent concurrent updates while it issues a one-use lease. Require its
+receipt, backup identity, registry and digest. Refuse an unavailable,
+stale or pending head. SQL checks the digest and high-water mark supplied
+by this trusted operator. It cannot observe a newer external head by itself.
+
+1. Restore the exact exported database snapshot including the Sqitch
+   registry. Reconnect as the backup login. Use a fresh UUID and a finite
+   expiry of at most an hour. Commit this call alone.
+2. Copy secondary objects into a fresh namespace. Re-read all bytes and
+   compare SHA-256 and length against the frozen manifest. Report one
+   verified descriptor per distinct content. Keep old paths private.
+3. Reopen using the original frozen manifest, completion receipt and
+   independent head. SQL requires a different transaction. Check the
+   counters in the result. A failure rolls back every location and
+   preserves closure. Renew an expired lease using another nonce.
+4. Commit, publish the freshly exported high-water mark externally and
+   acknowledge it. Review effective grants, outstanding reservations
+   and quarantined catalogues before reconnecting consumers.
+
+```sql
+BEGIN;
+SELECT api.restore_close(:backup,:nonce,:head_digest,clock_timestamp()+interval '20 minutes');
+COMMIT;
+BEGIN;
+SELECT api.restore_open(:nonce,:manifest,:secondary_receipt,:registry,:verified_copies);
+COMMIT;
+SELECT api.registry_export();
+-- Persist and verify the returned head on secondary storage before acknowledging.
+SELECT api.registry_ack(:nonce,:new_digest);
+```
+
+Pass the `registry` object of the export directly. Its `format` is
+`egi-registry/3`. It contains `high`, `enabled`, `grants`, `suppressed` and
+`policy`. The latter maps catalogues to their current restriction version
+and recoverable preparations to `true`. The digest covers this JSONB
+value. Each member of `verified_copies` is a receipt from the
+[storage protocol](sources.md) plus `content_id`. A missing copy fails
+with `22023`, mismatched bytes with `22000`, changed digest, stale lease
+or replay with `40001`.
+
+Access can only shrink. Revocations and suppressions survive recovery.
+Sessions, invitations and outstanding AI work are retired. Removed work
+is trashed and mismatched catalogues are disabled until separately rebuilt
+and reviewed by an operator. Approval and publication grants for machines
+must be reissued deliberately. All public selectors are cleared and
+cached projections invalidated. Use [publication](publication.md) to
+review what may return to Map. A structural restore publishes nothing.
+
+## Inspect and retire expired data
+
+Use a separate registered `egi_maintenance` login. Start in dry-run mode.
+
+```sql
+SELECT * FROM api.role_audit();
+SELECT * FROM api.operations_queue(50,0);
+SELECT api.maintenance_sweep(100,false);
+SELECT api.maintenance_sweep(100,true);
+```
+
+An empty audit is expected. Investigate mixed, indirect, privileged or
+unbound logins and direct relation grants before opening access.
+The paged queue exposes identifiers for incomplete intents, backups,
+registry updates, budget reservations and quarantined catalogues. It
+contains no submitted contact details or evidence.
+
+The sweep applies the limit independently to each category, skips rows
+locked elsewhere and records applied counts. Recheck until the dry run is
+empty. Request bindings expire after a day. Intake contact details expire
+after 90 days. Geocoding cache entries use their individual expiry.
+Terminal AI inputs and redaction spans are cleared after 30 days.
+An expired dispatched job becomes uncertain and retains its budget
+reservation for [manual reconciliation](ai.md). A sweep never deletes
+original documents, financial events, observations or editorial history.

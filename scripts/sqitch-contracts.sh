@@ -48,6 +48,7 @@ for file in tests/contract/[0-9][0-9]-*.sql; do
 done
 "$EGI_PYTHON" tests/clients/transport.py
 "$EGI_PYTHON" tests/clients/races.py
+"$EGI_PYTHON" tests/clients/recovery.py
 
 # A refused first step must leave both registry and application rows unchanged.
 state() {

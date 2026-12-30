@@ -47,6 +47,7 @@ BEGIN
         'api.registry_begin',
         'sources.record_revocation',
         'api.evidence_suppress',
+        'sources.registry_policy',
         'sources.registry_snapshot',
         'api.registry_export',
         'api.registry_ack',

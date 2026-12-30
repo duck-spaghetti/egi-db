@@ -11,7 +11,10 @@
 - [`routine:sources.content_manifest()`](routine-sources-content-manifest-d773d01aa4.md)
 - [`routine:sources.describe_object(uuid,uuid)`](routine-sources-describe-object-f4d5269cad.md)
 - [`routine:sources.own_intent(uuid,boolean)`](routine-sources-own-intent-45dea2b64b.md)
+- [`routine:sources.policy_loss()`](routine-sources-policy-loss-807f430815.md)
 - [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)
+- [`routine:sources.recovery_actor()`](routine-sources-recovery-actor-7af27bf62e.md)
+- [`routine:sources.registry_policy()`](routine-sources-registry-policy-6a0d384119.md)
 - [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
 - [`routine:sources.validate_descriptor(jsonb)`](routine-sources-validate-descriptor-5a7bc55c50.md)
 
@@ -37,6 +40,7 @@
 - [`table:sources.registry_events`](table-sources-registry-events.md)
 - [`table:sources.registry_fences`](table-sources-registry-fences.md)
 - [`table:sources.resources`](table-sources-resources.md)
+- [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
 - [`table:sources.storage_locations`](table-sources-storage-locations.md)
 - [`table:sources.suppressions`](table-sources-suppressions.md)
 - [`table:sources.uses`](table-sources-uses.md)

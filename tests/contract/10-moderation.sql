@@ -85,5 +85,14 @@ SELECT api.preparation_save(:'site',gen_random_uuid(),jsonb_build_array(jsonb_bu
 SELECT pg_temp.expect_error(format('SELECT api.position_observe(%L,%L,%L,12,41,''street'',''late'')',
     :'site',:'lid',:'stale'::jsonb->>'job_id'),'40001');
 SELECT pg_temp.assert_true((SELECT count(*) FROM api.position_impacts(:'cat',:'lr'))=0,'unselected site');
+RESET SESSION AUTHORIZATION;
+UPDATE geo.geocoding_cache SET expires_at=now()-interval '1 hour';
+UPDATE catalogue.submissions SET expires_at=now()-interval '1 hour';
+SET LOCAL SESSION AUTHORIZATION fixture_ops;
+SELECT pg_temp.assert_true(api.maintenance_sweep(1,true) @> '{"contacts":1,"geocoding":1}',
+    'expire intake contact and geocoding cache');
+RESET SESSION AUTHORIZATION;
+SELECT pg_temp.assert_true(EXISTS(SELECT FROM catalogue.reports WHERE report_id=:'report')
+    AND EXISTS(SELECT FROM geo.observations WHERE observation_id=:'point'),'retain history and provenance');
 SET CONSTRAINTS ALL IMMEDIATE;
 ROLLBACK;

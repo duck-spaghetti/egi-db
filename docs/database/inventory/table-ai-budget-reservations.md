@@ -34,6 +34,6 @@ Protect job inputs. Keep reservation and charge history through retries.
 ## Connections
 
 - Target of mentions (inferred) · [`routine:ai.settle(ai.jobs,jsonb,uuid,text)`](routine-ai-settle-9df71862ea.md)
-- Target of reads (inferred) · [`routine:ai.settle(ai.jobs,jsonb,uuid,text)`](routine-ai-settle-9df71862ea.md)
+- Target of reads (inferred) · [`routine:ai.settle(ai.jobs,jsonb,uuid,text)`](routine-ai-settle-9df71862ea.md), [`routine:api.operations_queue(integer,integer)`](routine-api-operations-queue-6e448111b1.md)
 - Target of references (catalogue) · [`constraint:ai.charges.charges_job_id_fkey`](table-ai-charges.md)
 - Target of writes (inferred) · [`routine:api.ai_dispatch(uuid,uuid)`](routine-api-ai-dispatch-7eb757fb13.md)
