@@ -16,6 +16,8 @@
 - [`routine:api.backup_begin(timestamp with time zone)`](routine-api-backup-begin-24cf6f3c0d.md)
 - [`routine:api.backup_finish(uuid,jsonb,text)`](routine-api-backup-finish-3b59ad43c6.md)
 - [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md)
+- [`routine:api.calendar_publish(text,uuid,uuid,jsonb,text)`](routine-api-calendar-publish-38a6761d2d.md)
+- [`routine:api.calendars(uuid)`](routine-api-calendars-7aed141711.md)
 - [`routine:api.close_session(text)`](routine-api-close-session-7431813bf1.md)
 - [`routine:api.create_account(text,text,text,text)`](routine-api-create-account-eade0f8715.md)
 - [`routine:api.deactivate_account(uuid)`](routine-api-deactivate-account-1908033d3f.md)

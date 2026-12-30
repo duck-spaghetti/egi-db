@@ -221,6 +221,14 @@
       "planned",
       "Pin all content in the repeatable-read dump snapshot."
     ],
+    "routine:api.calendar_publish(text,uuid,uuid,jsonb,text)": [
+      "planned",
+      "Publish one complete attributed exception calendar against the expected version."
+    ],
+    "routine:api.calendars(uuid)": [
+      "planned",
+      "List current exception calendars or an exact historical edition."
+    ],
     "routine:api.close_session(text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -405,6 +413,66 @@
       "planned",
       "Find effective concepts and their broader terms in a single release."
     ],
+    "routine:cards.capture_components(uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.civil_occurrences(timestamp without time zone,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.clock_changes(text,timestamp with time zone,timestamp with time zone)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.closure(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.elements(jsonb,integer)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.eligible(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.hours(uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.one_subtype()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.open_state(uuid,uuid,timestamp with time zone,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.opening(uuid,uuid,timestamp with time zone,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.require_reference(uuid,text,uuid,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.save_addresses(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.save_locations(uuid,uuid,uuid,text,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.schedule_set(uuid,uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:geo.activate(uuid,uuid)": [
       "internal",
       "Internal operation under the domain owner"
@@ -569,6 +637,10 @@
       "internal",
       "Only supported entry points for application and importer operations."
     ],
+    "schema:cards": [
+      "internal",
+      "Typed immutable descriptions and their exact relationships. An aggregate card has no extra identity."
+    ],
     "schema:geo": [
       "internal",
       "Territories, frozen ANNCSU reference builds and separately reviewed geocoding."
@@ -653,6 +725,110 @@
       "internal",
       "Immediate masking decisions applied to current and historical presentations."
     ],
+    "table:cards.access_conditions": [
+      "internal",
+      "A typed admission or audience condition."
+    ],
+    "table:cards.addresses": [
+      "internal",
+      "One structured location address and optional reference match."
+    ],
+    "table:cards.calendar_event_versions": [
+      "internal",
+      "Exact advisory or confirmed event and inclusive dates."
+    ],
+    "table:cards.calendar_versions": [
+      "internal",
+      "One complete approved calendar publication."
+    ],
+    "table:cards.components": [
+      "internal",
+      "Stable common or site-specific fact identity and position."
+    ],
+    "table:cards.contact_entries": [
+      "internal",
+      "One channel and value with explicit visibility intent."
+    ],
+    "table:cards.costs": [
+      "internal",
+      "One structured cost fact and optional monetary amount."
+    ],
+    "table:cards.directions": [
+      "internal",
+      "One instruction on how to reach or use the service."
+    ],
+    "table:cards.entities": [
+      "internal",
+      "One stable typed entity identity with no global current head."
+    ],
+    "table:cards.entity_revisions": [
+      "internal",
+      "One immutable description in its owning scope, with exact prior and attributed reason."
+    ],
+    "table:cards.exception_calendars": [
+      "internal",
+      "Shared calendar, optionally bounded to one territory."
+    ],
+    "table:cards.exception_intervals": [
+      "internal",
+      "Additional or replacement civil-clock interval on an event day."
+    ],
+    "table:cards.location_revisions": [
+      "internal",
+      "Facility fields, independent of addresses or reviewed coordinates."
+    ],
+    "table:cards.offering_facts": [
+      "internal",
+      "Declared prestation and namespace-preserving source codes."
+    ],
+    "table:cards.organization_links": [
+      "internal",
+      "Ordered provider, host or other organization association."
+    ],
+    "table:cards.organization_revisions": [
+      "internal",
+      "Organization-only fields for one typed revision."
+    ],
+    "table:cards.revision_territories": [
+      "internal",
+      "Declared scope of this entity revision. Separate from catalogue coverage."
+    ],
+    "table:cards.schedule_calendar_links": [
+      "internal",
+      "Exact shared calendar version adopted by a schedule."
+    ],
+    "table:cards.schedule_days": [
+      "internal",
+      "Coverage and certainty for one declared weekday."
+    ],
+    "table:cards.schedule_exception_effects": [
+      "internal",
+      "Interpreted effect of a confirmed event on one schedule."
+    ],
+    "table:cards.schedule_intervals": [
+      "internal",
+      "Half-open interval on a declared start day, including overnight periods."
+    ],
+    "table:cards.schedules": [
+      "internal",
+      "Local-clock rule for a service, intake, facility, organization or contact."
+    ],
+    "table:cards.service_at_location": [
+      "internal",
+      "Versioned site relationship and override keys. No primary site is implied."
+    ],
+    "table:cards.service_contact_links": [
+      "internal",
+      "Explicit reuse of a contact belonging to a linked organization."
+    ],
+    "table:cards.service_languages": [
+      "internal",
+      "Language in which the service is delivered."
+    ],
+    "table:cards.service_revisions": [
+      "internal",
+      "Delivery, declared status and editorial fields of a service revision."
+    ],
     "table:geo.active_address_builds": [
       "internal",
       "Compare-and-swap pointer for the Rome reference dataset."
@@ -684,6 +860,10 @@
     "table:i18n.languages": [
       "internal",
       "Available language and writing direction, separate from service delivery."
+    ],
+    "table:i18n.revision_content_links": [
+      "internal",
+      "Field-to-original mapping for exact translation reuse."
     ],
     "table:i18n.translation_heads": [
       "internal",
@@ -760,6 +940,10 @@
     "table:sources.uses": [
       "internal",
       "Retention claim by a consumer or operator, with explicit release."
+    ],
+    "table:taxonomy.assignments": [
+      "internal",
+      "One term from a precise vocabulary release applied to a service revision."
     ],
     "table:taxonomy.axes": [
       "internal",

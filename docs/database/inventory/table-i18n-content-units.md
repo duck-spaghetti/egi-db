@@ -29,6 +29,8 @@ Retain the original text. Obsolete translations cannot silently replace a new so
   - 0..many children to 1 parent · [`table:i18n.languages`](table-i18n-languages.md)
 - `content_units_original_check` · `CHECK (access.has_text(original))`
 - `content_units_pkey` · `PRIMARY KEY (content_id)`
+- `wording_entity` · `FOREIGN KEY (entity_id) REFERENCES cards.entities(entity_id) DEFERRABLE INITIALLY DEFERRED`
+  - 0..many children to 1 parent · [`table:cards.entities`](table-cards-entities.md)
 - `content_units_entity_id_field_language_digest_key` · `CREATE UNIQUE INDEX content_units_entity_id_field_language_digest_key ON i18n.content_units USING btree (entity_id, field, language, digest)`
 - `content_units_pkey` · `CREATE UNIQUE INDEX content_units_pkey ON i18n.content_units USING btree (content_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON i18n.content_units FOR EACH ROW EXECUTE FUNCTION access.immutable()`
@@ -37,5 +39,5 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text)`](routine-api-translation-propose-50523310fb.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md), [`routine:i18n.resolve(uuid,uuid,text,uuid)`](routine-i18n-resolve-0544ae124f.md), [`routine:i18n.unit(uuid,text,text,text)`](routine-i18n-unit-a9682aeeed.md)
-- Target of references (catalogue) · [`constraint:i18n.translation_update_requests.translation_update_requests_content_id_fkey`](table-i18n-translation-update-requests.md), [`constraint:i18n.translations.translations_content_id_fkey`](table-i18n-translations.md)
+- Target of references (catalogue) · [`constraint:i18n.revision_content_links.revision_content_links_content_id_fkey`](table-i18n-revision-content-links.md), [`constraint:i18n.translation_update_requests.translation_update_requests_content_id_fkey`](table-i18n-translation-update-requests.md), [`constraint:i18n.translations.translations_content_id_fkey`](table-i18n-translations.md)
 - Target of writes (inferred) · [`routine:i18n.unit(uuid,text,text,text)`](routine-i18n-unit-a9682aeeed.md)

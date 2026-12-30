@@ -9,6 +9,7 @@
 
 ## Table
 
+- [`table:taxonomy.assignments`](table-taxonomy-assignments.md)
 - [`table:taxonomy.axes`](table-taxonomy-axes.md)
 - [`table:taxonomy.broader_links`](table-taxonomy-broader-links.md)
 - [`table:taxonomy.release_axes`](table-taxonomy-release-axes.md)

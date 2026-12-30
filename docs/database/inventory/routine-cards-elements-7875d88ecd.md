@@ -1,0 +1,18 @@
+# cards.elements(jsonb,integer)
+
+[Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
+
+Internal operation under the domain owner
+
+**routine** · internal · `006_cards`
+
+`(value jsonb, maximum integer DEFAULT 250) → SETOF jsonb`
+
+plpgsql · invoker · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE
+
+## Connections
+
+- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md)
+- Target of calls (inferred) · [`routine:cards.capture_components(uuid,uuid,jsonb)`](routine-cards-capture-components-886c4837a3.md), [`routine:cards.hours(uuid,uuid,jsonb)`](routine-cards-hours-4363f6dec7.md), [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md), [`routine:cards.save_addresses(uuid,jsonb)`](routine-cards-save-addresses-926b959028.md), [`routine:cards.save_locations(uuid,uuid,uuid,text,uuid,jsonb)`](routine-cards-save-locations-b5381f87d9.md)

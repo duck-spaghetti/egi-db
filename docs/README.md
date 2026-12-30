@@ -24,6 +24,7 @@ The SQL and database indexes describe the installed contract on this branch.
 | Indirizzi · Addresses | [geo](domains/geo.md) | [Reference builds](contracts/references.md) |
 | Vocabolari · Vocabularies | [taxonomy](domains/taxonomy.md) | [Releases](contracts/references.md) |
 | Lingue · Wording | [i18n](domains/i18n.md) | [Translations](contracts/references.md) |
+| Schede · Service descriptions | [cards](domains/cards.md) | [Payload and hours](contracts/cards.md) |
 
 ## Guide operative · How to
 

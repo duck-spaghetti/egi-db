@@ -56,6 +56,6 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 ## Connections
 
 - Target of mentions (inferred) · [`routine:geo.address_source(text,text,uuid,boolean)`](routine-geo-address-source-a7056f890f.md)
-- Target of reads (inferred) · [`routine:geo.activate(uuid,uuid)`](routine-geo-activate-a0c1418ed6.md), [`routine:geo.address_source(text,text,uuid,boolean)`](routine-geo-address-source-a7056f890f.md), [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
-- Target of references (catalogue) · [`constraint:geo.streets.representative_access_fk`](table-geo-streets.md)
+- Target of reads (inferred) · [`routine:cards.save_addresses(uuid,jsonb)`](routine-cards-save-addresses-926b959028.md), [`routine:geo.activate(uuid,uuid)`](routine-geo-activate-a0c1418ed6.md), [`routine:geo.address_source(text,text,uuid,boolean)`](routine-geo-address-source-a7056f890f.md), [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
+- Target of references (catalogue) · [`constraint:cards.addresses.addresses_snapshot_id_access_id_fkey`](table-cards-addresses.md), [`constraint:geo.streets.representative_access_fk`](table-geo-streets.md)
 - Target of writes (inferred) · [`routine:geo.activate(uuid,uuid)`](routine-geo-activate-a0c1418ed6.md), [`routine:geo.load_accesses(uuid,jsonb)`](routine-geo-load-accesses-90484ea0a5.md)

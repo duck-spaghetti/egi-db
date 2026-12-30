@@ -38,5 +38,5 @@ Keep adopted vocabulary versions and referenced assignments.
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.vocabulary_terms(uuid,uuid,text,date,integer,integer)`](routine-api-vocabulary-terms-7f1d98451b.md)
-- Target of references (catalogue) · [`constraint:taxonomy.broader_links.broader_links_release_id_axis_id_parent_id_fkey`](table-taxonomy-broader-links.md), [`constraint:taxonomy.broader_links.broader_links_release_id_axis_id_term_id_fkey`](table-taxonomy-broader-links.md), [`constraint:taxonomy.source_mappings.source_mappings_release_id_axis_id_term_id_fkey`](table-taxonomy-source-mappings.md)
+- Target of references (catalogue) · [`constraint:taxonomy.assignments.assignments_release_id_axis_id_term_id_fkey`](table-taxonomy-assignments.md), [`constraint:taxonomy.broader_links.broader_links_release_id_axis_id_parent_id_fkey`](table-taxonomy-broader-links.md), [`constraint:taxonomy.broader_links.broader_links_release_id_axis_id_term_id_fkey`](table-taxonomy-broader-links.md), [`constraint:taxonomy.source_mappings.source_mappings_release_id_axis_id_term_id_fkey`](table-taxonomy-source-mappings.md)
 - Target of writes (inferred) · [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)

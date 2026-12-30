@@ -17,6 +17,7 @@
 
 - [`table:i18n.content_units`](table-i18n-content-units.md)
 - [`table:i18n.languages`](table-i18n-languages.md)
+- [`table:i18n.revision_content_links`](table-i18n-revision-content-links.md)
 - [`table:i18n.translation_heads`](table-i18n-translation-heads.md)
 - [`table:i18n.translation_publications`](table-i18n-translation-publications.md)
 - [`table:i18n.translation_reviews`](table-i18n-translation-reviews.md)

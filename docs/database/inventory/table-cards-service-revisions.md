@@ -1,0 +1,39 @@
+# cards.service_revisions
+
+[Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
+
+Delivery, declared status and editorial fields of a service revision.
+
+**table** · internal · `006_cards`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Immutable revisions preserve explicit clears, sites and evidence for older releases.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `kind` | `text` | yes | generated 'service'::text | Discriminator constrained to the supported kinds in this domain. |
+| `delivery_mode` | `text` | no |  | Delivery channel. Unknown conveys no physical-site guarantee. |
+| `operational_status` | `text` | no |  | Declared service state. Temporary closure overrides weekly hours. |
+| `eligibility` | `text` | yes |  | Original eligibility wording, separate from typed conditions. |
+| `application_process` | `text` | yes |  | Original instructions for access. |
+| `fees` | `text` | yes |  | Original fee description, independent of typed cost facts. |
+| `website` | `text` | yes |  | Supplied website, absent if unknown. |
+
+## Keys and rules
+
+- `service_revisions_delivery_mode_check` · `CHECK ((delivery_mode = ANY (ARRAY['in_person'::text, 'telephone'::text, 'online'::text, 'itinerant'::text, 'home'::text, 'hybrid'::text, 'unknown'::text])))`
+- `service_revisions_operational_status_check` · `CHECK ((operational_status = ANY (ARRAY['active'::text, 'temporarily_closed'::text, 'defunct'::text, 'unknown'::text])))`
+- `service_revisions_pkey` · `PRIMARY KEY (revision_id)`
+- `service_revisions_revision_id_kind_fkey` · `FOREIGN KEY (revision_id, kind) REFERENCES cards.entity_revisions(revision_id, kind)`
+  - 0..1 children to 0..1 parent · [`table:cards.entity_revisions`](table-cards-entity-revisions.md)
+- `service_revisions_pkey` · `CREATE UNIQUE INDEX service_revisions_pkey ON cards.service_revisions USING btree (revision_id)`
+
+## Connections
+
+- Target of reads (inferred) · [`routine:cards.eligible(uuid)`](routine-cards-eligible-3fa6831200.md), [`routine:cards.one_subtype()`](routine-cards-one-subtype-694809c311.md), [`routine:cards.open_state(uuid,uuid,timestamp with time zone,text,uuid,boolean)`](routine-cards-open-state-54df405ddd.md)
+- Target of references (catalogue) · [`constraint:cards.service_at_location.service_at_location_revision_id_fkey`](table-cards-service-at-location.md), [`constraint:cards.service_contact_links.service_contact_links_revision_id_fkey`](table-cards-service-contact-links.md), [`constraint:cards.service_languages.service_languages_revision_id_fkey`](table-cards-service-languages.md), [`constraint:taxonomy.assignments.assignments_revision_id_fkey`](table-taxonomy-assignments.md)
+- Target of writes (inferred) · [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md)

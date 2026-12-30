@@ -11,6 +11,7 @@ Do not put a private schema in an application search path.
 - [Scheduled transport feeds](transports.md)
 - [Sources, acquisition, retention and backup](sources.md)
 - [Territories, address builds, vocabulary and translation](references.md)
+- [Typed card payloads and hours](cards.md)
 
 ## Errors and transactions
 
