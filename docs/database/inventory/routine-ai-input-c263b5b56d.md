@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Resolve the authorized assertion text for a requested preparation and acquisition.
 
 **routine** · internal · `008_ai`
 

@@ -2,9 +2,9 @@
 
 [Home](../../README.md) · [Domain](../../domains/hsds.md) · [Contract](../../contracts/readers.md) · [Index](inventory-hsds.md)
 
-Scoped SQL interface for updated consumers
+Convert selected graph rows into the supported read-only HSDS representation.
 
-**routine** · planned · `012_readers`
+**routine** · installed, consumer migration planned · `012_readers`
 
 `(ctx jsonb, k text, item uuid, rev uuid, parent uuid, child uuid) → jsonb`
 

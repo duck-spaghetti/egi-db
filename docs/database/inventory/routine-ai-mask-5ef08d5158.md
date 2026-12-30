@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Redact recognized identifying spans before providing text to a worker.
 
 **routine** · internal · `008_ai`
 

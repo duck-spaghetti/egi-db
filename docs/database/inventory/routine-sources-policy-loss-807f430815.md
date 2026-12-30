@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/operations.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Record a recoverable restriction change when a live backup could predate it.
 
 **routine** · internal · `013_operations`
 

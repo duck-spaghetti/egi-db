@@ -21,6 +21,7 @@ from db_inventory import live
 from db_inventory.model import annotate, references
 from inventory import DOCS, differences, run
 from plan import plan_changes
+from vault import heading
 
 
 class InventoryTests(unittest.TestCase):
@@ -111,7 +112,8 @@ class InventoryTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), (page, path))
                 if fragment:
                     if path not in anchors:
-                        anchors[path] = set(re.findall(r'<a id="([^"]+)">', path.read_text()))
+                        titles = re.findall(r'^#+ (.+)$', path.read_text(), re.M)
+                        anchors[path] = {heading(title) for title in titles}
                     self.assertIn(fragment, anchors[path], page)
 
     def test_native_inventory(self):

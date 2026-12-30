@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Record a review action and advance the receipt revision in one transaction.
 
 **routine** · internal · `010_moderation`
 

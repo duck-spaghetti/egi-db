@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Validate a private card body and retain typed facts under an immutable revision.
 
 **routine** · internal · `006_cards`
 

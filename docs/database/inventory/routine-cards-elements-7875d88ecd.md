@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Validate a bounded array of component objects before processing it.
 
 **routine** · internal · `006_cards`
 

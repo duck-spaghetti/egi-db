@@ -8,7 +8,11 @@ Append-only identity and permission change history without credentials.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Protect credentials and identities. Retain decision history separately from expired request state.
+
+Operator and identity data. Never forward hashes, invitations, session bindings or raw grants to the public.
 
 ## Fields
 
@@ -31,6 +35,13 @@ Protect credentials and identities. Retain decision history separately from expi
 - `events_pkey` · `CREATE UNIQUE INDEX events_pkey ON access.events USING btree (event_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.events FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.activity(timestamp with time zone,integer,integer)`](routine-api-activity-5662a8bfe1.md)
+- Write · [`routine:api.accept_invitation(text,text,text,text,text,text)`](routine-api-accept-invitation-f6c0f9ddf4.md), [`routine:api.catalogue_create(uuid,text,text,uuid[])`](routine-api-catalogue-create-1805723796.md), [`routine:api.close_session(text)`](routine-api-close-session-7431813bf1.md), [`routine:api.create_account(text,text,text,text)`](routine-api-create-account-eade0f8715.md), [`routine:api.deactivate_account(uuid)`](routine-api-deactivate-account-1908033d3f.md), [`routine:api.maintenance_sweep(integer,boolean)`](routine-api-maintenance-sweep-dccf7570d0.md), [`routine:api.open_session(uuid,text,text,boolean)`](routine-api-open-session-580b5e3c2e.md), [`routine:api.preparation_create(uuid,text,timestamp with time zone)`](routine-api-preparation-create-27eac0beb1.md), [`routine:api.reissue_invitation(uuid,text)`](routine-api-reissue-invitation-ade32f0830.md), [`routine:api.restore_close(uuid,uuid,text,timestamp with time zone)`](routine-api-restore-close-8436556ce6.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md), [`routine:api.revoke_session(uuid)`](routine-api-revoke-session-96c12d608e.md), [`routine:api.set_grants(text,uuid,uuid,text[])`](routine-api-set-grants-d36334733a.md), [`routine:api.source_register(uuid,jsonb)`](routine-api-source-register-03b4777eb6.md), [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)
 
 ## Connections
 

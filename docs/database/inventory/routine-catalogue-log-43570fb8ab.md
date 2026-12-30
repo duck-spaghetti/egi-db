@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Append a local attributed event and optionally advance the working revision.
 
 **routine** · internal · `009_catalogue`
 

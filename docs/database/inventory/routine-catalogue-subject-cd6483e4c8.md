@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Resolve an exact scoped ID or a permitted historical alias under the requested snapshot.
 
 **routine** · internal · `012_readers`
 

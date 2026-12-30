@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Require an authorized worker actor for lease and settlement operations.
 
 **routine** · internal · `008_ai`
 

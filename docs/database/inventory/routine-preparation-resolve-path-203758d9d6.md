@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Resolve a field or array element from a retained structured record by its exact path.
 
 **routine** · internal · `007_preparation`
 

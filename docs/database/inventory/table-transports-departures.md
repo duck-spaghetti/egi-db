@@ -8,7 +8,11 @@ One sorted boarding list for an edition, stop, pattern and service day identifie
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Sealed editions survive manifest rollback. There is no automatic SQL pruning.
+
+Return complete timetable rows through an exact feed and version. Keep loader handles private.
 
 ## Fields
 
@@ -33,6 +37,13 @@ Sealed editions survive manifest rollback. There is no automatic SQL pruning.
   - 0..many children to 1 parent · [`table:transports.patterns`](table-transports-patterns.md)
 - `departures_by_pattern` · `CREATE INDEX departures_by_pattern ON transports.departures USING btree (version_key, pattern)`
 - `departures_pkey` · `CREATE UNIQUE INDEX departures_pkey ON transports.departures USING btree (version_key, stop_id, pattern, service_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.transport_departures(text,text,text[],text[])`](routine-api-transport-departures-818cf6f693.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)
+- Write · [`routine:api.transport_append(uuid,text,jsonb)`](routine-api-transport-append-647a79bbfe.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)
 
 ## Connections
 

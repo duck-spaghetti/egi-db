@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Separate a plausible trailing civic from a street query without losing the supplied text.
 
 **routine** · internal · `005_references`
 

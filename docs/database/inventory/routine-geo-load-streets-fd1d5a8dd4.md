@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Validate and add street reference rows to an open address build.
 
 **routine** · internal · `005_references`
 

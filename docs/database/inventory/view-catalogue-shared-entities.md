@@ -10,7 +10,11 @@ View options · `security_barrier=true`
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
-Keep historical selection and decisions. Recheck current visibility on every outward read.
+## Lifetime and privacy
+
+A view has no separate retention policy. Its authorized current dependency closure changes with selection.
+
+Assignments, submissions, decisions and support are private. Public release data still require current policy checks.
 
 ## Fields
 
@@ -60,6 +64,12 @@ UNION
    FROM (located d
      JOIN cards.organization_links o USING (revision_id));
 ```
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.reinstate_listing(uuid,uuid,text)`](routine-api-reinstate-listing-2959fe6530.md), [`routine:api.release_freeze(uuid,uuid,bigint,uuid,text,uuid)`](routine-api-release-freeze-ba957a1017.md), [`routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)`](routine-api-revise-listing-59d4b2c406.md), [`routine:api.visibility_set(uuid,text,uuid,boolean,bigint,text)`](routine-api-visibility-set-2d9d6ad222.md), [`routine:api.withdraw_listing(uuid,uuid,uuid,text)`](routine-api-withdraw-listing-a4955ce5e8.md)
 
 ## Connections
 

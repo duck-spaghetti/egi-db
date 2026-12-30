@@ -8,7 +8,11 @@ Retry key for a request or explicitly reused eligible job.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Protect job inputs. Keep reservation and charge history through retries.
+
+Restrict payloads, leases, charges and redaction information to authorized actors. No provider credentials belong here.
 
 ## Fields
 
@@ -30,6 +34,13 @@ Protect job inputs. Keep reservation and charge history through retries.
 - `requests_preparation_id_fkey` · `FOREIGN KEY (preparation_id) REFERENCES preparation.preparations(preparation_id)`
   - 0..many children to 1 parent · [`table:preparation.preparations`](table-preparation-preparations.md)
 - `requests_pkey` · `CREATE UNIQUE INDEX requests_pkey ON ai.requests USING btree (preparation_id, actor_id, request_key)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.ai_request(uuid,uuid,uuid)`](routine-api-ai-request-d5a54343f0.md)
+- Write · [`routine:api.ai_request(uuid,uuid,uuid)`](routine-api-ai-request-d5a54343f0.md)
 
 ## Connections
 

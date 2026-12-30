@@ -8,7 +8,11 @@ One normalized subject from a source record. No entity is implied.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -27,6 +31,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `normalized_subjects_record_version_fkey` · `FOREIGN KEY (record_version) REFERENCES preparation.record_versions(record_version)`
   - 0..many children to 1 parent · [`table:preparation.record_versions`](table-preparation-record-versions.md)
 - `normalized_subjects_pkey` · `CREATE UNIQUE INDEX normalized_subjects_pkey ON preparation.normalized_subjects USING btree (subject_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md), [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.preparation_recover(uuid,uuid,text)`](routine-api-preparation-recover-725feefce0.md), [`routine:api.preparation_save(uuid,uuid,jsonb,text)`](routine-api-preparation-save-eabb439ebe.md), [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md), [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)
+- Write · [`routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)`](routine-api-preparation-ingest-857755a211.md)
 
 ## Connections
 

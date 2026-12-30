@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Return the current comparison token, selected member count and unresolved work for an adoption.
 
 **routine** · internal · `009_catalogue`
 

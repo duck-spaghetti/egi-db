@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Determine whether the channel or label marks a contact as phone-like.
 
 **routine** · internal · `002_access`
 

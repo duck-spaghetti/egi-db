@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Lock a position request and verify the actor and unchanged target.
 
 **routine** · internal · `010_moderation`
 

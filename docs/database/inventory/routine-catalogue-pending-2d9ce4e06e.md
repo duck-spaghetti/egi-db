@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Lock a staged adoption and require the expected token and authorized actor.
 
 **routine** · internal · `009_catalogue`
 

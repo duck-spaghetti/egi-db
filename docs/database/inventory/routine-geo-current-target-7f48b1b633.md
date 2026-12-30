@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Check a location, binding and address against the currently authorized scope and exact version.
 
 **routine** · internal · `010_moderation`
 

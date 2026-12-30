@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/transports.md) · [Contract](../../contracts/transports.md) · [Index](inventory-transports.md)
 
-Internal operation under the domain owner
+Compare both resolved trip and departure sets across editions independently of input sequence and local numbers.
 
 **routine** · internal · `003_transports`
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/transports.md) · [Contract](../../contracts/transports.md) · [Index](inventory-transports.md)
 
-Internal operation under the domain owner
+Resolve a complete edition for an authorized machine or raise P0002 when absent.
 
 **routine** · internal · `003_transports`
 

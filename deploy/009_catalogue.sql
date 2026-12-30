@@ -1064,4 +1064,20 @@ COMMENT ON COLUMN catalogue.events.reason IS 'Rationale supplied by the responsi
 COMMENT ON COLUMN catalogue.events.details IS 'Additional event facts. Never store credentials.';
 COMMENT ON COLUMN catalogue.events.created_at IS 'Time the row was recorded, as an absolute instant.';
 
+COMMENT ON FUNCTION catalogue.advance_simple IS 'Update eligible simple listings while preserving reviewed identity and withdrawal decisions.';
+COMMENT ON FUNCTION catalogue.authorize IS 'Require a capability on an enabled catalogue and lock it when writing.';
+COMMENT ON FUNCTION catalogue.automated IS 'Check scoped machine delegation for the requested source and operation.';
+COMMENT ON FUNCTION catalogue.check_machine IS 'Verify explicit automation rights and selection eligibility for this adoption.';
+COMMENT ON FUNCTION catalogue.compare IS 'Identify unresolved duplicates inside the proposed selection, respecting earlier exact decisions.';
+COMMENT ON FUNCTION catalogue.corrected IS 'Save an independently authored service revision with decisions and exact supporting inputs.';
+COMMENT ON FUNCTION catalogue.coverage IS 'Require authorized territory references and retain the boundaries for a catalogue configuration.';
+COMMENT ON FUNCTION catalogue.input_access IS 'Require a live, accessible source preparation for an editorial selection.';
+COMMENT ON FUNCTION catalogue.install_group IS 'Install a resolved listing version, preserve its support and record predecessor aliases.';
+COMMENT ON FUNCTION catalogue.log IS 'Append a local attributed event and optionally advance the working revision.';
+COMMENT ON FUNCTION catalogue.pairable IS 'Guard against an unbounded pairwise comparison of an ambiguous group.';
+COMMENT ON FUNCTION catalogue.pending IS 'Lock a staged adoption and require the expected token and authorized actor.';
+COMMENT ON FUNCTION catalogue.proposed IS 'Combine the staged selection with the unaffected inputs for this catalogue only.';
+COMMENT ON FUNCTION catalogue.refresh_requests IS 'Rebuild outstanding translation targets from the catalogue’s selected revision closure.';
+COMMENT ON FUNCTION catalogue.stage_result IS 'Return the current comparison token, selected member count and unresolved work for an adoption.';
+
 COMMIT;

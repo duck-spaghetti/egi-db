@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Verify the content identity and retain a storage descriptor, preserving physical recovery history.
 
 **routine** · internal · `004_sources`
 

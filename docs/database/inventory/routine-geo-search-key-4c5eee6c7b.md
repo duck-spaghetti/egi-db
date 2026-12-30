@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Normalize Italian street spelling, abbreviations, punctuation and accents for candidate search.
 
 **routine** · internal · `005_references`
 

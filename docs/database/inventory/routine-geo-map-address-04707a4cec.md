@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Present an address lookup using the field and coordinate conventions of the Map reader.
 
 **routine** · internal · `005_references`
 

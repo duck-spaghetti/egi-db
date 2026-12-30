@@ -8,7 +8,11 @@ Explicit enablement of public intake for one catalogue. Defaults to closed.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+Assignments, submissions, decisions and support are private. Public release data still require current policy checks.
 
 ## Fields
 
@@ -29,6 +33,13 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `intake_settings_pkey` · `PRIMARY KEY (catalogue_id)`
 - `intake_settings_reason_check` · `CHECK (access.has_text(reason))`
 - `intake_settings_pkey` · `CREATE UNIQUE INDEX intake_settings_pkey ON catalogue.intake_settings USING btree (catalogue_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.catalogues(boolean)`](routine-api-catalogues-e00ed06cc9.md), [`routine:api.intake_setting(uuid,boolean,text)`](routine-api-intake-setting-55225c5d63.md), [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md)
+- Write · [`routine:api.intake_setting(uuid,boolean,text)`](routine-api-intake-setting-55225c5d63.md)
 
 ## Connections
 

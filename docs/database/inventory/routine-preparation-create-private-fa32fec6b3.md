@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Allocate a private preparation, its scope and optional protected catalogue intake.
 
 **routine** · internal · `007_preparation`
 

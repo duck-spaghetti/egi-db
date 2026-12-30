@@ -8,7 +8,11 @@ Password material or OIDC identity and optional second factor. Broker only.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Protect credentials and identities. Retain decision history separately from expired request state.
+
+Operator and identity data. Never forward hashes, invitations, session bindings or raw grants to the public.
 
 ## Fields
 
@@ -37,6 +41,13 @@ Protect credentials and identities. Retain decision history separately from expi
 - `identities_account_id_kind_key` · `CREATE UNIQUE INDEX identities_account_id_kind_key ON access.identities USING btree (account_id, kind)`
 - `identities_oidc` · `CREATE UNIQUE INDEX identities_oidc ON access.identities USING btree (issuer, subject) WHERE (kind = 'oidc'::text)`
 - `identities_pkey` · `CREATE UNIQUE INDEX identities_pkey ON access.identities USING btree (identity_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.oidc_account(text,text)`](routine-api-oidc-account-543bfb239f.md), [`routine:api.open_session(uuid,text,text,boolean)`](routine-api-open-session-580b5e3c2e.md), [`routine:api.password_material(text)`](routine-api-password-material-1967e066c7.md)
+- Write · [`routine:api.accept_invitation(text,text,text,text,text,text)`](routine-api-accept-invitation-f6c0f9ddf4.md)
 
 ## Connections
 

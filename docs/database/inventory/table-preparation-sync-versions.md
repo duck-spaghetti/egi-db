@@ -8,7 +8,11 @@ Confirmed source input and exact optional key selection.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -41,6 +45,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `sync_versions_token_key` · `CREATE UNIQUE INDEX sync_versions_token_key ON preparation.sync_versions USING btree (token)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON preparation.sync_versions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md), [`routine:api.sync_history(uuid,uuid,integer)`](routine-api-sync-history-e4446ca785.md)
+- Write · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)
 
 ## Connections
 

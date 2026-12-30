@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Resolve a requested street or civic against the exact reference with prepared display labels.
 
 **routine** · internal · `005_references`
 

@@ -308,4 +308,8 @@ COMMENT ON COLUMN sources.restore_attempts.expected_digest IS 'Expected digest o
 COMMENT ON COLUMN sources.restore_attempts.completed_at IS 'Time work finished. Absent while incomplete.';
 COMMENT ON COLUMN sources.restore_attempts.result IS 'Counts recorded on a successful recovery or null while closed.';
 
+COMMENT ON FUNCTION access.audit_roles IS 'Identify unexpected memberships, unbound actors and direct private relation access.';
+COMMENT ON FUNCTION sources.policy_loss IS 'Record a recoverable restriction change when a live backup could predate it.';
+COMMENT ON FUNCTION sources.recovery_actor IS 'Resolve the dedicated unprivileged backup login even while normal access is closed.';
+
 COMMIT;

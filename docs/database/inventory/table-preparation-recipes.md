@@ -8,7 +8,11 @@ Stable code for a reusable processing recipe.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -27,6 +31,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
   - 0..many children to 1 parent · [`table:preparation.preparations`](table-preparation-preparations.md)
 - `recipes_pkey` · `CREATE UNIQUE INDEX recipes_pkey ON preparation.recipes USING btree (recipe_id)`
 - `recipes_preparation_id_code_key` · `CREATE UNIQUE INDEX recipes_preparation_id_code_key ON preparation.recipes USING btree (preparation_id, code)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)`](routine-api-preparation-run-ed09e107d4.md)
+- Write · [`routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)`](routine-api-preparation-run-ed09e107d4.md)
 
 ## Connections
 

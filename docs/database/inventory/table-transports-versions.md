@@ -8,7 +8,11 @@ One captured feed edition. Totals declared at begin become verified counts on su
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
-Sealed editions survive manifest rollback. There is no automatic SQL pruning.
+## Lifetime and privacy
+
+Never commit a staging row. Keep sealed editions available for manifest rollback and recovery.
+
+Return complete timetable rows through an exact feed and version. Keep loader handles private.
 
 ## Fields
 
@@ -47,6 +51,13 @@ Sealed editions survive manifest rollback. There is no automatic SQL pruning.
 - `versions_pkey` · `CREATE UNIQUE INDEX versions_pkey ON transports.versions USING btree (version_key)`
 - `finish_required` · `CREATE CONSTRAINT TRIGGER finish_required AFTER INSERT ON transports.versions DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION transports.require_finish()`
   - [`routine:transports.require_finish()`](routine-transports-require-finish-5b7abe9f0a.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.transport_append(uuid,text,jsonb)`](routine-api-transport-append-647a79bbfe.md), [`routine:api.transport_begin_load(text,text,text,text,jsonb)`](routine-api-transport-begin-load-9b2f9a2a1a.md), [`routine:api.transport_departures(text,text,text[],text[])`](routine-api-transport-departures-818cf6f693.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md), [`routine:api.transport_trip_patterns(text,text,text[])`](routine-api-transport-trip-patterns-eaca4d6c19.md), [`routine:api.transport_version(text,text)`](routine-api-transport-version-44851407cd.md)
+- Write · [`routine:api.transport_begin_load(text,text,text,text,jsonb)`](routine-api-transport-begin-load-9b2f9a2a1a.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)
 
 ## Connections
 

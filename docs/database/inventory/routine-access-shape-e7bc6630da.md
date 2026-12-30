@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Check the required and optional keys of a JSON object and reject unexpected members.
 
 **routine** · internal · `001_platform`
 

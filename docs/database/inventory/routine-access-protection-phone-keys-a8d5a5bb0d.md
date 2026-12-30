@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Recognize complete numbers and abbreviated alternatives for contact suppression.
 
 **routine** · internal · `002_access`
 

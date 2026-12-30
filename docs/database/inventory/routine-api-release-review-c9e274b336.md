@@ -4,13 +4,37 @@
 
 Approve or refuse one candidate against the previous decision.
 
-**routine** · planned · `011_publication`
+**routine** · installed, consumer migration planned · `011_publication`
 
 `(p_catalogue uuid, p_release uuid, p_approved boolean, p_reason text, p_expected uuid DEFAULT NULL::uuid) → uuid`
 
 plpgsql · definer · `search_path=pg_catalog, pg_temp`
 
 Owner `egi_core_owner` · egi_app_editor EXECUTE · egi_core_owner EXECUTE · egi_importer EXECUTE
+
+## Caller contract
+
+Connect through `egi_app_editor` or `egi_importer`. Use the [role matrix](../../roles.md) for identity and scope requirements. An unauthorized call fails with `42501`.
+
+Use `READ COMMITTED`. Commit before advancing the caller’s state.
+Editor calls first [verify the session](../../contracts/access.md) in this transaction.
+
+Record a verdict for the exact candidate. A changed review requires a refreshed comparison. Approval alone never selects public content.
+
+### Example
+
+```sql
+SELECT * FROM api.release_review(:catalogue,:candidate,true,'Accepted after checks',:previous_review);
+```
+
+Bind the named parameters to the types in the signature above. The provider exercises this operation in `tests/contract/11-publication.sql`. See the [example conventions](../README.md#examples) for request keys and version pins.
+
+## Affected relations
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.automation_policies`](table-access-automation-policies.md), [`table:access.grants`](table-access-grants.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:access.source_admissions`](table-access-source-admissions.md), [`table:cards.service_at_location`](table-cards-service-at-location.md), [`table:catalogue.activations`](table-catalogue-activations.md), [`table:catalogue.adoption_members`](table-catalogue-adoption-members.md), [`table:catalogue.adoptions`](table-catalogue-adoptions.md), [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.entries`](table-catalogue-entries.md), [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md), [`table:catalogue.listings`](table-catalogue-listings.md), [`table:catalogue.release_approvals`](table-catalogue-release-approvals.md), [`table:catalogue.release_dependencies`](table-catalogue-release-dependencies.md), [`table:catalogue.release_entries`](table-catalogue-release-entries.md), [`table:catalogue.release_inputs`](table-catalogue-release-inputs.md), [`table:catalogue.releases`](table-catalogue-releases.md), [`table:catalogue.reports`](table-catalogue-reports.md), [`table:catalogue.resolution_decisions`](table-catalogue-resolution-decisions.md), [`table:catalogue.support`](table-catalogue-support.md), [`table:catalogue.taxonomy_adoptions`](table-catalogue-taxonomy-adoptions.md), [`table:catalogue.territories`](table-catalogue-territories.md), [`table:catalogue.verifications`](table-catalogue-verifications.md), [`table:preparation.item_versions`](table-preparation-item-versions.md), [`table:preparation.items`](table-preparation-items.md), [`table:preparation.preparations`](table-preparation-preparations.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.registry_fences`](table-sources-registry-fences.md), [`table:taxonomy.assignments`](table-taxonomy-assignments.md)
+- Write · [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.events`](table-catalogue-events.md), [`table:catalogue.public_changes`](table-catalogue-public-changes.md), [`table:catalogue.release_approvals`](table-catalogue-release-approvals.md), [`table:sources.registry_events`](table-sources-registry-events.md)
 
 ## Connections
 

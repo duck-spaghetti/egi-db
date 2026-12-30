@@ -8,7 +8,11 @@ Retention claim by a consumer or operator, with explicit release.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -37,6 +41,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
   - 0..many children to 0..1 parent · [`table:access.actors`](table-access-actors.md)
 - `one_active_use` · `CREATE UNIQUE INDEX one_active_use ON sources.uses USING btree (acquisition_id, kind, reference) WHERE (released_at IS NULL)`
 - `uses_pkey` · `CREATE UNIQUE INDEX uses_pkey ON sources.uses USING btree (use_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md)
+- Write · [`routine:api.evidence_use(uuid,uuid,text,text,boolean)`](routine-api-evidence-use-91f65bcf9e.md), [`routine:api.preparation_link(uuid,uuid,bigint,uuid)`](routine-api-preparation-link-af6eb61a1a.md)
 
 ## Connections
 

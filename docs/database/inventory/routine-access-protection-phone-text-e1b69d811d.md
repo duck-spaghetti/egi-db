@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Prepare telephone text for conservative comparison without changing the saved contact.
 
 **routine** · internal · `002_access`
 

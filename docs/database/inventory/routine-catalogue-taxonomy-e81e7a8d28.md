@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Read assignments under the selected vocabulary versions and axes.
 
 **routine** · internal · `012_readers`
 

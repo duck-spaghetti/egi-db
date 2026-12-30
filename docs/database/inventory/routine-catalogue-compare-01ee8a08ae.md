@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Identify unresolved duplicates inside the proposed selection, respecting earlier exact decisions.
 
 **routine** · internal · `009_catalogue`
 

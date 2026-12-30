@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Keep withdrawal decisions effective when a later adoption changes working membership.
 
 **routine** · internal · `010_moderation`
 

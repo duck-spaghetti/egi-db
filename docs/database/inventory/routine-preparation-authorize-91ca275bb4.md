@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Require a preparation capability and check the workspace lifecycle and requested scope.
 
 **routine** · internal · `007_preparation`
 

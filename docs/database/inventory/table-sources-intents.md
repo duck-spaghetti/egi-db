@@ -8,7 +8,11 @@ Durable original or extraction request with lifecycle and replay receipt.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -42,6 +46,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `intents_status_check` · `CHECK ((status = ANY (ARRAY['pending'::text, 'running'::text, 'complete'::text, 'failed'::text])))`
 - `intents_actor_id_source_id_request_key_key` · `CREATE UNIQUE INDEX intents_actor_id_source_id_request_key_key ON sources.intents USING btree (actor_id, source_id, request_key)`
 - `intents_pkey` · `CREATE UNIQUE INDEX intents_pkey ON sources.intents USING btree (operation_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.evidence_begin(uuid,uuid,jsonb)`](routine-api-evidence-begin-d9f7f7e471.md), [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md), [`routine:api.evidence_status(uuid)`](routine-api-evidence-status-8c757aebaa.md), [`routine:api.evidence_step(uuid,text,text)`](routine-api-evidence-step-5745a48a07.md), [`routine:api.operations_queue(integer,integer)`](routine-api-operations-queue-6e448111b1.md)
+- Write · [`routine:api.evidence_begin(uuid,uuid,jsonb)`](routine-api-evidence-begin-d9f7f7e471.md), [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md), [`routine:api.evidence_step(uuid,text,text)`](routine-api-evidence-step-5745a48a07.md)
 
 ## Connections
 

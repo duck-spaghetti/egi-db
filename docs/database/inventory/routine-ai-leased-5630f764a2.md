@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Validate the current worker, lease, dispatch and job before a transition.
 
 **routine** · internal · `008_ai`
 

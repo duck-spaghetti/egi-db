@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Resolve possible instants for a local civil time, including clock gaps and repeated times.
 
 **routine** · internal · `006_cards`
 

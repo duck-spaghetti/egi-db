@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Require current source authority for the requested acquisition and operation.
 
 **routine** · internal · `004_sources`
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Record addresses of a place revision with stable component identifiers.
 
 **routine** · internal · `006_cards`
 

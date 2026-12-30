@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Project permitted addresses and positions for one location binding.
 
 **routine** · internal · `012_readers`
 

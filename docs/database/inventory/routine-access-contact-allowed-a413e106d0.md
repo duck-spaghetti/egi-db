@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Apply unresolved contact restrictions for this catalogue and listing.
 
 **routine** · internal · `002_access`
 

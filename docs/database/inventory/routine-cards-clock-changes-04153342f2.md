@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Find timezone offset transitions inside the schedule evaluation interval.
 
 **routine** · internal · `006_cards`
 

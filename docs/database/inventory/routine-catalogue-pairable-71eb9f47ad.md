@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Guard against an unbounded pairwise comparison of an ambiguous group.
 
 **routine** · internal · `009_catalogue`
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Enforce current visibility and moderation exclusions across the connected listing identities.
 
 **routine** · internal · `010_moderation`
 

@@ -8,7 +8,11 @@ One derived document version produced from an exact acquisition.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -45,6 +49,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `extractions_pkey` · `CREATE UNIQUE INDEX extractions_pkey ON sources.extractions USING btree (extraction_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON sources.extractions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.evidence_read(uuid,uuid,uuid)`](routine-api-evidence-read-c0a4223164.md), [`routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)`](routine-api-preparation-ingest-857755a211.md), [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.preparation_original(uuid,uuid,uuid)`](routine-api-preparation-original-aef746e67f.md), [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md)
+- Write · [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md)
 
 ## Connections
 

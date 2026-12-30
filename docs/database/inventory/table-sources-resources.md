@@ -8,7 +8,11 @@ One monitored upstream document or stream belonging to a source.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -29,6 +33,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `resources_pkey` · `CREATE UNIQUE INDEX resources_pkey ON sources.resources USING btree (resource_id)`
 - `resources_source_id_resource_id_key` · `CREATE UNIQUE INDEX resources_source_id_resource_id_key ON sources.resources USING btree (source_id, resource_id)`
 - `resources_source_id_resource_key_key` · `CREATE UNIQUE INDEX resources_source_id_resource_key_key ON sources.resources USING btree (source_id, resource_key)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md)
+- Write · [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md)
 
 ## Connections
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Install a resolved listing version, preserve its support and record predecessor aliases.
 
 **routine** · internal · `009_catalogue`
 

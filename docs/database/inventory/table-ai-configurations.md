@@ -8,7 +8,11 @@ Immutable operator-approved model, token bounds and price schedule. No credentia
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Protect job inputs. Keep reservation and charge history through retries.
+
+Restrict payloads, leases, charges and redaction information to authorized actors. No provider credentials belong here.
 
 ## Fields
 
@@ -42,6 +46,13 @@ Protect job inputs. Keep reservation and charge history through retries.
 - `configurations_version_key` · `CREATE UNIQUE INDEX configurations_version_key ON ai.configurations USING btree (version)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON ai.configurations FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.ai_budget()`](routine-api-ai-budget-3e5a82f479.md), [`routine:api.ai_claim(uuid)`](routine-api-ai-claim-52bf9f3055.md), [`routine:api.ai_dispatch(uuid,uuid)`](routine-api-ai-dispatch-7eb757fb13.md), [`routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)`](routine-api-ai-finish-4ee151fe96.md), [`routine:api.ai_reconcile(uuid,jsonb,text)`](routine-api-ai-reconcile-e7ac9f17fb.md)
+- Write · [`routine:api.ai_configure(uuid,text,text,jsonb,boolean)`](routine-api-ai-configure-d8c6cfe68a.md)
 
 ## Connections
 

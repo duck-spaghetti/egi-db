@@ -8,7 +8,11 @@ Content membership frozen with the dump snapshot.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -26,6 +30,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `backup_contents_pkey` · `PRIMARY KEY (backup_id, content_id)`
 - `backup_contents_pkey` · `CREATE UNIQUE INDEX backup_contents_pkey ON sources.backup_contents USING btree (backup_id, content_id)`
 - `backup_dependencies` · `CREATE INDEX backup_dependencies ON sources.backup_contents USING btree (content_id, backup_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.retention_plan()`](routine-api-retention-plan-23caf2afc4.md)
+- Write · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)
 
 ## Connections
 

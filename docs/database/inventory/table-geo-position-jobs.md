@@ -8,7 +8,11 @@ Requested position for a pinned, scoped address and optional site binding.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep referenced builds and past decisions. Re-evaluate positions after address changes.
+
+Keep requests, raw observations and attribution private. Project only authorized reference data or eligible positions.
 
 ## Fields
 
@@ -49,6 +53,13 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 - `position_jobs_actor_id_request_key_key` · `CREATE UNIQUE INDEX position_jobs_actor_id_request_key_key ON geo.position_jobs USING btree (actor_id, request_key)`
 - `position_jobs_pkey` · `CREATE UNIQUE INDEX position_jobs_pkey ON geo.position_jobs USING btree (job_id)`
 - `target_positions` · `CREATE INDEX target_positions ON geo.position_jobs USING btree (domain, resource_id, target_id, location_revision, binding_version)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.position_observe(uuid,uuid,uuid,double precision,double precision,text,text,numeric)`](routine-api-position-observe-8bedb523e8.md), [`routine:api.position_request(text,uuid,uuid,uuid,uuid,uuid,text,uuid,uuid)`](routine-api-position-request-5705967ce8.md), [`routine:api.position_review(uuid,uuid,uuid,uuid,boolean,text)`](routine-api-position-review-d346eb7c72.md), [`routine:api.release_freeze(uuid,uuid,bigint,uuid,text,uuid)`](routine-api-release-freeze-ba957a1017.md)
+- Write · [`routine:api.position_request(text,uuid,uuid,uuid,uuid,uuid,text,uuid,uuid)`](routine-api-position-request-5705967ce8.md)
 
 ## Connections
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Check whether a typed revision is suitable for catalogue selection.
 
 **routine** · internal · `006_cards`
 

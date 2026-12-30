@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Bind a service actor to one existing unprivileged database login. Operator only.
 
 **routine** · internal · `002_access`
 

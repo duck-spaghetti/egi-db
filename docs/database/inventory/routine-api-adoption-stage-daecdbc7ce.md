@@ -4,13 +4,37 @@
 
 Compare a frozen selection with existing catalogue assignments, returning a token and counts.
 
-**routine** · planned · `009_catalogue`
+**routine** · installed, consumer migration planned · `009_catalogue`
 
 `(p_catalogue uuid, p_preparation uuid, p_version uuid, p_request uuid, p_expected bigint, p_pins uuid[] DEFAULT NULL::uuid[], p_detach boolean DEFAULT false, p_pairs jsonb DEFAULT '[]'::jsonb, p_source uuid DEFAULT NULL::uuid) → jsonb`
 
 plpgsql · definer · `search_path=pg_catalog, pg_temp`
 
 Owner `egi_core_owner` · egi_app_editor EXECUTE · egi_core_owner EXECUTE · egi_importer EXECUTE
+
+## Caller contract
+
+Connect through `egi_app_editor` or `egi_importer`. Use the [role matrix](../../roles.md) for identity and scope requirements. An unauthorized call fails with `42501`.
+
+Use `READ COMMITTED`. Commit before advancing the caller’s state.
+Editor calls first [verify the session](../../contracts/access.md) in this transaction.
+
+Stage one selected version or a subset. Keep the request key for retries. Sharing another catalogue's Segnalazioni raises 42501.
+
+### Example
+
+```sql
+SELECT * FROM api.adoption_stage(:catalogue,:preparation,:version,:request,:revision);
+```
+
+Bind the named parameters to the types in the signature above. The provider exercises this operation in `tests/contract/10-moderation.sql`. See the [example conventions](../README.md#examples) for request keys and version pins.
+
+## Affected relations
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.automation_policies`](table-access-automation-policies.md), [`table:access.grants`](table-access-grants.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:access.source_admissions`](table-access-source-admissions.md), [`table:cards.contact_entries`](table-cards-contact-entries.md), [`table:cards.entity_revisions`](table-cards-entity-revisions.md), [`table:cards.service_at_location`](table-cards-service-at-location.md), [`table:cards.service_revisions`](table-cards-service-revisions.md), [`table:catalogue.adoption_members`](table-catalogue-adoption-members.md), [`table:catalogue.adoptions`](table-catalogue-adoptions.md), [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.entries`](table-catalogue-entries.md), [`table:catalogue.exclusions`](table-catalogue-exclusions.md), [`table:catalogue.listings`](table-catalogue-listings.md), [`table:catalogue.match_candidates`](table-catalogue-match-candidates.md), [`table:catalogue.reports`](table-catalogue-reports.md), [`table:catalogue.resolution_decisions`](table-catalogue-resolution-decisions.md), [`table:catalogue.support`](table-catalogue-support.md), [`table:catalogue.territories`](table-catalogue-territories.md), [`table:geo.territory_revisions`](table-geo-territory-revisions.md), [`table:preparation.item_versions`](table-preparation-item-versions.md), [`table:preparation.items`](table-preparation-items.md), [`table:preparation.members`](table-preparation-members.md), [`table:preparation.preparations`](table-preparation-preparations.md), [`table:preparation.subject_links`](table-preparation-subject-links.md), [`table:preparation.versions`](table-preparation-versions.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.registry_fences`](table-sources-registry-fences.md)
+- Write · [`table:catalogue.adoption_members`](table-catalogue-adoption-members.md), [`table:catalogue.adoptions`](table-catalogue-adoptions.md), [`table:catalogue.assignments`](table-catalogue-assignments.md), [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.decisions`](table-catalogue-decisions.md), [`table:catalogue.entries`](table-catalogue-entries.md), [`table:catalogue.events`](table-catalogue-events.md), [`table:catalogue.match_candidates`](table-catalogue-match-candidates.md), [`table:catalogue.public_changes`](table-catalogue-public-changes.md), [`table:catalogue.reports`](table-catalogue-reports.md), [`table:sources.registry_events`](table-sources-registry-events.md)
 
 ## Connections
 

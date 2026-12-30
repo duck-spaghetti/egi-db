@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Rebuild outstanding translation targets from the catalogue’s selected revision closure.
 
 **routine** · internal · `009_catalogue`
 

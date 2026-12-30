@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Retrieve an exact previous command result or reject a conflicting use of its key.
 
 **routine** · internal · `007_preparation`
 

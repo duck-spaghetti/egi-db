@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Return the saved description of an exact item version for comparison and recovery.
 
 **routine** · internal · `007_preparation`
 

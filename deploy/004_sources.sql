@@ -800,4 +800,15 @@ COMMENT ON COLUMN sources.registry_events.action IS 'Recorded operation on the s
 COMMENT ON COLUMN sources.registry_events.details IS 'Additional event facts. Never store credentials.';
 COMMENT ON COLUMN sources.registry_events.created_at IS 'Time the row was recorded, as an absolute instant.';
 
+COMMENT ON FUNCTION sources.add_location IS 'Verify the content identity and retain a storage descriptor, preserving physical recovery history.';
+COMMENT ON FUNCTION sources.assert_evidence IS 'Require current source authority for the requested acquisition and operation.';
+COMMENT ON FUNCTION sources.available IS 'Test whether a retained acquisition is present and unsuppressed.';
+COMMENT ON FUNCTION sources.content_manifest IS 'List the frozen object identities, sizes and descriptors required for backup and restoration.';
+COMMENT ON FUNCTION sources.describe_object IS 'Resolve a verified descriptor for the exact original or extraction.';
+COMMENT ON FUNCTION sources.own_intent IS 'Require the appropriate actor and lifecycle for an existing storage request.';
+COMMENT ON FUNCTION sources.record_revocation IS 'Require a registry marker for protected losses of authority and append the event.';
+COMMENT ON FUNCTION sources.registry_policy IS 'Describe enabled catalogue policy versions and recoverable preparations for the independent registry.';
+COMMENT ON FUNCTION sources.registry_snapshot IS 'Produce the allowlist and suppression ceiling at the current registry high-water mark.';
+COMMENT ON FUNCTION sources.validate_descriptor IS 'Check the required fields, size, digest and safe object key of an external storage receipt.';
+
 COMMIT;

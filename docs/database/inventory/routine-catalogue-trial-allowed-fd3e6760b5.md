@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Apply contact restrictions to the support of an unpublished preparation item.
 
 **routine** · internal · `012_readers`
 

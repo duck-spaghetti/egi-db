@@ -1,48 +1,71 @@
 # Structural recovery and target safety
 
-These are operating boundaries, not authorization to act on a retained target.
-Identify the owning assignment, target, operator and approved lifecycle first.
-The [development guide](../development.md) covers disposable verification;
-[canonical operations](../contracts/operations.md) cover editorial revision work.
+[Home](../README.md) · [Clean build](../development.md) · [Registry and evidence recovery](../contracts/operations.md)
 
-## Separate the operations
+Before acting, identify the database, cluster, operator, Sqitch project
+and authorized operation. The following cases have different remedies.
+A retained target needs a separate assignment. Examples here use synthetic
+data or an isolated, newly allocated target.
 
-Sqitch deploy/verify/revert governs structure. Source acquisition/data bootstrap,
-canonical revision save/review/publication and publication recovery have different
-contracts and grants. An editorial restore creates a new revision with retained
-origin/history and requires fresh review/publication. Sqitch revert can destroy
-structure or refuse retained data; it is not a substitute for editorial restoration.
+| Symptom | First action | Successful result |
+| --- | --- | --- |
+| Foreign registry or existing application objects | Stop. Confirm the selected host, socket and database. Provision a separate empty target. | The original database and registry remain intact. |
+| Interrupted structural install | Inspect Sqitch status and verify its last committed prefix. Reconcile the specific failure, then resume the same project. | The next deployment continues the plan and verifies every change. |
+| Roll back an empty test build | Use Sqitch revert on the verified disposable database. | Application objects are removed. A clean deployment can run again. |
+| Populated revert refused | Preserve rows and registry. Plan a forward correction or recover a separate copy. | No history, receipt or content is discarded. |
+| Wrong release visible | Follow [publication](../contracts/publication.md). Freeze the earlier edition as a new candidate, review, activate and invalidate caches. | Current policy is still enforced. No structural reversal occurs. |
+| Restore private work | Preview same-item fields, compare current pins and confirm [preparation recovery](../contracts/preparation.md). | The correction gets a new attributable revision. |
+| Original or database lost | Isolate the target. Restore the dump and use [independent registry recovery](../contracts/operations.md). | Verified copies, reduced grants, preserved suppressions and no public selector. |
+| A feed version is missing | Check the root, both manifests, calendar and exact SQL metadata. Restore the missing capture or roll back both pointers. | [Earlier editions](../contracts/transports.md) remain available. |
 
-Keep immutable released migrations and add dependency-ordered changes. The initial
-four-change rebaseline was explicitly authorized once before the first release;
-it provides no in-place upgrade of a populated old registry. Use the matching old
-checkout only for an authorized disposable lifecycle, then a new empty target.
-Never rewrite a populated registry to pretend different names were deployed.
+## Check the selected target
 
-## Identity and permissions
+```sql
+SELECT current_database(), session_user, current_setting('server_version'),
+       inet_server_addr(), current_setting('data_directory');
+```
 
-App users are not database owners. Canonical role-bound actors, verified moderator
-sessions, local library sessions, intake, worker and retention callers have distinct
-authorities. Read [access](../contracts/access.md), [local sessions](../contracts/local-preparation-sessions.md)
-and [canonical operations](../contracts/operations.md) before configuring an identity.
-A caller-supplied actor or generic session variable does not grant editorial power.
+For a direct development rehearsal, inspect the assigned target and the
+project named `egi_catalogue`. These commands illustrate a pause after
+`002_access` on a fresh isolated database.
 
-Controlled canonical writes use their required READ COMMITTED context and operation
-locks; catalogue readers use their specified consistent read-only snapshot. Preserve
-lock order and do not hold database transactions across external provider requests.
-A stale-base conflict requires reloading/reviewing the changed state, not blind retry.
-Idempotent receipt replay still rechecks the owning contract's current authorization.
+```sh
+target=db:pg:egi_adapter_example
+"$EGI_SQITCH" deploy --verify --to 002_access --db-client "$EGI_PG_BIN/psql" "$target"
+"$EGI_SQITCH" status "$target"
+"$EGI_SQITCH" verify --to 002_access --db-client "$EGI_PG_BIN/psql" "$target"
+"$EGI_SQITCH" deploy --verify --db-client "$EGI_PG_BIN/psql" "$target"
+"$EGI_SQITCH" verify --db-client "$EGI_PG_BIN/psql" "$target"
+```
 
-Cluster-level roles and PostGIS may survive structural revert because other DBs
-can use them. Preserve public-schema/TEMPORARY hardening; restore/template handling
-must re-establish required privileges as the migration verification defines.
-Populated rollback refusal is a preservation boundary, not permission to delete
-rows, receipts, snapshots or originals to make a revert succeed.
+The [isolated Sqitch runner](../development.md) also tests an occupied
+namespace, failed deployment, resumption and a populated refusal. It runs
+`revert -y` only against a resource it owns. The baseline intentionally
+keeps installed extensions, non-login cluster roles and database hardening
+on structural revert. Verify owner, schema creation and temporary-object
+privileges after recovering a template or dump. Preserve external secrets,
+receipts and all independent backup state.
 
-## Retained environments
+## Return to the earlier installation
 
-A historical test result neither identifies a running target nor authorizes its
-mutation. Verify the selected server/database identity and the installed migration
-plan under an explicit assignment. Production backup/recovery, retention execution,
-shared-originals changes and M2b publication/restore remain separately scoped.
-No scheduler, login, cleanup or deployment is configured by these documents.
+Keep its endpoints, matching adapters, private material and file pointers
+available through a coordinated cutover. Stop writers before switching
+endpoints. Account for all post-cutover writes and losses of authority
+before reconnecting earlier clients. An older copy must not undo new
+restrictions. If reconciliation is incomplete keep the target closed.
+
+For the original project `egi_database`, create an independent checkout of
+the matching revision in a new directory and use that revision's own
+tools on a **different disposable cluster**. Never rewrite a registry to
+make the project names match.
+
+```sh
+git worktree add --detach ../egi-db-original-93 0c7e111b7f7b96b40da443371ce21566322d1ae8
+cd ../egi-db-original-93
+python3 scripts/check.py --profile quick --json
+python3 scripts/sqitch_disposable.py
+```
+
+The [historical record](../history.md) explains why this procedure and the
+13-change project remain independent. Successful checks on either revision
+grant no permission to alter a retained target.

@@ -4,13 +4,37 @@
 
 Freeze all inputs under a request key or copy an earlier activated release for fresh review.
 
-**routine** · planned · `011_publication`
+**routine** · installed, consumer migration planned · `011_publication`
 
 `(p_catalogue uuid, p_request uuid, p_revision bigint, p_expected uuid, p_reason text, p_restore uuid DEFAULT NULL::uuid) → uuid`
 
 plpgsql · definer · `search_path=pg_catalog, pg_temp`
 
 Owner `egi_core_owner` · egi_app_editor EXECUTE · egi_core_owner EXECUTE · egi_importer EXECUTE
+
+## Caller contract
+
+Connect through `egi_app_editor` or `egi_importer`. Use the [role matrix](../../roles.md) for identity and scope requirements. An unauthorized call fails with `42501`.
+
+Use `READ COMMITTED`. Commit before advancing the caller’s state.
+Editor calls first [verify the session](../../contracts/access.md) in this transaction.
+
+Freeze one candidate under the exact expected head. An identical request returns the same release. A restore needs fresh review and activation.
+
+### Example
+
+```sql
+SELECT * FROM api.release_freeze(:catalogue,:request,:revision,:active,'Restore earlier content',:prior_release);
+```
+
+Bind the named parameters to the types in the signature above. The provider exercises this operation in `tests/contract/11-publication.sql`. See the [example conventions](../README.md#examples) for request keys and version pins.
+
+## Affected relations
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.automation_policies`](table-access-automation-policies.md), [`table:access.grants`](table-access-grants.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:access.source_admissions`](table-access-source-admissions.md), [`table:cards.entity_revisions`](table-cards-entity-revisions.md), [`table:cards.service_at_location`](table-cards-service-at-location.md), [`table:catalogue.activations`](table-catalogue-activations.md), [`table:catalogue.adoption_members`](table-catalogue-adoption-members.md), [`table:catalogue.adoptions`](table-catalogue-adoptions.md), [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.entries`](table-catalogue-entries.md), [`table:catalogue.identity_aliases`](table-catalogue-identity-aliases.md), [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md), [`table:catalogue.listings`](table-catalogue-listings.md), [`table:catalogue.release_aliases`](table-catalogue-release-aliases.md), [`table:catalogue.release_coverage`](table-catalogue-release-coverage.md), [`table:catalogue.release_dependencies`](table-catalogue-release-dependencies.md), [`table:catalogue.release_entries`](table-catalogue-release-entries.md), [`table:catalogue.release_inputs`](table-catalogue-release-inputs.md), [`table:catalogue.release_positions`](table-catalogue-release-positions.md), [`table:catalogue.release_translations`](table-catalogue-release-translations.md), [`table:catalogue.releases`](table-catalogue-releases.md), [`table:catalogue.reports`](table-catalogue-reports.md), [`table:catalogue.resolution_decisions`](table-catalogue-resolution-decisions.md), [`table:catalogue.support`](table-catalogue-support.md), [`table:catalogue.taxonomy_adoptions`](table-catalogue-taxonomy-adoptions.md), [`table:catalogue.territories`](table-catalogue-territories.md), [`table:catalogue.verifications`](table-catalogue-verifications.md), [`table:geo.observations`](table-geo-observations.md), [`table:geo.position_jobs`](table-geo-position-jobs.md), [`table:geo.reviews`](table-geo-reviews.md), [`table:geo.service_coverage`](table-geo-service-coverage.md), [`table:i18n.revision_content_links`](table-i18n-revision-content-links.md), [`table:i18n.translation_heads`](table-i18n-translation-heads.md), [`table:preparation.item_versions`](table-preparation-item-versions.md), [`table:preparation.items`](table-preparation-items.md), [`table:preparation.preparations`](table-preparation-preparations.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.registry_fences`](table-sources-registry-fences.md), [`table:taxonomy.assignments`](table-taxonomy-assignments.md), [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
+- Write · [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.events`](table-catalogue-events.md), [`table:catalogue.public_changes`](table-catalogue-public-changes.md), [`table:catalogue.release_aliases`](table-catalogue-release-aliases.md), [`table:catalogue.release_coverage`](table-catalogue-release-coverage.md), [`table:catalogue.release_dependencies`](table-catalogue-release-dependencies.md), [`table:catalogue.release_entries`](table-catalogue-release-entries.md), [`table:catalogue.release_inputs`](table-catalogue-release-inputs.md), [`table:catalogue.release_positions`](table-catalogue-release-positions.md), [`table:catalogue.release_translations`](table-catalogue-release-translations.md), [`table:catalogue.releases`](table-catalogue-releases.md), [`table:sources.registry_events`](table-sources-registry-events.md)
 
 ## Connections
 

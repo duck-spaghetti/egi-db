@@ -8,7 +8,11 @@ Time-limited importer comparison bound to the current workspace revision.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -36,6 +40,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
   - 0..many children to 1 parent · [`table:sources.registry`](table-sources-registry.md)
 - `sync_plans_pkey` · `CREATE UNIQUE INDEX sync_plans_pkey ON preparation.sync_plans USING btree (token)`
 - `sync_plans_preparation_id_actor_id_request_key_key` · `CREATE UNIQUE INDEX sync_plans_preparation_id_actor_id_request_key_key ON preparation.sync_plans USING btree (preparation_id, actor_id, request_key)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md), [`routine:api.sync_stage(uuid,uuid,jsonb)`](routine-api-sync-stage-9beab0fda4.md)
+- Write · [`routine:api.sync_stage(uuid,uuid,jsonb)`](routine-api-sync-stage-9beab0fda4.md)
 
 ## Connections
 

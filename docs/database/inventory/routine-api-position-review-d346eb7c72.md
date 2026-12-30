@@ -4,13 +4,37 @@
 
 Review a position against the current item, address and site binding.
 
-**routine** · planned · `010_moderation`
+**routine** · installed, consumer migration planned · `010_moderation`
 
 `(p_scope uuid, p_target uuid, p_job uuid, p_observation uuid, p_approve boolean, p_reason text) → uuid`
 
 plpgsql · definer · `search_path=pg_catalog, pg_temp`
 
 Owner `egi_core_owner` · egi_app_editor EXECUTE · egi_core_owner EXECUTE
+
+## Caller contract
+
+Connect through `egi_app_editor`. Use the [role matrix](../../roles.md) for identity and scope requirements. An unauthorized call fails with `42501`.
+
+Use `READ COMMITTED`. Commit before advancing the caller’s state.
+Editor calls first [verify the session](../../contracts/access.md) in this transaction.
+
+Review one observation against the current target. If the site changed, request another candidate instead of approving stale coordinates.
+
+### Example
+
+```sql
+SELECT * FROM api.position_review(:scope,:target,:job,:observation,true,'Checked the entrance');
+```
+
+Bind the named parameters to the types in the signature above. The provider exercises this operation in `tests/contract/10-moderation.sql`. See the [example conventions](../README.md#examples) for request keys and version pins.
+
+## Affected relations
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`table:access.accounts`](table-access-accounts.md), [`table:access.actors`](table-access-actors.md), [`table:access.grants`](table-access-grants.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:cards.addresses`](table-cards-addresses.md), [`table:cards.service_at_location`](table-cards-service-at-location.md), [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md), [`table:catalogue.listings`](table-catalogue-listings.md), [`table:geo.active_address_builds`](table-geo-active-address-builds.md), [`table:geo.observations`](table-geo-observations.md), [`table:geo.position_jobs`](table-geo-position-jobs.md), [`table:preparation.item_versions`](table-preparation-item-versions.md), [`table:preparation.items`](table-preparation-items.md), [`table:preparation.preparations`](table-preparation-preparations.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.registry_fences`](table-sources-registry-fences.md)
+- Write · [`table:ai.jobs`](table-ai-jobs.md), [`table:catalogue.catalogues`](table-catalogue-catalogues.md), [`table:catalogue.events`](table-catalogue-events.md), [`table:catalogue.public_changes`](table-catalogue-public-changes.md), [`table:geo.geocoding_cache`](table-geo-geocoding-cache.md), [`table:geo.reviews`](table-geo-reviews.md), [`table:preparation.history`](table-preparation-history.md), [`table:preparation.preparations`](table-preparation-preparations.md), [`table:sources.registry_events`](table-sources-registry-events.md)
 
 ## Connections
 

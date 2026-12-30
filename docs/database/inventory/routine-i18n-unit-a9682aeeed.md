@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/i18n.md) · [Contract](../../contracts/references.md) · [Index](inventory-i18n.md)
 
-Internal operation under the domain owner
+Retain a language-tagged text version for an entity and field path.
 
 **routine** · internal · `005_references`
 

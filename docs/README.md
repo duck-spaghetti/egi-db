@@ -5,6 +5,8 @@
 Apri questa cartella come vault. Per capire chi possiede i dati parti
 dall’[architettura](architecture.it.md) e dal [glossario](glossary.md).
 Per seguire un caso pratico apri [il percorso guidato](workflows/journey.md).
+Per trovare un permesso apri i [ruoli](roles.md). Per orientarti nel
+repository consulta la [mappa delle cartelle e dei change](repository.md).
 Le definizioni tecniche sono in inglese. I collegamenti nella tabella
 portano dal dominio al contratto e poi alle singole colonne e funzioni.
 
@@ -13,7 +15,9 @@ portano dal dominio al contratto e poi alle singole colonne e funzioni.
 Start with the [architecture](architecture.md) and [glossary](glossary.md).
 Follow the [worked example](workflows/journey.md) from an observation to
 a public release. The domain notes explain ownership and invariants.
-The SQL and database indexes describe the installed contract on this branch.
+Find the [role matrix](roles.md) and [repository map](repository.md)
+for access, installation order and ownership. The SQL and database
+indexes describe the installed contract on this branch.
 
 | Percorso · Topic | Modello · Explanation | Riferimento · Reference |
 | --- | --- | --- |
@@ -35,6 +39,10 @@ The SQL and database indexes describe the installed contract on this branch.
 - [Build and test](development.md) · [Recovery](operations/structural-recovery.md)
 - [Read the dictionary](database/README.md) · [Find an object](database/inventory/README.md)
 - [Repository conventions](contributing.md) · [Transition from the old installation](transition/decisions.md)
+- [Five reading exercises](workflows/navigation.md) · [Consumer scenarios](transition/scenarios.md)
+- [Design decisions](adr/decisions.md) · [Storage changes](transition/storage.md)
+- [Maintaining the vault](documentation-map.md) · [Earlier installations](history.md)
+- [Recover a trial catalogue](transition/trial-catalogues.md) · [Verification and scale](verification.md)
 
 The examples use fictitious data. No reader needs an external repository,
 an SQL shell or a plugin to follow these notes.

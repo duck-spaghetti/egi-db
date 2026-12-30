@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Check current protection across every linked identity before returning a contact.
 
 **routine** · internal · `011_publication`
 

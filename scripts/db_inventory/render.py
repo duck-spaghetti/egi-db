@@ -4,6 +4,8 @@ from hashlib import sha256
 import json
 import re
 
+from .operations import LIFETIME, SENSITIVE, boundaries, consumer
+
 # The number is the owning change, even for entrypoints in the shared api schema.
 GUIDES = {
     '001': 'access', '002': 'access', '003': 'transports', '004': 'sources',
@@ -66,7 +68,7 @@ def access(row):
     return ' · '.join(f'{name} {", ".join(rights)}' for name, rights in by_role.items())
 
 
-def note(row, objects, children, incoming):
+def note(row, objects, children, incoming, data, hits):
     """Explain one object and expose both sides of each documented relationship."""
     key = row['id']
     kind, name = key.split(':', 1)
@@ -80,7 +82,8 @@ def note(row, objects, children, incoming):
     yield ''
     yield row.get('comment', row.get('reason', 'See the owning contract.'))
     yield ''
-    yield f'**{kind}** · {row["status"]} · ' + ' → '.join(f'`{c["change"]}`' for c in row['changes'])
+    state = 'installed, consumer migration planned' if row['status'] == 'planned' else row['status']
+    yield f'**{kind}** · {state} · ' + ' → '.join(f'`{c["change"]}`' for c in row['changes'])
     if row.get('evidence'):
         yield ''
         for src, modes in row['evidence'].items():
@@ -104,9 +107,13 @@ def note(row, objects, children, incoming):
     if 'acl' in row:
         yield ''
         yield 'Owner `' + row['owner'] + '` · ' + (access(row) or 'No additional grants')
-    if kind in ('table','view','materialized-view'):
-        yield ''
-        yield RETENTION.get(domain, 'Derived presentation. Apply the disclosure rules of its source.')
+    if kind == 'routine' and name.startswith('api.'):
+        operation = name.split('(')[0]
+        yield from consumer(row, operation, data[operation])
+    if kind in ('table', 'view', 'materialized-view'):
+        yield from ['', '## Lifetime and privacy', '',
+                    LIFETIME.get(name, RETENTION.get(domain, 'Derived presentation follows its source.')), '',
+                    SENSITIVE.get(domain, 'Check the applicable disclosure policy before presenting any data.')]
     if 'columns' in row:
         yield from ['', '## Fields', '', '| Column | Type | Nullable | Default or identity | Meaning |',
                     '| --- | --- | --- | --- | --- |']
@@ -132,6 +139,16 @@ def note(row, objects, children, incoming):
                 yield '  - ' + sub['cardinality'] + ' · ' + link(objects, 'table:' + sub['references'])
             if 'routine' in sub:
                 yield '  - ' + link(objects, 'routine:' + sub['routine'])
+    if key in hits:
+        relation = kind == 'routine'
+        heading = 'Affected relations' if relation else 'API readers and writers'
+        yield from ['', '## ' + heading, '',
+                    'Possible paths inferred through calls and triggers. Branches depend on the input. '
+                    'These links do not confer permission.', '']
+        for op, label in [('reads', 'Read'), ('writes', 'Write')]:
+            records = sorted(hits[key].get(op, set()))
+            if records:
+                yield f'- {label} · ' + ', '.join(link(objects, t) for t in records)
     links = defaultdict(set)
     for how, target, confidence in row['links']:
         links[how, confidence].add(target)
@@ -147,6 +164,7 @@ def note(row, objects, children, incoming):
 def render(model):
     """Build per-object pages, domain indexes and the stable machine-readable file."""
     objects = model['objects']
+    data, hits = boundaries(objects)
     domains = defaultdict(list)
     children = defaultdict(list)
     incoming = defaultdict(list)
@@ -179,7 +197,7 @@ def render(model):
             filename = slug(key)
             if filename in files:
                 raise ValueError(f'Page name collision for {key}')
-            files[filename] = '\n'.join(note(objects[key],objects,children[name],incoming)).rstrip() + '\n'
+            files[filename] = '\n'.join(note(objects[key],objects,children[name],incoming,data,hits)).rstrip() + '\n'
         files[f'inventory-{schema}.md'] = '\n'.join(index) + '\n'
     intro.extend(['', '## Reviewed revisions', ''])
     intro.extend(f'- **{s}** · {ref}' for s, ref in model['sources'].items())

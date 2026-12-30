@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/operations.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Identify unexpected memberships, unbound actors and direct private relation access.
 
 **routine** · internal · `013_operations`
 

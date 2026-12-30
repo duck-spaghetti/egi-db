@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Combine the staged selection with the unaffected inputs for this catalogue only.
 
 **routine** · internal · `009_catalogue`
 

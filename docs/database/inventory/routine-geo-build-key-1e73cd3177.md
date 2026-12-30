@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Compute a reproducible build identity from the publication, source digests and processing versions.
 
 **routine** · internal · `005_references`
 

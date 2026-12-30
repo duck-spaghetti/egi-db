@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Identify source credit for the selected support without exposing private evidence.
 
 **routine** · internal · `012_readers`
 

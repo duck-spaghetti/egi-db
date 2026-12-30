@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Assemble confirmed per-key outcomes, including conflicts, omissions and failures.
 
 **routine** · internal · `007_preparation`
 

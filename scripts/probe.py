@@ -20,6 +20,7 @@ PG = Path(os.environ.get('EGI_PG_BIN', '/Library/PostgreSQL/18/bin'))
 def release_plans(log):
     """Show the real nested Map selections and fail a selective sequential scan."""
     def walk(node):
+        """Yield all plan nodes in depth-first order."""
         yield node
         for child in node.get('Plans', ()):
             yield from walk(child)

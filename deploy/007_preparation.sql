@@ -1565,4 +1565,24 @@ COMMENT ON COLUMN preparation.edition_members.ordinal IS 'One-based position in 
 COMMENT ON COLUMN preparation.edition_members.acquisition_id IS 'Exact observation of an original, independent of byte identity.';
 COMMENT ON COLUMN preparation.edition_members.run_id IS 'Attributed processing run.';
 
+COMMENT ON FUNCTION cards.decide IS 'Retain field-level selection and correction evidence for one editorial revision.';
+COMMENT ON FUNCTION cards.fields IS 'Enumerate decision paths, including binding-specific facts, in an authored document.';
+COMMENT ON FUNCTION preparation."freeze" IS 'Capture an ordered selection of exact item versions as a reusable preparation version.';
+COMMENT ON FUNCTION preparation.assertion_source IS 'Resolve a source assertion in an authorized preparation and optionally verify access to evidence.';
+COMMENT ON FUNCTION preparation.authorize IS 'Require a preparation capability and check the workspace lifecycle and requested scope.';
+COMMENT ON FUNCTION preparation.body IS 'Return the saved description of an exact item version for comparison and recovery.';
+COMMENT ON FUNCTION preparation.check_pin IS 'Require a pinned version to belong to the requested preparation.';
+COMMENT ON FUNCTION preparation.create_private IS 'Allocate a private preparation, its scope and optional protected catalogue intake.';
+COMMENT ON FUNCTION preparation.csv_fields IS 'Decode a source record while preserving quoted fields and delimiters.';
+COMMENT ON FUNCTION preparation.edition_receipt IS 'Assemble the frozen membership of a confirmed structured delivery.';
+COMMENT ON FUNCTION preparation.live IS 'Check that a workspace exists, is unexpired and has not been trashed or purged.';
+COMMENT ON FUNCTION preparation.note IS 'Record an attributed preparation event and advance working state.';
+COMMENT ON FUNCTION preparation.observe IS 'Store a versioned input record, verified locators, assertions and optional interpretation.';
+COMMENT ON FUNCTION preparation.remember IS 'Save the committed result identity for a scoped idempotency key.';
+COMMENT ON FUNCTION preparation.replayed IS 'Retrieve an exact previous command result or reject a conflicting use of its key.';
+COMMENT ON FUNCTION preparation.require_acquisition IS 'Check direct membership, availability and any required evidence authorization for a linked capture.';
+COMMENT ON FUNCTION preparation.resolve_path IS 'Resolve a field or array element from a retained structured record by its exact path.';
+COMMENT ON FUNCTION preparation.sync_result IS 'Assemble confirmed per-key outcomes, including conflicts, omissions and failures.';
+COMMENT ON FUNCTION preparation.write_item IS 'Apply a version-checked private item change while retaining its provenance and predecessor.';
+
 COMMIT;

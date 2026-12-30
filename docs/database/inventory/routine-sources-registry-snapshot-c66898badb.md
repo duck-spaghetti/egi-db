@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Produce the allowlist and suppression ceiling at the current registry high-water mark.
 
 **routine** · internal · `004_sources`
 

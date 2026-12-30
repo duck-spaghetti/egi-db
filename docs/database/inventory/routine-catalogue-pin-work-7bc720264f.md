@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Freeze the selected working entries, inputs, aliases and exact dependent versions into a release.
 
 **routine** · internal · `011_publication`
 

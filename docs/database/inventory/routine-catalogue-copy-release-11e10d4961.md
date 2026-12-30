@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Copy an earlier frozen dependency set into a newly reviewed restore candidate.
 
 **routine** · internal · `011_publication`
 

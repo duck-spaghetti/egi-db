@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Build a permitted subset of delivery facts for the whole service or a specific site.
 
 **routine** · internal · `012_readers`
 

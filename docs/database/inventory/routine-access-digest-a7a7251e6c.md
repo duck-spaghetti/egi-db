@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Compute the receipt digest of normalized JSONB. It is not a bearer credential.
 
 **routine** · internal · `001_platform`
 

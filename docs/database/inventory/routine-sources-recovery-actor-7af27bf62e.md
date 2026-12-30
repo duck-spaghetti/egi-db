@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/operations.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Resolve the dedicated unprivileged backup login even while normal access is closed.
 
 **routine** · internal · `013_operations`
 

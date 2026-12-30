@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Require a registry marker for protected losses of authority and append the event.
 
 **routine** · internal · `004_sources`
 

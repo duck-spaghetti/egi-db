@@ -8,7 +8,11 @@ Separately expiring personal data for a receipt.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
-Keep historical selection and decisions. Recheck current visibility on every outward read.
+## Lifetime and privacy
+
+Contact access expires after 90 days. The maintenance sweep removes expired details and retains the receipt.
+
+Assignments, submissions, decisions and support are private. Public release data still require current policy checks.
 
 ## Fields
 
@@ -25,6 +29,13 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `submissions_report_id_fkey` · `FOREIGN KEY (report_id) REFERENCES catalogue.reports(report_id)`
   - 0..1 children to 1 parent · [`table:catalogue.reports`](table-catalogue-reports.md)
 - `submissions_pkey` · `CREATE UNIQUE INDEX submissions_pkey ON catalogue.submissions USING btree (report_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.maintenance_sweep(integer,boolean)`](routine-api-maintenance-sweep-dccf7570d0.md), [`routine:api.report_detail(uuid,uuid,boolean)`](routine-api-report-detail-2db2ad9457.md)
+- Write · [`routine:api.maintenance_sweep(integer,boolean)`](routine-api-maintenance-sweep-dccf7570d0.md), [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md)
 
 ## Connections
 

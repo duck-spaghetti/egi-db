@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Reject unsuitable isolation levels for a state-changing command.
 
 **routine** · internal · `001_platform`
 

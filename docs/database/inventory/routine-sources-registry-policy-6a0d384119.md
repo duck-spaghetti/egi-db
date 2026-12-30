@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Describe enabled catalogue policy versions and recoverable preparations for the independent registry.
 
 **routine** · internal · `004_sources` → `013_operations`
 

@@ -8,7 +8,11 @@ Named area with a pointer to its currently selected shape.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep referenced builds and past decisions. Re-evaluate positions after address changes.
+
+Keep requests, raw observations and attribution private. Project only authorized reference data or eligible positions.
 
 ## Fields
 
@@ -27,6 +31,13 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
   - 0..1 children to 1 parent · [`table:geo.territory_revisions`](table-geo-territory-revisions.md)
 - `territories_code_key` · `CREATE UNIQUE INDEX territories_code_key ON geo.territories USING btree (code)`
 - `territories_pkey` · `CREATE UNIQUE INDEX territories_pkey ON geo.territories USING btree (territory_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.catalogue_create(uuid,text,text,uuid[])`](routine-api-catalogue-create-1805723796.md), [`routine:api.catalogue_settings(uuid,bigint,text[],jsonb,uuid[],text)`](routine-api-catalogue-settings-717dbf8f9b.md), [`routine:api.catalogues(boolean)`](routine-api-catalogues-e00ed06cc9.md), [`routine:api.territories()`](routine-api-territories-e44a44b156.md), [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)
+- Write · [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)
 
 ## Connections
 

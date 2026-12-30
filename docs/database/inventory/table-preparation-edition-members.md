@@ -8,7 +8,11 @@ A parsed acquisition and exact index run within a delivery.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -38,6 +42,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `edition_members_edition_id_member_key_key` · `CREATE UNIQUE INDEX edition_members_edition_id_member_key_key ON preparation.edition_members USING btree (edition_id, member_key)`
 - `edition_members_edition_id_ordinal_key` · `CREATE UNIQUE INDEX edition_members_edition_id_ordinal_key ON preparation.edition_members USING btree (edition_id, ordinal)`
 - `edition_members_pkey` · `CREATE UNIQUE INDEX edition_members_pkey ON preparation.edition_members USING btree (member_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.edition_receipts(uuid,uuid)`](routine-api-edition-receipts-465420451a.md), [`routine:api.edition_seal(uuid,uuid,uuid,jsonb)`](routine-api-edition-seal-23178b7473.md), [`routine:api.edition_value(uuid,uuid,text,text,jsonb)`](routine-api-edition-value-affe1abf53.md), [`routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)`](routine-api-preparation-ingest-857755a211.md)
+- Write · [`routine:api.edition_seal(uuid,uuid,uuid,jsonb)`](routine-api-edition-seal-23178b7473.md)
 
 ## Connections
 

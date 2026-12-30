@@ -8,7 +8,11 @@ Private location of verified bytes, including independent recovery locations.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -31,6 +35,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `storage_by_content` · `CREATE INDEX storage_by_content ON sources.storage_locations USING btree (content_id, recovered DESC, verified_at DESC)`
 - `storage_locations_pkey` · `CREATE UNIQUE INDEX storage_locations_pkey ON sources.storage_locations USING btree (location_id)`
 - `storage_locations_region_bucket_object_key_key` · `CREATE UNIQUE INDEX storage_locations_region_bucket_object_key_key ON sources.storage_locations USING btree (region, bucket, object_key)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.backup_manifest(uuid)`](routine-api-backup-manifest-bc3e1d5d7d.md), [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md), [`routine:api.evidence_read(uuid,uuid,uuid)`](routine-api-evidence-read-c0a4223164.md), [`routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)`](routine-api-preparation-ingest-857755a211.md), [`routine:api.preparation_original(uuid,uuid,uuid)`](routine-api-preparation-original-aef746e67f.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)
+- Write · [`routine:api.evidence_finish(uuid,jsonb)`](routine-api-evidence-finish-2a7105103c.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)
 
 ## Connections
 

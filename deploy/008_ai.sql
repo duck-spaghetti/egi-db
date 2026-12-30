@@ -603,4 +603,14 @@ COMMENT ON COLUMN ai.events.action IS 'Recorded operation on the subject.';
 COMMENT ON COLUMN ai.events.configuration_id IS 'Exact immutable model and cost configuration.';
 COMMENT ON COLUMN ai.events.created_at IS 'Time the row was recorded, as an absolute instant.';
 
+COMMENT ON FUNCTION ai.cancel_trashed IS 'Cancel outstanding work when a preparation is trashed.';
+COMMENT ON FUNCTION ai.cost IS 'Calculate the configured cost from input, output and cached token counts.';
+COMMENT ON FUNCTION ai.eligible IS 'Recheck the actor, active configuration and evidence before using a queued job.';
+COMMENT ON FUNCTION ai.input IS 'Resolve the authorized assertion text for a requested preparation and acquisition.';
+COMMENT ON FUNCTION ai.leased IS 'Validate the current worker, lease, dispatch and job before a transition.';
+COMMENT ON FUNCTION ai.mask IS 'Redact recognized identifying spans before providing text to a worker.';
+COMMENT ON FUNCTION ai.settle IS 'Record an attributable charge against an existing reservation using verified usage counts.';
+COMMENT ON FUNCTION ai.valid_result IS 'Validate proposed output and quoted source spans for the exact submitted text.';
+COMMENT ON FUNCTION ai.worker IS 'Require an authorized worker actor for lease and settlement operations.';
+
 COMMIT;

@@ -8,7 +8,11 @@ Historical item version supplying a selectively restored field.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -26,6 +30,12 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
   - 0..many children to 1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
 - `recovery_origins_pkey` · `PRIMARY KEY (item_version, field)`
 - `recovery_origins_pkey` · `CREATE UNIQUE INDEX recovery_origins_pkey ON preparation.recovery_origins USING btree (item_version, field)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Write · [`routine:api.preparation_recover(uuid,uuid,text)`](routine-api-preparation-recover-725feefce0.md)
 
 ## Connections
 

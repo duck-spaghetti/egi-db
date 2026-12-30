@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Record an attributable charge against an existing reservation using verified usage counts.
 
 **routine** · internal · `008_ai`
 

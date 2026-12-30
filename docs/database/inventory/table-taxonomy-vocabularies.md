@@ -8,7 +8,11 @@ Stable vocabulary independent of publication.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep adopted vocabulary versions and referenced assignments.
+
+Review source mappings privately. Expose eligible labels through selected releases.
 
 ## Fields
 
@@ -24,6 +28,13 @@ Keep adopted vocabulary versions and referenced assignments.
 - `vocabularies_pkey` · `PRIMARY KEY (vocabulary_id)`
 - `vocabularies_code_key` · `CREATE UNIQUE INDEX vocabularies_code_key ON taxonomy.vocabularies USING btree (code)`
 - `vocabularies_pkey` · `CREATE UNIQUE INDEX vocabularies_pkey ON taxonomy.vocabularies USING btree (vocabulary_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.vocabulary_axes(uuid)`](routine-api-vocabulary-axes-1b69039e0e.md), [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
+- Write · [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
 
 ## Connections
 

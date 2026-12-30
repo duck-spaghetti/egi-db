@@ -8,7 +8,11 @@ One-use lease authorizing controlled recovery of a previously exported backup.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
-Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+## Lifetime and privacy
+
+A recovery lease lasts at most one hour. Completed recovery attempts retain their counts for review.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -34,6 +38,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `restore_attempts_expected_digest_check` · `CHECK ((expected_digest ~ '^[0-9a-f]{64}$'::text))`
 - `restore_attempts_pkey` · `PRIMARY KEY (nonce)`
 - `restore_attempts_pkey` · `CREATE UNIQUE INDEX restore_attempts_pkey ON sources.restore_attempts USING btree (nonce)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.restore_close(uuid,uuid,text,timestamp with time zone)`](routine-api-restore-close-8436556ce6.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)
+- Write · [`routine:api.restore_close(uuid,uuid,text,timestamp with time zone)`](routine-api-restore-close-8436556ce6.md), [`routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)`](routine-api-restore-open-0f2f0631f4.md)
 
 ## Connections
 

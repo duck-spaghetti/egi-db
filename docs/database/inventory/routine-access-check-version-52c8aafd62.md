@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Require a matching expected state. False and unknown results both raise 40001.
 
 **routine** · internal · `001_platform`
 

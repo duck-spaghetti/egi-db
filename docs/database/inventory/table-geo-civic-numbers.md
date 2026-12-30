@@ -8,7 +8,11 @@ Source civic entry including incomplete and unlocated addresses.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep referenced builds and past decisions. Re-evaluate positions after address changes.
+
+Keep requests, raw observations and attribution private. Project only authorized reference data or eligible positions.
 
 ## Fields
 
@@ -52,6 +56,13 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 - `catalog_civic_match` · `CREATE INDEX catalog_civic_match ON geo.civic_numbers USING btree (snapshot_id, street_id, match_key text_pattern_ops)`
 - `civic_numbers_pkey` · `CREATE UNIQUE INDEX civic_numbers_pkey ON geo.civic_numbers USING btree (snapshot_id, access_id)`
 - `civic_numbers_snapshot_id_street_id_civic_exponent_specific_key` · `CREATE UNIQUE INDEX civic_numbers_snapshot_id_street_id_civic_exponent_specific_key ON geo.civic_numbers USING btree (snapshot_id, street_id, civic, exponent, specificity, metric, snc)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.address_activate(uuid,uuid)`](routine-api-address-activate-2b8d67cadc.md), [`routine:api.address_lookup(text,text,uuid,boolean)`](routine-api-address-lookup-c45ea1bb1c.md), [`routine:api.address_suggest(text,text,uuid,boolean,text)`](routine-api-address-suggest-5f46ee2f23.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md), [`routine:api.preparation_recover(uuid,uuid,text)`](routine-api-preparation-recover-725feefce0.md), [`routine:api.preparation_save(uuid,uuid,jsonb,text)`](routine-api-preparation-save-eabb439ebe.md), [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md), [`routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)`](routine-api-revise-listing-59d4b2c406.md), [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)
+- Write · [`routine:api.address_activate(uuid,uuid)`](routine-api-address-activate-2b8d67cadc.md), [`routine:api.address_load_civics(uuid,jsonb)`](routine-api-address-load-civics-eba2b839f3.md)
 
 ## Connections
 

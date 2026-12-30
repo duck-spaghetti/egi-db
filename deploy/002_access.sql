@@ -811,4 +811,25 @@ COMMENT ON COLUMN access.contact_protection_resolutions.resolved_at IS 'Instant 
 
 COMMENT ON COLUMN access.events.event_id IS 'Local account event sequence. Gaps do not denote deleted history.';
 
+COMMENT ON FUNCTION access.actor IS 'Resolve the editor bound to the transaction or verify the registered machine, optionally scoped to a resource, item or location.';
+COMMENT ON FUNCTION access.allowed IS 'Check whether an enabled actor holds the named capability on one resource.';
+COMMENT ON FUNCTION access.bootstrap_admin IS 'Create the initial administrator invitation on a new installation. Operator only.';
+COMMENT ON FUNCTION access.contact_allowed IS 'Apply unresolved contact restrictions for this catalogue and listing.';
+COMMENT ON FUNCTION access.create_invitation IS 'Issue a replacement invitation for one account and retain its actor.';
+COMMENT ON FUNCTION access.create_person IS 'Create an account and related identity information under an authorized issuer.';
+COMMENT ON FUNCTION access.hidden IS 'Read the effective visibility decision for one typed target inside the catalogue.';
+COMMENT ON FUNCTION access.machine IS 'Verify the calling login by name, role OID, privilege level, active registration and recovery status.';
+COMMENT ON FUNCTION access.member IS 'Check the session login''s effective group membership without trusting a supplied actor ID.';
+COMMENT ON FUNCTION access.need IS 'Resolve the caller and require a capability in the specified resource scope.';
+COMMENT ON FUNCTION access.open_scope IS 'Register a new resource and grant the creator an explicit set of initial capabilities.';
+COMMENT ON FUNCTION access.protection_contact_keys IS 'Derive the protection keys for a contact while preserving ambiguity about phone-like text.';
+COMMENT ON FUNCTION access.protection_phone_key IS 'Derive a single comparable telephone key for restriction checks.';
+COMMENT ON FUNCTION access.protection_phone_keys IS 'Recognize complete numbers and abbreviated alternatives for contact suppression.';
+COMMENT ON FUNCTION access.protection_phone_labelled IS 'Determine whether the channel or label marks a contact as phone-like.';
+COMMENT ON FUNCTION access.protection_phone_text IS 'Prepare telephone text for conservative comparison without changing the saved contact.';
+COMMENT ON FUNCTION access.protection_phone_uncertain IS 'Flag telephone identities whose possible alternatives cannot be determined safely.';
+COMMENT ON FUNCTION access.protection_phone_whitespace IS 'Normalize spacing for phone comparison, including nonbreaking spaces.';
+COMMENT ON FUNCTION access.register_machine IS 'Bind a service actor to one existing unprivileged database login. Operator only.';
+COMMENT ON FUNCTION access.require_admin IS 'Require an administrator in the current authenticated request.';
+
 COMMIT;

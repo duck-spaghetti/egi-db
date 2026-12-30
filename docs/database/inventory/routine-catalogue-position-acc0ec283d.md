@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Resolve the approved current or frozen point for a visible address at an exact site.
 
 **routine** · internal · `012_readers`
 

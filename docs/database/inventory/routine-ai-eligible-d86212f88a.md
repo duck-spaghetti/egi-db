@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Recheck the actor, active configuration and evidence before using a queued job.
 
 **routine** · internal · `008_ai`
 

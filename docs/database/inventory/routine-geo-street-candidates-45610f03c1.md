@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Rank bounded street matches by exact, prefix and word similarity within one build.
 
 **routine** · internal · `005_references`
 

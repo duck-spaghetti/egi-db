@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Verify explicit automation rights and selection eligibility for this adoption.
 
 **routine** · internal · `009_catalogue`
 

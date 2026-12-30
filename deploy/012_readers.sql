@@ -882,4 +882,28 @@ COMMENT ON FUNCTION api.catalogue_lineage IS 'Inspect the current or historical 
 COMMENT ON FUNCTION api.contributions IS 'Resolve exact adopted preparation members and visible assignments in a named release.';
 COMMENT ON FUNCTION api.activity IS 'Page operator event identifiers across domains without revealing credentials or original documents.';
 
+COMMENT ON FUNCTION catalogue."position" IS 'Resolve the approved current or frozen point for a visible address at an exact site.';
+COMMENT ON FUNCTION catalogue.addresses IS 'Project permitted addresses and positions for one location binding.';
+COMMENT ON FUNCTION catalogue.area_allowed IS 'Test territorial selection against the proper current or frozen service decision.';
+COMMENT ON FUNCTION catalogue.assert_snapshot IS 'Reconstruct the expected read context and reject stale, forged or unauthorized tokens.';
+COMMENT ON FUNCTION catalogue.attribution IS 'Identify source credit for the selected support without exposing private evidence.';
+COMMENT ON FUNCTION catalogue.contacts IS 'Select allowed public contact entries, applying site overrides and current protection.';
+COMMENT ON FUNCTION catalogue.details IS 'Build a permitted subset of delivery facts for the whole service or a specific site.';
+COMMENT ON FUNCTION catalogue.filters IS 'Validate supported search criteria before evaluating the selection.';
+COMMENT ON FUNCTION catalogue.label IS 'Resolve the display title under the selected release and language policy.';
+COMMENT ON FUNCTION catalogue.matching IS 'Find bindings that satisfy all requested site filters together, retaining eligible remote services.';
+COMMENT ON FUNCTION catalogue.organizations IS 'Project public information about the organizations linked to the requested revision.';
+COMMENT ON FUNCTION catalogue.pick IS 'Select and order permitted listings from the chosen release, working set or private trial.';
+COMMENT ON FUNCTION catalogue.places IS 'Assemble visible sites, scoped facts, overrides and references for a service.';
+COMMENT ON FUNCTION catalogue.present IS 'Project a listing or trial item with the requested level of detail under current restrictions.';
+COMMENT ON FUNCTION catalogue.same_site IS 'Check effective service and site facts together, honoring explicit clears.';
+COMMENT ON FUNCTION catalogue.subject IS 'Resolve an exact scoped ID or a permitted historical alias under the requested snapshot.';
+COMMENT ON FUNCTION catalogue.taxonomy IS 'Read assignments under the selected vocabulary versions and axes.';
+COMMENT ON FUNCTION catalogue.trial_allowed IS 'Apply contact restrictions to the support of an unpublished preparation item.';
+COMMENT ON FUNCTION catalogue.weekly IS 'Present weekly schedules without exposing protected contact details.';
+COMMENT ON FUNCTION catalogue.wording IS 'Choose language-specific field values using the applicable translation pins and source fallback.';
+COMMENT ON FUNCTION hsds.graph IS 'Build the authorized, reference-closed exchange graph and identify excluded records.';
+COMMENT ON FUNCTION hsds.project IS 'Convert selected graph rows into the supported read-only HSDS representation.';
+COMMENT ON FUNCTION hsds.related_id IS 'Derive a stable identifier for a relation in the exchange projection.';
+
 COMMIT;

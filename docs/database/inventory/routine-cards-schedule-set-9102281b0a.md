@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Choose applicable schedules using the category, contact and explicit site override.
 
 **routine** · internal · `006_cards`
 

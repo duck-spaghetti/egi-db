@@ -8,7 +8,11 @@ Original producer label mapped to an exact released term.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep adopted vocabulary versions and referenced assignments.
+
+Review source mappings privately. Expose eligible labels through selected releases.
 
 ## Fields
 
@@ -31,6 +35,13 @@ Keep adopted vocabulary versions and referenced assignments.
   - 0..many children to 1 parent · [`table:sources.registry`](table-sources-registry.md)
 - `source_mappings_source_label_check` · `CHECK (access.has_text(source_label))`
 - `source_mappings_pkey` · `CREATE UNIQUE INDEX source_mappings_pkey ON taxonomy.source_mappings USING btree (release_id, axis_id, source_id, source_label)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.vocabulary_mapping(uuid,uuid,uuid)`](routine-api-vocabulary-mapping-53d05abd68.md)
+- Write · [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
 
 ## Connections
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Evaluate one service, intake or contact schedule at the requested instant and site.
 
 **routine** · internal · `006_cards`
 

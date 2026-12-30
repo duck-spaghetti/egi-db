@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Check whether the exact intake item may be selected in this catalogue.
 
 **routine** · internal · `010_moderation`
 

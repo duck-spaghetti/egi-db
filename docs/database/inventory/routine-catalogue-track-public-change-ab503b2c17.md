@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Append the event that makes a public selection or protection change observable to consumers.
 
 **routine** · internal · `011_publication`
 

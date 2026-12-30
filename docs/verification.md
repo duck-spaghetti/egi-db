@@ -1,0 +1,55 @@
+# What does a passing check mean?
+
+[Home](README.md) · [Setup](development.md) · [Scenarios](transition/scenarios.md) · [Vault checks](documentation-map.md)
+
+Run the [configured commands](development.md) from the root of a clean
+checkout. Keep the Git revision, tool versions, platform, elapsed time
+and status of each check with the review. Include failures and skipped
+or blocked work. The inventory, example index and plans are inputs. A
+specific run establishes the result for its revision.
+
+| Evidence | Proof |
+| --- | --- |
+| `quick` | The dependency order and matching triplets can be found. |
+| Native disposable test | Prefixes, clean lifecycle, post-deploy SQL behavior, negative assertions, registry-independent restore and synchronized sessions. |
+| Sqitch disposable test | Actual registry, failed deployment, valid resume, verification, empty revert, redeploy and populated refusal. |
+| `tests/contract/` | Fictitious logins and credentials, domain fixtures and a connected adoption, review, publication, correction and restoration. |
+| `tests/clients/` | Independent connections, SQL examples, SQLite parity, recovery using a real dump and authorization boundaries. |
+| Inventory | Normalized object identities, definitions, ownership, comments, keys, indexes, triggers, privileges and extension versions. |
+| Vault and transition checks | Links, reachability, diagrams, role and glossary parity, object pages, dispositions and reproducible caller samples. |
+
+The role checks complement positive assertions. They deny direct private
+access and unauthorized entrypoints. A function invocation count establishes
+execution, not successful semantics. Read the [scenario expectations](transition/scenarios.md)
+and [consumer responsibilities](contracts/README.md) together.
+External files, provider calls, UI, HTTP and cache promotion need later
+acceptance with both consumer revisions.
+
+## Reproduce the scale measurements
+
+After [selecting the tools](development.md), run each command separately.
+The last comparison needs the existing app interpreter with Psycopg 3.3.8
+binary. No database verification profile installs it.
+
+```sh
+python3 scripts/probe.py --legacy tests/performance/legacy.sql
+python3 scripts/probe.py tests/contract/actors.sql tests/performance/address.sql tests/performance/small.sql
+python3 scripts/probe.py tests/contract/actors.sql tests/performance/directory.sql
+"$APP_PYTHON" -B scripts/probe.py tests/contract/actors.sql tests/performance/timetable.sql tests/performance/compare.py
+```
+
+Compare the archived and current SQL against the same small directory
+and address workloads. Use 10,000 services including multiple sites and
+remote services for absolute import, adoption, publication and read times.
+For timetables, compare every field against SQLite for each feed with
+100,000 trips, 100,000 groups and 800,000 minute values each. Include
+1 and 40 stops and 500 trip IDs. Record actual inner query plans, live
+and peak storage, row counts, the median of three bulk operations and
+the median and p95 of 120 hot reads after warm-up.
+
+Record first use separately. Cold here means the first invocation on a
+backend. The operating system cache remains intact. For transport also
+record the first lookup after connection preparation. A persistent
+connection is part of that measurement. Compare equivalent work and
+investigate reproducible regressions above 20%. These local timings do
+not predict production throughput. Every benchmark discards its target.

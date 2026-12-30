@@ -2,9 +2,9 @@
 
 [Home](../../README.md) · [Domain](../../domains/hsds.md) · [Contract](../../contracts/readers.md) · [Index](inventory-hsds.md)
 
-Scoped SQL interface for updated consumers
+Derive a stable identifier for a relation in the exchange projection.
 
-**routine** · planned · `012_readers`
+**routine** · installed, consumer migration planned · `012_readers`
 
 `(owner_id uuid, local_id uuid) → uuid`
 

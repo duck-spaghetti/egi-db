@@ -46,6 +46,8 @@ esac
 for file in tests/contract/[0-9][0-9]-*.sql; do
   if [ "$file" != tests/contract/00-clean.sql ]; then contract "$file"; fi
 done
+"$EGI_PYTHON" tests/clients/examples.py
+"$EGI_PYTHON" tests/clients/trial.py
 "$EGI_PYTHON" tests/clients/transport.py
 "$EGI_PYTHON" tests/clients/races.py
 "$EGI_PYTHON" tests/clients/recovery.py

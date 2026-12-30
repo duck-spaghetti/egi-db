@@ -8,7 +8,11 @@ Frozen parsing, normalization and mapping rules.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -35,6 +39,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `recipe_versions_recipe_id_version_key` · `CREATE UNIQUE INDEX recipe_versions_recipe_id_version_key ON preparation.recipe_versions USING btree (recipe_id, version)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON preparation.recipe_versions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.preparation_passage(uuid,uuid)`](routine-api-preparation-passage-001998925f.md), [`routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)`](routine-api-preparation-run-ed09e107d4.md)
+- Write · [`routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)`](routine-api-preparation-run-ed09e107d4.md)
 
 ## Connections
 

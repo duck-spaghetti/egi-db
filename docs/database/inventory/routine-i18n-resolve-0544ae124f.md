@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/i18n.md) · [Contract](../../contracts/references.md) · [Index](inventory-i18n.md)
 
-Internal operation under the domain owner
+Resolve a selected translation or use the original text as a safe fallback.
 
 **routine** · internal · `005_references`
 

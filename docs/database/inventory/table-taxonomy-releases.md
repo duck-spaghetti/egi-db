@@ -8,7 +8,11 @@ One sealed vocabulary release and its immutable producer inputs.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep adopted vocabulary versions and referenced assignments.
+
+Review source mappings privately. Expose eligible labels through selected releases.
 
 ## Fields
 
@@ -39,6 +43,13 @@ Keep adopted vocabulary versions and referenced assignments.
 - `releases_vocabulary_id_version_key` · `CREATE UNIQUE INDEX releases_vocabulary_id_version_key ON taxonomy.releases USING btree (vocabulary_id, version)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON taxonomy.releases FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.vocabulary_axes(uuid)`](routine-api-vocabulary-axes-1b69039e0e.md), [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
+- Write · [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
 
 ## Connections
 

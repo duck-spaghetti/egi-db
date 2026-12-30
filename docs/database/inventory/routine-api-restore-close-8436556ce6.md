@@ -4,13 +4,36 @@
 
 Close all normal entrypoints against a trusted secondary digest and retire outstanding sessions.
 
-**routine** · planned · `013_operations`
+**routine** · installed, consumer migration planned · `013_operations`
 
 `(p_backup uuid, p_nonce uuid, p_digest text, p_expires timestamp with time zone) → void`
 
 plpgsql · definer · `search_path=pg_catalog, pg_temp`
 
 Owner `egi_core_owner` · egi_core_owner EXECUTE · egi_evidence_backup EXECUTE
+
+## Caller contract
+
+Connect through `egi_evidence_backup`. Use the [role matrix](../../roles.md) for identity and scope requirements. An unauthorized call fails with `42501`.
+
+Use `READ COMMITTED`. Commit before advancing the caller’s state.
+
+Commit closure separately. An invalid lease raises 22023. A consumed nonce cannot reopen a restored database. Use an independently verified head.
+
+### Example
+
+```sql
+SELECT * FROM api.restore_close(:backup,:nonce,:head_digest,clock_timestamp()+interval '20 minutes');
+```
+
+Bind the named parameters to the types in the signature above. The provider exercises this operation in `tests/clients/recovery.py`. See the [example conventions](../README.md#examples) for request keys and version pins.
+
+## Affected relations
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`table:access.actors`](table-access-actors.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
+- Write · [`table:access.events`](table-access-events.md), [`table:access.invitations`](table-access-invitations.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:ai.jobs`](table-ai-jobs.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
 
 ## Connections
 

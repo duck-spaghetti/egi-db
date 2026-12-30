@@ -8,7 +8,11 @@ Attributed source link, separation or removal of a link between two service item
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -41,6 +45,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `subject_links_preparation_id_left_item_right_item_revision_key` · `CREATE UNIQUE INDEX subject_links_preparation_id_left_item_right_item_revision_key ON preparation.subject_links USING btree (preparation_id, left_item, right_item, revision)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON preparation.subject_links FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)`](routine-api-adoption-stage-daecdbc7ce.md), [`routine:api.preparation_relations(uuid)`](routine-api-preparation-relations-c6122ffb3c.md)
+- Write · [`routine:api.preparation_relate(uuid,uuid,uuid,text,bigint,text)`](routine-api-preparation-relate-48ec87c0e7.md)
 
 ## Connections
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Validate and construct a WGS84 point from longitude and latitude.
 
 **routine** · internal · `010_moderation`
 

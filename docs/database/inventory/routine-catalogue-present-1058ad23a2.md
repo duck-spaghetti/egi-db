@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Project a listing or trial item with the requested level of detail under current restrictions.
 
 **routine** · internal · `012_readers`
 

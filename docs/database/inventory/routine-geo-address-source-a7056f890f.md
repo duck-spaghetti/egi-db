@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Determine civic membership, match confidence and a permitted position from source reference data.
 
 **routine** · internal · `005_references`
 

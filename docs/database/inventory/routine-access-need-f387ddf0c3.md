@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Resolve the caller and require a capability in the specified resource scope.
 
 **routine** · internal · `002_access`
 

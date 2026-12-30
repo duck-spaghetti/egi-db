@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/transports.md) · [Contract](../../contracts/transports.md) · [Index](inventory-transports.md)
 
-Internal operation under the domain owner
+Require a single array dimension and nonempty opaque IDs, allowing an empty list.
 
 **routine** · internal · `003_transports`
 

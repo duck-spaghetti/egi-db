@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Find bindings that satisfy all requested site filters together, retaining eligible remote services.
 
 **routine** · internal · `012_readers`
 

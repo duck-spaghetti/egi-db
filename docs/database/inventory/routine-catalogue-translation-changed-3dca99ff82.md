@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Mark private preview state stale after an applicable translation change.
 
 **routine** · internal · `011_publication`
 

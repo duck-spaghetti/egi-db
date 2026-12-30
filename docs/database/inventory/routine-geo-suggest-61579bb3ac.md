@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Assemble street type refinements and bounded street or civic suggestions with the selected snapshot.
 
 **routine** · internal · `005_references`
 

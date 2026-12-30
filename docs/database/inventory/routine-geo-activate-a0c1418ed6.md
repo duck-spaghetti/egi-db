@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Verify loaded reference counts and switch the active build using its expected predecessor.
 
 **routine** · internal · `005_references`
 

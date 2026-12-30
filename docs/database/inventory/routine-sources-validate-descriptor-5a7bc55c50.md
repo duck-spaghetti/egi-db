@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/sources.md) · [Contract](../../contracts/sources.md) · [Index](inventory-sources.md)
 
-Internal operation under the domain owner
+Check the required fields, size, digest and safe object key of an external storage receipt.
 
 **routine** · internal · `004_sources`
 

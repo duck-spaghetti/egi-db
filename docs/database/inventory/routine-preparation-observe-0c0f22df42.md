@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Store a versioned input record, verified locators, assertions and optional interpretation.
 
 **routine** · internal · `007_preparation`
 

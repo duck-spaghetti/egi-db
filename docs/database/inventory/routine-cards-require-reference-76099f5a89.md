@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Enforce type and authorization for an exact related revision before linking it.
 
 **routine** · internal · `006_cards`
 

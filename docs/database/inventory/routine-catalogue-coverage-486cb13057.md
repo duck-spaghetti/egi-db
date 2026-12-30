@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Require authorized territory references and retain the boundaries for a catalogue configuration.
 
 **routine** · internal · `009_catalogue`
 

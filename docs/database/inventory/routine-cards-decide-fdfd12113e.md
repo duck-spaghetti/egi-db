@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Retain field-level selection and correction evidence for one editorial revision.
 
 **routine** · internal · `007_preparation`
 

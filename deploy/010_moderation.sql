@@ -988,4 +988,22 @@ COMMENT ON COLUMN geo.service_coverage.actor_id IS 'Human or registered machine 
 COMMENT ON COLUMN geo.service_coverage.created_at IS 'Time the row was recorded, as an absolute instant.';
 COMMENT ON COLUMN geo.service_coverage.sequence IS 'Server-assigned ordering independent of the wall clock.';
 
+COMMENT ON FUNCTION catalogue.identity_group IS 'Trace connected predecessor and successor aliases inside one catalogue.';
+COMMENT ON FUNCTION catalogue.intake_guard IS 'Prevent selection of unreviewed intake items.';
+COMMENT ON FUNCTION catalogue.intake_ready IS 'Check whether the exact intake item may be selected in this catalogue.';
+COMMENT ON FUNCTION catalogue.invalidate IS 'Advance the affected catalogue generation and any applicable global visibility state.';
+COMMENT ON FUNCTION catalogue.record_withdrawal IS 'Keep withdrawal decisions effective when a later adoption changes working membership.';
+COMMENT ON FUNCTION catalogue.report_access IS 'Require correct scope and rights for a specific private or catalogue report.';
+COMMENT ON FUNCTION catalogue.report_log IS 'Record a review action and advance the receipt revision in one transaction.';
+COMMENT ON FUNCTION catalogue.route IS 'Assign one report to all covering territories or to the general inbox when none match.';
+COMMENT ON FUNCTION catalogue.route_new IS 'Establish the initial destinations of a submitted report.';
+COMMENT ON FUNCTION catalogue.settle_comparison IS 'Close corresponding comparison work when an adoption reaches its decision.';
+COMMENT ON FUNCTION catalogue.signal_candidate IS 'Create review work for a new unresolved duplicate candidate.';
+COMMENT ON FUNCTION catalogue.signal_change IS 'Raise a report when a supporting item changes under an autonomous listing.';
+COMMENT ON FUNCTION catalogue.signal_gap IS 'Record a discrepancy from a confirmed synchronization outcome.';
+COMMENT ON FUNCTION catalogue.visible IS 'Enforce current visibility and moderation exclusions across the connected listing identities.';
+COMMENT ON FUNCTION geo.current_target IS 'Check a location, binding and address against the currently authorized scope and exact version.';
+COMMENT ON FUNCTION geo.point IS 'Validate and construct a WGS84 point from longitude and latitude.';
+COMMENT ON FUNCTION geo.require_job IS 'Lock a position request and verify the actor and unchanged target.';
+
 COMMIT;

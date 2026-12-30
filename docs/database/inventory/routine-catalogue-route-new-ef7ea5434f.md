@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Establish the initial destinations of a submitted report.
 
 **routine** · internal · `010_moderation`
 

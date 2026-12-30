@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Create the initial administrator invitation on a new installation. Operator only.
 
 **routine** · internal · `002_access`
 

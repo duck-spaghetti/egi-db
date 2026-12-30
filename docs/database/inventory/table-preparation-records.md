@@ -8,7 +8,11 @@ Stable producer record identity in a workspace.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -32,6 +36,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `records_pkey` · `CREATE UNIQUE INDEX records_pkey ON preparation.records USING btree (record_id)`
 - `records_preparation_id_record_id_key` · `CREATE UNIQUE INDEX records_preparation_id_record_id_key ON preparation.records USING btree (preparation_id, record_id)`
 - `records_preparation_id_source_id_record_key_key` · `CREATE UNIQUE INDEX records_preparation_id_source_id_record_key_key ON preparation.records USING btree (preparation_id, source_id, record_key)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.edition_value(uuid,uuid,text,text,jsonb)`](routine-api-edition-value-affe1abf53.md), [`routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)`](routine-api-preparation-ingest-857755a211.md), [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:api.preparation_passage(uuid,uuid)`](routine-api-preparation-passage-001998925f.md)
+- Write · [`routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)`](routine-api-preparation-ingest-857755a211.md)
 
 ## Connections
 

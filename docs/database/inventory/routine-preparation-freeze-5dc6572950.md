@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Capture an ordered selection of exact item versions as a reusable preparation version.
 
 **routine** · internal · `007_preparation`
 

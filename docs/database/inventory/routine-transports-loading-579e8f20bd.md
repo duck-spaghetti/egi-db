@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/transports.md) · [Contract](../../contracts/transports.md) · [Index](inventory-transports.md)
 
-Internal operation under the domain owner
+Bind the staging UUID to its actor, backend and current transaction.
 
 **routine** · internal · `003_transports`
 

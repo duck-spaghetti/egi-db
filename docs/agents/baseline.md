@@ -7,7 +7,7 @@ That commit is local and is not represented as an already published remote URL.
 This adoption is on the database documentation branch, pending its own acceptance;
 reading it does not merge or publish either repository.
 
-The local [AGENTS](../../AGENTS.md), [workflow](workflow.md),
+The local `AGENTS.md` in the repository root, [workflow](workflow.md),
 [collaboration](planning-and-collaboration.md), [tracker](issue-tracker.md),
 [standards](standards.md) and [documentation guide](documentation.md) contain the
 necessary operating rules. Local baseline copies do not depend on parent paths.
@@ -35,7 +35,7 @@ review the local adoptions and record the source revision and exceptions. No
 personal skill update or sibling/parent path silently changes this baseline.
 
 The old parent-dependent instructions are preserved in the
-[governance archive](../archive/governance-20261125/README.md). No retrospective
+[governance archive](../history.md). No retrospective
 preflight automation, benchmark exemption, two-attempt threshold or cleanup is
 introduced by this adoption.
 

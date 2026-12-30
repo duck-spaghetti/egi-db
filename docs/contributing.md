@@ -30,10 +30,11 @@ Keep native execution distinct from the Sqitch registry lifecycle.
 
 ## Documenting a migration
 
-Follow the [migration rule](../AGENTS.md#migration-documentation) in the same
+Follow the migration rule in the root `AGENTS.md` in the same
 change. Review [usage evidence](database/README.md#updating-evidence), regenerate
-with `python3 scripts/inventory.py --write` and run
-`python3 scripts/inventory.py --check` in the [inventory environment](development.md#inventory).
+with `python3 scripts/inventory.py --write` followed by
+`python3 scripts/vault.py --write`. Run `python3 scripts/inventory.py --check`
+and `python3 scripts/vault.py` in the [inventory environment](development.md#inventory).
 Read the diff. Trace a changed example through the affected guides, diagrams
 and SQL contracts. Update them or record why each unchanged artifact still
 applies in the review record. Reviewers check the explanation and example

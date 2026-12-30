@@ -7,3 +7,4 @@ sqitch.local.conf
 
 .local/
 __pycache__/
+docs/.obsidian/

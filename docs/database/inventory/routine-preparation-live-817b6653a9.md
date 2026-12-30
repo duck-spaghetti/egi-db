@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Check that a workspace exists, is unexpired and has not been trashed or purged.
 
 **routine** · internal · `007_preparation`
 

@@ -8,7 +8,11 @@ Exact membership and label of an axis in a release.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep adopted vocabulary versions and referenced assignments.
+
+Review source mappings privately. Expose eligible labels through selected releases.
 
 ## Fields
 
@@ -27,6 +31,13 @@ Keep adopted vocabulary versions and referenced assignments.
 - `release_axes_release_id_fkey` · `FOREIGN KEY (release_id) REFERENCES taxonomy.releases(release_id)`
   - 0..many children to 1 parent · [`table:taxonomy.releases`](table-taxonomy-releases.md)
 - `release_axes_pkey` · `CREATE UNIQUE INDEX release_axes_pkey ON taxonomy.release_axes USING btree (release_id, axis_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.vocabulary_axes(uuid)`](routine-api-vocabulary-axes-1b69039e0e.md)
+- Write · [`routine:api.vocabulary_release(text,text,jsonb,uuid)`](routine-api-vocabulary-release-e4ad27dada.md)
 
 ## Connections
 

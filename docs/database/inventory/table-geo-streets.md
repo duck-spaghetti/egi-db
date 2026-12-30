@@ -8,7 +8,11 @@ One official street and its optional representative entrance.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep referenced builds and past decisions. Re-evaluate positions after address changes.
+
+Keep requests, raw observations and attribution private. Project only authorized reference data or eligible positions.
 
 ## Fields
 
@@ -43,6 +47,13 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 - `catalog_street_name` · `CREATE INDEX catalog_street_name ON geo.streets USING btree (snapshot_id, search_name text_pattern_ops)`
 - `catalog_street_name_trgm` · `CREATE INDEX catalog_street_name_trgm ON geo.streets USING gin (search_name public.gin_trgm_ops) WITH (fastupdate=off)`
 - `streets_pkey` · `CREATE UNIQUE INDEX streets_pkey ON geo.streets USING btree (snapshot_id, street_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.address_activate(uuid,uuid)`](routine-api-address-activate-2b8d67cadc.md), [`routine:api.address_lookup(text,text,uuid,boolean)`](routine-api-address-lookup-c45ea1bb1c.md), [`routine:api.address_suggest(text,text,uuid,boolean,text)`](routine-api-address-suggest-5f46ee2f23.md)
+- Write · [`routine:api.address_activate(uuid,uuid)`](routine-api-address-activate-2b8d67cadc.md), [`routine:api.address_load_streets(uuid,jsonb)`](routine-api-address-load-streets-1e50ab3b66.md)
 
 ## Connections
 

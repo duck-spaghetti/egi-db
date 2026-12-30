@@ -8,7 +8,11 @@ Immutable historical archive mapping to an acquisition and optional extraction.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Originals follow scoped retention and suppression rules. Backups and live uses fence deletion.
+
+Treat receipts, paths, original bytes and independent registry data as private. Check the exact source grant.
 
 ## Fields
 
@@ -31,6 +35,13 @@ Originals follow scoped retention and suppression rules. Backups and live uses f
 - `cm_aliases_pkey` · `CREATE UNIQUE INDEX cm_aliases_pkey ON sources.cm_aliases USING btree (archive, source_key)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON sources.cm_aliases FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.evidence_alias(uuid,text,text,uuid,uuid)`](routine-api-evidence-alias-eee18ecdfd.md)
+- Write · [`routine:api.evidence_alias(uuid,text,text,uuid,uuid)`](routine-api-evidence-alias-eee18ecdfd.md)
 
 ## Connections
 

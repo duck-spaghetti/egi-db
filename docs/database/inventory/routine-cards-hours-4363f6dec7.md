@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Store and validate schedule intervals, weekdays, exception effects and calendar references.
 
 **routine** · internal · `006_cards`
 

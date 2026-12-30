@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Trace connected predecessor and successor aliases inside one catalogue.
 
 **routine** · internal · `010_moderation`
 

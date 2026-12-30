@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Require exactly the subtype corresponding to a typed revision at constraint time.
 
 **routine** · internal · `006_cards`
 

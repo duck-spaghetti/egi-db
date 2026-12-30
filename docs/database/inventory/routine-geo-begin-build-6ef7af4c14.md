@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Validate input receipts and reserve one bounded staging build for this transaction.
 
 **routine** · internal · `005_references`
 

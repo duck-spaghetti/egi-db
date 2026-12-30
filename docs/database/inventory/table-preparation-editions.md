@@ -8,7 +8,11 @@ Complete receipt for a verified ordered delivery in one preparation.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep frozen members and their evidence while referenced. Recovery creates new work.
+
+Private editorial work. Release only the reviewed projection. Evidence access requires its own grants.
 
 ## Fields
 
@@ -36,6 +40,13 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `editions_pkey` · `CREATE UNIQUE INDEX editions_pkey ON preparation.editions USING btree (edition_id)`
 - `editions_preparation_id_edition_id_key` · `CREATE UNIQUE INDEX editions_preparation_id_edition_id_key ON preparation.editions USING btree (preparation_id, edition_id)`
 - `editions_preparation_id_source_id_delivery_id_key` · `CREATE UNIQUE INDEX editions_preparation_id_source_id_delivery_id_key ON preparation.editions USING btree (preparation_id, source_id, delivery_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.edition_receipts(uuid,uuid)`](routine-api-edition-receipts-465420451a.md), [`routine:api.edition_seal(uuid,uuid,uuid,jsonb)`](routine-api-edition-seal-23178b7473.md)
+- Write · [`routine:api.edition_seal(uuid,uuid,uuid,jsonb)`](routine-api-edition-seal-23178b7473.md)
 
 ## Connections
 

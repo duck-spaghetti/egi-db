@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Assemble the operating result and optional weekly representation for a verified target.
 
 **routine** · internal · `006_cards`
 

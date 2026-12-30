@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Update eligible simple listings while preserving reviewed identity and withdrawal decisions.
 
 **routine** · internal · `009_catalogue`
 

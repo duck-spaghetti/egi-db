@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Raise a report when a supporting item changes under an autonomous listing.
 
 **routine** · internal · `010_moderation`
 

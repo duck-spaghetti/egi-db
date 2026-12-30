@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Flag telephone identities whose possible alternatives cannot be determined safely.
 
 **routine** · internal · `002_access`
 

@@ -8,7 +8,11 @@ Exact revision saved independently of the associated review decision.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+Assignments, submissions, decisions and support are private. Public release data still require current policy checks.
 
 ## Fields
 
@@ -29,6 +33,12 @@ Keep historical selection and decisions. Recheck current visibility on every out
   - 0..many children to 0..1 parent · [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md)
 - `corrections_pkey` · `PRIMARY KEY (decision_id)`
 - `corrections_pkey` · `CREATE UNIQUE INDEX corrections_pkey ON catalogue.corrections USING btree (decision_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Write · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md)
 
 ## Connections
 

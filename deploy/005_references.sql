@@ -1181,4 +1181,27 @@ COMMENT ON COLUMN i18n.translation_heads.content_id IS 'Original wording identit
 COMMENT ON COLUMN i18n.translation_heads.language IS 'Registered language code for the wording.';
 COMMENT ON COLUMN i18n.translation_heads.publication_id IS 'Approved translation publication, independent of catalogue activation.';
 
+COMMENT ON FUNCTION geo.activate IS 'Verify loaded reference counts and switch the active build using its expected predecessor.';
+COMMENT ON FUNCTION geo.address IS 'Resolve a requested street or civic against the exact reference with prepared display labels.';
+COMMENT ON FUNCTION geo.address_source IS 'Determine civic membership, match confidence and a permitted position from source reference data.';
+COMMENT ON FUNCTION geo.begin_build IS 'Validate input receipts and reserve one bounded staging build for this transaction.';
+COMMENT ON FUNCTION geo.build_key IS 'Compute a reproducible build identity from the publication, source digests and processing versions.';
+COMMENT ON FUNCTION geo.check_receipt IS 'Validate source identity, size and dates for one address release input.';
+COMMENT ON FUNCTION geo.civic_key IS 'Normalize a civic number and optional exponent for exact comparison.';
+COMMENT ON FUNCTION geo.civic_label IS 'Render a source civic, metric or unnumbered address without inventing a house number.';
+COMMENT ON FUNCTION geo.complete_build IS 'Prevent an unfinished address build from being committed.';
+COMMENT ON FUNCTION geo.load_accesses IS 'Validate and add civic reference rows to an open address build.';
+COMMENT ON FUNCTION geo.load_streets IS 'Validate and add street reference rows to an open address build.';
+COMMENT ON FUNCTION geo.map_address IS 'Present an address lookup using the field and coordinate conventions of the Map reader.';
+COMMENT ON FUNCTION geo.pin IS 'Resolve the active address snapshot and reject a stale expectation.';
+COMMENT ON FUNCTION geo.require_staging IS 'Require the address build to be open in the current transaction.';
+COMMENT ON FUNCTION geo.search_key IS 'Normalize Italian street spelling, abbreviations, punctuation and accents for candidate search.';
+COMMENT ON FUNCTION geo.split_civic IS 'Separate a plausible trailing civic from a street query without losing the supplied text.';
+COMMENT ON FUNCTION geo.status IS 'Report version metadata and counts for the selected address reference.';
+COMMENT ON FUNCTION geo.street_candidates IS 'Rank bounded street matches by exact, prefix and word similarity within one build.';
+COMMENT ON FUNCTION geo.suggest IS 'Assemble street type refinements and bounded street or civic suggestions with the selected snapshot.';
+COMMENT ON FUNCTION i18n.require_target IS 'Check the catalogue and exact text unit before translation work.';
+COMMENT ON FUNCTION i18n.resolve IS 'Resolve a selected translation or use the original text as a safe fallback.';
+COMMENT ON FUNCTION i18n.unit IS 'Retain a language-tagged text version for an entity and field path.';
+
 COMMIT;

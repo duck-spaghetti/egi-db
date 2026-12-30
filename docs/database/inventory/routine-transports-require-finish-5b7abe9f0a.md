@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/transports.md) · [Contract](../../contracts/transports.md) · [Index](inventory-transports.md)
 
-Internal operation under the domain owner
+Reject a commit if the inserted edition still has no completion timestamp.
 
 **routine** · internal · `003_transports`
 

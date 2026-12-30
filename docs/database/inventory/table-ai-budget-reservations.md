@@ -8,7 +8,11 @@ Exactly one worst-case reservation for a dispatched job.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
-Protect job inputs. Keep reservation and charge history through retries.
+## Lifetime and privacy
+
+Unknown provider outcomes remain reserved until explicit reconciliation.
+
+Restrict payloads, leases, charges and redaction information to authorized actors. No provider credentials belong here.
 
 ## Fields
 
@@ -30,6 +34,13 @@ Protect job inputs. Keep reservation and charge history through retries.
 - `budget_reservations_pkey` · `CREATE UNIQUE INDEX budget_reservations_pkey ON ai.budget_reservations USING btree (job_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON ai.budget_reservations FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)`](routine-api-ai-finish-4ee151fe96.md), [`routine:api.ai_reconcile(uuid,jsonb,text)`](routine-api-ai-reconcile-e7ac9f17fb.md), [`routine:api.operations_queue(integer,integer)`](routine-api-operations-queue-6e448111b1.md)
+- Write · [`routine:api.ai_dispatch(uuid,uuid)`](routine-api-ai-dispatch-7eb757fb13.md)
 
 ## Connections
 

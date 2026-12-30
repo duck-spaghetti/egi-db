@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Record a discrepancy from a confirmed synchronization outcome.
 
 **routine** · internal · `010_moderation`
 

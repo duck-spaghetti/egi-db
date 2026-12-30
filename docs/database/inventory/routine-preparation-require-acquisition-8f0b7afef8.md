@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Check direct membership, availability and any required evidence authorization for a linked capture.
 
 **routine** · internal · `007_preparation`
 

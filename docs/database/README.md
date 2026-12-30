@@ -16,6 +16,29 @@ The absence of a connection in a routine body does not prove isolation.
 PostgreSQL dependencies, inferred references and ambiguous names have
 different labels. Dynamic SQL needs a separate review.
 
+## Examples
+
+A colon followed by a name marks a typed parameter. Bind values using the
+client driver. Never interpolate caller text. A request key is a fresh UUID
+persisted across retries of that command. A version pin is the exact ID
+from a prior successful read, and a revision or a policy version is its
+observed integer counter. Null for an expected head means no previous
+selection when that operation supports creation. These statements illustrate
+one call inside the transaction described by its contract.
+
+Every public example has a named provider fixture. The suite prepares all
+examples against the deployed types and separately executes the corresponding
+operations under real login roles. [Scenarios](../transition/scenarios.md)
+show complete sequences with adverse results. The [role matrix](../roles.md)
+is generated from effective entrypoint grants. In the inventory, `planned`
+describes consumer migration. The functions are installed.
+
+Table pages show potential API paths inferred through calls and triggers.
+A row may be absent from an individual execution or depend on a branch,
+dynamic reference or view. Only the grants and authorization rules determine
+access. A role on a table page is its database owner. The supported reading
+and writing surface is always the linked public operation.
+
 ## Updating evidence
 
 One empty deployment supplies physical metadata. Normalize PostgreSQL

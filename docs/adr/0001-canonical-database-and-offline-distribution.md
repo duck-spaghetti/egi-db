@@ -8,3 +8,5 @@ synchronization rules. The core relationships should remain portable, while
 PostgreSQL/PostGIS-specific capabilities stay behind explicit projection/export
 boundaries. Export contents, public redaction and update packaging remain design
 decisions; this requirement does not approve an exporter implementation.
+
+[All decisions](decisions.md) · [Home](../README.md)

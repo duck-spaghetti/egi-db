@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Check whether an enabled actor holds the named capability on one resource.
 
 **routine** · internal · `002_access`
 

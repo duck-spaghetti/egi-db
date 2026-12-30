@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Decode a source record while preserving quoted fields and delimiters.
 
 **routine** · internal · `007_preparation`
 

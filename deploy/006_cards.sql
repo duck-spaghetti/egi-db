@@ -970,4 +970,20 @@ COMMENT ON COLUMN cards.exception_intervals.opens IS 'Inclusive opening time on 
 COMMENT ON COLUMN cards.exception_intervals.closes IS 'Exclusive closing time in the declared time zone.';
 COMMENT ON COLUMN cards.exception_intervals.end_day_offset IS 'Zero for same-day closing, one for next-day closing. Maximum span is 24 hours.';
 
+COMMENT ON FUNCTION cards.capture_components IS 'Persist typed details associated with the whole revision or an exact site binding.';
+COMMENT ON FUNCTION cards.civil_occurrences IS 'Resolve possible instants for a local civil time, including clock gaps and repeated times.';
+COMMENT ON FUNCTION cards.clock_changes IS 'Find timezone offset transitions inside the schedule evaluation interval.';
+COMMENT ON FUNCTION cards.closure IS 'Enumerate exact typed revision dependencies of a service, organization or place.';
+COMMENT ON FUNCTION cards.elements IS 'Validate a bounded array of component objects before processing it.';
+COMMENT ON FUNCTION cards.eligible IS 'Check whether a typed revision is suitable for catalogue selection.';
+COMMENT ON FUNCTION cards.hours IS 'Store and validate schedule intervals, weekdays, exception effects and calendar references.';
+COMMENT ON FUNCTION cards.one_subtype IS 'Require exactly the subtype corresponding to a typed revision at constraint time.';
+COMMENT ON FUNCTION cards.open_state IS 'Evaluate one service, intake or contact schedule at the requested instant and site.';
+COMMENT ON FUNCTION cards.opening IS 'Assemble the operating result and optional weekly representation for a verified target.';
+COMMENT ON FUNCTION cards.require_reference IS 'Enforce type and authorization for an exact related revision before linking it.';
+COMMENT ON FUNCTION cards.save IS 'Validate a private card body and retain typed facts under an immutable revision.';
+COMMENT ON FUNCTION cards.save_addresses IS 'Record addresses of a place revision with stable component identifiers.';
+COMMENT ON FUNCTION cards.save_locations IS 'Resolve each delivery site and persist its exact place revision and specific overrides.';
+COMMENT ON FUNCTION cards.schedule_set IS 'Choose applicable schedules using the category, contact and explicit site override.';
+
 COMMIT;

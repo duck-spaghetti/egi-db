@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Apply a version-checked private item change while retaining its provenance and predecessor.
 
 **routine** · internal · `007_preparation`
 

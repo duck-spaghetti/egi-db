@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Assemble the frozen membership of a confirmed structured delivery.
 
 **routine** · internal · `007_preparation`
 

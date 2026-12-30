@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Enumerate decision paths, including binding-specific facts, in an authored document.
 
 **routine** · internal · `007_preparation`
 

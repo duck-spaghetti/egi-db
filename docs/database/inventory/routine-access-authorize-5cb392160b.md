@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Raise 42501 for any condition other than true, including missing targets.
 
 **routine** · internal · `001_platform`
 

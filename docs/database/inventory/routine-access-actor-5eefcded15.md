@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Resolve the editor bound to the transaction or verify the registered machine, optionally scoped to a resource, item or location.
 
 **routine** · internal · `002_access`
 

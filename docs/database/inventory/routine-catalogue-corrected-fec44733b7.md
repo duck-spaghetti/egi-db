@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/catalogue.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Save an independently authored service revision with decisions and exact supporting inputs.
 
 **routine** · internal · `009_catalogue`
 

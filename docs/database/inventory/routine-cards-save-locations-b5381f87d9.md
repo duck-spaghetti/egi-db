@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Resolve each delivery site and persist its exact place revision and specific overrides.
 
 **routine** · internal · `006_cards`
 

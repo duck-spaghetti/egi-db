@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/readers.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Select and order permitted listings from the chosen release, working set or private trial.
 
 **routine** · internal · `012_readers`
 

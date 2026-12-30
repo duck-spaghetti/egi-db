@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/geo.md) · [Contract](../../contracts/references.md) · [Index](inventory-geo.md)
 
-Internal operation under the domain owner
+Render a source civic, metric or unnumbered address without inventing a house number.
 
 **routine** · internal · `005_references`
 

@@ -8,7 +8,11 @@ One accountable review per translation proposal.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Retain the original text. Obsolete translations cannot silently replace a new source.
+
+A candidate text remains private until reviewed, published and selected for the destination.
 
 ## Fields
 
@@ -36,6 +40,13 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 - `translation_reviews_translation_id_key` · `CREATE UNIQUE INDEX translation_reviews_translation_id_key ON i18n.translation_reviews USING btree (translation_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON i18n.translation_reviews FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md)
+- Write · [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md)
 
 ## Connections
 

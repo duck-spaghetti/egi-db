@@ -636,4 +636,11 @@ COMMENT ON COLUMN catalogue.public_changes.policy_version IS 'Local policy count
 COMMENT ON COLUMN catalogue.public_changes.active_release IS 'Currently visible immutable release, null before the first activation.';
 COMMENT ON COLUMN catalogue.public_changes.created_at IS 'Time the row was recorded, as an absolute instant.';
 
+COMMENT ON FUNCTION catalogue.assert_releasable IS 'Validate authorization, approval inputs and dependencies before selecting a candidate for public use.';
+COMMENT ON FUNCTION catalogue.contact_visible IS 'Check current protection across every linked identity before returning a contact.';
+COMMENT ON FUNCTION catalogue.copy_release IS 'Copy an earlier frozen dependency set into a newly reviewed restore candidate.';
+COMMENT ON FUNCTION catalogue.pin_work IS 'Freeze the selected working entries, inputs, aliases and exact dependent versions into a release.';
+COMMENT ON FUNCTION catalogue.track_public_change IS 'Append the event that makes a public selection or protection change observable to consumers.';
+COMMENT ON FUNCTION catalogue.translation_changed IS 'Mark private preview state stale after an applicable translation change.';
+
 COMMIT;

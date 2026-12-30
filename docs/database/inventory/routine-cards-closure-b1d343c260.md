@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/cards.md) · [Contract](../../contracts/cards.md) · [Index](inventory-cards.md)
 
-Internal operation under the domain owner
+Enumerate exact typed revision dependencies of a service, organization or place.
 
 **routine** · internal · `006_cards`
 

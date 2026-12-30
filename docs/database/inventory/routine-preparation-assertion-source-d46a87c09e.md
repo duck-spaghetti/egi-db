@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/preparation.md) · [Contract](../../contracts/preparation.md) · [Index](inventory-preparation.md)
 
-Internal operation under the domain owner
+Resolve a source assertion in an authorized preparation and optionally verify access to evidence.
 
 **routine** · internal · `007_preparation`
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
 
-Internal operation under the domain owner
+Validate authorization, approval inputs and dependencies before selecting a candidate for public use.
 
 **routine** · internal · `011_publication`
 

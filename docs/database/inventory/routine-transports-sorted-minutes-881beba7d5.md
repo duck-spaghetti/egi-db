@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/transports.md) · [Contract](../../contracts/transports.md) · [Index](inventory-transports.md)
 
-Internal operation under the domain owner
+Require a nonempty one-dimensional list of strictly increasing integer service-day minutes from 0 to 2879.
 
 **routine** · internal · `003_transports`
 

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Derive the protection keys for a contact while preserving ambiguity about phone-like text.
 
 **routine** · internal · `002_access`
 

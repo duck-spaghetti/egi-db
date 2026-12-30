@@ -8,7 +8,11 @@ Registered authorization boundaries. A UUID alone never grants access.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Protect credentials and identities. Retain decision history separately from expired request state.
+
+Operator and identity data. Never forward hashes, invitations, session bindings or raw grants to the public.
 
 ## Fields
 
@@ -25,6 +29,13 @@ Protect credentials and identities. Retain decision history separately from expi
 - `scopes_kind_check` · `CHECK ((kind = ANY (ARRAY['source'::text, 'preparation'::text, 'catalogue'::text, 'territory'::text])))`
 - `scopes_pkey` · `PRIMARY KEY (kind, id)`
 - `scopes_pkey` · `CREATE UNIQUE INDEX scopes_pkey ON access.scopes USING btree (kind, id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.set_grants(text,uuid,uuid,text[])`](routine-api-set-grants-d36334733a.md)
+- Write · [`routine:api.catalogue_create(uuid,text,text,uuid[])`](routine-api-catalogue-create-1805723796.md), [`routine:api.preparation_create(uuid,text,timestamp with time zone)`](routine-api-preparation-create-27eac0beb1.md), [`routine:api.source_register(uuid,jsonb)`](routine-api-source-register-03b4777eb6.md), [`routine:api.territory_save(text,uuid,text,jsonb)`](routine-api-territory-save-1a49991a5e.md)
 
 ## Connections
 

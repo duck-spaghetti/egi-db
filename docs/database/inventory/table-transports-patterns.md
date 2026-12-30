@@ -8,7 +8,11 @@ One route, direction and destination tuple in one edition. Empty labels are sign
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Sealed editions survive manifest rollback. There is no automatic SQL pruning.
+
+Return complete timetable rows through an exact feed and version. Keep loader handles private.
 
 ## Fields
 
@@ -28,6 +32,13 @@ Sealed editions survive manifest rollback. There is no automatic SQL pruning.
 - `patterns_version_key_fkey` · `FOREIGN KEY (version_key) REFERENCES transports.versions(version_key)`
   - 0..many children to 1 parent · [`table:transports.versions`](table-transports-versions.md)
 - `patterns_pkey` · `CREATE UNIQUE INDEX patterns_pkey ON transports.patterns USING btree (version_key, pattern)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.transport_append(uuid,text,jsonb)`](routine-api-transport-append-647a79bbfe.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)
+- Write · [`routine:api.transport_append(uuid,text,jsonb)`](routine-api-transport-append-647a79bbfe.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)
 
 ## Connections
 

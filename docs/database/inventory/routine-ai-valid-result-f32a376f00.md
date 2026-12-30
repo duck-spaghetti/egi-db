@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
 
-Internal operation under the domain owner
+Validate proposed output and quoted source spans for the exact submitted text.
 
 **routine** · internal · `008_ai`
 

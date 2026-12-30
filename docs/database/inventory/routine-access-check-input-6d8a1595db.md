@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Raise 22023 with a bounded reason when a command violates its input contract.
 
 **routine** · internal · `001_platform`
 

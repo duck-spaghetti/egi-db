@@ -8,7 +8,11 @@ One language priority in a pinned configuration.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+Assignments, submissions, decisions and support are private. Public release data still require current policy checks.
 
 ## Fields
 
@@ -29,6 +33,13 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `language_priorities_priority_check` · `CHECK ((priority > 0))`
 - `language_priorities_configuration_id_priority_key` · `CREATE UNIQUE INDEX language_priorities_configuration_id_priority_key ON catalogue.language_priorities USING btree (configuration_id, priority)`
 - `language_priorities_pkey` · `CREATE UNIQUE INDEX language_priorities_pkey ON catalogue.language_priorities USING btree (configuration_id, language)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`routine:api.catalogue_overview(uuid)`](routine-api-catalogue-overview-487dbca362.md)
+- Write · [`routine:api.catalogue_settings(uuid,bigint,text[],jsonb,uuid[],text)`](routine-api-catalogue-settings-717dbf8f9b.md)
 
 ## Connections
 

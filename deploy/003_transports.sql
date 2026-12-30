@@ -348,4 +348,12 @@ COMMENT ON COLUMN transports.departures.route_id IS 'Immutable copy of the exact
 COMMENT ON COLUMN transports.departures.direction_id IS 'Immutable copy of the exact pattern direction_id supplied by the feed.';
 COMMENT ON COLUMN transports.departures.headsign IS 'Immutable copy of the exact pattern headsign supplied by the feed.';
 
+COMMENT ON FUNCTION transports.check_ids IS 'Require a single array dimension and nonempty opaque IDs, allowing an empty list.';
+COMMENT ON FUNCTION transports.exact IS 'Resolve a complete edition for an authorized machine or raise P0002 when absent.';
+COMMENT ON FUNCTION transports.loading IS 'Bind the staging UUID to its actor, backend and current transaction.';
+COMMENT ON FUNCTION transports.require_finish IS 'Reject a commit if the inserted edition still has no completion timestamp.';
+COMMENT ON FUNCTION transports.same_export IS 'Compare both resolved trip and departure sets across editions independently of input sequence and local numbers.';
+COMMENT ON FUNCTION transports.sorted_minutes IS 'Require a nonempty one-dimensional list of strictly increasing integer service-day minutes from 0 to 2879.';
+COMMENT ON FUNCTION transports.validate_identity IS 'Validate the feed key and nonempty manifest identity without selecting a default version.';
+
 COMMIT;

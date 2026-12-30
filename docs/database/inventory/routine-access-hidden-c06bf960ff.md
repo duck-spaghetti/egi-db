@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Domain](../../domains/access.md) · [Contract](../../contracts/access.md) · [Index](inventory-access.md)
 
-Internal operation under the domain owner
+Read the effective visibility decision for one typed target inside the catalogue.
 
 **routine** · internal · `002_access`
 

@@ -28,7 +28,7 @@ or task grants. Preserve unrelated work and verify the actual changed state.
 
 ## Migration review
 
-Apply the [same-change documentation rule](../../AGENTS.md#migration-documentation)
+Apply the same-change documentation rule from the root `AGENTS.md`
 using the [contributor steps](../contributing.md#documenting-a-migration).
 Include the regenerated inventory and affected guides, diagrams and contracts.
 Record reasons for unchanged artifacts in the task or review record. Check

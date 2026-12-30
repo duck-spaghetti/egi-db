@@ -8,7 +8,11 @@ Territory, language and vocabulary selection authored at one point in time.
 
 Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
 
+## Lifetime and privacy
+
 Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+Assignments, submissions, decisions and support are private. Public release data still require current policy checks.
 
 ## Fields
 
@@ -31,6 +35,12 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `configurations_reason_check` · `CHECK (access.has_text(reason))`
 - `configurations_catalogue_id_configuration_id_key` · `CREATE UNIQUE INDEX configurations_catalogue_id_configuration_id_key ON catalogue.configurations USING btree (catalogue_id, configuration_id)`
 - `configurations_pkey` · `CREATE UNIQUE INDEX configurations_pkey ON catalogue.configurations USING btree (configuration_id)`
+
+## API readers and writers
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Write · [`routine:api.catalogue_create(uuid,text,text,uuid[])`](routine-api-catalogue-create-1805723796.md), [`routine:api.catalogue_settings(uuid,bigint,text[],jsonb,uuid[],text)`](routine-api-catalogue-settings-717dbf8f9b.md)
 
 ## Connections
 
