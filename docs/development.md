@@ -79,6 +79,11 @@ register evidence or load a feed. Do not copy fixture credentials or run
 the fixture cleanup against a persistent environment. Use [the consumer
 examples](transition/scenarios.md) to choose the required roles.
 
+## Update a function on a private copy
+
+Follow the [module workflow](sql-modules.md) for a reversible trial,
+permanent delivery, tagged revisions and historical byte checks.
+
 ## Inventory
 
 ```sh

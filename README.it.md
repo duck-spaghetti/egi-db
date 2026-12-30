@@ -22,6 +22,7 @@ basta la documentazione, senza plugin o accesso al database.
 - [Comprendi l’architettura](docs/architecture.it.md) e il [glossario](GLOSSARY.md)
 - [Trova una tabella, una vista o una funzione](docs/database/inventory/README.md)
 - [Consulta i ruoli](docs/roles.md), [i contratti SQL](docs/contracts/README.md) e [gli scenari dei consumer](docs/transition/scenarios.md)
+- [Modifica un modulo SQL e prova una funzione senza ricreare il database](docs/sql-modules.md)
 - [Installa e verifica](docs/development.md), [ripristina](docs/operations/structural-recovery.md) o [contribuisci](docs/contributing.md)
 
 ## Compatibilità

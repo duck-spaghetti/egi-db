@@ -46,7 +46,7 @@ class PreflightTests(unittest.TestCase):
                 ('CREATE ROLE egi_core_owner; GRANT egi_core_owner TO CURRENT_USER', 'unsafe_group_role')
             ]:
                 with self.subTest(statement=statement):
-                    result = subprocess.run(command, env=owned.environment, capture_output=True,
+                    result = subprocess.run(command, env=owned.environment, cwd=ROOT / "deploy", capture_output=True,
                                             input=script.replace('BEGIN;', 'BEGIN;\n' + statement + ';', 1),
                                             text=True, timeout=30)
                     self.assertNotEqual(result.returncode, 0)

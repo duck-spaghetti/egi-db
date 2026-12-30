@@ -12,7 +12,8 @@ checks. Read [the architecture](architecture.md) for the domain model.
 | Path | Purpose |
 | --- | --- |
 | `sqitch.conf`, `sqitch.plan` | Project identity, PostgreSQL engine, ordered changes and dependencies. |
-| `deploy/` | One self-contained transaction per change, with objects, grants and database comments. |
+| `deploy/` | One transaction per change. Set context and include its ordered SQL files. |
+| `sql/` | [Domain modules](sql-modules.md) for objects, functions, grants and comments. |
 | `verify/` | Structural assertions for the corresponding prefix and complete build. |
 | `revert/` | Reverse order for empty deployments. Retained application rows stop the operation. |
 | `scripts/` | Owned disposable runners, tool pin validation, checks and documentation generators. |
@@ -32,7 +33,8 @@ checks. Read [the architecture](architecture.md) for the domain model.
 
 The number in the second column identifies an explicit prerequisite.
 Every change has the same basename in the three directories. The plan
-is the authoritative order. No change file includes a second SQL file.
+is the authoritative order. Deploy wrappers include modules using
+`\ir` relative to the wrapper. Keep the module tree in every checkout.
 Source loading, actor registration and content publication are separate.
 
 | Change and guide | Requires | Responsibility |

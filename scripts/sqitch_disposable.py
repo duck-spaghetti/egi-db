@@ -26,6 +26,7 @@ def verify():
             environment = {**cluster.environment, 'EGI_VERIFY_PHASE': phase, 'EGI_PYTHON': sys.executable, 'EGI_SQITCH': str(sqitch), 'EGI_PSQL': str(binary / 'psql')}
             subprocess.run(['sh', ROOT / 'scripts/sqitch-contracts.sh'], cwd=ROOT,
                            env=environment, check=True, timeout=540)
+    subprocess.run([sys.executable, ROOT / "tests/module_lifecycle.py"], cwd=ROOT, check=True, timeout=180)
 
 
 

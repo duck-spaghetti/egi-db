@@ -74,6 +74,9 @@ belongs to the previous service day.
 
 ## Evolution and compatibility
 
+The [SQL modules](sql-modules.md) group definitions by responsibility.
+Sqitch orders the changes. Each change executes its modules in one transaction.
+
 The active Sqitch project is `egi_catalogue`. Build it on an empty database.
 The [earlier installation](history.md) keeps its original registry and
 consumer versions. The unified Community workflow replaces the old

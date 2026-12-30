@@ -21,6 +21,7 @@ are needed to follow the model.
 - [Understand the architecture](docs/architecture.md) and [vocabulary](GLOSSARY.md)
 - [Find a table, view or function](docs/database/inventory/README.md)
 - [Read roles](docs/roles.md), [SQL contracts](docs/contracts/README.md) and [consumer scenarios](docs/transition/scenarios.md)
+- [Edit a SQL module and try a function without rebuilding the database](docs/sql-modules.md)
 - [Build and test](docs/development.md), [recover](docs/operations/structural-recovery.md) or [contribute](docs/contributing.md)
 
 ## Compatibility

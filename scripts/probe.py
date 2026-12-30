@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from devtools_source import source
-from plan import plan_changes
+from plan import current_changes, plan_changes
 
 source(ROOT)
 from devchecks.resources import OwnedCluster
@@ -90,7 +90,7 @@ def execute(cluster, directory, changes, verify=True):
         if verify:
             script.append(r'\i verify/' + name + '.sql')
     if verify:
-        script.extend(r'\i verify/' + name + '.sql' for name in changes)
+        script.extend(r'\i verify/' + name + '.sql' for name in current_changes(changes))
     run(cluster, '\n'.join(script), directory)
 
 

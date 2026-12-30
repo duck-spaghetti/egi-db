@@ -14,3 +14,4 @@ behavior. Planning estimates are reconciled in [storage](../transition/storage.m
 6. [Keep operational events with their owner](0006-domain-events.md)
 7. [Independent, exact transport editions](0007-timetable-editions.md)
 8. [Create a new Sqitch project for empty databases](0008-fresh-project.md)
+9. [Separate the Sqitch step from the SQL files](0009-sql-modules.md)

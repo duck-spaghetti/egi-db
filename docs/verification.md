@@ -10,9 +10,9 @@ specific run establishes the result for its revision.
 
 | Evidence | Proof |
 | --- | --- |
-| `quick` | The dependency order and matching triplets can be found. |
+| `quick` | Resolve the plan, tagged triplets and [module paths](sql-modules.md). |
 | Native disposable test | Prefixes, clean lifecycle, post-deploy SQL behavior, negative assertions, registry-independent restore and synchronized sessions. |
-| Sqitch disposable test | Actual registry, failed deployment, valid resume, verification, empty revert, redeploy and populated refusal. |
+| Sqitch disposable test | Actual registry, failed deployment, valid resume, verification, empty revert, redeploy, populated refusal, function trials, tag and rework replay. |
 | `tests/contract/` | Fictitious logins and credentials, domain fixtures and a connected adoption, review, publication, correction and restoration. |
 | `tests/clients/` | Independent connections, SQL examples, SQLite parity, recovery using a real dump and authorization boundaries. |
 | Inventory | Normalized object identities, definitions, ownership, comments, keys, indexes, triggers, privileges and extension versions. |

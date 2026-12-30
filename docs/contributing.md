@@ -16,7 +16,9 @@ Documentation-only work uses documentary checks, not product benchmarks or suite
 Use explicit schema qualification and the established hardened function search
 path pg_catalog,pg_temp. Preserve controlled write entrypoints, role grants,
 transaction isolation, immutable evidence and traceable canonical decisions.
-Use dependency-ordered Sqitch deploy/revert/verify triplets. Released migrations
+Use dependency-ordered Sqitch deploy/revert/verify triplets. Follow the
+[module workflow](sql-modules.md) for function trials and rework. Treat
+included SQL as part of the owning migration. Released migrations
 remain immutable after the one-time initial rebaseline; new features extend them.
 New indexes, PostgreSQL-specific features and export adaptations must be justified
 by approved query/consumer requirements. Source loading and detailed vocabularies

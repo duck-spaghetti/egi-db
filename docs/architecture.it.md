@@ -77,6 +77,10 @@ Una partenza alle 25:10 appartiene ancora al giorno di servizio precedente.
 
 ## Evoluzione e compatibilità
 
+I [moduli SQL](sql-modules.md) raggruppano le definizioni per responsabilità.
+Sqitch determina l’ordine dei change e ogni change racchiude i propri moduli
+in una transazione.
+
 Il progetto Sqitch attivo è `egi_catalogue`. Si installa su un database
 vuoto. L’[installazione precedente](history.md) conserva il suo registro
 e i relativi consumer. Il flusso Community unificato sostituisce il vecchio

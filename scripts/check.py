@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from devtools_source import source
-from plan import plan_changes
+from plan import modules, plan_changes
 
 
 def main(argv=None):
@@ -29,14 +29,13 @@ def main(argv=None):
     checks = []
     try:
         names = plan_changes(root)
+        modules(root, names)
     except (OSError, ValueError) as error:
         checks.append(Check("plan-triplets", "failed", str(error)))
         result = report("database", args.profile, root, checks)
         print(json.dumps(result, indent=2))
         return exit_code(result)
-    missing = [str(Path(phase) / (name + ".sql")) for name in names for phase in ("deploy", "verify", "revert")
-               if not (root / phase / (name + ".sql")).is_file()]
-    checks.append(Check("plan-triplets", "failed" if missing or not names else "passed", ",".join(missing)))
+    checks.append(Check("plan-triplets", "passed", ""))
     if args.profile != "quick":
         try:
             capacity = preflight()

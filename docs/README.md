@@ -7,6 +7,7 @@ dall’[architettura](architecture.it.md) e dal [glossario](glossary.md).
 Per seguire un caso pratico apri [il percorso guidato](workflows/journey.md).
 Per trovare un permesso apri i [ruoli](roles.md). Per orientarti nel
 repository consulta la [mappa delle cartelle e dei change](repository.md).
+Per modificare una funzione consulta la [guida ai moduli SQL](sql-modules.md).
 Le definizioni tecniche sono in inglese. I collegamenti nella tabella
 portano dal dominio al contratto e poi alle singole colonne e funzioni.
 
@@ -18,6 +19,7 @@ a public release. The domain notes explain ownership and invariants.
 Find the [role matrix](roles.md) and [repository map](repository.md)
 for access, installation order and ownership. The SQL and database
 indexes describe the installed contract on this branch.
+Use the [module guide](sql-modules.md) to test and deliver a function edit.
 
 | Percorso · Topic | Modello · Explanation | Riferimento · Reference |
 | --- | --- | --- |

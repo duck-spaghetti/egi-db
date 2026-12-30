@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 from devtools_source import source
-from plan import plan_changes
+from plan import current_changes, plan_changes
 source(ROOT)
 from devchecks.resources import OwnedCluster, ResourceRun, PrerequisiteError
 
@@ -60,14 +60,14 @@ def verify():
                 for name in names:
                     sql(ROOT / "deploy" / (name + ".sql"))
                     sql(ROOT / "verify" / (name + ".sql"))
-                for name in names:
+                for name in current_changes(names):
                     sql(ROOT / "verify" / (name + ".sql"))
                 if phase == "revert-redeploy":
                     for name in reversed(names):
                         sql(ROOT / "revert" / (name + ".sql"))
                     for name in names:
                         sql(ROOT / "deploy" / (name + ".sql"))
-                    for name in names:
+                    for name in current_changes(names):
                         sql(ROOT / "verify" / (name + ".sql"))
                 contracts()
                 log.write("PASS isolated native SQL and discovered contracts/concurrency; not Sqitch registry evidence\n")

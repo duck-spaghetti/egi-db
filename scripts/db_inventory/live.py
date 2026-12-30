@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 from devtools_source import source
-from plan import plan_changes
+from plan import current_changes, plan_changes
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
@@ -42,7 +42,7 @@ def deploy(cluster):
         changes = history.setdefault(address, [])
         if not changes or changes[-1][0] != xid:
             changes.append((xid, name, label))
-    query(cluster, '\\o /dev/null\n' + '\n'.join(rf'\i verify/{name}.sql' for name in names))
+    query(cluster, '\\o /dev/null\n' + '\n'.join(rf'\i verify/{name}.sql' for name in current_changes(names)))
     return history
 
 
