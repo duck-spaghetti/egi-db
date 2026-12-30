@@ -5,7 +5,7 @@ to the future clean baseline. Table names, estimates and installation order
 are design proposals. For the database that runs today see the
 [inventory](../database/README.md) and [SQL contracts](../contracts/README.md).
 
-[One service in two catalogues](catalogue-model.md) · [Transition and checks](schema-transition.md)
+[M2.4 proposal with transports](baseline-plan.md) · [One service in two catalogues](catalogue-model.md) · [Transition and checks](schema-transition.md)
 · [Object matrix](schema-matrix.csv) · [Glossary](../../GLOSSARY.md#catalogue-design)
 
 ## Where does each fact live?

@@ -31,6 +31,7 @@ Start with the [domain map](docs/architecture.md) or follow one help desk.
 
 ## Read next
 
+- [M2.4 proposed Sqitch baseline and transport contract](docs/design/baseline-plan.md)
 - [M2.3 target design for the eleven schemas](docs/design/schema-design.md)
 - [Database inventory and consumer evidence](docs/database/README.md)
 - [Vocabulary](GLOSSARY.md)

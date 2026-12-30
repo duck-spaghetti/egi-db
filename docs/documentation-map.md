@@ -6,6 +6,7 @@
 | Which version is visible? | [Service lifecycle](database/service-lifecycle.md) · [Community](database/community.md) · [Map](database/map.md) |
 | Who owns an object or behavior? | [Schema guide and evidence](database/README.md) · [SQL contracts](contracts/README.md) · [Vocabulary](../GLOSSARY.md) |
 | How do I change it? | [Contributing](contributing.md) · [Development](development.md) · [Recovery](operations/structural-recovery.md) · [Agent rules](../AGENTS.md) |
+| What is proposed for the clean build? | [M2.4 sequence](design/baseline-plan.md) · [Consumers](design/baseline-consumers.md) · [Tables](design/baseline-tables.md) · [Transports](design/transports-plan.md) |
 | What is the target design? | [Eleven schemas](design/schema-design.md) · [Transition](design/schema-transition.md) · [M2.3 matrix](design/schema-matrix.csv) |
 | What was proposed in M2.2? | [Catalogue example, updated for M2.3](design/catalogue-model.md) · [Transition](design/catalogue-transition.md) · [Target matrix](design/catalogue-matrix.csv) |
 | What led to this proposal? | [Retirement assessment](design/retirement.md) · [Object matrix](design/retirement-matrix.csv) · [Earlier grouping proposal](design/database-redesign.md) |

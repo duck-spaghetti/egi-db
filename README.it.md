@@ -33,6 +33,7 @@ uno sportello nelle guide tecniche in inglese.
 
 ## Per approfondire
 
+- [M2.4 · Proposta di baseline Sqitch e contratto trasporti](docs/design/baseline-plan.md)
 - [M2.3 · Progetto degli undici schemi](docs/design/schema-design.md)
 - [Inventario del database e utilizzo da parte delle applicazioni](docs/database/README.md)
 - [Glossario](GLOSSARY.md)

@@ -49,7 +49,8 @@ and locations without any service listing. `api.export_manifests` remains reserv
   `address_catalog` under `geo` with independent reference activation.
 - Replace `audit` as described below. Keep release change tracking and
   administrative event history separate. There is no `directory` or
-  `archive` namespace in the target. Transports remain a later decision.
+  `archive` namespace in the target. [M2.4](baseline-plan.md) proposes adding
+  `transports` to these eleven schemas.
 
 ## Reading the matrix
 
