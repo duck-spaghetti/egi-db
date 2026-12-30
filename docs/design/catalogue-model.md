@@ -1,13 +1,13 @@
 # One service in two catalogues
 
-**M2.2 · target design.** Community r0.22 supplies the functional reference.
+**Catalogue behaviour · updated for M2.3.** Community r0.22 supplies the functional reference.
 The previous Community product and its parallel submission path end in the
 new baseline. Community and importer share one canonical process in PostgreSQL.
 Private drafts stay private. Only an activated catalogue release serves visitors.
 
 [Current workflows](../database/README.md) · [Vocabulary](../../GLOSSARY.md#catalogue-design)
-· [Proposed schemas and consumer changes](catalogue-transition.md)
-· [Object decisions](catalogue-matrix.csv)
+· [Eleven schemas](schema-design.md) · [Consumer changes](schema-transition.md)
+· [Object decisions](schema-matrix.csv)
 
 ## What changes for a moderator?
 
@@ -29,16 +29,16 @@ desk. North must resolve that match. South has no decision to make.
 ```mermaid
 erDiagram
     PREPARATION ||--o{ VERSION : freezes
-    PREPARATION ||--o{ SOURCE_CARD : owns
-    SOURCE_CARD ||--|{ CARD_REVISION : records
+    PREPARATION ||--o{ SOURCE_ITEM : owns
+    SOURCE_ITEM ||--|{ ITEM_VERSION : records
     VERSION ||--o{ MEMBER : includes
-    CARD_REVISION ||--o{ MEMBER : identifies
+    ITEM_VERSION ||--o{ MEMBER : identifies
     CATALOGUE ||--|{ ADOPTION : selects
     VERSION ||--o{ ADOPTION : pins
     CATALOGUE ||--o{ LISTING : owns
     LISTING ||--|{ REVISION : has
     REVISION ||--o{ SUPPORT : cites
-    CARD_REVISION ||--o{ SUPPORT : supplies
+    ITEM_VERSION ||--o{ SUPPORT : supplies
     REVISION ||--o{ SITE_BINDING : specifies
     LOCATION ||--o{ SITE_BINDING : hosts
     CATALOGUE ||--o{ RELEASE : freezes
@@ -46,8 +46,13 @@ erDiagram
     REVISION ||--o{ ENTRY : fixes
 ```
 
+This diagram follows a service. A source card is assembled from an item
+version and its pinned entity revisions. A listing revision selects a service
+revision with its bindings. [Organizations and locations](schema-design.md#what-is-a-card)
+can also appear as independent preparation items.
+
 - A preparation keeps its identity across imports and edits. Each frozen version
-  selects at most one revision per source card in that preparation. Unchanged
+  selects at most one version per source item in that preparation. Unchanged
   revisions can recur. A record can describe several offers and several records
   can support a card. Preserve the paths back to the original assertions.
 - A catalogue selects one adopted version per preparation. Ordinary preparations
@@ -83,7 +88,8 @@ flowchart TD
 Keep original bytes or a verified archive reference, acquisition receipt, source,
 time, extraction and mapping versions. Equal bytes can have different origins.
 A correction adds a revision. Keep both the literal claim and its interpretation.
-Persist lineage for derived preparations, recovery and replay.
+Preserve provenance for same-item recovery and replay. Reuse an acquisition
+directly across preparations. The target excludes preparation unions.
 
 AI assistance records the versioned settings, model, input references, request,
 lease, result or failure, budget reservation and actual charge. Apply proposals
@@ -203,7 +209,7 @@ separate authorization. Future offline distribution remains subject to
 | Choice | Recommendation and trade-off |
 | --- | --- |
 | Adoption | Stage one candidate per catalogue and preparation with its previous pin. Finish the batch atomically after mandatory checks. Pending cases hold that adoption, leaving other catalogues independent. Large batches may wait longer. |
-| Concurrency | Bind each decision to expected versions and a comparison fingerprint. Reject stale work and repeat the check. Enforce one active assignment per **source card** per catalogue. Supersede or split through recorded decisions. |
+| Concurrency | Bind each decision to expected versions and a comparison fingerprint. Reject stale work and repeat the check. Enforce one active assignment per **source item** describing a service per catalogue. Supersede or split through recorded decisions. |
 | Old references | Resolve replaced IDs by catalogue and effective release for links and favourites. Retain historical lookups. Require manual resolution for ambiguous splits and reject cycles. |
 | Report destination | Require a destination on the new-service form. Multiple inboxes share one receipt and one outcome. For unassigned intake, establish the destination before creating a card. |
 | Automation | Default deny. Check actor, source, procedure, policy version, territory and catalogue for each automated action. Record the decision. Keep matches, conflicts, withdrawals and missing evidence under human review. AI output grants no authority. |

@@ -41,8 +41,8 @@ does not merge services. Legacy bodies remain readable.
 
 [Sqitch](development.md) manages structure separately from loading and publishing.
 Check [retained installations](operations/structural-recovery.md) independently.
-The [simplification proposal](design/database-redesign.md) and future transport
-domain await decisions. M2b publication work remains paused. [ADR 0001](adr/0001-canonical-database-and-offline-distribution.md)
+The [eleven-schema design](design/schema-design.md) describes the future structure.
+Transport work remains separate. M2b publication work remains paused. [ADR 0001](adr/0001-canonical-database-and-offline-distribution.md)
 defines a future read-only SQLite distribution.
 [Implementing exporters and verifying HSDS conformance](contracts/directory.md#approved-directory-and-future-exports)
 remain separate tasks.

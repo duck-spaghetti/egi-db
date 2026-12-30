@@ -43,8 +43,8 @@ indirizzo non unifica servizi diversi. I formati precedenti restano leggibili.
 
 [Sqitch](development.md) gestisce la struttura separatamente dal caricamento e
 dalla pubblicazione. Le [installazioni esistenti](operations/structural-recovery.md)
-vanno verificate singolarmente. La [proposta di semplificazione](design/database-redesign.md)
-e il futuro dominio dei trasporti attendono una decisione. La pubblicazione
+vanno verificate singolarmente. Il [progetto degli undici schemi](design/schema-design.md)
+descrive la futura struttura. I trasporti restano separati. La pubblicazione
 M2b resta in pausa. L’[ADR 0001](adr/0001-canonical-database-and-offline-distribution.md)
 prevede una futura distribuzione SQLite in sola lettura.
 [L’implementazione degli esportatori e la verifica di conformità HSDS](contracts/directory.md#approved-directory-and-future-exports)

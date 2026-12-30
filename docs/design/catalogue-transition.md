@@ -1,6 +1,10 @@
 # PostgreSQL proposal and transition checks
 
-**M2.2 · for review.** Start from the [agreed behaviour](catalogue-model.md).
+**M2.2 · historical assessment.** [M2.3](schema-design.md) supersedes these
+owners, table estimates, derived workflows and [transition checks](schema-transition.md).
+The matrix below remains the comparison at commit `481ac98`.
+
+Start from the [agreed behaviour](catalogue-model.md).
 Names, object boundaries and installation units below are proposals. The
 [current SQL contracts](../contracts/README.md) remain in force. This design
 does not authorize omissions, grant changes or replacement of any environment.

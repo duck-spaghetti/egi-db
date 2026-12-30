@@ -111,11 +111,20 @@ provided to editorial reviewers at submission time.
 The [target model](docs/design/catalogue-model.md) uses the following terms.
 The local release and submission snapshot above describe today's workflows.
 
-**Preparation** — A reusable collection of source descriptions with a stable
-identity. A preparation version fixes the exact cards available for adoption.
+**Acquisition** — One observation of a source resource at a particular time.
+Two acquisitions can share the same original content.
 
-**Source card** — One preparation's description of an offer, with its own
-revision history. It can draw on several original records.
+**Preparation** — A reusable collection of material with a stable identity.
+It may be empty or contain a mixture of original inputs, records and descriptions.
+
+**Source item** — An identifiable entry in a preparation. Its version records
+the description and evidence selected for that entry.
+
+**Card** — An assembled description of a service, organization or location
+using the relevant revisions and relationships.
+
+**Source card** — The card for a particular version of a source item.
+It may draw on several original records.
 
 **Catalogue** — A selection of preparation versions with its own decisions
 about which descriptions refer to the same service.

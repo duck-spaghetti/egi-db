@@ -18,8 +18,9 @@ contains the same model with full details.
 | [Editorial and Map](map.md) | [editorial](inventory/editorial.md) moderation, library, scoped catalogue and private reports · [api](inventory/api.md) public projections |
 
 [Shared roles](inventory/_shared.md) and [extensions](inventory/public.md)
-support these domains. See the [proposed catalogue model](../design/catalogue-model.md)
-and [transition assessment](../design/catalogue-transition.md) for M2.2.
+support these domains. See the [eleven-schema target](../design/schema-design.md)
+and [transition assessment](../design/schema-transition.md) for M2.3.
+The [M2.2 comparison](../design/catalogue-transition.md) preserves the prior design.
 The [earlier assessment](../design/retirement.md) and [object matrix](../design/retirement-matrix.csv)
 preserve the M2.1 evidence.
 
