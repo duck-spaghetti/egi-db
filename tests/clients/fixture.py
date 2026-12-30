@@ -56,9 +56,10 @@ def check_target():
 class Session:
     """Hold a physical connection open until the test releases its transaction."""
 
-    def __init__(self, user):
+    def __init__(self, user, database=None):
         """Start a client with bounded waits and a distinct server PID."""
-        self.process = subprocess.Popen(command(user), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        args = command(user) + (['-d', database] if database else [])
+        self.process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT, bufsize=0)
         self.pid = int(self.query("SET statement_timeout='15s'; SELECT pg_backend_pid();"))
 

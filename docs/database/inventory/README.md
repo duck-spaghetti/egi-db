@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Reading guide](../README.md)
 
-**2763 objects** · active 0 · internal 2609 · planned 154 · legacy 0 · retirement_candidate 0 · unknown 0
+**2764 objects** · active 0 · internal 2610 · planned 154 · legacy 0 · retirement_candidate 0 · unknown 0
 
 ## Domains
 
@@ -17,7 +17,7 @@
 - [i18n](inventory-i18n.md) · constraint 87, index 15, routine 3, schema 1, table 8, trigger 5
 - [preparation](inventory-preparation.md) · constraint 317, index 58, routine 17, schema 1, sequence 1, table 27, trigger 14
 - [public](inventory-public.md) · extension 2
-- [sources](inventory-sources.md) · constraint 167, index 33, routine 12, schema 1, sequence 2, table 15, trigger 7
+- [sources](inventory-sources.md) · constraint 167, index 33, routine 13, schema 1, sequence 2, table 15, trigger 7
 - [taxonomy](inventory-taxonomy.md) · constraint 77, index 15, schema 1, table 9, trigger 2
 - [transports](inventory-transports.md) · constraint 55, index 7, routine 7, schema 1, table 4, trigger 1
 

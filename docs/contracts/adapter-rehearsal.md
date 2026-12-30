@@ -17,7 +17,7 @@ logins only on its temporary clusters. `tests/clients/baseline.py` opens real
 read-only sessions, checks an unregistered member, mixed membership,
 private access and a damaged chain. The runner stops at 013 before 014.
 The module lifecycle test loads a timetable and registers a loader at 013,
-expects 42883, upgrades to 014, checks the same login and retained timetable,
+expects 42883, checks each prefix from 014 through the current change, checks the same login and retained timetable,
 then installs a real later change and expects rejection.
 
 ## Responsibilities and grants

@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from uuid import uuid4
 
+from baseline import EXPECTED, READ
 from fixture import ROOT, Session, check_target, command, literal, scalar
 
 
@@ -58,21 +59,94 @@ def prepare():
     return source, acq, prep, cat, listing, version, phone, importer, other
 
 
-def freeze(binary):
+def freeze(binary, database=None):
     """Dump the very snapshot used to read the manifest, before finalization."""
-    backup = scalar("SELECT api.backup_begin(now()+interval '2 days');", BACKUP)
-    keeper = Session(BACKUP)
+    execute = restored if database else scalar
+    backup = execute("SELECT api.backup_begin(now()+interval '2 days');", BACKUP)
+    keeper = Session(BACKUP, database)
     try:
         frozen, snapshot = keeper.query(f"""BEGIN ISOLATION LEVEL REPEATABLE READ;
             SELECT api.backup_manifest('{backup}'); SELECT pg_export_snapshot();""").splitlines()
-        dump = subprocess.run([binary / 'pg_dump', '-Fc', '--snapshot', snapshot],
+        dump = subprocess.run([binary / 'pg_dump', '-Fc', '--snapshot', snapshot] + (['-d', database] if database else []),
                               timeout=75, capture_output=True)
         require(not dump.returncode, dump.stderr[-1200:])
         keeper.query('COMMIT;')
     finally:
         keeper.close()
-    scalar(f"SELECT api.backup_finish('{backup}',{literal(frozen)},'secondary-copy-1');", BACKUP)
+    execute(f"SELECT api.backup_finish('{backup}',{literal(frozen)},'secondary-copy-1');", BACKUP)
     return backup, json.loads(frozen), dump.stdout
+
+
+def checked(sql, error=None, database=RECOVERY):
+    """Check a fresh connection, then commit a distinct write on that backend."""
+    client = Session(BACKUP, database)
+    try:
+        if scalar("SELECT to_regclass('sqitch.changes') IS NOT NULL;") == 't':
+            require(client.query(READ) == EXPECTED, 'Unexpected recovery baseline')
+        client.start("BEGIN; " + sql + " COMMIT;")
+        return client.finish(error)
+    finally:
+        client.close()
+
+
+def closed_checks(close, nonce):
+    """Check owner-only preflight, denial of normal activity and live-lease replacement."""
+    registered = scalar("SELECT to_regclass('sqitch.changes') IS NOT NULL;") == 't'
+    if registered:
+        require(restored(READ, BACKUP) == EXPECTED, 'Closed backup login')
+    else:
+        restored(READ, BACKUP, '55000')
+    for role in ('broker', 'editor', 'worker', 'submitter', 'map', 'read', 'importer',
+                 'reference', 'load', 'evidence', 'ops', 'denied'):
+        restored(READ, 'fixture_' + role, '42501')
+    for stmt in ('SELECT * FROM api.adapter_baseline();', 'SELECT api.registry_export();',
+                 "SELECT api.backup_begin(now()+interval '1 day');", 'SELECT * FROM access.actors;'):
+        restored(stmt, BACKUP, '42501')
+    restored("CREATE ROLE other_backup LOGIN IN ROLE egi_evidence_backup;")
+    restored(READ, 'other_backup', '42501')
+    restored("SELECT access.register_machine('other_backup','Other operator');")
+    restored(READ, 'other_backup', '42501')
+    replacement = close.replace(nonce, str(uuid4()))
+    restored(replacement, 'other_backup', '42501')
+    restored(replacement, BACKUP, '40001')
+    restored("GRANT egi_importer TO fixture_backup;")
+    restored(READ, BACKUP, '42501')
+    restored("REVOKE egi_importer FROM fixture_backup;")
+    if registered:
+        restored("ALTER SCHEMA sqitch RENAME TO isolated_registry;")
+        restored(READ, BACKUP, '55000')
+        restored("ALTER SCHEMA isolated_registry RENAME TO sqitch;")
+        restored("UPDATE sqitch.changes SET change='unexpected' WHERE change='002_access';")
+        restored(READ, BACKUP, '0A000')
+        restored("UPDATE sqitch.changes SET change='002_access' WHERE change='unexpected';")
+    # Change only the restored fixture clock data. Expiry permits renewal, never opening.
+    restored("UPDATE sources.restore_attempts SET created_at=now()-interval '2 hours', "
+             "expires_at=now()-interval '1 hour' WHERE completed_at IS NULL;")
+    checked(f"SELECT api.restore_open('{nonce}','{{}}','bad','{{}}','[]');", '40001')
+    restored(replacement, 'other_backup', '42501')
+
+
+def repeat_restore(binary, prior):
+    """Take a second exported snapshot of the recovered DB and open its independent copy."""
+    backup, frozen, dump = freeze(binary, RECOVERY)
+    head = json.loads(checked('SELECT api.registry_export();'))
+    require(head['nonce'] is None and head['digest'] == prior['digest'], 'Unacknowledged secondary')
+    database = 'egi_restored_again'
+    scalar('CREATE DATABASE ' + database + ' TEMPLATE template0;')
+    scalar('REVOKE TEMPORARY, CREATE ON DATABASE ' + database + ' FROM PUBLIC;')
+    subprocess.run([binary / 'pg_restore', '--exit-on-error', '--single-transaction',
+                    '--dbname', database], input=dump, check=True, timeout=75)
+    nonce = uuid4()
+    checked(f"SELECT api.restore_close('{backup}','{nonce}','{head['digest']}',now()+interval '20 minutes');",
+            database=database)
+    copies = [dict(x, region='second', bucket='synthetic', key='second/' + x['content_id'],
+                   media_type='application/octet-stream') for x in frozen['contents']]
+    checked(f"SELECT api.restore_open('{nonce}',{literal(frozen)},'secondary-copy-1',"
+            f"{literal(head['registry'])},{literal(copies)});", database=database)
+    published = json.loads(checked('SELECT api.registry_export();', database=database))
+    require(published['registry']['high'] == prior['registry']['high'] + 1, 'Second high-water mark')
+    require(published['registry']['suppressed'] == prior['registry']['suppressed'], 'Suppression lost')
+    checked(f"SELECT api.registry_ack('{nonce}','{published['digest']}');", database=database)
 
 
 def exercise():
@@ -94,6 +168,7 @@ def exercise():
         SELECT api.evidence_suppress('{source}','{acq}','suppress after backup'); COMMIT;""", 'fixture_evidence')
     head = secondary()
     scalar('CREATE DATABASE ' + RECOVERY + ' TEMPLATE template0;')
+    scalar('REVOKE TEMPORARY, CREATE ON DATABASE ' + RECOVERY + ' FROM PUBLIC;')
     scalar("ALTER DATABASE " + RECOVERY + " SET track_functions TO 'all';")
     recovered = subprocess.run([binary / 'pg_restore', '--exit-on-error', '--single-transaction',
                                 '--dbname', RECOVERY], input=dump, capture_output=True, timeout=75)
@@ -106,7 +181,17 @@ def exercise():
     close = f"SELECT api.restore_close('{backup}','{nonce}','{head['digest']}',now()+interval '20 minutes');"
     restored(close, 'fixture_importer', '42501')
     restored(close.replace('20 minutes', '-1 hour'), BACKUP, '22023')
-    restored(close, BACKUP)
+    checked(close)
+    closed_checks(close, nonce)
+    # Roles are cluster-wide. Remove this restored-only synthetic login before
+    # verifying role membership on the original database.
+    restored('DROP ROLE other_backup; CREATE ROLE other_backup LOGIN IN ROLE egi_evidence_backup;')
+    restored(READ, 'other_backup', '42501')
+    restored('DROP ROLE other_backup;')
+    prior = nonce
+    nonce = str(uuid4())
+    close = close.replace(prior, nonce)
+    checked(close)
     restored(close, BACKUP, '40001')
     restored('SELECT api.public_sequence();', 'fixture_map', '42501')
     restored(f"SELECT api.evidence_read('{source}','{acq}');", 'fixture_evidence', '42501')
@@ -141,7 +226,18 @@ def exercise():
     require(restored('SELECT count(*) FROM sources.storage_locations WHERE recovered;') == '0',
             'Partial recovered paths escaped rollback')
     restored('SELECT api.public_sequence();', 'fixture_map', '42501')
-    result = json.loads(restored(reopen(head['registry'], copies), BACKUP))
+    checked(reopen(head['registry'], copies).replace(nonce, prior), '40001')
+    # Force a failure on the last write, after location and grant changes.
+    restored("""CREATE FUNCTION public.inject_late_failure() RETURNS trigger LANGUAGE plpgsql
+             AS $$ BEGIN RAISE EXCEPTION 'fixture failure'; END $$;
+             CREATE TRIGGER late_failure BEFORE INSERT ON access.events FOR EACH ROW
+             WHEN (NEW.action='restored') EXECUTE FUNCTION public.inject_late_failure();""")
+    checked(reopen(head['registry'], copies), 'P0001')
+    restored("DROP TRIGGER late_failure ON access.events; DROP FUNCTION public.inject_late_failure();")
+    require(restored("SELECT count(*) FROM sources.storage_locations WHERE recovered;") == '0',
+            'Late failure leaked changes')
+    restored(READ, 'fixture_importer', '42501')
+    result = json.loads(checked(reopen(head['registry'], copies)))
     require(result['quarantined'] >= 1 and result['revoked'] >= 1 and result['suppressed'] >= 1, result)
     restored(reopen(head['registry'], copies), BACKUP, '40001')
     restored(f"SELECT api.evidence_read('{source}','{acq}');", 'fixture_evidence', '42501')
@@ -154,10 +250,11 @@ def exercise():
             'Recovered rights or exposure exceeded the secondary ceiling')
     require(restored("SELECT bool_and(x->>'region'='recovery') FROM jsonb_array_elements(sources.content_manifest()) x;")
             == 't', 'Primary locations still used')
-    published = json.loads(restored('SELECT api.registry_export();', BACKUP))
+    published = json.loads(checked('SELECT api.registry_export();'))
     require(published['nonce'] == nonce and published['registry']['high'] == head['registry']['high'] + 1,
             'Registry high-water mark lost')
-    restored(f"SELECT api.registry_ack('{nonce}','{published['digest']}');", BACKUP)
+    checked(f"SELECT api.registry_ack('{nonce}','{published['digest']}');")
+    repeat_restore(binary, published)
     print('PASS exported snapshot, closed restore, rollback, registry replay, quarantine and expired lease')
     print('PASS synthetic copies', len(copies), 'dump bytes', len(dump))
 

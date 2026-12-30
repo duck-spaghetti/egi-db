@@ -5,7 +5,7 @@
 EGI conserva fonti, preparazioni private, decisioni editoriali e release
 pubbliche in PostgreSQL/PostGIS. Lo stesso database serve versioni precise
 degli orari dei trasporti. Il progetto Sqitch `egi_catalogue` installa
-12 schemi attraverso 14 change ordinati su un **database vuoto**.
+12 schemi attraverso 15 change ordinati su un **database vuoto**.
 
 L’importer prepara il materiale. I moderatori di Community decidono
 cosa adottare e pubblicare nel catalogo. Map e Community pubblica

@@ -91,8 +91,24 @@ def exercise(cluster, root):
                  '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-c',
                  'BEGIN READ ONLY; SELECT * FROM api.adapter_baseline(); COMMIT;']
     command(*preflight, refusal='42883')
-    registry('deploy', '--verify')
+    registry('deploy', '--verify', '--to', '014_adapter_baseline')
     if command(*preflight).strip() != 'egi_catalogue|014_adapter_baseline|6cb9cee01d76ee50eef7bd652f1a796a69cbf3b6':
+        raise AssertionError('Previous prefix did not attest')
+    # Include the Sqitch registry in a populated 014 export. Keep the
+    # registered roles on this private cluster and upgrade only the copy.
+    archive = root / 'prefix.dump'
+    command(PG / 'pg_dump', '-Fc', '-f', archive, DATABASE)
+    command(PG / 'createdb', '-T', 'template0', 'prefix_copy')
+    command(PG / 'pg_restore', '--exit-on-error', '--single-transaction', '-d', 'prefix_copy', archive)
+    command(PG / 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-d', 'prefix_copy', '-c',
+            'REVOKE TEMPORARY, CREATE ON DATABASE prefix_copy FROM PUBLIC')
+    for action in ('deploy', 'verify'):
+        command(sqitch, action, '--db-client', PG / 'psql', 'db:pg:prefix_copy')
+    copy_check = ['prefix_copy' if str(arg) == DATABASE else arg for arg in preflight]
+    registry('deploy', '--verify')
+    if command(*copy_check) != command(*preflight):
+        raise AssertionError('Upgraded 014 dump differs from live upgrade')
+    if command(*preflight).strip() != 'egi_catalogue|015_recovery_attestation|9826cd93100baf9eb43b7cbc0e5559cb6c0e49eb':
         raise AssertionError('Upgrade did not attest')
     verify('West')
     original = (root / MODULE).read_text()
@@ -119,7 +135,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '014_adapter_baseline', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '015_recovery_attestation', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -162,7 +178,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '014_adapter_baseline')
+    registry('revert', '-y', '--to', '015_recovery_attestation')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')

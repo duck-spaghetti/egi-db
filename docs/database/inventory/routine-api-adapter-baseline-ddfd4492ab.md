@@ -4,7 +4,7 @@
 
 Check the login and exact installed Sqitch chain before adapter work.
 
-**routine** · installed, consumer migration planned · `014_adapter_baseline`
+**routine** · installed, consumer migration planned · `014_adapter_baseline` → `015_recovery_attestation`
 
 `() → TABLE(project text, terminal_change text, change_id text)`
 
@@ -32,8 +32,9 @@ Bind the named parameters to the types in the signature above. The provider exer
 
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
-- Read · [`table:access.actors`](table-access-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md)
+- Read · [`table:access.actors`](table-access-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.login_group(name,oid)`](routine-access-login-group-400e97d789.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.member(name)`](routine-access-member-f0f663bfba.md)
+- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.login_group(name,oid)`](routine-access-login-group-400e97d789.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.member(name)`](routine-access-member-f0f663bfba.md), [`routine:sources.recovery_identity()`](routine-sources-recovery-identity-35d3139762.md)
+- Reads (inferred) · [`table:access.restore_gate`](table-access-restore-gate.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)

@@ -16,3 +16,4 @@
 012_readers [011_publication] 2026-12-30T00:11:00Z Marco <mfederici@proton.me> # Scoped Map, Community and HSDS projections
 013_operations [003_transports 012_readers] 2026-12-30T00:12:00Z Marco <mfederici@proton.me> # Registry recovery, maintenance and effective grant verification
 014_adapter_baseline [013_operations] 2026-12-30T00:13:00Z Marco <mfederici@proton.me> # Attest the installed project and exact Sqitch prefix for adapter logins
+015_recovery_attestation [014_adapter_baseline] 2026-12-30T00:14:00Z Marco <mfederici@proton.me> # Allow the recovery owner to attest a closed restore

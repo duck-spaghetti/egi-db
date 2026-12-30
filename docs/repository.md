@@ -53,6 +53,7 @@ Source loading, actor registration and content publication are separate.
 | [`012_readers`](contracts/readers.md) | 011 | Scoped Map, Community and HSDS projections. |
 | [`013_operations`](contracts/operations.md) | 003, 012 | Registry recovery, maintenance and effective grant verification. |
 | [`014_adapter_baseline`](contracts/access.md#adapter-preflight) | 013 | Verify a consumer login and the complete Sqitch prefix. |
+| [`015_recovery_attestation`](contracts/operations.md) | 014 | Allow the recovery owner to attest a closed restore. |
 
 ## Choose a path
 

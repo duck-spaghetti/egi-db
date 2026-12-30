@@ -1,6 +1,7 @@
 {
   "calls": {},
   "decisions": {
+    "routine:sources.recovery_identity()": ["internal", "Check the registered recovery identity for preflight and write guards."],
     "extension:pg_trgm": [
       "internal",
       "Native PostgreSQL prerequisite"

@@ -95,11 +95,11 @@ Require exactly one row with these text fields in order.
 
 | project | terminal_change | change_id |
 | --- | --- | --- |
-| egi_catalogue | 014_adapter_baseline | 6cb9cee01d76ee50eef7bd652f1a796a69cbf3b6 |
+| egi_catalogue | 015_recovery_attestation | 9826cd93100baf9eb43b7cbc0e5559cb6c0e49eb |
 
 Pin this tuple alongside the reviewed provider Git revision. The ID is
 the Sqitch change ID. Verify it with `sqitch plan --format oneline`.
-The function checks all 14 ordered names and IDs for the project in
+The function checks all 15 ordered names and IDs for the project in
 `sqitch.changes`. This attests registry state only. It cannot detect edits
 to deployed SQL, module contents, or a privileged operator changing the
 registry. Use the [module guard](../sql-modules.md) and Sqitch verify
@@ -110,8 +110,13 @@ separately. Never use a structural probe or a local trial as a deployment pin.
 | Function absent through 013 (`42883`), or schema missing (`3F000`) | Stop before any write. Do not initialize the database. |
 | No registry (`55000 adapter_registry_missing`) or missing project or short chain (`55000 adapter_baseline_incomplete`) | Refuse startup. Native SQL rehearsals exercise this negative path. |
 | Different chain or any later change (`0A000 adapter_baseline_incompatible`) | Reject until provider and consumer agree a new exact tuple. A later change must update the attestation in its own deployment. |
-| Invalid binding, closed restore, unregistered machine or denied access (`42501`) | Stop and involve the operator. |
+| Invalid binding, unauthorized closed restore, unregistered machine or denied access (`42501`) | Stop and involve the operator. |
 | Other error, missing or extra rows, unexpected tuple | Roll back, keep disabled and investigate. |
+
+During a [closed restore](operations.md) only the registered owner of the
+current incomplete attempt can attest in a fresh read-only transaction.
+Even after lease expiry this verifies the chain for renewal. No data access,
+lease validity or right to open follows from a successful result.
 
 The twelve [groups](../roles.md) may execute this one check. The broker
 and editor use their dedicated direct logins without an end-user binding

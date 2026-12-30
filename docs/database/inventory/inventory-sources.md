@@ -14,6 +14,7 @@
 - [`routine:sources.policy_loss()`](routine-sources-policy-loss-807f430815.md)
 - [`routine:sources.record_revocation()`](routine-sources-record-revocation-4e97501501.md)
 - [`routine:sources.recovery_actor()`](routine-sources-recovery-actor-7af27bf62e.md)
+- [`routine:sources.recovery_identity()`](routine-sources-recovery-identity-35d3139762.md)
 - [`routine:sources.registry_policy()`](routine-sources-registry-policy-6a0d384119.md)
 - [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
 - [`routine:sources.validate_descriptor(jsonb)`](routine-sources-validate-descriptor-5a7bc55c50.md)

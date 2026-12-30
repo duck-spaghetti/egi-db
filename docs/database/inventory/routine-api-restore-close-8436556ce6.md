@@ -4,7 +4,7 @@
 
 Close all normal entrypoints against a trusted secondary digest and retire outstanding sessions.
 
-**routine** · installed, consumer migration planned · `013_operations`
+**routine** · installed, consumer migration planned · `013_operations` → `015_recovery_attestation`
 
 `(p_backup uuid, p_nonce uuid, p_digest text, p_expires timestamp with time zone) → void`
 
@@ -32,11 +32,11 @@ Bind the named parameters to the types in the signature above. The provider exer
 
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
-- Read · [`table:access.actors`](table-access-actors.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
+- Read · [`table:access.actors`](table-access-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
 - Write · [`table:access.events`](table-access-events.md), [`table:access.invitations`](table-access-invitations.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:ai.jobs`](table-ai-jobs.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:sources.recovery_actor()`](routine-sources-recovery-actor-7af27bf62e.md)
-- Reads (inferred) · [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
+- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:sources.recovery_actor()`](routine-sources-recovery-actor-7af27bf62e.md)
+- Reads (inferred) · [`table:access.restore_gate`](table-access-restore-gate.md), [`table:sources.backup_sets`](table-sources-backup-sets.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)
 - Writes (inferred) · [`table:access.events`](table-access-events.md), [`table:access.invitations`](table-access-invitations.md), [`table:access.request_actors`](table-access-request-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md), [`table:access.sessions`](table-access-sessions.md), [`table:ai.jobs`](table-ai-jobs.md), [`table:sources.restore_attempts`](table-sources-restore-attempts.md)

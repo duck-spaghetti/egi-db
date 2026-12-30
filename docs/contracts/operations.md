@@ -18,6 +18,25 @@ receipt, backup identity, registry and digest. Refuse an unavailable,
 stale or pending head. SQL checks the digest and high-water mark supplied
 by this trusted operator. It cannot observe a newer external head by itself.
 
+Starting with 015, attest on each new operator connection in a separate
+read-only transaction before writing on that connection. Commit closure
+and reconnect for reopening. Only the exact registered actor of the
+closed attempt can attest. All ordinary preflights and registry exports
+stay denied. No live lease can be replaced. On expiry reacquire exclusive
+secondary authority and close again for the same backup and actor with a
+fresh nonce. A changed identity needs offline review. A failed open leaves
+the gate closed. Keep external traffic disabled even after SQL opens until
+publication, independent verification, acknowledgement and audit complete.
+
+For a 014 snapshot verify its original 014 prefix, roles, manifest and dump
+on a disconnected copy. Restoring to a separately created database without
+--create does not restore its database ACL. Before access, revoke TEMPORARY
+and CREATE on that destination database from PUBLIC as in 001_platform,
+check identity mappings, and verify the corresponding prefix. Have the structural operator apply and verify the
+reviewed forward chain on that copy before running the new adapter. Keep
+the original archive unchanged. Never patch the registry or accept an old
+answer. A previously closed copy retains the gate and lease checks.
+
 1. Restore the exact exported database snapshot including the Sqitch
    registry. Reconnect as the backup login. Use a fresh UUID and a finite
    expiry of at most an hour. Commit this call alone.
