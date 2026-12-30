@@ -37,10 +37,14 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `proposals_selected_version_fkey` · `FOREIGN KEY (selected_version) REFERENCES preparation.item_versions(item_version)`
   - 0..1 children to 0..1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
 - `proposals_selected_version_key` · `UNIQUE (selected_version)`
+- `suggestion_origin` · `FOREIGN KEY (job_id) REFERENCES ai.jobs(job_id)`
+  - 0..many children to 0..1 parent · [`table:ai.jobs`](table-ai-jobs.md)
+- `job_candidates` · `CREATE INDEX job_candidates ON preparation.proposals USING btree (job_id) WHERE (job_id IS NOT NULL)`
 - `proposals_pkey` · `CREATE UNIQUE INDEX proposals_pkey ON preparation.proposals USING btree (proposal_id)`
 - `proposals_selected_version_key` · `CREATE UNIQUE INDEX proposals_selected_version_key ON preparation.proposals USING btree (selected_version)`
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])`](routine-preparation-write-item-6b0e87cf6a.md)
-- Target of writes (inferred) · [`routine:preparation.observe(uuid,uuid,uuid,uuid,uuid,uuid,integer,jsonb,bytea,text,text,jsonb,text)`](routine-preparation-observe-0c0f22df42.md), [`routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])`](routine-preparation-write-item-6b0e87cf6a.md)
+- Target of mentions (inferred) · [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md)
+- Target of reads (inferred) · [`routine:api.ai_read(uuid,uuid,integer)`](routine-api-ai-read-d3e87e6658.md), [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md), [`routine:api.preparation_inputs(uuid,uuid,integer,integer)`](routine-api-preparation-inputs-f76accfb95.md), [`routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])`](routine-preparation-write-item-6b0e87cf6a.md)
+- Target of writes (inferred) · [`routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)`](routine-api-ai-finish-4ee151fe96.md), [`routine:preparation.observe(uuid,uuid,uuid,uuid,uuid,uuid,integer,jsonb,bytea,text,text,jsonb,text)`](routine-preparation-observe-0c0f22df42.md), [`routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])`](routine-preparation-write-item-6b0e87cf6a.md)

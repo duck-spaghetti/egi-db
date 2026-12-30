@@ -177,6 +177,42 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:ai.cancel_trashed()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.cost(ai.configurations,integer,integer,integer)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.eligible(ai.jobs)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.input(uuid,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.leased(uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.mask(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.settle(ai.jobs,jsonb,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.valid_result(ai.jobs,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.worker()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:api.accept_invitation(text,text,text,text,text,text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -208,6 +244,54 @@
     "routine:api.address_suggest(text,text,uuid,boolean,text)": [
       "planned",
       "Return bounded normalized street or civic suggestions for the active build."
+    ],
+    "routine:api.ai_budget()": [
+      "planned",
+      "Report the current UTC month totals and selected non-secret configuration."
+    ],
+    "routine:api.ai_cancel(uuid,uuid)": [
+      "planned",
+      "Mark an outstanding job cancelled without releasing an uncertain reservation."
+    ],
+    "routine:api.ai_claim(uuid)": [
+      "planned",
+      "Lease one eligible job without exposing raw storage metadata."
+    ],
+    "routine:api.ai_configure(uuid,text,text,jsonb,boolean)": [
+      "planned",
+      "Install and select reviewed token ceilings and rates against the previous configuration."
+    ],
+    "routine:api.ai_dispatch(uuid,uuid)": [
+      "planned",
+      "Revalidate authority and atomically reserve the worst-case cost before sending."
+    ],
+    "routine:api.ai_fail(uuid,uuid,uuid,text)": [
+      "planned",
+      "Record a bounded failure code and retain uncertain post-dispatch costs."
+    ],
+    "routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)": [
+      "planned",
+      "Settle known usage once and accept only eligible, verified proposals."
+    ],
+    "routine:api.ai_heartbeat(uuid,uuid,uuid)": [
+      "planned",
+      "Extend a current lease if eligibility and cancellation still permit."
+    ],
+    "routine:api.ai_read(uuid,uuid,integer)": [
+      "planned",
+      "Show workspace job state and eligible proposals without worker credentials."
+    ],
+    "routine:api.ai_reconcile(uuid,jsonb,text)": [
+      "planned",
+      "Settle one uncertain charge from attributable, verified usage evidence."
+    ],
+    "routine:api.ai_request(uuid,uuid,uuid)": [
+      "planned",
+      "Queue a verified public passage or reuse an identical eligible job."
+    ],
+    "routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)": [
+      "planned",
+      "Explicitly select a suggestion as held private work and retain existing values."
     ],
     "routine:api.backup_begin(timestamp with time zone)": [
       "planned",
@@ -805,6 +889,10 @@
       "internal",
       "Verified principals, capabilities and effective visibility restrictions."
     ],
+    "schema:ai": [
+      "internal",
+      "Authorized interpretation jobs, one-time dispatch and UTC monthly cost accounting."
+    ],
     "schema:api": [
       "internal",
       "Only supported entry points for application and importer operations."
@@ -900,6 +988,38 @@
     "table:access.visibility_policies": [
       "internal",
       "Immediate masking decisions applied to current and historical presentations."
+    ],
+    "table:ai.budget_periods": [
+      "internal",
+      "Global UTC calendar month ledger with separate outstanding and settled amounts."
+    ],
+    "table:ai.budget_reservations": [
+      "internal",
+      "Exactly one worst-case reservation for a dispatched job."
+    ],
+    "table:ai.charges": [
+      "internal",
+      "At most one known actual charge per reservation, including unusable results."
+    ],
+    "table:ai.configurations": [
+      "internal",
+      "Immutable operator-approved model, token bounds and price schedule. No credentials."
+    ],
+    "table:ai.events": [
+      "internal",
+      "Attributed lifecycle and configuration transitions without original text."
+    ],
+    "table:ai.jobs": [
+      "internal",
+      "One authorized interpretation input, bounded claim and eventual outcome."
+    ],
+    "table:ai.requests": [
+      "internal",
+      "Retry key for a request or explicitly reused eligible job."
+    ],
+    "table:ai.settings": [
+      "internal",
+      "Single active configuration pointer and dispatch enablement."
     ],
     "table:cards.access_conditions": [
       "internal",

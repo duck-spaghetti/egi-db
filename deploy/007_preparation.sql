@@ -849,7 +849,7 @@ BEGIN
     VALUES(pin,pid,subject.item_id,expected,saved,stage,draft,who,note,
         CASE WHEN proposed IS NOT NULL THEN 'proposal' ELSE method END);
     IF proposed IS NOT NULL THEN
-        PERFORM access.check_input(method='editor','proposal_needs_editor');
+        PERFORM access.check_input(method IN ('editor','ai'),'proposal_needs_editor');
         PERFORM access.need('preparation',pid,'evidence');
         PERFORM preparation.require_acquisition(pid,x.acquisition_id,true)
             FROM preparation.proposals p JOIN preparation.interpretations i USING(interpretation_id)
@@ -857,7 +857,7 @@ BEGIN
             JOIN preparation.acquisition_records x USING(record_version)
             WHERE p.proposal_id=proposed AND p.preparation_id=pid;
         UPDATE preparation.proposals SET selected_version=pin WHERE proposal_id=proposed AND preparation_id=pid
-            AND selected_version IS NULL;
+            AND selected_version IS NULL AND (job_id IS NOT NULL)=(method='ai');
         PERFORM access.check_version(FOUND);
     END IF;
     result:=jsonb_build_object('key',subject.item_key,'item_id',subject.item_id,'item_version',pin,

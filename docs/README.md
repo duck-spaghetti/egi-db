@@ -26,6 +26,7 @@ The SQL and database indexes describe the installed contract on this branch.
 | Lingue · Wording | [i18n](domains/i18n.md) | [Translations](contracts/references.md) |
 | Schede · Service descriptions | [cards](domains/cards.md) | [Payload and hours](contracts/cards.md) |
 | Preparazioni · Private work | [preparation](domains/preparation.md) | [Versioned sync](contracts/preparation.md) |
+| Interpretazione · AI jobs | [ai](domains/ai.md) | [Leases and budget](contracts/ai.md) |
 
 ## Guide operative · How to
 

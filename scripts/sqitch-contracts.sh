@@ -47,6 +47,7 @@ for file in tests/contract/[0-9][0-9]-*.sql; do
   if [ "$file" != tests/contract/00-clean.sql ]; then contract "$file"; fi
 done
 "$EGI_PYTHON" tests/clients/transport.py
+"$EGI_PYTHON" tests/clients/races.py
 
 # A refused first step must leave both registry and application rows unchanged.
 state() {

@@ -34,5 +34,5 @@ Protect credentials and identities. Retain decision history separately from expi
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.source_admit(uuid,text)`](routine-api-source-admit-a884a58ac2.md), [`routine:api.source_list()`](routine-api-source-list-ae47ed6e9e.md)
+- Target of reads (inferred) · [`routine:ai.input(uuid,uuid,uuid,uuid)`](routine-ai-input-c263b5b56d.md), [`routine:api.source_admit(uuid,text)`](routine-api-source-admit-a884a58ac2.md), [`routine:api.source_list()`](routine-api-source-list-ae47ed6e9e.md)
 - Target of writes (inferred) · [`routine:api.source_admit(uuid,text)`](routine-api-source-admit-a884a58ac2.md)

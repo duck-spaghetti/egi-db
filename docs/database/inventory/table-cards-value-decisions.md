@@ -48,6 +48,6 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 ## Connections
 
 - Target of mentions (inferred) · [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)
-- Target of reads (inferred) · [`routine:api.preparation_history(uuid,uuid,integer,integer)`](routine-api-preparation-history-32fbdcbc17.md), [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)
+- Target of reads (inferred) · [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md), [`routine:api.preparation_history(uuid,uuid,integer,integer)`](routine-api-preparation-history-32fbdcbc17.md), [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)
 - Target of references (catalogue) · [`constraint:cards.value_decisions.value_decisions_basis_fkey`](table-cards-value-decisions.md), [`constraint:cards.value_evidence.value_evidence_decision_id_fkey`](table-cards-value-evidence.md)
 - Target of writes (inferred) · [`routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])`](routine-cards-decide-fdfd12113e.md)

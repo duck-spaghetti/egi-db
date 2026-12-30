@@ -51,6 +51,7 @@ def verify():
                         if path.name != "00-clean.sql" and not path.with_suffix(".sh").is_file():
                             sql(path)
                     command(sys.executable, ROOT / "tests/clients/transport.py")
+                    command(sys.executable, ROOT / "tests/clients/races.py")
 
                 for name in names:
                     sql(ROOT / "deploy" / (name + ".sql"))

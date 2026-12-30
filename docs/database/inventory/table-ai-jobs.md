@@ -1,0 +1,65 @@
+# ai.jobs
+
+[Home](../../README.md) · [Domain](../../domains/ai.md) · [Contract](../../contracts/ai.md) · [Index](inventory-ai.md)
+
+One authorized interpretation input, bounded claim and eventual outcome.
+
+**table** · internal · `008_ai`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Protect job inputs. Keep reservation and charge history through retries.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `job_id` | `uuid` | no | gen_random_uuid() | Durable AI job identity, absent for ordinary interpretations. |
+| `preparation_id` | `uuid` | no |  | Private workspace identity. No cross-workspace rights are implied. |
+| `actor_id` | `uuid` | no |  | Human or registered machine responsible for this row. An unauthenticated event has no actor. |
+| `configuration_id` | `uuid` | no |  | Exact immutable model and cost configuration. |
+| `assertion_id` | `uuid` | yes |  | Documentary claim tied to a locator. |
+| `input_digest` | `text` | no |  | Fingerprint of the exact eligible, redacted request context. |
+| `input_text` | `text` | yes |  | Redacted authorized excerpt. Null after retirement. |
+| `redactions` | `int4range[]` | yes |  | Zero-based half-open spans in Unicode characters. Absent after private payload expiry. |
+| `status` | `text` | no |  | Current lifecycle state. |
+| `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
+| `worker` | `uuid` | yes |  | Registered worker actor, absent before claim. |
+| `process_id` | `uuid` | yes |  | Process correlation UUID supplied on claim. Null while unassigned. |
+| `lease_hash` | `text` | yes |  | Digest of the one-time random lease. Never return the stored hash. |
+| `lease_expires` | `timestamp with time zone` | yes |  | Exclusive deadline for the current worker lease. |
+| `dispatch_id` | `uuid` | yes |  | One-time send authorization. Absent unless reserved. |
+| `dispatched_at` | `timestamp with time zone` | yes |  | Time the unique dispatch was recorded. Null before dispatch. |
+| `completed_at` | `timestamp with time zone` | yes |  | Time work finished. Absent while incomplete. |
+| `cancelled_at` | `timestamp with time zone` | yes |  | Durable cancellation time. Null before cancellation. |
+| `failure` | `text` | yes |  | Safe diagnostic code, absent on success. |
+| `result_digest` | `text` | yes |  | Digest for exact settlement replay. Null before a reported result. |
+
+## Keys and rules
+
+- `jobs_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
+  - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `jobs_assertion_id_fkey` · `FOREIGN KEY (assertion_id) REFERENCES preparation.assertions(assertion_id)`
+  - 0..many children to 0..1 parent · [`table:preparation.assertions`](table-preparation-assertions.md)
+- `jobs_check` · `CHECK (((dispatch_id IS NULL) = (dispatched_at IS NULL)))`
+- `jobs_configuration_id_fkey` · `FOREIGN KEY (configuration_id) REFERENCES ai.configurations(configuration_id)`
+  - 0..many children to 1 parent · [`table:ai.configurations`](table-ai-configurations.md)
+- `jobs_dispatch_id_key` · `UNIQUE (dispatch_id)`
+- `jobs_failure_check` · `CHECK ((failure = ANY (ARRAY['invalid'::text, 'provider'::text, 'timeout'::text, 'refused'::text, 'transport'::text, 'expired'::text, 'policy'::text, 'budget'::text])))`
+- `jobs_pkey` · `PRIMARY KEY (job_id)`
+- `jobs_preparation_id_fkey` · `FOREIGN KEY (preparation_id) REFERENCES preparation.preparations(preparation_id)`
+  - 0..many children to 1 parent · [`table:preparation.preparations`](table-preparation-preparations.md)
+- `jobs_status_check` · `CHECK ((status = ANY (ARRAY['queued'::text, 'leased'::text, 'dispatched'::text, 'succeeded'::text, 'failed'::text, 'cancelled'::text, 'uncertain'::text])))`
+- `jobs_worker_fkey` · `FOREIGN KEY (worker) REFERENCES access.actors(actor_id)`
+  - 0..many children to 0..1 parent · [`table:access.actors`](table-access-actors.md)
+- `claimable` · `CREATE INDEX claimable ON ai.jobs USING btree (created_at, job_id) WHERE (status = ANY (ARRAY['queued'::text, 'leased'::text]))`
+- `jobs_dispatch_id_key` · `CREATE UNIQUE INDEX jobs_dispatch_id_key ON ai.jobs USING btree (dispatch_id)`
+- `jobs_of_preparation` · `CREATE INDEX jobs_of_preparation ON ai.jobs USING btree (preparation_id, created_at DESC)`
+- `jobs_pkey` · `CREATE UNIQUE INDEX jobs_pkey ON ai.jobs USING btree (job_id)`
+
+## Connections
+
+- Target of mentions (inferred) · [`routine:ai.leased(uuid,uuid,uuid)`](routine-ai-leased-5630f764a2.md), [`routine:api.ai_cancel(uuid,uuid)`](routine-api-ai-cancel-10c4522318.md), [`routine:api.ai_claim(uuid)`](routine-api-ai-claim-52bf9f3055.md), [`routine:api.ai_dispatch(uuid,uuid)`](routine-api-ai-dispatch-7eb757fb13.md), [`routine:api.ai_fail(uuid,uuid,uuid,text)`](routine-api-ai-fail-70bd965161.md), [`routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)`](routine-api-ai-finish-4ee151fe96.md), [`routine:api.ai_heartbeat(uuid,uuid,uuid)`](routine-api-ai-heartbeat-b8f5cdad08.md), [`routine:api.ai_read(uuid,uuid,integer)`](routine-api-ai-read-d3e87e6658.md), [`routine:api.ai_reconcile(uuid,jsonb,text)`](routine-api-ai-reconcile-e7ac9f17fb.md), [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md)
+- Target of reads (inferred) · [`routine:ai.leased(uuid,uuid,uuid)`](routine-ai-leased-5630f764a2.md), [`routine:api.ai_cancel(uuid,uuid)`](routine-api-ai-cancel-10c4522318.md), [`routine:api.ai_claim(uuid)`](routine-api-ai-claim-52bf9f3055.md), [`routine:api.ai_read(uuid,uuid,integer)`](routine-api-ai-read-d3e87e6658.md), [`routine:api.ai_reconcile(uuid,jsonb,text)`](routine-api-ai-reconcile-e7ac9f17fb.md), [`routine:api.ai_request(uuid,uuid,uuid)`](routine-api-ai-request-d5a54343f0.md), [`routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)`](routine-api-ai-select-35ff529228.md)
+- Target of references (catalogue) · [`constraint:ai.budget_reservations.budget_reservations_job_id_fkey`](table-ai-budget-reservations.md), [`constraint:ai.events.events_job_id_fkey`](table-ai-events.md), [`constraint:ai.requests.requests_job_id_fkey`](table-ai-requests.md), [`constraint:preparation.proposals.suggestion_origin`](table-preparation-proposals.md)
+- Target of writes (inferred) · [`routine:ai.cancel_trashed()`](routine-ai-cancel-trashed-6f287e6b98.md), [`routine:api.ai_cancel(uuid,uuid)`](routine-api-ai-cancel-10c4522318.md), [`routine:api.ai_claim(uuid)`](routine-api-ai-claim-52bf9f3055.md), [`routine:api.ai_dispatch(uuid,uuid)`](routine-api-ai-dispatch-7eb757fb13.md), [`routine:api.ai_fail(uuid,uuid,uuid,text)`](routine-api-ai-fail-70bd965161.md), [`routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)`](routine-api-ai-finish-4ee151fe96.md), [`routine:api.ai_heartbeat(uuid,uuid,uuid)`](routine-api-ai-heartbeat-b8f5cdad08.md), [`routine:api.ai_reconcile(uuid,jsonb,text)`](routine-api-ai-reconcile-e7ac9f17fb.md), [`routine:api.ai_request(uuid,uuid,uuid)`](routine-api-ai-request-d5a54343f0.md)

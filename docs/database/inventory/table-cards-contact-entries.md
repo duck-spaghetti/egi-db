@@ -32,6 +32,6 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:cards.eligible(uuid)`](routine-cards-eligible-3fa6831200.md)
+- Target of reads (inferred) · [`routine:ai.mask(text)`](routine-ai-mask-5ef08d5158.md), [`routine:cards.eligible(uuid)`](routine-cards-eligible-3fa6831200.md)
 - Target of references (catalogue) · [`constraint:cards.schedules.schedules_revision_id_contact_id_fkey`](table-cards-schedules.md), [`constraint:cards.service_contact_links.service_contact_links_owner_revision_component_id_fkey`](table-cards-service-contact-links.md)
 - Target of writes (inferred) · [`routine:cards.capture_components(uuid,uuid,jsonb)`](routine-cards-capture-components-886c4837a3.md)
