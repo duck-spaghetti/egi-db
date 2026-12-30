@@ -42,6 +42,7 @@ BEGIN
         'catalogue.proposed',
         'catalogue.pairable',
         'catalogue.compare',
+        'catalogue.connected',
         'catalogue.stage_result',
         'catalogue.check_machine',
         'api.adoption_stage',

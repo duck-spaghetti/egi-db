@@ -191,12 +191,16 @@ CREATE TABLE catalogue.resolution_members (
 CREATE TABLE catalogue.match_candidates (
     candidate_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     adoption_id uuid NOT NULL REFERENCES catalogue.adoptions,
-    kind text NOT NULL CHECK(kind IN ('duplicate','changed','missing','disputed')),
+    kind text NOT NULL CHECK(kind IN ('duplicate','identity','changed','missing','disputed')),
     left_item uuid NOT NULL REFERENCES preparation.items,
     left_version uuid NOT NULL REFERENCES preparation.item_versions,
     right_item uuid REFERENCES preparation.items,
     right_version uuid REFERENCES preparation.item_versions,
     listing_id uuid REFERENCES catalogue.listings,
+    target_version uuid,
+    FOREIGN KEY(listing_id,target_version) REFERENCES catalogue.listing_versions(listing_id,listing_version),
+    CHECK ((kind='identity')=(target_version IS NOT NULL)),
+    CHECK (kind<>'identity' OR listing_id IS NOT NULL),
     fingerprint text NOT NULL,
     basis text NOT NULL,
     decision_id uuid REFERENCES catalogue.resolution_decisions,
@@ -439,7 +443,7 @@ END $$;
 
 CREATE FUNCTION catalogue.compare(aid uuid,pairs jsonb) RETURNS void
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
-DECLARE cid uuid; pair jsonb; first_id uuid; second_id uuid; n bigint;
+DECLARE cid uuid; pair jsonb; n bigint;
 BEGIN
     SELECT catalogue_id INTO cid FROM catalogue.adoptions WHERE adoption_id=aid;
     INSERT INTO catalogue.match_candidates(adoption_id,kind,left_item,left_version,listing_id,fingerprint,basis)
@@ -451,60 +455,84 @@ BEGIN
             SELECT binding_id FROM cards.service_at_location WHERE revision_id=p.old_revision
             EXCEPT SELECT binding_id FROM cards.service_at_location WHERE revision_id=p.revision_id));
 
-    -- Group keys before pairing to avoid a cross join over the candidate set.
+    -- Compare incoming facts with all eligible source cards and with
+    -- the current editorial description, even after its last support
+    -- disappears. A listing is never fabricated as a preparation item.
+    FOR pair IN SELECT * FROM cards.elements(pairs,1000) LOOP
+        PERFORM access.check_input(jsonb_typeof(pair)='array' AND jsonb_array_length(pair)=2
+            AND jsonb_typeof(pair->0)='string' AND jsonb_typeof(pair->1)='string'
+            AND (pair->>0)::uuid<>(pair->>1)::uuid,'invalid_pair');
+    END LOOP;
     WITH current_set AS MATERIALIZED (
-        SELECT * FROM catalogue.proposed(aid) WHERE active
+        SELECT p.item_id AS id,p.item_version AS pin,p.revision_id,p.listing_id,p.changed,false AS editorial
+            FROM catalogue.proposed(aid) p WHERE p.active
+        UNION ALL
+        SELECT l.listing_id,l.head,v.revision_id,l.listing_id,false,true FROM catalogue.listings l
+            JOIN catalogue.listing_versions v ON v.listing_version=l.head
+            WHERE l.catalogue_id=cid AND l.state='current' AND l.anchor IS NULL
     ), signals AS (
-        SELECT p.item_id,p.changed,'name/'||geo.search_key(r.name) AS signal FROM current_set p
+        SELECT p.id,p.changed,'name/'||geo.search_key(r.name) AS signal FROM current_set p
             JOIN cards.entity_revisions r USING(revision_id) WHERE geo.search_key(r.name)<>''
         UNION ALL
-        SELECT p.item_id,p.changed,'contact/'||c.channel||'/'||
+        SELECT p.id,p.changed,'contact/'||c.channel||'/'||
             CASE WHEN c.channel IN ('phone','sms','fax','whatsapp') THEN access.protection_phone_key(c.value)
                 ELSE lower(trim(c.value)) END
             FROM current_set p JOIN cards.contact_entries c USING(revision_id)
             WHERE c.is_public AND c.channel IN ('phone','sms','fax','email','whatsapp')
     ), clusters AS (
-        SELECT signal,catalogue.pairable(array_agg(DISTINCT item_id)) AS items FROM signals WHERE signal IS NOT NULL
-        GROUP BY signal HAVING count(DISTINCT item_id)>1 AND bool_or(changed)
+        SELECT signal,catalogue.pairable(array_agg(DISTINCT id)) AS items FROM signals WHERE signal IS NOT NULL
+        GROUP BY signal HAVING count(DISTINCT id)>1 AND bool_or(changed)
     ), hints AS (
         SELECT DISTINCT ON (left_item,right_item) left_item,right_item,relation
         FROM preparation.subject_links ORDER BY left_item,right_item,revision DESC
+    ), specified AS (
+        SELECT least((p->>0)::uuid,(p->>1)::uuid) AS x,greatest((p->>0)::uuid,(p->>1)::uuid) AS y
+        FROM jsonb_array_elements(pairs) p
     ), matches AS (
         SELECT l AS x,r AS y,split_part(signal,'/',1) AS reason FROM clusters
             CROSS JOIN LATERAL unnest(items) l CROSS JOIN LATERAL unnest(items) r WHERE l<r
         UNION ALL
         SELECT left_item,right_item,'link' FROM hints WHERE relation='same'
+        UNION ALL
+        SELECT x,y,'explicit' FROM specified
     ), grouped AS (
-        SELECT x,y,min(reason) AS reason FROM matches GROUP BY x,y
-    ), conflicts AS (
-        SELECT x,y,a.item_version AS xv,b.item_version AS yv,reason,
-            access.digest(jsonb_build_array(a.item_version,b.item_version)) AS key
-        FROM grouped JOIN current_set a ON a.item_id=x JOIN current_set b ON b.item_id=y
-        WHERE (a.changed OR b.changed) AND (a.listing_id IS NULL OR b.listing_id IS DISTINCT FROM a.listing_id)
-    )
-    INSERT INTO catalogue.match_candidates(adoption_id,kind,left_item,left_version,right_item,right_version,
-        fingerprint,basis)
-        SELECT aid,'duplicate',x,xv,y,yv,key,reason FROM conflicts c WHERE NOT EXISTS(
+        SELECT x,y,CASE WHEN bool_or(reason='explicit') THEN 'explicit' ELSE min(reason) END AS reason
+        FROM matches GROUP BY x,y
+    ), conflicts AS MATERIALIZED (
+        SELECT x,y,a.pin AS xv,b.pin AS yv,a.listing_id AS xl,b.listing_id AS yl,
+            a.editorial AS xe,b.editorial AS ye,reason
+        FROM grouped JOIN current_set a ON a.id=x JOIN current_set b ON b.id=y
+        WHERE (a.changed OR b.changed OR reason='explicit')
+            AND NOT (a.editorial AND b.editorial)
+            AND (a.listing_id IS NULL OR b.listing_id IS DISTINCT FROM a.listing_id)
+    ), ordinary AS (
+        SELECT * FROM conflicts WHERE NOT xe AND NOT ye
+    ), identities AS (
+        SELECT CASE WHEN xe THEN y ELSE x END AS item,CASE WHEN xe THEN yv ELSE xv END AS pin,
+            CASE WHEN xe THEN x ELSE y END AS lid,CASE WHEN xe THEN xv ELSE yv END AS head,reason
+        FROM conflicts WHERE xe OR ye
+    ), cases AS (
+        SELECT 'duplicate' AS kind,x,xv,y,yv,NULL::uuid AS lid,NULL::uuid AS head,
+            access.digest(jsonb_build_array(xv,yv)) AS key,reason FROM ordinary
+        UNION ALL
+        SELECT 'identity',i.item,i.pin,NULL,NULL,i.lid,i.head,
+            access.digest(jsonb_build_array('identity',i.pin,i.head)),i.reason FROM identities i
+        -- An item pair with a supporter already puts this identity
+        -- under review. Do not double the number of cases for that pair.
+        WHERE i.reason='explicit' OR NOT EXISTS(SELECT FROM ordinary o
+            WHERE (o.x=i.item AND o.yl=i.lid) OR (o.y=i.item AND o.xl=i.lid))
+    ), opened AS (
+        INSERT INTO catalogue.match_candidates(adoption_id,kind,left_item,left_version,right_item,right_version,
+            listing_id,target_version,fingerprint,basis)
+        SELECT aid,c.kind,c.x,c.xv,c.y,c.yv,c.lid,c.head,c.key,c.reason FROM cases c WHERE NOT EXISTS(
             SELECT FROM catalogue.match_candidates h JOIN catalogue.adoptions old USING(adoption_id)
             JOIN catalogue.resolution_decisions d USING(decision_id)
             WHERE old.catalogue_id=cid AND old.status IN ('applied','superseded')
-                AND h.fingerprint=c.key AND d.action='distinct');
-
-    FOR pair IN SELECT * FROM cards.elements(pairs,1000) LOOP
-        PERFORM access.check_input(jsonb_typeof(pair)='array' AND jsonb_array_length(pair)=2,'invalid_pair');
-        first_id:=least((pair->>0)::uuid,(pair->>1)::uuid);
-        second_id:=greatest((pair->>0)::uuid,(pair->>1)::uuid);
-        WITH p AS MATERIALIZED (SELECT * FROM catalogue.proposed(aid) WHERE active)
-        INSERT INTO catalogue.match_candidates(adoption_id,kind,left_item,left_version,right_item,right_version,
-            fingerprint,basis)
-            SELECT aid,'duplicate',x.item_id,x.item_version,y.item_id,y.item_version,
-                access.digest(jsonb_build_array(x.item_version,y.item_version)),'explicit'
-            FROM p x CROSS JOIN p y WHERE x.item_id=first_id AND y.item_id=second_id AND first_id<second_id
-                AND (x.listing_id IS NULL OR y.listing_id IS DISTINCT FROM x.listing_id)
-            ON CONFLICT(adoption_id,fingerprint) DO UPDATE SET basis='explicit';
-        GET DIAGNOSTICS n=ROW_COUNT;
-        PERFORM access.check_input(n=1,'invalid_pair');
-    END LOOP;
+                AND h.fingerprint=c.key AND d.action='distinct')
+    )
+    SELECT count(*) INTO n FROM specified s WHERE NOT EXISTS(
+        SELECT FROM conflicts c WHERE c.x=s.x AND c.y=s.y);
+    PERFORM access.check_input(n=0,'invalid_pair');
 END $$;
 
 CREATE FUNCTION catalogue.stage_result(x catalogue.adoptions) RETURNS jsonb
@@ -673,6 +701,30 @@ BEGIN
     RETURN rev;
 END $$;
 
+-- Collapse the supporters of each current listing into one vertex.
+-- Only pending comparisons can connect two vertices. An unrelated pair
+-- in the same adoption is not a reason to merge disconnected groups.
+CREATE FUNCTION catalogue.connected(aid uuid,items uuid[],target uuid) RETURNS boolean
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+    WITH RECURSIVE vertices AS (
+        SELECT p.item_id,coalesce(p.listing_id,p.item_id) AS node
+        FROM catalogue.proposed(aid) p WHERE p.item_id=ANY(items)
+    ), edges AS (
+        SELECT a.node AS x,coalesce(b.node,h.listing_id) AS y
+        FROM catalogue.match_candidates h JOIN vertices a ON a.item_id=h.left_item
+        LEFT JOIN vertices b ON b.item_id=h.right_item
+        WHERE h.adoption_id=aid AND h.decision_id IS NULL AND
+            ((h.kind='duplicate' AND b.node IS NOT NULL) OR (h.kind='identity' AND h.listing_id=target))
+    ), reachable(node) AS (
+        SELECT node FROM vertices WHERE item_id=items[array_lower(items,1)]
+        UNION
+        SELECT CASE WHEN e.x=r.node THEN e.y ELSE e.x END
+            FROM reachable r JOIN edges e ON e.x=r.node OR e.y=r.node
+    )
+    SELECT EXISTS(SELECT FROM edges) AND NOT EXISTS(SELECT node FROM vertices EXCEPT SELECT node FROM reachable)
+$$;
+COMMENT ON FUNCTION catalogue.connected IS 'Require one connected set of comparison cases before merging source offers with current listings.';
+
 CREATE FUNCTION api.adoption_resolve(p_catalogue uuid,p_adoption uuid,p_token uuid,p_action text,
     p_items uuid[],p_document jsonb,p_choices jsonb,p_reason text,p_target uuid DEFAULT NULL)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
@@ -693,35 +745,41 @@ BEGIN
         PERFORM catalogue.input_access(pid,who,false);
     END LOOP;
     IF p_action='distinct' THEN
-        PERFORM access.check_input(cardinality(pins)=2 AND n=2 AND p_document IS NULL
-            AND p_target IS NULL AND p_choices='{}','distinct_pair_required');
+        PERFORM access.check_input(p_document IS NULL AND p_choices='{}' AND cardinality(pins)=n
+            AND ((n=2 AND p_target IS NULL) OR (n=1 AND p_target IS NOT NULL)),'distinct_pair_required');
     ELSE
+        -- A retained identity can have no current supporters. The exact
+        -- editorial head belongs to the review case, never to p_items.
+        IF p_action='same' AND p_target IS NOT NULL AND NOT p_target=ANY(groups)
+           AND EXISTS(SELECT FROM catalogue.match_candidates h JOIN catalogue.listings l USING(listing_id)
+               WHERE h.adoption_id=p_adoption AND h.kind='identity' AND h.decision_id IS NULL
+                   AND h.listing_id=p_target AND h.target_version=l.head AND h.left_item=ANY(p_items)) THEN
+            groups:=array_append(groups,p_target);
+            independent:=array_append(independent,p_target);
+        END IF;
         PERFORM access.check_input(NOT EXISTS(SELECT FROM catalogue.offer_assignments
             WHERE catalogue_id=p_catalogue AND listing_id=ANY(groups) AND NOT item_id=ANY(p_items))
             AND NOT EXISTS(SELECT FROM catalogue.resolution_decisions d JOIN catalogue.resolution_members m
                 USING(decision_id) WHERE d.adoption_id=p_adoption AND d.action<>'distinct'
-                AND m.item_id=ANY(p_items)),'include_complete_group_once');
+                AND (m.item_id=ANY(p_items) OR d.listing_id=ANY(groups))),'include_complete_group_once');
         IF p_action='same' THEN
-            PERFORM access.check_input(cardinality(pins)>=2 AND EXISTS(
-                SELECT FROM catalogue.match_candidates WHERE adoption_id=p_adoption AND kind='duplicate'
-                AND decision_id IS NULL AND left_item=ANY(p_items) AND right_item=ANY(p_items))
-                AND NOT EXISTS(SELECT FROM catalogue.match_candidates h JOIN catalogue.resolution_decisions d
-                    USING(decision_id) WHERE h.adoption_id=p_adoption AND d.action='distinct'
-                    AND left_item=ANY(p_items) AND right_item=ANY(p_items)),'duplicate_group_required');
-            -- A new third source can support an existing group, but an
-            -- unrelated offer cannot be folded into a resolution.
-            PERFORM access.check_input(NOT EXISTS(
-                SELECT FROM catalogue.proposed(p_adoption) p WHERE item_id=ANY(p_items)
-                AND NOT EXISTS(SELECT FROM catalogue.match_candidates h
-                    JOIN catalogue.proposed(p_adoption) q ON q.item_id IN (h.left_item,h.right_item)
-                    WHERE h.adoption_id=p_adoption AND h.kind='duplicate' AND h.decision_id IS NULL
-                    AND h.left_item=ANY(p_items) AND h.right_item=ANY(p_items)
-                    AND (q.item_id=p.item_id OR q.listing_id=p.listing_id))),'unrelated_support');
+            -- A third offer cannot silently overturn a prior distinction
+            -- between the same two immutable inputs in this catalogue.
+            PERFORM access.check_input(cardinality(pins)>=1 AND NOT EXISTS(
+                SELECT FROM catalogue.match_candidates h JOIN catalogue.resolution_decisions d USING(decision_id)
+                    JOIN catalogue.adoptions old ON old.adoption_id=h.adoption_id
+                WHERE old.catalogue_id=p_catalogue AND d.action='distinct'
+                    AND (old.adoption_id=p_adoption OR old.status IN ('applied','superseded'))
+                    AND h.left_version=ANY(pins) AND (h.right_version=ANY(pins) OR
+                        (h.kind='identity' AND h.listing_id=ANY(groups) AND h.target_version=(
+                            SELECT head FROM catalogue.listings WHERE listing_id=h.listing_id)))),
+                'duplicate_group_required');
+            PERFORM access.check_input(catalogue.connected(p_adoption,p_items,p_target),'unrelated_support');
         ELSE
             PERFORM access.check_input(cardinality(groups)=1 AND NOT EXISTS(
                 SELECT FROM catalogue.proposed(p_adoption) WHERE item_id=ANY(p_items) AND listing_id IS NULL)
                 AND EXISTS(SELECT FROM catalogue.match_candidates WHERE adoption_id=p_adoption
-                    AND kind<>'duplicate' AND decision_id IS NULL AND left_item=ANY(p_items)),
+                    AND kind NOT IN ('duplicate','identity') AND decision_id IS NULL AND left_item=ANY(p_items)),
                 'one_changed_group_required');
         END IF;
         IF p_action='withdraw' THEN
@@ -757,7 +815,8 @@ BEGIN
     UPDATE catalogue.match_candidates SET decision_id=verdict WHERE adoption_id=p_adoption
         AND decision_id IS NULL AND left_item=ANY(p_items)
         AND ((kind='duplicate' AND right_item=ANY(p_items) AND p_action IN ('same','distinct'))
-            OR (kind<>'duplicate' AND p_action<>'distinct'));
+            OR (kind='identity' AND listing_id=p_target AND p_action IN ('same','distinct'))
+            OR (kind NOT IN ('duplicate','identity') AND p_action<>'distinct'));
     GET DIAGNOSTICS changed=ROW_COUNT;
     PERFORM access.check_version(changed>0);
     UPDATE catalogue.adoptions SET token=gen_random_uuid() WHERE adoption_id=p_adoption RETURNING * INTO a;
@@ -1038,12 +1097,13 @@ COMMENT ON COLUMN catalogue.resolution_members.previous_listing IS 'Existing wor
 COMMENT ON TABLE catalogue.match_candidates IS 'Required review of a possible duplicate, missing input, changed source or lost site.';
 COMMENT ON COLUMN catalogue.match_candidates.candidate_id IS 'Review case identifier within a pending comparison.';
 COMMENT ON COLUMN catalogue.match_candidates.adoption_id IS 'Immutable identity of a particular version and subset selection.';
-COMMENT ON COLUMN catalogue.match_candidates.kind IS 'Discriminator constrained to the supported kinds in this domain.';
+COMMENT ON COLUMN catalogue.match_candidates.kind IS 'Duplicate item pair, editorial identity match, changed support, missing input or disputed site loss.';
 COMMENT ON COLUMN catalogue.match_candidates.left_item IS 'First stable preparation item in the comparison.';
 COMMENT ON COLUMN catalogue.match_candidates.left_version IS 'Exact item version on the first side.';
 COMMENT ON COLUMN catalogue.match_candidates.right_item IS 'Second item when comparing two offers, otherwise absent.';
 COMMENT ON COLUMN catalogue.match_candidates.right_version IS 'Exact item version on the optional second side.';
-COMMENT ON COLUMN catalogue.match_candidates.listing_id IS 'Target of a disputed change or loss. Null for a pair.';
+COMMENT ON COLUMN catalogue.match_candidates.listing_id IS 'Current listing for an editorial comparison, change or loss. Null for an item pair.';
+COMMENT ON COLUMN catalogue.match_candidates.target_version IS 'Exact editorial listing version compared with the left item. Null for item comparisons and support changes.';
 COMMENT ON COLUMN catalogue.match_candidates.fingerprint IS 'Comparison digest over exact input pins.';
 COMMENT ON COLUMN catalogue.match_candidates.basis IS 'Trigger such as a matching name, lost site or reported pair.';
 COMMENT ON COLUMN catalogue.match_candidates.decision_id IS 'Applied reasoning for this comparison, absent until reviewed.';

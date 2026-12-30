@@ -28,6 +28,7 @@ DROP FUNCTION
     api.adoption_stage,
     catalogue.check_machine,
     catalogue.stage_result,
+    catalogue.connected,
     catalogue.compare,
     catalogue.pairable,
     catalogue.proposed,

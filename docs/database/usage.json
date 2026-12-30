@@ -945,6 +945,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.connected(uuid,uuid[],uuid)": [
+      "internal",
+      "Validate a connected comparison before a catalogue merge"
+    ],
     "routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)": [
       "internal",
       "Internal operation under the domain owner"

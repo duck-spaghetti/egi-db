@@ -26,14 +26,19 @@ revision. Axis entries carry `axis_id`, `release_id` and optional half-open
    explicit item pairs. Shared locations alone do not prove identity. A
    signal covering over 500 items requires a narrower reviewed selection.
    The database cannot identify arbitrary semantic duplicates. Supply any
-   additional pairs as an array of two-item UUID arrays.
+   additional pairs as arrays of two UUIDs. One UUID can be an
+   autonomous listing in this catalogue, even after its last support
+   disappears. An explicit pair cannot override a recorded distinction
+   between two unchanged inputs.
 3. With `moderate`, use `api.adoption_resolve` on the exact token. Declare
    two offers `distinct`, combine a complete group with `same`, or
    `revise`, `retain` or `withdraw` a changed group. Include removed item IDs
    in that group. A surviving autonomous identity wins unless several are
    present, in which case choose one explicitly. Each decision rotates the
    token. Resolve all conflicting pairs before applying. A negative decision
-   belongs to the two exact item versions. Changed inputs are compared again.
+   belongs to two exact versions. Changed inputs are compared again.
+   A third offer cannot unite two offers still marked distinct.
+   Two disconnected pairs require separate decisions.
 4. Call `api.adoption_apply` against the final token for atomic installation.
    Any unresolved case, competing application, stale token or catalogue
    revision produces `40001`. Refresh the comparison. Use `api.adoption_cancel`
@@ -51,6 +56,14 @@ SELECT api.adoption_resolve(:catalogue,:adoption,:token,'same',
   'Checked independent evidence');
 SELECT api.adoption_apply(:catalogue,:adoption,:new_token,'All pairs reviewed');
 ```
+
+A case of kind `identity` compares `left_item` and `left_version`
+with `listing_id` and its editorial `target_version`. For `distinct`
+pass just the source item and the listing as `p_target`. For `same`
+supply the source and all current supporting item IDs, the full
+reconciled document, field choices and that same `p_target`. A retained
+listing with no other support needs just one incoming item. The target
+must still be current. Never pass a listing ID as an item.
 
 The item array names stable items. Each `from` cites an exact item version
 supporting the selected field value. `conflicts` and `ignored` name additional

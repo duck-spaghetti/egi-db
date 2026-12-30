@@ -36,12 +36,16 @@ SELECT pg_temp.expect_error(format('SELECT api.adoption_apply(%L,%L,%L,''prematu
 SELECT api.adoption_resolve(:'cat',:'x',:'t','distinct',ARRAY[:'a',:'d']::uuid[],NULL,'{}','Distinct offices') AS result \gset
 SELECT pg_temp.expect_error(format('SELECT api.adoption_apply(%L,%L,%L,''stale'')',:'cat',:'x',:'t'),'40001');
 SELECT api.adoption_apply(:'cat',:'x',(:'result'::jsonb->>'token')::uuid,'First selection');
-SELECT api.adoption_stage(:'cat',:'pa',:'va',gen_random_uuid(),2) AS again \gset
+SELECT api.adoption_stage(:'cat',:'pa',:'va',gen_random_uuid(),2,NULL,false,
+    jsonb_build_array(jsonb_build_array(:'a',:'d'))) AS again \gset
 SELECT pg_temp.assert_true(:'again'::jsonb->>'pending'='0','negative decision');
 SELECT api.adoption_cancel(:'cat',(:'again'::jsonb->>'adoption_id')::uuid,(:'again'::jsonb->>'token')::uuid,'test');
 SELECT api.adoption_stage(:'cat',:'pb',:'vb',gen_random_uuid(),2) AS staged \gset
 SELECT (:'staged'::jsonb->>'adoption_id') AS x,(:'staged'::jsonb->>'token') AS t \gset
 SELECT pg_temp.assert_true(jsonb_array_length(api.adoption_preview(:'cat',:'x')->'cases')=2,'cross matches');
+SELECT pg_temp.expect_error(format('SELECT api.adoption_resolve(%L,%L,%L,''same'',
+    ARRAY[%L,%L,%L]::uuid[],%L,''{}'',''Bridge via B'')',:'cat',:'x',:'t',:'a',:'b',:'d',
+    '{"name":"Help Desk","original_language":"it"}'),'22023','duplicate_group_required');
 SELECT api.adoption_resolve(:'cat',:'x',:'t','distinct',ARRAY[:'b',:'d']::uuid[],NULL,'{}','Other office') AS result \gset
 SELECT api.adoption_resolve(:'cat',:'x',(:'result'::jsonb->>'token')::uuid,'same',ARRAY[:'b',:'a']::uuid[],
     '{"name":"Help Desk","original_language":"it","description":"First floor"}',
