@@ -94,8 +94,8 @@ Old status codes are invalid. Unsettled files enter quarantine.
 Reconcile them separately. An admitted acquisition remains subject to
 availability and disclosure checks. No prior public release is activated.
 
-For a 013–018 backup restore offline on a new isolated target. Verify
-the recorded prefix, restore the reviewed bindings, upgrade through 019
+For a 013–019 backup restore offline on a new isolated target. Verify
+the recorded prefix, restore the reviewed bindings, upgrade through 020
 and compare [the installed build](../operations/build.md) before calling
 the 018 close/open protocol. Keep consumers disconnected throughout.
 Rehearse with the original manifest and the current independent head.

@@ -65,8 +65,10 @@ trash and restored detail use the current title. Frozen item pins,
 evidence, decisions and active releases stay unchanged.
 
 A title needs visible text and at most 200 characters. Supply a nonblank
-reason. Control characters, spaces and zero-width separators by themselves
-are insufficient. The stored text keeps its original spelling. Invalid
+reason. For creation and rename, control characters, spaces, zero-width
+separators, grapheme joiners and variation selectors alone are insufficient.
+A report with no visible working title uses its report ID with the
+“Segnalazione” prefix. Existing requests keep their original receipts. The stored text keeps its original spelling. Invalid
 input raises `22023`. A stale revision or changed request
 raises `40001`. Refetch and compare before issuing a new command. A
 revoked grant, expired, trashed or purged workspace and the reserved

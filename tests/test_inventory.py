@@ -100,6 +100,13 @@ class InventoryTests(unittest.TestCase):
             self.assertIn('removed old', changes)
             self.assertIn('added new', changes)
 
+    def test_visible_text_contracts(self):
+        """Point the shared input rule at all three owning guides."""
+        page, = (DOCS / 'inventory').glob('routine-access-visible-text-*.md')
+        for guide in ('editorial', 'sync-json', 'sources'):
+            self.assertIn(f'(../../contracts/{guide}.md)', page.read_text())
+        self.assertNotIn('(../../contracts/publication.md)', page.read_text())
+
     def test_generated_links(self):
         """Resolve local inventory pages, SQL references and every object anchor."""
         directory = DOCS / 'inventory'

@@ -58,6 +58,7 @@ Source loading, actor registration and content publication are separate.
 | [`017_review_fixes`](contracts/visitors.md) | 016 | Check attachment slots and scoped grants, verify visitor triggers and index [timetable stops](contracts/transports.md#lookup-cost-and-client-setup). |
 | [`018_editorial_safeguards`](contracts/editorial.md) | 017 | Rename a private preparation, prepare a report and enforce registry, restore and release checks. |
 | [`019_editorial_lineage`](contracts/publication.md#evidence-selected-for-activation) | 018 | Preserve selected origins through corrections and detachment, recheck report decisions and validate new editorial, sync and evidence requests. |
+| [`020_retained_decisions`](contracts/catalogue.md#automation) | 019 | Recover equal field decisions for automated checks and editorial readers. Recheck direct intake after detachment and validate visible titles. |
 
 ## Choose a path
 

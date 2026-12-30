@@ -81,7 +81,11 @@ Authorized editors use `api.catalogue_lineage` for the pinned support and
 decision chain. Each `choices` entry has `inputs` with `relationship`
 (`supports`, `conflicts` or `ignored`), `preparation_id`, `item_id` and
 `item_version`. These references follow carried decisions even after an
-input detaches. They require current read permission on a live preparation.
+input detaches. A retained equal field includes the exact preparation
+version that entered the catalogue, once, even on direct conversion.
+Earlier revisions within that preparation do not become extra supporting
+items. The list of current supporters remains separate. These references
+require current read permission on a live preparation.
 They contain no text values or excerpts. Use `api.contributions` for the adopted items of an exact
 release. Importers can use the latter within their granted preparation
 and catalogue. `api.activity` is an administrator's cross-domain index. It includes access,

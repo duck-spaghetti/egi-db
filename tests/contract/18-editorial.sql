@@ -1,4 +1,5 @@
 \ir helpers.sql
+\ir activation-check.sql
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.verify_session(repeat('a',64),'write');
@@ -13,15 +14,31 @@ SELECT pg_temp.expect_error(format('SELECT api.preparation_create(%L,''Roma Nord
 SELECT pg_temp.expect_error(format('SELECT api.preparation_rename(%L,gen_random_uuid(),1,'' '',''test'')',:'pid'),'22023');
 SELECT pg_temp.expect_error(format('SELECT api.preparation_rename(%L,gen_random_uuid(),1,%L,''Title'')',
     :'pid',blank),'22023','invalid_rename')
-    FROM unnest(ARRAY[E'\t\n',U&'\00A0\200B\FEFF',repeat('x',201)]) AS blank;
+    FROM unnest(ARRAY[E'\t\n',U&'\00A0\200B\FEFF',U&'\FE0F',U&'\034F',U&'\+0E0100',
+        U&'\180B\2060\3164',repeat('x',201)]) AS blank;
 SELECT pg_temp.expect_error(format('SELECT api.preparation_rename(%L,gen_random_uuid(),1,''Roma'',%L)',
     :'pid',E'\r\n\t'),'22023','invalid_rename');
 SELECT pg_temp.assert_true(api.preparation_rename(:'pid',gen_random_uuid(),1,repeat('è',200),'Città')=2,
     '200 characters, independent of byte length');
+SELECT pg_temp.expect_error(format('SELECT api.preparation_create(gen_random_uuid(),%L)',blank),'22023','invalid_workspace')
+    FROM unnest(ARRAY[U&'\FE0F',U&'\034F',U&'\+0E0100',repeat('x',201)]) AS blank;
+SELECT api.preparation_create(gen_random_uuid(),U&'Centro \2764\FE0F') AS visible \gset
+SELECT pg_temp.assert_true(api.preparation_read(:'visible')->>'title'=U&'Centro \2764\FE0F',
+    'preserve a variation selector following visible text');
 SELECT api.catalogue_create(gen_random_uuid(),'test18','First catalogue') AS cid \gset
 SELECT api.catalogue_overview(:'cid')->>'intake_id' AS reserved \gset
 SELECT pg_temp.expect_error(format('SELECT api.preparation_rename(%L,gen_random_uuid(),0,''X'',''test'')',:'reserved'),'42501');
 SELECT api.intake_setting(:'cid',true,'Synthetic');
+SAVEPOINT invisible_report;
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT api.visitor_submit(:'cid',gen_random_uuid(),repeat('9',64),
+    '{"kind":"new_service","entries":[{"name":"\ufe0f"}]}','{}') AS hidden \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.report_detail(:'cid',:'hidden')#>>'{entries,0,entry_id}' AS hidden_entry \gset
+SELECT api.report_prepare(:'cid',:'hidden',:'hidden_entry',0,:'work','Verify')->>'preparation_id' AS fallback \gset
+SELECT pg_temp.assert_true(api.preparation_read(:'fallback')->>'title'='Segnalazione '||:'hidden',
+    'untrusted invisible input has a readable working title');
+ROLLBACK TO invisible_report;
 SET LOCAL SESSION AUTHORIZATION fixture_submitter;
 SELECT api.visitor_submit(:'cid',gen_random_uuid(),repeat('9',64),
     '{"kind":"new_service","entries":[{"name":"Sportello Girasole"}]}','{}') AS rid \gset
@@ -78,29 +95,17 @@ SELECT api.release_activate(:'cid',:'candidate',:'review',NULL,'Accepted');
 SELECT pg_temp.assert_true(api.public_sequence(:'cid')->>'release_id'=:'candidate','accepted exact pin');
 ROLLBACK TO still_accepted;
 SELECT api.report_action(:'cid',:'rid',:'entry',2,'reopen','Review');
-SELECT api.catalogue_overview(:'cid')->>'revision' AS seq \gset
-SELECT api.release_freeze(:'cid',gen_random_uuid(),:seq,NULL,'After reopening') AS candidate \gset
-SELECT api.release_review(:'cid',:'candidate',true,'Recheck') AS review \gset
-SELECT pg_temp.expect_error(format('SELECT api.release_activate(%L,%L,%L,NULL,''Reopened'')',
-    :'cid',:'candidate',:'review'),'42501');
+SELECT pg_temp.expect_activation_denied(:'cid','Reopened');
 SAVEPOINT approve_other_version;
 SELECT api.preparation_save(:'sheet',gen_random_uuid(),jsonb_build_array(jsonb_build_object('key',:'rid',
     'expected',:'ready','kind','service','state','ready','body',
     '{"name":"New Girasole","original_language":"it"}'::jsonb)),
     'Changed input')#>>'{items,0,item_version}' AS newer \gset
 SELECT api.report_action(:'cid',:'rid',:'entry',3,'accept','Approve a different pin',:'newer');
-SELECT api.catalogue_overview(:'cid')->>'revision' AS seq \gset
-SELECT api.release_freeze(:'cid',gen_random_uuid(),:seq,NULL,'Other approval') AS candidate \gset
-SELECT api.release_review(:'cid',:'candidate',true,'Recheck') AS review \gset
-SELECT pg_temp.expect_error(format('SELECT api.release_activate(%L,%L,%L,NULL,''Wrong approval'')',
-    :'cid',:'candidate',:'review'),'42501');
+SELECT pg_temp.expect_activation_denied(:'cid','Wrong approval');
 ROLLBACK TO approve_other_version;
 SELECT api.report_action(:'cid',:'rid',:'entry',3,'dismiss','Unknown');
-SELECT api.catalogue_overview(:'cid')->>'revision' AS seq \gset
-SELECT api.release_freeze(:'cid',gen_random_uuid(),:seq,NULL,'After dismissal') AS candidate \gset
-SELECT api.release_review(:'cid',:'candidate',true,'Recheck') AS review \gset
-SELECT pg_temp.expect_error(format('SELECT api.release_activate(%L,%L,%L,NULL,''Dismissed'')',
-    :'cid',:'candidate',:'review'),'42501');
+SELECT pg_temp.expect_activation_denied(:'cid','Dismissed');
 SELECT pg_temp.assert_true(api.public_sequence(:'cid')->'release_id'='null','no publication');
 ROLLBACK TO approved_report;
 SELECT api.report_action(:'cid',:'rid',:'entry',2,'reopen','Review');

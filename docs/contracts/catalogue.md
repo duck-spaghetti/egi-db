@@ -86,7 +86,10 @@ pins. A retained value whose cited support is lost becomes an authored choice
 with the supplied reason. The historical decision chain stays available.
 `api.revise_listing` makes a direct correction against an expected listing
 version. It preserves the previous decision for each unchanged value
-even on the first independent revision. A new label cannot remove a
+even on the first independent revision. Confirming an empty list or a
+JSON null with `cleared` preserves the previous decision if the value
+is identical. Removing an existing value starts a new decision.
+A new label cannot remove a
 [publication restriction](publication.md#evidence-selected-for-activation).
 Replaced fields inherit no evidence solely from membership. An explicit
 withdrawal excludes those items on later import.
@@ -120,7 +123,11 @@ actor qualify. A linked provider, host or location must have its exact
 revision selected in this adoption or an already applied adoption by
 the same actor. Select the dependent organizations and locations first.
 All contributing sources, including assertions behind carried decisions,
-need their own operation policy in every territory. The importer must
+need their own operation policy in every territory. Automation follows
+the same frozen predecessors as publication, including equal historical
+values with a missing explicit basis and partial drafts without a typed
+revision. A draft by another importer requires human review even when the
+current writer can read both acquisitions. The importer must
 retain access to cited evidence. Check again at application, freeze,
 positive review and activation. A removal, manual change or conflict
 needs human review. An importer cannot decide pairs

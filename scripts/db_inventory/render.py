@@ -12,7 +12,7 @@ GUIDES = {
     '005': 'references', '006': 'cards', '007': 'preparation', '008': 'ai',
     '009': 'catalogue', '010': 'moderation', '011': 'publication',
     '012': 'readers', '013': 'operations', '014': 'access', '015': 'operations', '016': 'moderation',
-    '017': 'transports', '018': 'editorial', '019': 'publication',
+    '017': 'transports', '018': 'editorial', '019': 'publication', '020': 'catalogue',
 }
 
 RETENTION = {
@@ -75,11 +75,15 @@ def note(row, objects, children, incoming, data, hits):
     kind, name = key.split(':', 1)
     domain = row['schema']
     guide = GUIDES[row['changes'][0]['change'][:3]]
+    contracts = f'[Contract](../../contracts/{guide}.md)'
+    if key == 'routine:access.visible_text(text)':
+        contracts = ('[Editorial](../../contracts/editorial.md) · [Sync](../../contracts/sync-json.md) · '
+                     '[Sources](../../contracts/sources.md)')
     owner = domain if domain not in ('_shared', 'public') else 'access'
     yield f'# {name}'
     yield ''
     yield (f'[Home](../../README.md) · [Domain](../../domains/{owner}.md) · '
-           f'[Contract](../../contracts/{guide}.md) · [Index](inventory-{domain}.md)')
+           f'{contracts} · [Index](inventory-{domain}.md)')
     yield ''
     yield row.get('comment', row.get('reason', 'See the owning contract.'))
     yield ''

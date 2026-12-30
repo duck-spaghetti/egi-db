@@ -58,7 +58,9 @@ A `correction` records an independently saved revision. Use the
 service. Once prepared, edit and accept only its exact working pin.
 For an unprepared report the existing direct path can complete the
 original intake item and submit its new version to `accept`. Freeze and adopt that version separately. Raw intake
-and later unapproved edits cannot enter a release.
+and later unapproved edits cannot enter a release. If a retained field
+comes from direct intake, reopening that entry prevents a fresh activation
+or restoration even after removal of the final supporting member.
 
 A changed source supporting an autonomous listing opens a case in every
 affected catalogue. An importer discrepancy creates a private report as

@@ -4,7 +4,7 @@ import sys
 from fixture import check_target, scalar
 
 READ = "BEGIN READ ONLY; SELECT * FROM api.adapter_baseline(); COMMIT;"
-EXPECTED = "egi_catalogue|019_editorial_lineage|f0675aac175556a72c318a6de4999ab9df89b8af"
+EXPECTED = "egi_catalogue|020_retained_decisions|4d472cb80eb825efc35ae5030dea3bd6b4de8e5c"
 
 
 def exercise():
@@ -32,7 +32,7 @@ def exercise():
     if installed:
         # Simulate damaged registry rows only inside transactions that abort.
         for mutation, code in [
-            ("DELETE FROM sqitch.changes WHERE change='019_editorial_lineage'", '55000'),
+            ("DELETE FROM sqitch.changes WHERE change='020_retained_decisions'", '55000'),
             ("UPDATE sqitch.changes SET change='unexpected' WHERE change='002_access'", '0A000'),
         ]:
             scalar(f"BEGIN; {mutation}; SET LOCAL SESSION AUTHORIZATION fixture_importer; "

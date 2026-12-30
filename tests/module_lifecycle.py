@@ -85,6 +85,9 @@ def exercise(cluster, root):
         command(PG / 'psql', '-Xq', '-v', 'ON_ERROR_STOP=1', '-d', DATABASE,
                 '-c', 'BEGIN; ' + fault, '-f', 'verify/017_review_fixes.sql',
                 refusal=failure)
+    command(PG / 'psql', '-Xq', '-v', 'ON_ERROR_STOP=1', '-d', DATABASE,
+            '-c', 'BEGIN; ALTER TABLE catalogue.activations DISABLE TRIGGER visitor_release;',
+            '-f', 'verify/020_retained_decisions.sql', refusal='Invalid visitor trigger visitor_release')
     registry('verify')
     registry('revert', '-y', '--to', '016_visitor_contributions')
     registry('verify', '--to', '016_visitor_contributions')
@@ -153,7 +156,14 @@ def exercise(cluster, root):
     if command(*preflight).strip() != 'egi_catalogue|018_editorial_safeguards|d047d404b86bc34dc0c9aaa15a6657201a48bea5':
         raise AssertionError('Editorial prefix did not attest')
     run(cluster, r'\i tests/contract/retained-before-019.sql')
+    registry('deploy', '--verify', '--to', '019_editorial_lineage')
+    if command(*preflight).strip() != 'egi_catalogue|019_editorial_lineage|f0675aac175556a72c318a6de4999ab9df89b8af':
+        raise AssertionError('Lineage prefix did not attest')
+    run(cluster, "\\set editor legacy_editor\n\\set submitter legacy_intake\n\\set legacy_title true\n"
+                 "\\i tests/contract/retained-empty.sql")
     registry('deploy', '--verify')
+    run(cluster, "\\set editor legacy_editor\n\\set legacy_title true\n\\i tests/contract/recheck-empty.sql")
+    print('PASS 019 repeated empty decisions after upgrade to 020')
     for slug in ('prior-correction', 'prior-resolution'):
         run(cluster, f"\\set slug {slug}\n\\i tests/contract/retained-after-019.sql")
     run(cluster, r'\i tests/contract/retained-replay.sql')
@@ -163,7 +173,7 @@ def exercise(cluster, root):
         raise AssertionError('Visitor policy missing for existing catalogue')
     if command(*copy_check) != command(*preflight):
         raise AssertionError('Upgraded 014 dump differs from live upgrade')
-    if command(*preflight).strip() != 'egi_catalogue|019_editorial_lineage|f0675aac175556a72c318a6de4999ab9df89b8af':
+    if command(*preflight).strip() != 'egi_catalogue|020_retained_decisions|4d472cb80eb825efc35ae5030dea3bd6b4de8e5c':
         raise AssertionError('Upgrade did not attest')
     # Provisioning the new source must never reinstate lost catalogue grants.
     if run(cluster, """
@@ -178,7 +188,7 @@ def exercise(cluster, root):
             '-d', DATABASE, '-U', 'legacy_editor', '-c',
             f"BEGIN; SELECT api.verify_session(repeat('a',64),'read','{cat}'); "
             f"SELECT api.visitor_policy('{cat}');", refusal='42501')
-    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 019 pins')
+    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 020 pins')
     verify('West')
     original = (root / MODULE).read_text()
     trial = [sys.executable, 'scripts/modules.py', 'trial', MODULE, '--database', DATABASE,
@@ -204,7 +214,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '019_editorial_lineage', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '020_retained_decisions', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -247,15 +257,27 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '019_editorial_lineage')
+    registry('revert', '-y', '--to', '020_retained_decisions')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')
     print('PASS local trial, guarded body edits, tagged rework, historical replay and retained data')
 
 
+def check_historical_automation():
+    """Relabel a cited field with the 018 writer and upgrade its unchanged decisions."""
+    with OwnedCluster(ROOT, PG, 65432, DATABASE) as cluster:
+        names = plan_changes(ROOT)
+        execute(cluster, ROOT, names[:18])
+        upgrade = '\n'.join(r'\i deploy/' + name + '.sql' for name in names[18:])
+        run(cluster, '\\i tests/contract/actors.sql\n\\i tests/contract/automation-relabel.sql\n'
+            + upgrade + '\n\\i tests/contract/automation-recheck.sql')
+    print('PASS automation of retained 018 field after native upgrade')
+
+
 def check():
     """Keep tag, change, login and fixture creation in an owned temporary environment."""
+    check_historical_automation()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for folder in ('deploy', 'revert', 'verify', 'sql'):

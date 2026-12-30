@@ -4,7 +4,7 @@
 
 Check the login and exact installed Sqitch chain before adapter work.
 
-**routine** · installed, consumer migration planned · `014_adapter_baseline` → `015_recovery_attestation` → `016_visitor_contributions` → `017_review_fixes` → `018_editorial_safeguards` → `019_editorial_lineage`
+**routine** · installed, consumer migration planned · `014_adapter_baseline` → `015_recovery_attestation` → `016_visitor_contributions` → `017_review_fixes` → `018_editorial_safeguards` → `019_editorial_lineage` → `020_retained_decisions`
 
 `() → TABLE(project text, terminal_change text, change_id text)`
 

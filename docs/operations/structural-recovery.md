@@ -100,12 +100,12 @@ Return to the recorded branch even on test failure if the checkout is unchanged.
 ```
 
 The [historical record](../history.md) separates the earlier project from
-`egi_catalogue`. The latter began with 13 changes and now has 19. Check the
+`egi_catalogue`. The latter began with 13 changes and now has 20. Check the
 [cluster and exact artifact](build.md) before granting any traffic. On a
 verified 016 copy, pause writers for the transactional stop index build
-and check free disk space. Deploy and verify through 019 before starting
+and check free disk space. Deploy and verify through 020 before starting
 consumers pinned to [the new tuple](../contracts/access.md#adapter-preflight).
-019 installs routine definitions without rewriting historical item versions
+Changes 019 and 020 install routine definitions without rewriting historical item versions
 or withdrawing releases. Before opening an upgraded copy, review active
 releases for retained private, suppressed, foreign or reopened contributions.
 Explicitly withdraw or replace any affected release. A new activation or

@@ -1,4 +1,5 @@
 \ir offer-fixture.sql
+\ir activation-check.sql
 BEGIN;
 SET LOCAL SESSION AUTHORIZATION fixture_editor;
 SELECT api.verify_session(repeat('a',64),'write') AS verified \gset
@@ -56,6 +57,33 @@ SELECT api.report_action(:'cat',:'report',:'entry',6,'accept','Reviewed independ
 SELECT api.adoption_stage(:'cat',:'prep',:'frozen',gen_random_uuid(),1) AS staged \gset
 SELECT api.adoption_apply(:'cat',(:'staged'::jsonb->>'adoption_id')::uuid,(:'staged'::jsonb->>'token')::uuid,'Select');
 SELECT pg_temp.assert_true(jsonb_array_length(api.report_detail(:'cat',:'report')->'history')=7,'history separate');
+-- Direct intake never creates a separate report_prepare workspace.
+-- The exact accepted version still matters after its last support is removed.
+SAVEPOINT direct_retention;
+SELECT :'improved'::jsonb#>>'{items,0,item_id}' AS picked \gset
+SELECT api.catalogue_overview(:'cat')->>'revision' AS rev \gset
+SELECT api.adoption_stage(:'cat',:'prep',:'frozen',gen_random_uuid(),:rev,ARRAY[]::uuid[]) AS removed \gset
+SELECT :'removed'::jsonb->>'adoption_id' AS aid \gset
+SELECT api.adoption_resolve(:'cat',:'aid',(:'removed'::jsonb->>'token')::uuid,'retain',
+    ARRAY[:'picked']::uuid[],NULL,'{}','Keep the reviewed values')->>'token' AS kept \gset
+SELECT api.adoption_apply(:'cat',:'aid',:'kept','Remove support') AS updated \gset
+SELECT api.release_freeze(:'cat',gen_random_uuid(),:updated,NULL,'Approved intake') AS active \gset
+SELECT api.release_review(:'cat',:'active',true,'Review') AS approval \gset
+SELECT api.release_activate(:'cat',:'active',:'approval',NULL,'Accepted');
+SELECT pg_temp.assert_true(api.public_sequence(:'cat')->>'release_id'=:'active','approved direct pin');
+SELECT api.report_action(:'cat',:'report',:'entry',7,'reopen','Review');
+SELECT pg_temp.expect_activation_denied(:'cat','Reopened direct intake',:'active');
+SELECT pg_temp.expect_activation_denied(:'cat','Restored direct intake',:'active',:'active');
+SAVEPOINT alternative;
+SELECT api.preparation_save(:'prep',gen_random_uuid(),jsonb_build_array(jsonb_build_object('key',:'report',
+    'expected',:'ready','kind','service','state','ready','body','{"name":"Other","original_language":"it"}'::jsonb)),
+    'New description')#>>'{items,0,item_version}' AS newer \gset
+SELECT api.report_action(:'cat',:'report',:'entry',8,'accept','Approve only the new version',:'newer');
+SELECT pg_temp.expect_activation_denied(:'cat','Different direct pin',:'active');
+ROLLBACK TO alternative;
+SELECT api.report_action(:'cat',:'report',:'entry',8,'dismiss','Unknown');
+SELECT pg_temp.expect_activation_denied(:'cat','Dismissed direct intake',:'active');
+ROLLBACK TO direct_retention;
 SELECT api.report_submit(:'prep',gen_random_uuid(),'preparation','[{"change":"phone"},{"change":"name"}]',:'ready') AS private \gset
 SELECT pg_temp.assert_true((SELECT count(*) FROM api.report_inbox(:'prep',true))=1,'private inbox');
 SELECT pg_temp.expect_error(format('SELECT api.report_detail(%L,%L)',:'cat',:'private'),'42501');

@@ -1037,6 +1037,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.field_history(uuid[],boolean)": [
+      "internal",
+      "Resolve selected decisions and equal predecessors for publication, automation and readers."
+    ],
     "routine:catalogue.filters(jsonb)": [
       "internal",
       "Internal operation under the domain owner"
@@ -1052,6 +1056,10 @@
     "routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.input_history(uuid[])": [
+      "internal",
+      "Resolve selected inputs and draft predecessors for publication and automation."
     ],
     "routine:catalogue.intake_guard()": [
       "internal",

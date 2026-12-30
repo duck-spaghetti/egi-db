@@ -15,6 +15,17 @@ SELECT pg_temp.measure('search',format(
 SELECT api.catalogue_header(:'browser')-'snapshot';
 SELECT api.catalogue_facets(:'browser')->'delivery';
 ROLLBACK;
+SELECT listing_version AS pin FROM catalogue.release_entries WHERE release_id=:'release' AND listing_id=:'target' \gset
+GRANT EXECUTE ON FUNCTION pg_temp.measure TO fixture_editor;
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.verify_session(repeat('a',64),'read') AS verified \gset
+SELECT api.catalogue_snapshot(:'cat') AS browser \gset
+SELECT pg_temp.measure('lineage',format(
+  $q$SELECT api.catalogue_lineage(%L::jsonb,%L::uuid,%L::uuid)$q$,:'browser',:'target',:'pin'));
+SELECT pg_temp.measure('evidence',format(
+  $q$SELECT api.catalogue_field_evidence(%L::jsonb,%L::uuid,%L::uuid)$q$,:'browser',:'target',:'pin'));
+ROLLBACK;
 EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT listing_id,listing_version FROM catalogue.release_entries
     WHERE release_id=:'release' ORDER BY sort_name,listing_id LIMIT 40;
 EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT revision_id FROM catalogue.release_entries

@@ -71,7 +71,8 @@ class ModuleTests(unittest.TestCase):
         self.assertIn('sql/catalogue/history.sql', available)
         self.assertNotIn('sql/catalogue/resolution.sql', available)
         self.assertNotIn('sql/preparation/decisions.sql', available)
-        self.assertIn('sql/preparation/decisions_019.sql', available)
+        self.assertNotIn('sql/preparation/decisions_019.sql', available)
+        self.assertIn('sql/preparation/decisions_020.sql', available)
         self.assertNotIn('sql/sources/snapshots.sql', available)
         self.assertNotIn('sql/transports/permissions.sql', available)
         example = available['sql/transports/trips.sql']

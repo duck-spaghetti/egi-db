@@ -28,23 +28,31 @@ acceptance with both consumer revisions.
 
 ## Editorial upgrade checks
 
-The [019 change](repository.md) preserves the public SQL signatures and
+The [020 change](repository.md) preserves the public SQL signatures and
 grants. Read [the exact adapter tuple](contracts/access.md#adapter-preflight)
 before running an adapter. Use the connected [scenario checks](transition/scenarios.md)
 to distinguish a superseded simple listing, a detached input and a field
 that was actually replaced. Run the populated Sqitch upgrade as well as a
 fresh install. A new database alone cannot exercise the older decisions
-that have no recorded basis.
+that have no recorded basis. Check automation on a retained 018 attribution,
+check mixed writers and withdrawn acquisitions across a partial draft,
+and activate or restore a detached 019 decision whose only retained fields
+are empty. Check that the incremental verify rejects a disabled activation
+trigger even when no visitor report exists.
+Both the direct intake and the separate working sheet require the current
+approval of the exact version. Confirm that detached references are visible
+only with the current preparation grant.
 
 The review covered the [catalogue](contracts/catalogue.md),
-[publication](contracts/publication.md), [editorial](contracts/editorial.md),
+[publication](contracts/publication.md), [readers](contracts/readers.md),
+[moderation](contracts/moderation.md), [editorial](contracts/editorial.md),
 [preparation](contracts/preparation.md), [sync](contracts/sync-json.md),
 [source](contracts/sources.md), [receipt](contracts/receipts.md) and
 [recovery](operations/structural-recovery.md) guides. The domain diagrams,
 role matrix and storage dispositions still apply. The change uses existing
 decision, support and alias links, introduces no stored relation and
-grants no new consumer operation. The two new routines are private to the
-database owner. The inventory records their dependencies.
+grants no new consumer operation. The field and input history routines are
+private to the database owner. The inventory records their dependencies.
 
 ## Reproduce the scale measurements
 
@@ -73,6 +81,14 @@ instrumentation off while timing.
 
 Use 10,000 services including multiple sites and
 remote services for absolute import, adoption, publication and read times.
+Include the authorized lineage and evidence reads on a single listing.
+The same field history query also handles an entire release. On the local
+10,000-service trial the generic plan estimated ten inputs and performed
+94,008 primary-key lookups for absent predecessors. Planning for the actual
+array and skipping absent predecessors reduced the second activation from
+447 to 256 ms. Repeat all three activations and compare medians separately
+from the instrumented run. This measurement is specific to the fixture.
+
 For timetables, compare every field against SQLite for each feed with
 100,000 trips, 100,000 groups and 800,000 minute values each. Include
 1 and 40 stops and 500 trip IDs. Record actual inner query plans, live

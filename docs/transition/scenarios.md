@@ -48,5 +48,6 @@ The app and importer still need their own adapters. The ticket references identi
 - `13-permissions.sql` checks effective execution on every interface. `coverage.sql` checks actual executions in the primary and restored databases after the client cases.
 - `16-visitors.sql` compares unchanged and replaced values on first correction against private, foreign, suppressed and public evidence.
 - `18-editorial.sql` and `19-lineage.sql` follow an accepted report through detachment, Map and HSDS reads, reopening and refusal of a different accepted version.
-- `tests/module_lifecycle.py` carries both 018 conversion paths and saved receipts through the upgrade to 019 and verifies fresh restore denials.
+- `20-empty.sql` separates confirmation of an empty field from actual removal. The direct intake case in `10-moderation.sql` rechecks activation and restoration after detachment.
+- `tests/module_lifecycle.py` upgrades historical 018 attributions and 019 empty values through 020, then verifies automation, receipt replay and fresh restore denials.
 - `tests/clients/races.py`, `transport.py` and `recovery.py` cover competing writers, both SQLite references and independent recovery from an exported snapshot.
