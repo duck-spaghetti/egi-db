@@ -94,15 +94,15 @@ Old status codes are invalid. Unsettled files enter quarantine.
 Reconcile them separately. An admitted acquisition remains subject to
 availability and disclosure checks. No prior public release is activated.
 
-For a 013–017 backup restore offline on a new isolated target. Verify
-the recorded prefix, restore the reviewed bindings, upgrade through 018
+For a 013–018 backup restore offline on a new isolated target. Verify
+the recorded prefix, restore the reviewed bindings, upgrade through 019
 and compare [the installed build](../operations/build.md) before calling
 the 018 close/open protocol. Keep consumers disconnected throughout.
 Rehearse with the original manifest and the current independent head.
 Never fabricate missing registry entries for newer resources. Stop if
 lease, identity, manifest, current policy or copy checks fail. Preserve
 the old target for rollback. An already opened pre-018 restore needs a
-fresh isolated recovery under 018 before traffic.
+fresh isolated recovery on the reviewed prefix before traffic.
 
 After a durable acknowledgement, audit and operator approval, open a
 new broker session. A verified catalogue manager reviews the current

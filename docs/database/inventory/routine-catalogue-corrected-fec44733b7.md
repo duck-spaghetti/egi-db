@@ -4,7 +4,7 @@
 
 Save an independently authored service revision with decisions and exact supporting inputs.
 
-**routine** · internal · `009_catalogue`
+**routine** · internal · `009_catalogue` → `019_editorial_lineage`
 
 `(cid uuid, who uuid, base uuid, doc jsonb, choices jsonb, pins uuid[], note text) → uuid`
 

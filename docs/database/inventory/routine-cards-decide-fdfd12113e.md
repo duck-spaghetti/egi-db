@@ -4,7 +4,7 @@
 
 Retain field-level selection and correction evidence for one editorial revision.
 
-**routine** · internal · `007_preparation`
+**routine** · internal · `007_preparation` → `019_editorial_lineage`
 
 `(rev uuid, base uuid, who uuid, note text, choices jsonb, members uuid[] DEFAULT '{}'::uuid[], recovery uuid DEFAULT NULL::uuid, recovered_fields text[] DEFAULT '{}'::text[]) → void`
 

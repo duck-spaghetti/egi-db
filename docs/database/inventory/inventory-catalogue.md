@@ -64,6 +64,7 @@
 - [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
 - [`routine:catalogue.subject(jsonb,uuid)`](routine-catalogue-subject-cd6483e4c8.md)
 - [`routine:catalogue.taxonomy(jsonb,uuid)`](routine-catalogue-taxonomy-e81e7a8d28.md)
+- [`routine:catalogue.trace_release(uuid,boolean)`](routine-catalogue-trace-release-e34d6ca1b3.md)
 - [`routine:catalogue.track_public_change()`](routine-catalogue-track-public-change-ab503b2c17.md)
 - [`routine:catalogue.translation_changed()`](routine-catalogue-translation-changed-3dca99ff82.md)
 - [`routine:catalogue.trial_allowed(uuid,uuid,text,text,text)`](routine-catalogue-trial-allowed-fd3e6760b5.md)

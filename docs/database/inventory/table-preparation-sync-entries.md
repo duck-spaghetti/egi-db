@@ -47,5 +47,5 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md), [`routine:catalogue.release_evidence(uuid)`](routine-catalogue-release-evidence-56d6f82e66.md), [`routine:preparation.sync_result(uuid)`](routine-preparation-sync-result-5f8948742d.md)
+- Target of reads (inferred) · [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md), [`routine:catalogue.trace_release(uuid,boolean)`](routine-catalogue-trace-release-e34d6ca1b3.md), [`routine:preparation.sync_result(uuid)`](routine-preparation-sync-result-5f8948742d.md)
 - Target of writes (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)

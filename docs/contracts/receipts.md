@@ -144,6 +144,9 @@ plus IDs `source_id`, `acquisition_id`, `extraction_id?`, object
 contains strings `method`, `version` and object `configuration`.
 An edition contains delivery ID `delivery`, string `member`, `format`
 (`csv` or `json`) and `encoding` (`UTF8` or `LATIN1`).
+[New intents](sources.md) enforce these string types. Pre-019 intents and
+receipts retain their original JSON. Flag an unexpected historical type
+for reconciliation before using it. Preserve the original replay key.
 
 `evidence_begin` returns an operation ID. `evidence_status` returns
 `operation_id`, the original request `body`, `status` (`pending`,

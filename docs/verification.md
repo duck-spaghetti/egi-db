@@ -26,6 +26,26 @@ and [consumer responsibilities](contracts/README.md) together.
 External files, provider calls, UI, HTTP and cache promotion need later
 acceptance with both consumer revisions.
 
+## Editorial upgrade checks
+
+The [019 change](repository.md) preserves the public SQL signatures and
+grants. Read [the exact adapter tuple](contracts/access.md#adapter-preflight)
+before running an adapter. Use the connected [scenario checks](transition/scenarios.md)
+to distinguish a superseded simple listing, a detached input and a field
+that was actually replaced. Run the populated Sqitch upgrade as well as a
+fresh install. A new database alone cannot exercise the older decisions
+that have no recorded basis.
+
+The review covered the [catalogue](contracts/catalogue.md),
+[publication](contracts/publication.md), [editorial](contracts/editorial.md),
+[preparation](contracts/preparation.md), [sync](contracts/sync-json.md),
+[source](contracts/sources.md), [receipt](contracts/receipts.md) and
+[recovery](operations/structural-recovery.md) guides. The domain diagrams,
+role matrix and storage dispositions still apply. The change uses existing
+decision, support and alias links, introduces no stored relation and
+grants no new consumer operation. The two new routines are private to the
+database owner. The inventory records their dependencies.
+
 ## Reproduce the scale measurements
 
 After [selecting the tools](development.md), run each command separately.

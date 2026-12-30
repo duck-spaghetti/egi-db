@@ -19,8 +19,9 @@ Grant `edit` and `evidence` on that preparation and `evidence` on the
 source. Grant `read` for history and `run` for processing runs. Link the
 available acquisition and create the run in that workspace first. Both
 writes require `READ COMMITTED`. Commit the preview, inspect it and
-confirm with the same actor in a new transaction. No visitor intake workspace
-is eligible. App editors can read history.
+confirm with the same actor in a new transaction. The importer owns this
+commit boundary. SQL can see a preview created earlier in its transaction.
+No visitor intake workspace is eligible. App editors can read history.
 
 The batch has exactly four required keys.
 
@@ -49,8 +50,12 @@ Use [typed bodies](cards.md) for all complete entities. A ready body must
 pass eligibility. Partial bodies and raw records are drafts, up to 2 MiB
 in PostgreSQL JSON text, with no decisions. Records cannot be ready.
 Do not send `expected`, `proposal`, `trash` or null placeholders in the
-batch. Staging checks the envelope, key uniqueness and access. Some
-kind, body, state and decision errors are detected only on confirmation.
+batch. Staging checks the envelope, key uniqueness and access. For new
+previews a key over 500 characters or consisting solely of whitespace or
+invisible separators raises `22023 invalid_sync_keys` before a token is
+issued. An exact authorized retry of a pre-upgrade preview still returns
+its saved token. Some kind, body, state and decision errors are detected
+only on confirmation.
 
 ```sql
 SELECT api.sync_stage(:workspace,:request,jsonb_build_object(

@@ -36,6 +36,7 @@
 - [`routine:access.require_admin()`](routine-access-require-admin-195cb18206.md)
 - [`routine:access.require_write()`](routine-access-require-write-e264367f67.md)
 - [`routine:access.shape(jsonb,text[],text[])`](routine-access-shape-e7bc6630da.md)
+- [`routine:access.visible_text(text)`](routine-access-visible-text-c2fcc3ece2.md)
 
 ## Schema
 

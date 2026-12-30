@@ -4,7 +4,7 @@
 
 Stage an importer comparison of source keys and exact prior heads.
 
-**routine** · installed, consumer migration planned · `007_preparation`
+**routine** · installed, consumer migration planned · `007_preparation` → `019_editorial_lineage`
 
 `(p_preparation uuid, p_request uuid, p_batch jsonb) → jsonb`
 
@@ -37,7 +37,7 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.has_text(text)`](routine-access-has-text-c8f8055835.md), [`routine:access.shape(jsonb,text[],text[])`](routine-access-shape-e7bc6630da.md), [`routine:preparation.authorize(uuid,text,boolean,uuid,boolean)`](routine-preparation-authorize-91ca275bb4.md), [`routine:preparation.require_acquisition(uuid,uuid,boolean)`](routine-preparation-require-acquisition-8f0b7afef8.md)
+- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.has_text(text)`](routine-access-has-text-c8f8055835.md), [`routine:access.shape(jsonb,text[],text[])`](routine-access-shape-e7bc6630da.md), [`routine:access.visible_text(text)`](routine-access-visible-text-c2fcc3ece2.md), [`routine:preparation.authorize(uuid,text,boolean,uuid,boolean)`](routine-preparation-authorize-91ca275bb4.md), [`routine:preparation.require_acquisition(uuid,uuid,boolean)`](routine-preparation-require-acquisition-8f0b7afef8.md)
 - Mentions (inferred) · [`table:preparation.sync_plans`](table-preparation-sync-plans.md)
 - Reads (inferred) · [`table:cards.entity_revisions`](table-cards-entity-revisions.md), [`table:preparation.item_versions`](table-preparation-item-versions.md), [`table:preparation.items`](table-preparation-items.md), [`table:preparation.preparations`](table-preparation-preparations.md), [`table:preparation.processing_runs`](table-preparation-processing-runs.md), [`table:preparation.sync_plans`](table-preparation-sync-plans.md)
 - Writes (inferred) · [`table:preparation.sync_plans`](table-preparation-sync-plans.md)

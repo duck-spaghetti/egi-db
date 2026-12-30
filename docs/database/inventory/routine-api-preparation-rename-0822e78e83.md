@@ -4,7 +4,7 @@
 
 Rename a live private preparation once at the expected revision, preserving the original creation request.
 
-**routine** · installed, consumer migration planned · `018_editorial_safeguards`
+**routine** · installed, consumer migration planned · `018_editorial_safeguards` → `019_editorial_lineage`
 
 `(p_preparation uuid, p_request uuid, p_expected bigint, p_title text, p_reason text) → bigint`
 
@@ -38,7 +38,7 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.has_text(text)`](routine-access-has-text-c8f8055835.md), [`routine:preparation.authorize(uuid,text,boolean,uuid,boolean)`](routine-preparation-authorize-91ca275bb4.md), [`routine:preparation.note(uuid,uuid,text,text,jsonb)`](routine-preparation-note-eede0d6308.md), [`routine:preparation.remember(uuid,uuid,uuid,text,jsonb,jsonb)`](routine-preparation-remember-174abfce36.md), [`routine:preparation.replayed(uuid,uuid,uuid,text,jsonb)`](routine-preparation-replayed-bbf173ab35.md)
+- Calls (inferred) · [`routine:access.authorize(boolean)`](routine-access-authorize-5cb392160b.md), [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.visible_text(text)`](routine-access-visible-text-c2fcc3ece2.md), [`routine:preparation.authorize(uuid,text,boolean,uuid,boolean)`](routine-preparation-authorize-91ca275bb4.md), [`routine:preparation.note(uuid,uuid,text,text,jsonb)`](routine-preparation-note-eede0d6308.md), [`routine:preparation.remember(uuid,uuid,uuid,text,jsonb,jsonb)`](routine-preparation-remember-174abfce36.md), [`routine:preparation.replayed(uuid,uuid,uuid,text,jsonb)`](routine-preparation-replayed-bbf173ab35.md)
 - Mentions (inferred) · [`table:preparation.preparations`](table-preparation-preparations.md)
 - Reads (inferred) · [`table:preparation.preparations`](table-preparation-preparations.md)
 - Writes (inferred) · [`table:preparation.preparations`](table-preparation-preparations.md)

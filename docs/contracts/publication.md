@@ -9,12 +9,23 @@ activation check the same frozen graph again under the shared registry
 fence. The entry and dependency revisions select present field decisions,
 their inherited or recovered bases, supporting assertions, chosen
 interpretations and AI proposals. A retained equal value cannot shed
-its basis through an editorial relabel. Draft ancestry covers a partial
+its basis through an editorial relabel. In particular, correcting a simple
+listing for the first time starts a catalogue identity but keeps the
+selected preparation decisions for equal fields. This also applies to an
+explicit `authored` or `observed` choice. The upgrade follows the superseded
+simple head for historical conversions without rewriting those decisions.
+A later alias or an unrelated support row is insufficient. Draft ancestry covers a partial
 import later completed by an editor. The only synchronization receipt
 that establishes origin is an `applied` entry for the exact version.
 A compared, skipped, rejected or unchanged row may carry the old pin.
 It never adds its candidate acquisition. A supporting membership alone
 does not select every field of a merged service.
+
+When a [prepared report](editorial.md) contributes a retained field,
+activation checks the exact version that entered the catalogue. Detaching
+the last supporting preparation leaves this check in force. Approval of a
+different version cannot authorize the old one. Older revisions inside
+the preparation remain part of the evidence trail.
 
 An unresolved applied observation, unavailable acquisition, or a visitor
 origin without a matching admitted upload, explicit public permission and

@@ -56,6 +56,8 @@ Source loading, actor registration and content publication are separate.
 | [`015_recovery_attestation`](contracts/operations.md) | 014 | Allow the recovery owner to attest a closed restore. |
 | [`016_visitor_contributions`](contracts/visitors.md) | 015 | Track anonymous reports and review individual visitor evidence. |
 | [`017_review_fixes`](contracts/visitors.md) | 016 | Check attachment slots and scoped grants, verify visitor triggers and index [timetable stops](contracts/transports.md#lookup-cost-and-client-setup). |
+| [`018_editorial_safeguards`](contracts/editorial.md) | 017 | Rename a private preparation, prepare a report and enforce registry, restore and release checks. |
+| [`019_editorial_lineage`](contracts/publication.md#evidence-selected-for-activation) | 018 | Preserve selected origins through corrections and detachment, recheck report decisions and validate new editorial, sync and evidence requests. |
 
 ## Choose a path
 

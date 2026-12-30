@@ -135,6 +135,12 @@ SELECT jsonb_build_object('acquisition_id',:'acq','run_id',:'run','complete',tru
     gen_random_uuid() AS sync_key \gset
 SET SESSION AUTHORIZATION fixture_importer;
 SELECT pg_temp.expect_error(format('SELECT api.preparation_save(%L,gen_random_uuid(),%L,''bypass'')',:'prep',:'batch'),'42501');
+SELECT pg_temp.expect_error(format('SELECT api.sync_stage(%L,%L,%L)',:'prep',:'sync_key',
+    jsonb_set(:'sync_body','{items,0,key}',to_jsonb(bad))),'22023','invalid_sync_keys')
+    FROM unnest(ARRAY[repeat('x',501),E'\t\n',U&'\00A0\200B']) bad;
+SELECT pg_temp.assert_true(api.sync_stage(:'prep',gen_random_uuid(),
+    jsonb_set(:'sync_body','{items,0,key}',to_jsonb(repeat('è',500))))->>'token' IS NOT NULL,
+    '500 characters allowed at preview');
 SELECT api.sync_stage(:'prep',:'sync_key',:'sync_body') AS preview \gset
 SELECT pg_temp.assert_true(api.sync_stage(:'prep',:'sync_key',:'sync_body')=:'preview','staged replay');
 SELECT pg_temp.expect_error(format('SELECT api.sync_stage(%L,%L,%L)',:'prep',:'sync_key',

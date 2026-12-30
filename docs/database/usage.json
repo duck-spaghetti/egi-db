@@ -185,6 +185,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:access.visible_text(text)": [
+      "internal",
+      "Reject blank editorial, sync and acquisition input without modifying stored text."
+    ],
     "routine:ai.cancel_trashed()": [
       "internal",
       "Internal operation under the domain owner"
@@ -1184,6 +1188,10 @@
     "routine:catalogue.taxonomy(jsonb,uuid)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.trace_release(uuid,boolean)": [
+      "internal",
+      "Recover selected field ancestry and exact moderated pins across catalogue revisions."
     ],
     "routine:catalogue.track_public_change()": [
       "internal",

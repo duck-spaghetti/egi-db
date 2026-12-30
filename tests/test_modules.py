@@ -67,7 +67,11 @@ class ModuleTests(unittest.TestCase):
         """Expose current definitions only, excluding grants and superseded policy stubs."""
         available = candidates(ROOT, plan_changes(ROOT))
         self.assertIn('sql/transports/trips.sql', available)
-        self.assertIn('sql/catalogue/resolution.sql', available)
+        self.assertIn('sql/catalogue/correction_019.sql', available)
+        self.assertIn('sql/catalogue/history.sql', available)
+        self.assertNotIn('sql/catalogue/resolution.sql', available)
+        self.assertNotIn('sql/preparation/decisions.sql', available)
+        self.assertIn('sql/preparation/decisions_019.sql', available)
         self.assertNotIn('sql/sources/snapshots.sql', available)
         self.assertNotIn('sql/transports/permissions.sql', available)
         example = available['sql/transports/trips.sql']

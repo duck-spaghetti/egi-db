@@ -340,6 +340,41 @@ def competing_publications(cat):
     print('PASS competing activations and atomic cache invalidation')
 
 
+def competing_report_activation(moderator):
+    """Serialize report reopening with publication even after the last support was detached."""
+    cat, report, entry = scalar("""
+        SELECT c.catalogue_id,r.report_id,e.entry_id FROM catalogue.catalogues c
+        JOIN catalogue.reports r USING(catalogue_id) JOIN catalogue.entries e USING(report_id)
+        WHERE c.slug='detached-report' AND e.state='accepted';""").split('|')
+    scalar(ADMIN + f"SELECT api.set_grants('catalogue','{cat}','{moderator}','{{read,moderate}}'); COMMIT;", EDITOR)
+    reopen = f"SELECT api.report_action('{cat}','{report}','{entry}',2,'reopen','Check again');"
+    sequence = f"SELECT api.public_sequence('{cat}');"
+    for end in ('ROLLBACK', 'COMMIT'):
+        old = json.loads(scalar(sequence, 'fixture_map'))
+        previous = old['release_id']
+        result = scalar(ADMIN + rf"""
+            SELECT api.catalogue_overview('{cat}')->>'revision' AS seq \gset
+            SELECT api.release_freeze('{cat}',gen_random_uuid(),:seq,'{previous}','Candidate') AS rid \gset
+            SELECT :'rid',api.release_review('{cat}',:'rid',true,'Review');
+            COMMIT;""", EDITOR)
+        version, decision = result.splitlines()[-1].split('|')
+        activate = f"SELECT api.release_activate('{cat}','{version}','{decision}','{previous}','Publish');"
+        with pair(EDITOR, EDITOR) as (first, second):
+            first.query(OTHER + reopen)
+            second.start(ADMIN + activate + ' COMMIT;')
+            first.wait_for(second)
+            assert_result(json.loads(scalar(sequence, 'fixture_map')), old)
+            first.query(end + ';')
+            second.finish('40001' if end == 'COMMIT' else None)
+        current = json.loads(scalar(sequence, 'fixture_map'))
+        if end == 'ROLLBACK':
+            assert_result(current['release_id'], version)
+            assert_result(current['public_sequence'], old['public_sequence'] + 1)
+        else:
+            assert_result(current, old)
+    print('PASS detached report, rolled-back reopening and stale concurrent activation')
+
+
 if __name__ == '__main__':
     check_target()
     visitor_retries()
@@ -354,3 +389,4 @@ if __name__ == '__main__':
     competing_edits(workspace, capture, batch_run)
     catalogue = competing_adoptions(moderator)
     competing_publications(catalogue)
+    competing_report_activation(moderator)

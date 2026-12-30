@@ -19,6 +19,12 @@ SELECT pg_temp.expect_error(format('SELECT api.source_register(%L,%L)',:'reg',
 SELECT pg_temp.assert_true((SELECT count(*)=1 FROM api.source_list() s WHERE s->>'source_id'=:'source'
     AND s->'admission'='null'),'no implied admission');
 SELECT pg_temp.expect_error(format('SELECT api.source_admit(%L,''allowed'')',:'source'),'42501');
+SELECT pg_temp.expect_error(format('SELECT api.evidence_begin(%L,%L,%L)',:'source',:'req',
+    jsonb_set(:'body','{edition,member}',bad)),'22023','invalid_edition')
+    FROM unnest(ARRAY['1','true','{}','[]','null']::jsonb[]) AS bad;
+-- A 32-digit JSON number also casts to UUID through ->>. It is not a string.
+SELECT pg_temp.expect_error(format('SELECT api.evidence_begin(%L,%L,%L)',:'source',:'req',
+    jsonb_set(:'body','{edition,delivery}',repeat('1',32)::jsonb)),'22023','invalid_edition');
 BEGIN;
 SELECT api.evidence_begin(:'source',:'req',:'body') AS op \gset
 SELECT pg_temp.expect_error(format('SELECT api.evidence_finish(%L,%L)',:'op',:'original'),
@@ -46,6 +52,9 @@ SELECT pg_temp.assert_true(:'acq'<>:'later' AND api.evidence_read(:'source',:'ac
 SELECT jsonb_build_object('operation','extraction','acquisition_id',:'acq','method','text','version','2',
         'configuration','{}'::jsonb) AS recipe,
     :'original'::jsonb||jsonb_build_object('key','fixture/text','media_type','text/plain','sha256',repeat('2',64)) AS derived \gset
+SELECT pg_temp.expect_error(format('SELECT api.evidence_begin(%L,gen_random_uuid(),%L)',:'source',
+    jsonb_set(:'recipe',ARRAY[field],bad)),'22023','invalid_extraction')
+    FROM unnest(ARRAY['method','version']) field CROSS JOIN unnest(ARRAY['1','true','{}','[]','null']::jsonb[]) bad;
 SELECT api.evidence_begin(:'source',gen_random_uuid(),:'recipe') AS failed \gset
 SELECT api.evidence_step(:'failed','running');
 SELECT pg_temp.expect_error(format('SELECT api.evidence_step(%L,''failed'',''private payload'')',:'failed'),'22023');

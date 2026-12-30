@@ -28,9 +28,12 @@ the owner. It then loads the following files from `sql/transports/`.
 See the [reader and loader contract](contracts/transports.md) for
 payloads and the distinction between no departures and a missing edition.
 The [repository map](repository.md) links each numbered change to its
-domain. Its suffix is also the module directory, for example
-`009_catalogue` owns `sql/catalogue/comparison.sql` and `resolution.sql`.
-Domain folders group responsibilities and can write several schemas.
+domain. The original `009_catalogue` owns `sql/catalogue/comparison.sql`
+and `resolution.sql`. A later change may include modules across several
+domains. For instance, `019_editorial_lineage` replaces
+`catalogue.corrected` in `sql/catalogue/correction_019.sql`. The trial
+tool excludes the earlier `resolution.sql` because it now includes a
+superseded body.
 
 ## Choose a workflow
 
@@ -99,7 +102,7 @@ Local trials never advance that pin.
    name. Create the three matching scripts in the same commit.
 
 ```sh
-"$EGI_SQITCH" add 019_trip_reader -r 018_editorial_safeguards \
+"$EGI_SQITCH" add 020_trip_reader -r 019_editorial_lineage \
   --without deploy --without revert --without verify \
   -n 'Revise the exact trip reader'
 ```
@@ -123,10 +126,10 @@ COMMIT;
 ```sh
 "$EGI_SQITCH" tag reader_v2 -n 'Freeze the released trip reader'
 # Later, once a new revision is needed
-"$EGI_SQITCH" rework 019_trip_reader -n 'Revise the trip reader again'
+"$EGI_SQITCH" rework 020_trip_reader -n 'Revise the trip reader again'
 ```
 
-5. Keep the three `019_trip_reader@reader_v2.sql` files and their included
+5. Keep the three `020_trip_reader@reader_v2.sql` files and their included
    modules byte-identical to the release. Edit the unsuffixed wrappers.
    Point deploy to a new snapshot such as `trips_v3.sql` and revert to
    `trips_v2.sql`. Preserve the revision-specific verify assertions.

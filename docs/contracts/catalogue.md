@@ -85,7 +85,11 @@ supporting the selected field value. `conflicts` and `ignored` name additional
 pins. A retained value whose cited support is lost becomes an authored choice
 with the supplied reason. The historical decision chain stays available.
 `api.revise_listing` makes a direct correction against an expected listing
-version. An explicit withdrawal excludes those items on later import.
+version. It preserves the previous decision for each unchanged value
+even on the first independent revision. A new label cannot remove a
+[publication restriction](publication.md#evidence-selected-for-activation).
+Replaced fields inherit no evidence solely from membership. An explicit
+withdrawal excludes those items on later import.
 
 ## Who may review a comparison?
 

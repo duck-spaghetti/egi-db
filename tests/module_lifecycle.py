@@ -149,13 +149,21 @@ def exercise(cluster, root):
     registry('deploy', '--verify', '--to', '017_review_fixes')
     if command(*preflight).strip() != 'egi_catalogue|017_review_fixes|ad9ae9e16250894b8fe54c94eefd75ec04107a27':
         raise AssertionError('Review prefix did not attest')
+    registry('deploy', '--verify', '--to', '018_editorial_safeguards')
+    if command(*preflight).strip() != 'egi_catalogue|018_editorial_safeguards|d047d404b86bc34dc0c9aaa15a6657201a48bea5':
+        raise AssertionError('Editorial prefix did not attest')
+    run(cluster, r'\i tests/contract/retained-before-019.sql')
     registry('deploy', '--verify')
+    for slug in ('prior-correction', 'prior-resolution'):
+        run(cluster, f"\\set slug {slug}\n\\i tests/contract/retained-after-019.sql")
+    run(cluster, r'\i tests/contract/retained-replay.sql')
+    print('PASS retained 018 field origins, detached reports, restoration and receipt replay')
     if run(cluster, "SELECT count(*) FROM catalogue.catalogues JOIN catalogue.visitor_settings "
                     "USING(catalogue_id) WHERE slug='existing';") != '1':
         raise AssertionError('Visitor policy missing for existing catalogue')
     if command(*copy_check) != command(*preflight):
         raise AssertionError('Upgraded 014 dump differs from live upgrade')
-    if command(*preflight).strip() != 'egi_catalogue|018_editorial_safeguards|d047d404b86bc34dc0c9aaa15a6657201a48bea5':
+    if command(*preflight).strip() != 'egi_catalogue|019_editorial_lineage|f0675aac175556a72c318a6de4999ab9df89b8af':
         raise AssertionError('Upgrade did not attest')
     # Provisioning the new source must never reinstate lost catalogue grants.
     if run(cluster, """
@@ -170,7 +178,7 @@ def exercise(cluster, root):
             '-d', DATABASE, '-U', 'legacy_editor', '-c',
             f"BEGIN; SELECT api.verify_session(repeat('a',64),'read','{cat}'); "
             f"SELECT api.visitor_policy('{cat}');", refusal='42501')
-    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 018 pins')
+    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 019 pins')
     verify('West')
     original = (root / MODULE).read_text()
     trial = [sys.executable, 'scripts/modules.py', 'trial', MODULE, '--database', DATABASE,
@@ -196,7 +204,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '018_editorial_safeguards', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '019_editorial_lineage', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -239,7 +247,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '018_editorial_safeguards')
+    registry('revert', '-y', '--to', '019_editorial_lineage')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')

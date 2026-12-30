@@ -65,7 +65,9 @@ trash and restored detail use the current title. Frozen item pins,
 evidence, decisions and active releases stay unchanged.
 
 A title needs visible text and at most 200 characters. Supply a nonblank
-reason. Invalid input raises `22023`. A stale revision or changed request
+reason. Control characters, spaces and zero-width separators by themselves
+are insufficient. The stored text keeps its original spelling. Invalid
+input raises `22023`. A stale revision or changed request
 raises `40001`. Refetch and compare before issuing a new command. A
 revoked grant, expired, trashed or purged workspace and the reserved
 Segnalazioni preparation deny with `42501`. A concurrent rename on the
@@ -168,6 +170,8 @@ The private code moves from `received` to `reviewing` on preparation,
 then `accepted` on acceptance. Reopen returns to review, dismissal to
 `archived`. No second sheet is created. Only the exact accepted item
 version can be adopted in its own catalogue. Reopening or dismissal blocks
-a new activation even if the adoption was already applied. Perform
-[publication](publication.md) separately. An existing public release
-requires an explicit withdrawal or replacement.
+a new activation even if the adoption was already applied. A retained
+field still needs the accepted pin after its service becomes independent
+and the last supporting preparation is detached. This includes restoring
+an older release. Perform [publication](publication.md) separately. An
+existing public release requires an explicit withdrawal or replacement.

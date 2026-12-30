@@ -51,11 +51,15 @@ fails with `40001`. Finishing before the intent commits raises `22023`.
 A conflicting digest, size, media type or storage location raises `22000`.
 An unknown acquisition time stays null and blocks routine disposal.
 
-For an edition member add `edition` with `delivery` UUID, `member` key,
+For an edition member add `edition` with `delivery` UUID, `member` string,
 `format` (`csv` or `json`) and `encoding` (`UTF8` or `LATIN1`). A verified
 original is independent of parsing success. To append an extraction send
 a new request whose body includes `operation` set to `extraction`,
 `acquisition_id`, `method`, `version` and `configuration` object.
+For new intents, `member`, `method` and `version` must be nonblank JSON
+strings. A numeric version or an object in a text field raises `22023`
+before storage access. Replaying a previously recorded intent with the
+same authorized actor, request and body still returns its operation ID.
 Commit, call `api.evidence_step(:operation,'running')`, process and
 finalize with the derived descriptor. Record only a safe failure code,
 for example `api.evidence_step(:operation,'failed','parsing')`.
@@ -148,5 +152,9 @@ Use the same pending marker and `api.registry_begin` in the transaction
 that changes visibility, protects contacts or trashes the preparation.
 An unfinished backup protects all resources. The registry records policy
 versions so [restoration](operations.md) can quarantine a catalogue
-whose saved data predates a new restriction. Failure to acquire a fence
-raises `55000`. Prepare a new nonce, never reuse an acknowledged marker.
+whose saved data predates a new restriction. A busy registry lock raises
+`40001 registry_busy`. Roll back and retry the transaction as described
+above. A pending previous event raises `55000 registry_pending` and needs
+reconciliation. A protected write without its transaction fence raises
+`55000 registry_fence_required`. Use a new nonce for a new operation.
+Never reuse an acknowledged marker.

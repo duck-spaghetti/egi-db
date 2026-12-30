@@ -104,8 +104,10 @@ from changing another workspace's service.
 `decisions` maps field paths, including `places.<binding>.contacts`, to
 `mode` and optional `reason`. A documentary choice uses
 `{"mode":"source","assertions":["…"]}`. An unchanged field carries its
-prior decision. A clear, an omitted key and an authored replacement have
-different histories. A proposal UUID on the row marks explicit selection.
+prior decision. Even when a reviewer explicitly labels the same value
+`authored` or `observed`, its decision records the original basis. A
+clear, an omitted key and an authored replacement have different histories.
+A proposal UUID on the row marks explicit selection.
 There is no automatic publication.
 
 ```sql

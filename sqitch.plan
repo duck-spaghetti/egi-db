@@ -20,3 +20,4 @@
 016_visitor_contributions [015_recovery_attestation] 2026-12-30T00:15:00Z Marco <mfederici@proton.me> # Track anonymous reports and review individual visitor evidence
 017_review_fixes [016_visitor_contributions] 2026-12-30T00:16:00Z Marco <mfederici@proton.me> # Enforce visitor limits and scoped grants, verify triggers and streamline departures
 018_editorial_safeguards [017_review_fixes] 2026-12-30T00:17:00Z Marco <mfederici@proton.me> # Guard publication, recovery and registry access and prepare moderated contributions
+019_editorial_lineage [018_editorial_safeguards] 2026-12-30T18:34:50Z Marco <mfederici@proton.me> # Preserve selected origins and moderation across independent revisions and enforce input contracts

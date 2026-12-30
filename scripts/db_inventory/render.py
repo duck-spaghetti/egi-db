@@ -12,7 +12,7 @@ GUIDES = {
     '005': 'references', '006': 'cards', '007': 'preparation', '008': 'ai',
     '009': 'catalogue', '010': 'moderation', '011': 'publication',
     '012': 'readers', '013': 'operations', '014': 'access', '015': 'operations', '016': 'moderation',
-    '017': 'transports', '018': 'editorial',
+    '017': 'transports', '018': 'editorial', '019': 'publication',
 }
 
 RETENTION = {
