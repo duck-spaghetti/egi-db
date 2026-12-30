@@ -102,7 +102,7 @@ data,table,data.location_organizations,internal,KEEP,data.location_organizations
 data,table,data.location_revisions,active,KEEP,data.location_revisions,REWRITE,cards.location_revisions,Facts
 data,table,data.locations,active,KEEP,data.locations,REWRITE,cards.locations,Facts
 data,table,data.offering_facts,internal,KEEP,data.offering_facts,REWRITE,cards.offering_facts,Facts
-data,table,data.offering_matches,internal,KEEP,data.offering_matches,MERGE,catalogue.match_candidates,Reconcile
+data,table,data.offering_matches,internal,KEEP,data.offering_matches,MERGE,catalogue.resolution_decisions,Reconcile
 data,table,data.organization_revisions,internal,KEEP,data.organization_revisions,REWRITE,cards.organization_revisions,Facts
 data,table,data.organizations,active,KEEP,data.organizations,REWRITE,cards.organizations,Facts
 data,table,data.schedule_calendar_links,internal,KEEP,data.schedule_calendar_links,REWRITE,cards.schedule_calendar_links,Facts
@@ -580,7 +580,7 @@ governance,table,governance.contact_protections,internal,KEEP,governance.contact
 governance,table,governance.entity_revisions,active,REWRITE,governance.entity_revisions,REWRITE,cards.entity_revisions,Review
 governance,table,governance.exception_calendars,internal,KEEP,governance.exception_calendars,REWRITE,cards.exception_calendars,Facts
 governance,table,governance.identity_aliases,unknown,REWRITE,governance.identity_aliases,REWRITE,catalogue.identity_aliases,Reconcile
-governance,table,governance.match_candidates,unknown,REWRITE,governance.match_candidates,MERGE,catalogue.match_candidates,Reconcile
+governance,table,governance.match_candidates,unknown,REWRITE,governance.match_candidates,REWRITE,catalogue.match_candidates,Reconcile
 governance,table,governance.publications,active,REWRITE,governance.publications,REWRITE,catalogue.release_approvals,Release
 governance,table,governance.published_heads,active,REWRITE,catalogue.activations,REWRITE,catalogue.activations,Release
 governance,table,governance.resolution_decisions,active,REWRITE,governance.resolution_decisions,MERGE,catalogue.resolution_decisions,Reconcile

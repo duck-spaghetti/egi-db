@@ -8,7 +8,7 @@
 
 The existing plan has 14 application schemas and 229 tables. M2.2 proposed
 13 schemas and estimated 167 tables with `community.rules` still open. M2.3
-has **11 schemas**. A first estimate again gives **167 candidate tables**,
+has **11 schemas**. The estimate gives **168 candidate tables**,
 with different owners and contents. Consolidating namespaces alone removes
 no storage. Final signatures, counts, grants and physical design remain open.
 
@@ -17,7 +17,7 @@ no storage. Final signatures, counts, grants and physical design remain open.
 | `sources` | 16 | — | 16 |
 | `preparation` | 24 | — | 24 |
 | `cards` | 31 | — | 31 |
-| `catalogue` | 29 | `adoptions`, `listings`, `shared_entities`, `territories`, `release_entries`, `release_dependencies`, `moderation_withdrawals` | 36 |
+| `catalogue` | 29 | `adoptions`, `adoption_members`, `listings`, `shared_entities`, `territories`, `release_entries`, `release_dependencies`, `moderation_withdrawals` | 37 |
 | `geo` | 18 | `address_datasets` | 19 |
 | `taxonomy` | 10 | `source_mappings` | 11 |
 | `i18n` | 8 | — | 8 |
@@ -25,10 +25,12 @@ no storage. Final signatures, counts, grants and physical design remain open.
 | `access` | 12 | `automation_policies`, `visibility_policies` | 14 |
 | `api` | 1 | — | 1 |
 | `hsds` | 0 | — | 0 |
-| **Total** | **156** | **11** | **167** |
+| **Total** | **156** | **12** | **168** |
 
 Count distinct qualified `target` names on table rows except OMIT, then
-add the candidate relations above. `api.export_manifests` remains reserved.
+add the candidate relations above. The `adoption_members` estimate covers
+independent selections within one preparation version, including organizations
+and locations without any service listing. `api.export_manifests` remains reserved.
 `hsds` uses projections. This estimate gives no performance or capacity result.
 
 - `sources` absorbs `evidence_archive`. A single acquisition record serves
@@ -36,9 +38,11 @@ add the candidate relations above. `api.export_manifests` remains reserved.
   storage writers, suppression, backup fences and restoration checks.
 - `cards` takes typed facts from `data` and the content revision rules from
   `governance`. `catalogue` takes service identity decisions, verification,
-  moderation, release approvals and public selection. Keep the two aspects
-  of `data.offering_matches` separate. Preserve descriptive facts in `cards`
-  and move match, rejection and deferral decisions into catalogue review.
+  moderation, release approvals and public selection. Split the two writes in
+  [save_offering_facts](../../deploy/042_offering_facts.sql). Keep descriptive
+  facts in `cards.offering_facts`. Route `data.offering_matches` decisions
+  and reasons to `catalogue.resolution_decisions`. Preserve the difference
+  between a tentative match, a merge, an explicit rejection and a deferral.
 - `community` and `editorial` give way to a single process. Keep r0.22 as
   the functional reference. `preparation` owns input handling and recovery,
   `ai` owns execution records and `access` owns authorization. Consolidate
@@ -58,10 +62,10 @@ baseline. No row constitutes permission to delete an installed object.
 
 | Kind | KEEP | REWRITE | MERGE | OMIT | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Tables | 27 | 97 | 90 | 15 | 229 |
+| Tables | 27 | 98 | 89 | 15 | 229 |
 | Views | 0 | 16 | 0 | 0 | 16 |
 | Routines | 2 | 507 | 59 | 67 | 635 |
-| **Total** | **29** | **620** | **149** | **82** | **880** |
+| **Total** | **29** | **621** | **148** | **82** | **880** |
 
 KEEP retains the current shape subject to dependency review. REWRITE includes
 a change of owner or dependency, even if some implementation can be reused.
@@ -80,8 +84,8 @@ need investigation. Choosing an owner does not prove a caller is inactive.
 
 ### Retirement and reassignment checks
 
-The earlier [family checks](catalogue-transition.md#what-must-survive-each-cut)
-still apply except where replaced below. The `family` column groups the checks.
+The `family` column groups the following checks. Use M2.2 for historical
+analysis. These checks cover the agreed M2.3 boundaries.
 
 | Family | Required checks before replacement |
 | --- | --- |
@@ -91,6 +95,8 @@ still apply except where replaced below. The `family` column groups the checks.
 | Adoption, Address, Sites | Migrate territory-based vocabulary and language choices explicitly per catalogue. Verify unscoped catalogues, overlapping territories and independent reference builds. Recheck corrections against every affected binding. |
 | Reconcile, Review, Reports | Review changed or removed inputs. Test confirmed and rejected duplicates, a third source, dismissal and deferral. No automatic withdrawal on absence. Keep the geocoder's scoped moderation selection. |
 | Archive, Retention, Assistance | Preserve recovery, expiration, scoped access, AI eligibility and budget checks. Rebind the [revocation trigger](../../deploy/133_archive_backups.sql) and registry exports to `access.grants`. Verify revoked access stays denied after restore. |
+| Access, Privacy | Check session purpose, source admission, scope, revocation, compound numbers and denied cross-catalogue and historical access. |
+| Release, Facts, Export | Check typed constraints and calendar exceptions. Test interrupted activation, frozen dependencies, restore and contact redaction across all projections. Keep export validation separate. |
 | DomainEvents, Invalidation, Sync, Read | Replace the event-dependent consumers and separate confirmation and public version checks as below. |
 
 Of the 82 conditional omissions, 27 have active source references. Close the

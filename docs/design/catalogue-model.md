@@ -17,8 +17,8 @@ desk. North must resolve that match. South has no decision to make.
 
 | Event | North working state | What visitors see |
 | --- | --- | --- |
-| A1 alone | A single listing follows the card in A1 | Monday after activation |
-| Add B1 | A moderator confirms the duplicate and creates a new card R. Choose the name from A1, hours from B1 and supply corrected directions. | The previous release still shows the A1 listing |
+| A1 alone | A simple listing pins the version of the help desk item in A1 | Monday after activation |
+| Add B1 | A moderator confirms the duplicate and creates a new listing R. Choose the name from A1, hours from B1 and supply corrected directions. | The previous release still shows the A1 listing |
 | Activate North 2 | R has two sources, neither privileged | One help desk in North with the corrected directions. South still shows A1 |
 | A2 changes Monday to Tuesday | North gets a report on R. South can adopt A2 automatically for a clean listing once checks pass. | Monday in both until their respective activations |
 | Accept Tuesday in North | A new revision of R cites A2 for hours and preserves the correction | Tuesday after North 3 activates. South can still be on Monday |
@@ -34,7 +34,11 @@ erDiagram
     VERSION ||--o{ MEMBER : includes
     ITEM_VERSION ||--o{ MEMBER : identifies
     CATALOGUE ||--|{ ADOPTION : selects
-    VERSION ||--o{ ADOPTION : pins
+    VERSION ||--o{ ADOPTION : supplies
+    ADOPTION ||--o{ ADOPTION_MEMBER : selects
+    MEMBER ||--o{ ADOPTION_MEMBER : identifies
+    RELEASE ||--|{ RELEASE_INPUT : freezes
+    ADOPTION ||--o{ RELEASE_INPUT : supplies
     CATALOGUE ||--o{ LISTING : owns
     LISTING ||--|{ REVISION : has
     REVISION ||--o{ SUPPORT : cites
@@ -55,16 +59,19 @@ can also appear as independent preparation items.
   selects at most one version per source item in that preparation. Unchanged
   revisions can recur. A record can describe several offers and several records
   can support a card. Preserve the paths back to the original assertions.
-- A catalogue selects one adopted version per preparation. Ordinary preparations
+- One current adoption per catalogue and preparation pins a version and a set
+  of members from that version. A different subset requires a new adoption.
+  Each release input pins the exact adoption. Ordinary preparations
   can belong to many catalogues. Compose another catalogue by selecting its inputs.
   Decisions and service identities are local to each catalogue. A draft can
   exist before its first version. Create Segnalazioni with an initial empty
   version so the catalogue always has one adoption.
 - A listing represents one offer in one catalogue. A simple listing follows one
-  source card. The first independent correction or confirmed duplicate creates
-  a fresh autonomous identity. Retain the source cards, original evidence and
+  source item and pins its exact version on each listing revision.
+  The first independent correction or confirmed duplicate creates
+  a fresh autonomous identity. Retain the source items, original evidence and
   any superseded listings. Later changes, including a third source, revise that
-  identity. An autonomous card can survive losing its last live source.
+  identity. An autonomous listing can survive losing its last live source.
 - Provider, location and service identities are independent. One service may
   have zero or many bindings. Two offers at one address can be distinct.
   Record inherited, overridden and explicitly cleared values per binding.
@@ -80,7 +87,7 @@ flowchart TD
     I["Importer or Community"] --> O["Preserve acquisition and original"]
     O --> A["Extract records and assertions"]
     A --> N["Interpret and normalize"]
-    N --> C["Revise source cards and sites"]
+    N --> C["Revise items and sites"]
     C --> V["Freeze preparation version"]
     V --> D["Each catalogue chooses its candidate version"]
 ```
@@ -113,7 +120,7 @@ flowchart TD
     M -->|Yes| H
     M -->|No| U["Create or advance simple listing"]
     H -->|Distinct| N["Record negative match and keep offers separate"]
-    H -->|Same| R["Create autonomous card or revise existing one"]
+    H -->|Same| R["Create autonomous listing or revise existing one"]
     H -->|Other report| V["Retain, correct or explicitly withdraw"]
     N --> W["Save resolved working state"]
     R --> W
@@ -133,8 +140,8 @@ reason and time. Keep disagreements and explicit omissions. Carry forward
 unaffected choices with their provenance. A newly supplied value never silently
 overwrites an editorial choice.
 
-A change to a source card supporting an autonomous listing opens a report
-in every affected catalogue, even for an ignored field. Missing cards,
+A new version of a source item supporting an autonomous listing opens a
+report in every affected catalogue, even for an ignored field. Missing items,
 detached preparations and lost sites require a decision. A moderator may
 keep an independent value with an explanation, select other evidence or
 explicitly withdraw a listing. Preserve past support and releases.
@@ -185,7 +192,7 @@ flowchart TD
     N --> P
 ```
 
-Freeze the exact preparation pins, listing revisions, contributors and bindings,
+Freeze each adoption with its selected members, listing revisions, contributors and bindings,
 including organization, place, coordinates, text and translations, taxonomy,
 coverage, hours, calendars, exceptions, contacts and verification facts.
 Pin immutable versions or materialize the required values. Joining a mutable

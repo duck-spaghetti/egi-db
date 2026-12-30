@@ -129,15 +129,17 @@ It may draw on several original records.
 **Catalogue** — A selection of preparation versions with its own decisions
 about which descriptions refer to the same service.
 
-**Adoption** — A catalogue's selection of a particular preparation version.
-A later version may be adopted independently by another catalogue.
+**Adoption** — A catalogue's choice of a particular preparation version and
+the exact subset of its members to include. Different catalogues can select
+different members of the same version.
 
 **Listing** — One service as maintained within one catalogue. A simple listing
-follows one source card until independent editorial work is needed.
+follows one source item. Each listing revision pins the exact item version.
 
-**Autonomous card** — A listing with its own editorial identity and attributable
-choices for individual values. A reconciled card combines evidence from multiple
-descriptions while preserving their identities.
+**Autonomous listing** — A listing with its own editorial identity and attributable
+choices for individual values. A reconciled listing combines evidence from multiple
+descriptions while preserving their identities. Its card presents one revision
+of the listing and the related entity revisions.
 
 **Report** — A request to review new information, a discrepancy or a missing
 source. Opening one leaves published information unchanged.

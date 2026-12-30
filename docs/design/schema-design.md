@@ -119,10 +119,17 @@ Store reusable recipes and immutable versions here. Bind each run to the
 version used, including column rules, transformations, mapping versions and
 parameters. App and importer execute the recipe. Preserve source wording,
 normalized records and interpretations separately from editorial choices.
-An invalid row need not block adoption of other eligible items. Explicitly
-record the selected subset and run duplicate checks across it and the
-existing catalogue. No parent/child preparations or union workflow remains.
+An invalid row need not block adoption of other eligible items. Run duplicate
+checks across the selected subset and the existing catalogue. No parent/child preparations or union workflow remains.
 Ordinary revision history and recovery stay available.
+
+For example, A1 contains two independent organizations and a draft service.
+North selects the first organization, South the second. Each immutable
+`catalogue.adoptions` record pins A1. Its `catalogue.adoption_members`
+reference only members of A1, even when no listing exists.
+`catalogue.release_inputs` points to that adoption. If North later selects
+both organizations from A1, retain its earlier adoption for historical reads.
+Each catalogue can have only one current adoption per preparation.
 
 **`ai`** owns settings, model versions, durable requests, leases, results,
 budgets, reservations and costs. Bind each proposal to exact authorized inputs.
@@ -192,6 +199,7 @@ remain separate work.
 | --- | --- |
 | Reapply the same PDF to two preparations, revoke access to one | Distinct grants and uses, no duplicate acquisition on replay, no access through the other preparation's ID |
 | Add one complete organization to a preparation of partial rows | Select it independently. Create no placeholder service, parent preparation or publication |
+| Select different organizations from A1, then change North’s selection | Reopen each release and recover its exact item versions, even without a service listing. Reject a member from A2. |
 | Adopt S5 in two catalogues, then correct North's hours | South keeps S5. North gains an autonomous listing. A later source update creates a report and leaves both public releases unchanged |
 | Adopt different languages and classifications for the same input | Each release preserves its own versions, original labels and appropriate fallback |
 | Change a protected number or hide an address after activation | Public, historical, restored and HSDS projections respect the new restriction. Old cache entries cannot expose the value |
