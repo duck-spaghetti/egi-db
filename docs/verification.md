@@ -35,7 +35,7 @@ binary. No database verification profile installs it.
 python3 scripts/probe.py --legacy tests/performance/legacy.sql
 python3 scripts/probe.py tests/contract/actors.sql tests/performance/address.sql tests/performance/small.sql
 python3 scripts/probe.py tests/contract/actors.sql tests/performance/directory.sql
-"$APP_PYTHON" -B scripts/probe.py tests/contract/actors.sql tests/performance/timetable.sql tests/performance/compare.py tests/performance/timetable-plans.sql
+"$APP_PYTHON" -B scripts/probe.py tests/contract/actors.sql tests/performance/timetable.sql tests/performance/compare.py tests/performance/predictions.py tests/performance/timetable-plans.sql
 ```
 
 Compare the archived and current SQL against the same small directory
@@ -59,6 +59,19 @@ the median and p95 of 120 hot reads after warm-up.
 Record first use separately. Cold here means the first invocation on a
 backend. The operating system cache remains intact. For transport also
 record the first lookup after connection preparation across 30 new
-connections per feed. A persistent connection is part of that measurement. Compare equivalent work and
+connections per feed. This single-reader control includes a prior batch.
+
+For the first actual batch, use the two-reader experiment in
+`tests/performance/predictions.py`. Start 120 new
+pairs per feed and scenario. The first 500 IDs arrive immediately,
+after a stop read or after both a stop read and a smaller forecast.
+Compare the complete first and next mappings with SQLite. Include both
+sends, synchronization, decoding and assembly. Report pair initialization
+separately. No 500-trip lookup precedes the timed first batch.
+Verify that failure on either session and an unavailable edition yield
+no partial result. A second missing-edition error may appear in the driver
+log while it drains both pipelines. Check the subsequent successful retry.
+
+Compare equivalent work and
 investigate reproducible regressions above 20%. These local timings do
 not predict production throughput. Every benchmark discards its target.

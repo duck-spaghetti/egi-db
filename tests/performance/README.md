@@ -26,6 +26,12 @@ Startup is measured on 30 additional fresh connections per feed. The trip
 array uses Psycopg binary parameters. Stop parameters use automatic selection.
 Time connection setup separately from queries.
 
+Use `compare.py` as a single-reader control. Use `predictions.py` for the
+first full forecast with two readers. The latter does no full-sized warm-up
+on the pair, alternates engine order and includes joining both halves in the
+time. Report the first and next batch for all three arrival scenarios and
+both feeds. See the [reader contract](../../docs/contracts/transports.md#lookup-cost-and-client-setup).
+
 Treat peak post-trial allocation and a compacted dataset as different
 quantities. Only these private benchmark tables are compacted to measure
 the live footprint. Never compact a retained target as a test.

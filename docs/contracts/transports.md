@@ -120,8 +120,16 @@ send the trip array in binary. The stop query uses `%s::text[]`.
 At startup, check `transport_version`
 and issue the two data calls with empty ID arrays using the same prepared
 statements. This prepares generic plans and verifies the selected pair.
-If a realtime batch already exists, resolve its first 500 trip IDs during
-readiness. Subsequent requests may contain a different set. A cold pool
-can take longer than opening a local file, especially on the first batch.
-Keep the connection idle outside requests. A missing version makes that
-root unavailable. No readiness step selects a different edition.
+Use one reader for stops and small forecasts. For a full 500-trip
+batch, reserve two initialized readers together. Split the sorted,
+distinct IDs into two sets of 250. Send both queries for the same
+immutable feed and version before waiting. Combine the two mappings
+only after both calls succeed. On either failure, discard both results
+and drain or retire both connections. Bound the total pool and queue a
+full batch until a pair is available. Never hold one lease while waiting
+for another. No extra SQL privilege or prior forecast is needed.
+
+Keep sessions idle outside requests. Opening a pool costs more than
+opening one local file. A missing version makes that root unavailable.
+No readiness step selects a different edition.
+See [measurement and failure cases](../verification.md#reproduce-the-scale-measurements).
