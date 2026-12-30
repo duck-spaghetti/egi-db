@@ -1,0 +1,66 @@
+# Publishing and restoring an approved catalogue
+
+[Catalogue](../domains/catalogue.md) · [Adoption](catalogue.md) · [Review](moderation.md) · [Access](access.md)
+
+### From working selection to visitors
+
+Use three separate, attributable commands. A person may perform all three
+when granted the required capabilities. For each new transaction authenticate
+the editor again. Read the working revision, current public release and
+policy version with `api.catalogue_overview`. Use SQL null as the expected
+public release on first publication.
+
+```sql
+SELECT api.release_freeze(:catalogue,:request,:work,:previous,'Check summer hours');
+SELECT api.release_compare(:catalogue,:previous,:candidate);
+SELECT api.release_review(:catalogue,:candidate,true,'Hours and locations checked');
+SELECT api.release_activate(:catalogue,:candidate,:approval,:previous,'Summer schedule');
+SELECT api.public_sequence(:catalogue);
+```
+
+- With `publish`, freeze exact adoptions, listing versions, verification
+  facts, entities, bindings, reviewed points, coverage, aliases and
+  translations. Entity revisions reference immutable schedules, exception
+  calendars, taxonomy terms, providers and hosts. A retried request tied to
+  the same payload returns the same ID. A pending adoption, missing support,
+  reopened intake or incompatible classification requires review.
+- Use `api.release_history` and `api.release_compare` to inspect the two
+  selections. The comparison labels changes to listing and verification
+  versions. Inspect candidate details as well for translation, position and
+  eligibility changes. With `approve`, approve or refuse the release.
+  Replacing a prior decision requires its exact ID.
+- With `publish`, activate against the previous public ID. The latest
+  approval and approver's current grant, working revision and policy counter
+  must still agree. On `40001`, fetch fresh state and check whether an
+  uncertain activation already committed. A committed release can activate
+  only once. The public pointer, report targets, local counter and global
+  generation move atomically. Partial activation has no public effect.
+
+Direct importer publication additionally requires an explicit `activate`
+policy on every source and area, source access, preparation grants and
+the named service actor's own clean imports. Mixed, autonomous and
+unresolved work requires human review.
+
+### Restoring earlier content
+
+Pass the earlier **activated** ID as the final `p_restore` argument of
+`api.release_freeze`, with the current working revision and active ID.
+Authorize the new candidate normally. It copies earlier content and does
+not reset working edits, grants, privacy, cache counters or the structure.
+This operation differs from [database recovery](../operations/structural-recovery.md).
+
+### A late restriction
+
+A manager uses the current policy counter with `api.visibility_set`.
+Target the local listing UUID, location entity UUID, or address UUID for
+`address` or `point`. A point hold withholds coordinates. Address restrictions
+also suppress their points. For a sensitive contact use `api.contact_protect`
+with an exact listing version and component. Numeric and uncertain phone
+forms use normalized keys or a conservative hold. `api.contact_resolve`
+releases one particular hold. A later hold remains independent.
+
+Current restrictions apply across linked identities, including earlier
+releases. Recheck `api.public_sequence` outside the previous transaction
+before serving a cached projection. Include the catalogue, release, policy,
+scope, language and time basis in the key. A missing first publication and
+an empty release are different states.

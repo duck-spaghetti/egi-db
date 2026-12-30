@@ -25,8 +25,10 @@ Retain the original text. Obsolete translations cannot silently replace a new so
   - 0..1 children to 1 parent · [`table:i18n.translation_publications`](table-i18n-translation-publications.md)
 - `translation_heads_pkey` · `PRIMARY KEY (catalogue_id, content_id, language)`
 - `translation_heads_pkey` · `CREATE UNIQUE INDEX translation_heads_pkey ON i18n.translation_heads USING btree (catalogue_id, content_id, language)`
+- `preview_translation` · `CREATE TRIGGER preview_translation AFTER INSERT OR UPDATE ON i18n.translation_heads FOR EACH ROW EXECUTE FUNCTION catalogue.translation_changed()`
+  - [`routine:catalogue.translation_changed()`](routine-catalogue-translation-changed-3dca99ff82.md)
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md)
+- Target of reads (inferred) · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md), [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
 - Target of writes (inferred) · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md)

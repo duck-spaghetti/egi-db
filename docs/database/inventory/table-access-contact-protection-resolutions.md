@@ -34,3 +34,4 @@ Protect credentials and identities. Retain decision history separately from expi
 ## Connections
 
 - Target of reads (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md)
+- Target of writes (inferred) · [`routine:api.contact_resolve(uuid,uuid,bigint,text)`](routine-api-contact-resolve-5df165da48.md)

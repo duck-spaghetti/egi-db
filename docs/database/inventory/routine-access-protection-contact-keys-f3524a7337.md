@@ -15,4 +15,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Calls (inferred) · [`routine:access.protection_phone_keys(text)`](routine-access-protection-phone-keys-a8d5a5bb0d.md), [`routine:access.protection_phone_labelled(text,text)`](routine-access-protection-phone-labelled-5227312864.md), [`routine:access.protection_phone_text(text)`](routine-access-protection-phone-text-e1b69d811d.md)
-- Target of calls (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md), [`routine:access.protection_phone_uncertain(text,text,text)`](routine-access-protection-phone-uncertain-46382e6c7e.md)
+- Target of calls (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md), [`routine:access.protection_phone_uncertain(text,text,text)`](routine-access-protection-phone-uncertain-46382e6c7e.md), [`routine:api.contact_protect(uuid,uuid,uuid,uuid,bigint,text)`](routine-api-contact-protect-b80f4e4d2d.md)

@@ -30,3 +30,4 @@ Keep historical selection and decisions. Recheck current visibility on every out
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md)
+- Target of writes (inferred) · [`routine:api.release_activate(uuid,uuid,uuid,uuid,text)`](routine-api-release-activate-7485daf38e.md)

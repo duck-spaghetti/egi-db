@@ -48,4 +48,6 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:geo.service_coverage_sequence_seq`](sequence-geo-service-coverage-sequence-seq.md)
+- Target of reads (inferred) · [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
+- Target of references (catalogue) · [`constraint:catalogue.release_coverage.release_coverage_membership_id_fkey`](table-catalogue-release-coverage.md)
 - Target of writes (inferred) · [`routine:api.service_area(uuid,uuid,uuid,uuid,boolean,text)`](routine-api-service-area-dbe6e8dde1.md)

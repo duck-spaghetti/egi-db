@@ -41,4 +41,6 @@ Keep referenced builds and past decisions. Re-evaluate positions after address c
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:geo.reviews_sequence_seq`](sequence-geo-reviews-sequence-seq.md)
+- Target of reads (inferred) · [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
+- Target of references (catalogue) · [`constraint:catalogue.release_positions.release_positions_review_id_fkey`](table-catalogue-release-positions.md)
 - Target of writes (inferred) · [`routine:api.position_review(uuid,uuid,uuid,uuid,boolean,text)`](routine-api-position-review-d346eb7c72.md)

@@ -32,9 +32,10 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `identity_aliases_check` · `CHECK ((old_id <> listing_id))`
 - `identity_aliases_pkey` · `PRIMARY KEY (catalogue_id, old_id)`
 - `identity_aliases_reason_check` · `CHECK (access.has_text(reason))`
+- `alias_destinations` · `CREATE INDEX alias_destinations ON catalogue.identity_aliases USING btree (catalogue_id, listing_id)`
 - `identity_aliases_pkey` · `CREATE UNIQUE INDEX identity_aliases_pkey ON catalogue.identity_aliases USING btree (catalogue_id, old_id)`
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md)
+- Target of reads (inferred) · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md), [`routine:catalogue.identity_group(uuid,uuid)`](routine-catalogue-identity-group-dda051f2c0.md), [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
 - Target of writes (inferred) · [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md)

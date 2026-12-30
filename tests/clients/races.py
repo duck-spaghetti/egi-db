@@ -168,6 +168,32 @@ def competing_adoptions(other):
     return cat
 
 
+def competing_publications(cat):
+    """A second publisher works against the same selection and old public pointer."""
+    outputs = []
+    for user in [ADMIN, OTHER]:
+        result = scalar(user + rf"""
+            SELECT api.release_freeze('{cat}',gen_random_uuid(),1,NULL,'Trial') AS version \gset
+            SELECT :'version',api.release_review('{cat}',:'version',true,'Check');
+            COMMIT;""", EDITOR)
+        version, decision = result.splitlines()[-1].split('|')
+        outputs.append((version, f"SELECT api.release_activate('{cat}','{version}','{decision}',NULL,'Trial');"))
+    generation = int(scalar("SELECT api.public_sequence()->>'global';", 'fixture_map'))
+    with pair(EDITOR, EDITOR) as (first, second):
+        first.query(ADMIN + outputs[0][1])
+        second.start(OTHER + outputs[1][1])
+        first.wait_for(second)
+        assert_result(scalar(f"SELECT count(*) FROM catalogue.activations WHERE catalogue_id='{cat}';"), '0')
+        first.query('COMMIT;')
+        second.finish('40001')
+    observed = json.loads(scalar(f"SELECT api.public_sequence('{cat}');", 'fixture_map'))
+    assert_result(observed['release_id'], outputs[0][0])
+    assert_result(observed['public_sequence'], 1)
+    assert_result(observed['global'], generation + 1)
+    assert_result(scalar(f"SELECT count(*) FROM catalogue.activations WHERE catalogue_id='{cat}';"), '1')
+    print('PASS competing activations and atomic cache invalidation')
+
+
 if __name__ == '__main__':
     check_target()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()
@@ -175,3 +201,4 @@ if __name__ == '__main__':
     revoke(workspace, third_fact, principal)
     competing_edits(workspace, capture, batch_run)
     catalogue = competing_adoptions(moderator)
+    competing_publications(catalogue)

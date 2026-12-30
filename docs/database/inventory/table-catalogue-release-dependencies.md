@@ -1,0 +1,35 @@
+# catalogue.release_dependencies
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
+
+Closed set of selected immutable revisions, including providers, hosts and locations.
+
+**table** · internal · `011_publication`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `revision_id` | `uuid` | no |  | Identifier of an exact immutable revision. |
+| `standalone` | `boolean` | no |  | True when an entity was also independently selected without a listing. |
+
+## Keys and rules
+
+- `release_dependencies_pkey` · `PRIMARY KEY (release_id, revision_id)`
+- `release_dependencies_release_id_fkey` · `FOREIGN KEY (release_id) REFERENCES catalogue.releases(release_id)`
+  - 0..many children to 1 parent · [`table:catalogue.releases`](table-catalogue-releases.md)
+- `release_dependencies_revision_id_fkey` · `FOREIGN KEY (revision_id) REFERENCES cards.entity_revisions(revision_id)`
+  - 0..many children to 1 parent · [`table:cards.entity_revisions`](table-cards-entity-revisions.md)
+- `release_dependencies_pkey` · `CREATE UNIQUE INDEX release_dependencies_pkey ON catalogue.release_dependencies USING btree (release_id, revision_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.release_dependencies FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:api.visibility_set(uuid,text,uuid,boolean,bigint,text)`](routine-api-visibility-set-2d9d6ad222.md), [`routine:catalogue.assert_releasable(catalogue.releases,uuid)`](routine-catalogue-assert-releasable-52dbd4fb25.md), [`routine:catalogue.copy_release(catalogue.releases)`](routine-catalogue-copy-release-11e10d4961.md), [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
+- Target of writes (inferred) · [`routine:catalogue.copy_release(catalogue.releases)`](routine-catalogue-copy-release-11e10d4961.md), [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)

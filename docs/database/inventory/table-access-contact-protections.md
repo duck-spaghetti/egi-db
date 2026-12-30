@@ -26,16 +26,16 @@ Protect credentials and identities. Retain decision history separately from expi
 
 - `contact_protections_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
-- `contact_protections_catalogue_id_origin_id_origin_revision__key` · `UNIQUE NULLS NOT DISTINCT (catalogue_id, origin_id, origin_revision, phone_key)`
 - `contact_protections_pkey` · `PRIMARY KEY (protection_id)`
 - `protection_catalogue` · `FOREIGN KEY (catalogue_id) REFERENCES catalogue.catalogues(catalogue_id)`
   - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
-- `contact_protections_catalogue_id_origin_id_origin_revision__key` · `CREATE UNIQUE INDEX contact_protections_catalogue_id_origin_id_origin_revision__key ON access.contact_protections USING btree (catalogue_id, origin_id, origin_revision, phone_key) NULLS NOT DISTINCT`
 - `contact_protections_pkey` · `CREATE UNIQUE INDEX contact_protections_pkey ON access.contact_protections USING btree (protection_id)`
+- `protection_origin` · `CREATE INDEX protection_origin ON access.contact_protections USING btree (catalogue_id, origin_id, origin_revision)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON access.contact_protections FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md), [`routine:ai.mask(text)`](routine-ai-mask-5ef08d5158.md)
+- Target of reads (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md), [`routine:ai.mask(text)`](routine-ai-mask-5ef08d5158.md), [`routine:api.contact_resolve(uuid,uuid,bigint,text)`](routine-api-contact-resolve-5df165da48.md), [`routine:catalogue.contact_visible(uuid,uuid,text,text,text)`](routine-catalogue-contact-visible-b476830dde.md)
 - Target of references (catalogue) · [`constraint:access.contact_protection_scopes.contact_protection_scopes_protection_id_fkey`](table-access-contact-protection-scopes.md)
+- Target of writes (inferred) · [`routine:api.contact_protect(uuid,uuid,uuid,uuid,bigint,text)`](routine-api-contact-protect-b80f4e4d2d.md)

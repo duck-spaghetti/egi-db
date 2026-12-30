@@ -15,4 +15,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Reads (inferred) · [`table:access.visibility_policies`](table-access-visibility-policies.md)
-- Target of calls (inferred) · [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md)
+- Target of calls (inferred) · [`routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)`](routine-api-report-submit-e416ef1e5a.md), [`routine:catalogue.visible(uuid,uuid)`](routine-catalogue-visible-b68977b35b.md)

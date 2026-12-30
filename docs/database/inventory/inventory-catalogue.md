@@ -6,12 +6,16 @@
 ## Routine
 
 - [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md)
+- [`routine:catalogue.assert_releasable(catalogue.releases,uuid)`](routine-catalogue-assert-releasable-52dbd4fb25.md)
 - [`routine:catalogue.authorize(uuid,text,boolean,uuid,boolean)`](routine-catalogue-authorize-969da21c08.md)
 - [`routine:catalogue.automated(uuid,uuid,uuid,text)`](routine-catalogue-automated-5e424dc598.md)
 - [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md)
 - [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
+- [`routine:catalogue.contact_visible(uuid,uuid,text,text,text)`](routine-catalogue-contact-visible-b476830dde.md)
+- [`routine:catalogue.copy_release(catalogue.releases)`](routine-catalogue-copy-release-11e10d4961.md)
 - [`routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)`](routine-catalogue-corrected-fec44733b7.md)
 - [`routine:catalogue.coverage(uuid,uuid,uuid[])`](routine-catalogue-coverage-486cb13057.md)
+- [`routine:catalogue.identity_group(uuid,uuid)`](routine-catalogue-identity-group-dda051f2c0.md)
 - [`routine:catalogue.input_access(uuid,uuid,boolean)`](routine-catalogue-input-access-921899d9c9.md)
 - [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md)
 - [`routine:catalogue.intake_guard()`](routine-catalogue-intake-guard-792cc804c7.md)
@@ -20,6 +24,7 @@
 - [`routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)`](routine-catalogue-log-43570fb8ab.md)
 - [`routine:catalogue.pairable(uuid[])`](routine-catalogue-pairable-71eb9f47ad.md)
 - [`routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)`](routine-catalogue-pending-2d9ce4e06e.md)
+- [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
 - [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md)
 - [`routine:catalogue.record_withdrawal()`](routine-catalogue-record-withdrawal-2651de1870.md)
 - [`routine:catalogue.refresh_requests(uuid)`](routine-catalogue-refresh-requests-3e1608131c.md)
@@ -32,6 +37,9 @@
 - [`routine:catalogue.signal_change()`](routine-catalogue-signal-change-ebcaff1d78.md)
 - [`routine:catalogue.signal_gap()`](routine-catalogue-signal-gap-af1d18cdfd.md)
 - [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
+- [`routine:catalogue.track_public_change()`](routine-catalogue-track-public-change-ab503b2c17.md)
+- [`routine:catalogue.translation_changed()`](routine-catalogue-translation-changed-3dca99ff82.md)
+- [`routine:catalogue.visible(uuid,uuid)`](routine-catalogue-visible-b68977b35b.md)
 
 ## Schema
 
@@ -41,10 +49,13 @@
 
 - [`sequence:catalogue.assignments_assignment_id_seq`](sequence-catalogue-assignments-assignment-id-seq.md)
 - [`sequence:catalogue.events_event_id_seq`](sequence-catalogue-events-event-id-seq.md)
+- [`sequence:catalogue.public_changes_change_id_seq`](sequence-catalogue-public-changes-change-id-seq.md)
+- [`sequence:catalogue.release_approvals_sequence_seq`](sequence-catalogue-release-approvals-sequence-seq.md)
 - [`sequence:catalogue.verifications_sequence_seq`](sequence-catalogue-verifications-sequence-seq.md)
 
 ## Table
 
+- [`table:catalogue.activations`](table-catalogue-activations.md)
 - [`table:catalogue.active_targets`](table-catalogue-active-targets.md)
 - [`table:catalogue.adoption_members`](table-catalogue-adoption-members.md)
 - [`table:catalogue.adoptions`](table-catalogue-adoptions.md)
@@ -64,7 +75,17 @@
 - [`table:catalogue.match_candidates`](table-catalogue-match-candidates.md)
 - [`table:catalogue.moderation_withdrawals`](table-catalogue-moderation-withdrawals.md)
 - [`table:catalogue.offer_assignments`](table-catalogue-offer-assignments.md)
+- [`table:catalogue.public_changes`](table-catalogue-public-changes.md)
 - [`table:catalogue.public_state`](table-catalogue-public-state.md)
+- [`table:catalogue.release_aliases`](table-catalogue-release-aliases.md)
+- [`table:catalogue.release_approvals`](table-catalogue-release-approvals.md)
+- [`table:catalogue.release_coverage`](table-catalogue-release-coverage.md)
+- [`table:catalogue.release_dependencies`](table-catalogue-release-dependencies.md)
+- [`table:catalogue.release_entries`](table-catalogue-release-entries.md)
+- [`table:catalogue.release_inputs`](table-catalogue-release-inputs.md)
+- [`table:catalogue.release_positions`](table-catalogue-release-positions.md)
+- [`table:catalogue.release_translations`](table-catalogue-release-translations.md)
+- [`table:catalogue.releases`](table-catalogue-releases.md)
 - [`table:catalogue.reports`](table-catalogue-reports.md)
 - [`table:catalogue.resolution_decisions`](table-catalogue-resolution-decisions.md)
 - [`table:catalogue.resolution_members`](table-catalogue-resolution-members.md)

@@ -357,6 +357,14 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.contact_protect(uuid,uuid,uuid,uuid,bigint,text)": [
+      "planned",
+      "Hold the normalized number or uncertain phone family at a specific listing version."
+    ],
+    "routine:api.contact_resolve(uuid,uuid,bigint,text)": [
+      "planned",
+      "Lift one precise hold without affecting newer or independent protections."
+    ],
     "routine:api.create_account(text,text,text,text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -525,6 +533,10 @@
       "planned",
       "Trash or restore a managed ordinary workspace against an expected revision."
     ],
+    "routine:api.public_sequence(uuid)": [
+      "planned",
+      "Read the current global cache generation or exact catalogue public state."
+    ],
     "routine:api.read_invitation(text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -552,6 +564,26 @@
     "routine:api.reissue_invitation(uuid,text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.release_activate(uuid,uuid,uuid,uuid,text)": [
+      "planned",
+      "Switch the public selection once against exact approval, working, privacy and published state."
+    ],
+    "routine:api.release_compare(uuid,uuid,uuid,integer,integer)": [
+      "planned",
+      "Compare listing versions and verification pins across two exact candidates."
+    ],
+    "routine:api.release_freeze(uuid,uuid,bigint,uuid,text,uuid)": [
+      "planned",
+      "Freeze all inputs under a request key or copy an earlier activated release for fresh review."
+    ],
+    "routine:api.release_history(uuid,integer,integer)": [
+      "planned",
+      "Inspect release candidates, decisions and activation facts under catalogue read permission."
+    ],
+    "routine:api.release_review(uuid,uuid,boolean,text,uuid)": [
+      "planned",
+      "Approve or refuse one candidate against the previous decision."
     ],
     "routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)": [
       "planned",
@@ -673,6 +705,10 @@
       "planned",
       "Scoped SQL interface for updated consumers"
     ],
+    "routine:api.visibility_set(uuid,text,uuid,boolean,bigint,text)": [
+      "planned",
+      "Apply or lift a current restriction on a listing, location, address or point."
+    ],
     "routine:api.vocabulary_axes(uuid)": [
       "planned",
       "List exact release and axis identifiers."
@@ -769,6 +805,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.assert_releasable(catalogue.releases,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.authorize(uuid,text,boolean,uuid,boolean)": [
       "internal",
       "Internal operation under the domain owner"
@@ -785,11 +825,23 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.contact_visible(uuid,uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.copy_release(catalogue.releases)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)": [
       "internal",
       "Internal operation under the domain owner"
     ],
     "routine:catalogue.coverage(uuid,uuid,uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.identity_group(uuid,uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -822,6 +874,10 @@
       "Internal operation under the domain owner"
     ],
     "routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pin_work(catalogue.releases)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -870,6 +926,18 @@
       "Internal operation under the domain owner"
     ],
     "routine:catalogue.stage_result(catalogue.adoptions)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.track_public_change()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.translation_changed()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.visible(uuid,uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -1361,6 +1429,10 @@
       "internal",
       "Original assertion or selected source item supporting or disputing a choice."
     ],
+    "table:catalogue.activations": [
+      "internal",
+      "Atomic public selection. Each release can be activated only once."
+    ],
     "table:catalogue.active_targets": [
       "internal",
       "Current release targets used to validate incoming listing reports."
@@ -1437,9 +1509,49 @@
       "internal",
       "Unique current catalogue destination for one source item."
     ],
+    "table:catalogue.public_changes": [
+      "internal",
+      "One committed cache invalidation for publication, withdrawal, intake or privacy."
+    ],
     "table:catalogue.public_state": [
       "internal",
       "Global cache generation. The empty installation has an implicit generation of zero."
+    ],
+    "table:catalogue.release_aliases": [
+      "internal",
+      "Historical identifier resolved to a listing selected in this exact release."
+    ],
+    "table:catalogue.release_approvals": [
+      "internal",
+      "Explicit approval or refusal. Only the latest decision can authorize activation."
+    ],
+    "table:catalogue.release_coverage": [
+      "internal",
+      "Selected eligibility decision for the release and exact boundary."
+    ],
+    "table:catalogue.release_dependencies": [
+      "internal",
+      "Closed set of selected immutable revisions, including providers, hosts and locations."
+    ],
+    "table:catalogue.release_entries": [
+      "internal",
+      "One public candidate service version per catalogue identity."
+    ],
+    "table:catalogue.release_inputs": [
+      "internal",
+      "One adopted preparation and exact selection per release."
+    ],
+    "table:catalogue.release_positions": [
+      "internal",
+      "Reviewed address position per selected site binding."
+    ],
+    "table:catalogue.release_translations": [
+      "internal",
+      "Exact published translation per selected original and target language."
+    ],
+    "table:catalogue.releases": [
+      "internal",
+      "Immutable release candidate and its precise working and policy preconditions."
     ],
     "table:catalogue.reports": [
       "internal",

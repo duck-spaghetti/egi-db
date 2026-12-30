@@ -1,0 +1,38 @@
+# catalogue.release_positions
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
+
+Reviewed address position per selected site binding.
+
+**table** · internal · `011_publication`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `release_id` | `uuid` | no |  | Immutable vocabulary edition. |
+| `listing_id` | `uuid` | no |  | Catalogue-local identity with its own selection history. |
+| `binding_id` | `uuid` | no |  | Service-to-location binding key. Null on a common service fact. |
+| `binding_version` | `uuid` | no |  | Exact binding and overrides, preserved across unrelated service edits. |
+| `address_id` | `uuid` | no |  | Stable address identity inside a location. |
+| `review_id` | `uuid` | no |  | Decision identifier binding a review to an exact candidate. |
+
+## Keys and rules
+
+- `release_positions_pkey` · `PRIMARY KEY (release_id, listing_id, binding_id, address_id)`
+- `release_positions_release_id_listing_id_fkey` · `FOREIGN KEY (release_id, listing_id) REFERENCES catalogue.release_entries(release_id, listing_id)`
+  - 0..many children to 1 parent · [`table:catalogue.release_entries`](table-catalogue-release-entries.md)
+- `release_positions_review_id_fkey` · `FOREIGN KEY (review_id) REFERENCES geo.reviews(review_id)`
+  - 0..many children to 1 parent · [`table:geo.reviews`](table-geo-reviews.md)
+- `release_positions_pkey` · `CREATE UNIQUE INDEX release_positions_pkey ON catalogue.release_positions USING btree (release_id, listing_id, binding_id, address_id)`
+- `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.release_positions FOR EACH ROW EXECUTE FUNCTION access.immutable()`
+  - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+
+## Connections
+
+- Target of reads (inferred) · [`routine:catalogue.copy_release(catalogue.releases)`](routine-catalogue-copy-release-11e10d4961.md)
+- Target of writes (inferred) · [`routine:catalogue.copy_release(catalogue.releases)`](routine-catalogue-copy-release-11e10d4961.md), [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)

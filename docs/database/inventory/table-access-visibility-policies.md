@@ -40,4 +40,5 @@ Protect credentials and identities. Retain decision history separately from expi
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:access.visibility_policies_policy_id_seq`](sequence-access-visibility-policies-policy-id-seq.md)
-- Target of reads (inferred) · [`routine:access.hidden(uuid,text,uuid)`](routine-access-hidden-c06bf960ff.md)
+- Target of reads (inferred) · [`routine:access.hidden(uuid,text,uuid)`](routine-access-hidden-c06bf960ff.md), [`routine:catalogue.visible(uuid,uuid)`](routine-catalogue-visible-b68977b35b.md)
+- Target of writes (inferred) · [`routine:api.visibility_set(uuid,text,uuid,boolean,bigint,text)`](routine-api-visibility-set-2d9d6ad222.md)

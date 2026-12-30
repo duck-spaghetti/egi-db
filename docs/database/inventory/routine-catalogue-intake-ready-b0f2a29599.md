@@ -15,4 +15,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Reads (inferred) · [`table:catalogue.entries`](table-catalogue-entries.md), [`table:catalogue.reports`](table-catalogue-reports.md), [`table:preparation.item_versions`](table-preparation-item-versions.md), [`table:preparation.preparations`](table-preparation-preparations.md)
-- Target of calls (inferred) · [`routine:catalogue.intake_guard()`](routine-catalogue-intake-guard-792cc804c7.md)
+- Target of calls (inferred) · [`routine:catalogue.assert_releasable(catalogue.releases,uuid)`](routine-catalogue-assert-releasable-52dbd4fb25.md), [`routine:catalogue.intake_guard()`](routine-catalogue-intake-guard-792cc804c7.md)

@@ -31,4 +31,5 @@ Keep adopted vocabulary versions and referenced assignments.
 
 ## Connections
 
+- Target of reads (inferred) · [`routine:catalogue.assert_releasable(catalogue.releases,uuid)`](routine-catalogue-assert-releasable-52dbd4fb25.md)
 - Target of writes (inferred) · [`routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)`](routine-cards-save-8f2f06b62b.md)

@@ -44,3 +44,19 @@ Working changes and public activations have separate counters.
 The receipt owns entries and a single review history. A decision about a
 report and a saved correction have different identifiers and can be traced
 independently. Publication is a separate operation.
+## One public version
+
+```mermaid
+erDiagram
+    CATALOGUE ||--o{ RELEASE : freezes
+    RELEASE ||--|{ RELEASE_INPUT : selects
+    RELEASE ||--o{ RELEASE_ENTRY : presents
+    LISTING_VERSION ||--o{ RELEASE_ENTRY : describes
+    RELEASE ||--o{ RELEASE_APPROVAL : receives
+    RELEASE ||--o| ACTIVATION : publishes
+```
+
+[Freeze, approve, activate or restore](../contracts/publication.md). The
+release keeps all exact selections, including a version without services.
+The catalogue has a single active pointer. Late restrictions apply to every
+read, even when a moderator restores an older release.

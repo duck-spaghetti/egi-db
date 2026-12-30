@@ -31,5 +31,6 @@ Protect credentials and identities. Retain decision history separately from expi
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md)
+- Target of reads (inferred) · [`routine:access.contact_allowed(uuid,uuid,text,text,text)`](routine-access-contact-allowed-a413e106d0.md), [`routine:api.contact_resolve(uuid,uuid,bigint,text)`](routine-api-contact-resolve-5df165da48.md)
 - Target of references (catalogue) · [`constraint:access.contact_protection_resolutions.contact_protection_resolutions_scope_id_fkey`](table-access-contact-protection-resolutions.md)
+- Target of writes (inferred) · [`routine:api.contact_protect(uuid,uuid,uuid,uuid,bigint,text)`](routine-api-contact-protect-b80f4e4d2d.md)

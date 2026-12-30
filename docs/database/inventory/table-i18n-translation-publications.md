@@ -42,6 +42,6 @@ Retain the original text. Obsolete translations cannot silently replace a new so
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:i18n.resolve(uuid,uuid,text,uuid)`](routine-i18n-resolve-0544ae124f.md)
-- Target of references (catalogue) · [`constraint:i18n.translation_heads.translation_heads_catalogue_id_content_id_language_publica_fkey`](table-i18n-translation-heads.md)
+- Target of reads (inferred) · [`routine:catalogue.translation_changed()`](routine-catalogue-translation-changed-3dca99ff82.md), [`routine:i18n.resolve(uuid,uuid,text,uuid)`](routine-i18n-resolve-0544ae124f.md)
+- Target of references (catalogue) · [`constraint:catalogue.release_translations.release_translations_catalogue_id_content_id_language_publ_fkey`](table-catalogue-release-translations.md), [`constraint:i18n.translation_heads.translation_heads_catalogue_id_content_id_language_publica_fkey`](table-i18n-translation-heads.md)
 - Target of writes (inferred) · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md)

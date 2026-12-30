@@ -45,4 +45,6 @@ Keep historical selection and decisions. Recheck current visibility on every out
 ## Connections
 
 - Target of owned by (catalogue) · [`sequence:catalogue.verifications_sequence_seq`](sequence-catalogue-verifications-sequence-seq.md)
+- Target of reads (inferred) · [`routine:catalogue.assert_releasable(catalogue.releases,uuid)`](routine-catalogue-assert-releasable-52dbd4fb25.md), [`routine:catalogue.pin_work(catalogue.releases)`](routine-catalogue-pin-work-7bc720264f.md)
+- Target of references (catalogue) · [`constraint:catalogue.release_entries.release_entries_verification_id_fkey`](table-catalogue-release-entries.md)
 - Target of writes (inferred) · [`routine:api.verify_listing(uuid,uuid,uuid,text,text,text,timestamp with time zone)`](routine-api-verify-listing-9228dd68a6.md)

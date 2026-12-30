@@ -555,8 +555,7 @@ CREATE TABLE access.contact_protections (
     catalogue_id uuid NOT NULL, origin_id uuid NOT NULL, origin_revision uuid NOT NULL,
     phone_key text,
     actor_id uuid NOT NULL REFERENCES access.actors,
-    created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-    UNIQUE NULLS NOT DISTINCT (catalogue_id,origin_id,origin_revision,phone_key)
+    created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE TABLE access.contact_protection_scopes (
     scope_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -662,7 +661,7 @@ RETURNS boolean LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
         LEFT JOIN access.contact_protection_resolutions r USING(scope_id)
         WHERE s.subject_id=subject AND p.catalogue_id=catalogue AND r.scope_id IS NULL
           AND (p.phone_key=ANY(access.protection_contact_keys(channel,val,label))
-               OR (p.phone_key IS NULL AND channel IN ('phone','whatsapp','other'))
+               OR (p.phone_key IS NULL AND channel IN ('phone','whatsapp','other','fax','sms'))
                OR access.protection_phone_uncertain(channel,val,label)))
 $$;
 
