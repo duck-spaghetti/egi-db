@@ -620,6 +620,13 @@ GRANT EXECUTE ON FUNCTION api.address_status,api.address_lookup,api.address_sugg
     api.territories TO egi_reference_writer,egi_map_reader,egi_app_editor,egi_importer;
 GRANT EXECUTE ON FUNCTION api.territory_save TO egi_reference_writer,egi_app_editor;
 
+CREATE TABLE i18n.languages (
+    code text PRIMARY KEY CHECK(code ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$' AND length(code)<=35),
+    native_name text NOT NULL CHECK(access.has_text(native_name)),
+    english_name text NOT NULL CHECK(access.has_text(english_name)),
+    direction text NOT NULL CHECK(direction IN ('ltr','rtl')),
+    actor_id uuid NOT NULL REFERENCES access.actors
+);
 -- One bundle contains the complete immutable vocabulary revision, axis
 -- memberships, term revisions and exact source mappings for this release.
 CREATE TABLE taxonomy.vocabularies (
@@ -639,6 +646,18 @@ CREATE TABLE taxonomy.terms (
     UNIQUE (axis_id,code),
     UNIQUE (axis_id,term_id)
 );
+CREATE TABLE i18n.content_units (
+    content_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    entity_id uuid,
+    term_id uuid REFERENCES taxonomy.terms,
+    field text NOT NULL CHECK(access.has_text(field)),
+    language text NOT NULL REFERENCES i18n.languages,
+    original text NOT NULL CHECK(access.has_text(original)),
+    digest text NOT NULL,
+    CHECK (num_nonnulls(entity_id,term_id)=1 AND (field='term_label')=(term_id IS NOT NULL))
+);
+CREATE UNIQUE INDEX one_original ON i18n.content_units(coalesce(entity_id,term_id),field,language,digest);
+
 CREATE TABLE taxonomy.releases (
     release_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     vocabulary_id uuid NOT NULL REFERENCES taxonomy.vocabularies,
@@ -661,6 +680,7 @@ CREATE TABLE taxonomy.term_revisions (
     axis_id uuid NOT NULL,
     term_id uuid NOT NULL,
     label text NOT NULL CHECK(access.has_text(label)),
+    label_content_id uuid REFERENCES i18n.content_units,
     definition text,
     valid_from date,
     valid_to date,
@@ -714,8 +734,10 @@ BEGIN
         PERFORM access.check_version(prior.body=p_body AND prior.parent IS NOT DISTINCT FROM p_base);
         RETURN prior.release_id;
     END IF;
-    PERFORM access.check_input(access.shape(p_body,ARRAY['name','axes']) AND jsonb_typeof(p_body->'axes')='array'
+    PERFORM access.check_input(access.shape(p_body,ARRAY['name','axes'],ARRAY['original_language']) AND jsonb_typeof(p_body->'axes')='array'
         AND jsonb_array_length(p_body->'axes')>0,'missing_axes');
+    PERFORM access.check_input(NOT p_body?'original_language' OR EXISTS(
+        SELECT FROM i18n.languages WHERE code=p_body->>'original_language'),'unregistered_term_language');
     INSERT INTO taxonomy.releases(vocabulary_id,version,parent,name,body,actor_id)
         VALUES(vocab,p_version,p_base,p_body->>'name',p_body,who) RETURNING release_id INTO edition;
     FOR axis_body IN SELECT value FROM jsonb_array_elements(p_body->'axes') LOOP
@@ -729,8 +751,11 @@ BEGIN
         INSERT INTO taxonomy.release_axes VALUES(edition,axis,axis_body->>'label');
         INSERT INTO taxonomy.terms(axis_id,code)
             SELECT axis,t->>'code' FROM jsonb_array_elements(axis_body->'terms') t ON CONFLICT DO NOTHING;
-        INSERT INTO taxonomy.term_revisions
-            SELECT edition,axis,k.term_id,t->>'label',t->>'definition',(t->>'from')::date,(t->>'until')::date
+        INSERT INTO taxonomy.term_revisions(release_id,axis_id,term_id,label,label_content_id,definition,valid_from,valid_to)
+            SELECT edition,axis,k.term_id,t->>'label',
+                CASE WHEN p_body?'original_language' THEN
+                    i18n.unit(k.term_id,'term_label',p_body->>'original_language',t->>'label') END,
+                t->>'definition',(t->>'from')::date,(t->>'until')::date
             FROM jsonb_array_elements(axis_body->'terms') t
             JOIN taxonomy.terms k ON k.axis_id=axis AND k.code=t->>'code';
         FOR child IN
@@ -802,44 +827,30 @@ GRANT EXECUTE ON FUNCTION api.vocabulary_release TO egi_reference_writer;
 GRANT EXECUTE ON FUNCTION api.vocabulary_axes,api.vocabulary_terms,api.vocabulary_mapping
     TO egi_reference_writer,egi_app_editor,egi_importer;
 
-CREATE TABLE i18n.languages (
-    code text PRIMARY KEY CHECK(code ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$' AND length(code)<=35),
-    native_name text NOT NULL CHECK(access.has_text(native_name)),
-    english_name text NOT NULL CHECK(access.has_text(english_name)),
-    direction text NOT NULL CHECK(direction IN ('ltr','rtl')),
-    actor_id uuid NOT NULL REFERENCES access.actors
-);
-CREATE TABLE i18n.content_units (
-    content_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    entity_id uuid NOT NULL,
-    field text NOT NULL CHECK(access.has_text(field)),
-    language text NOT NULL REFERENCES i18n.languages,
-    original text NOT NULL CHECK(access.has_text(original)),
-    digest text NOT NULL,
-    UNIQUE (entity_id,field,language,digest)
-);
--- The scoped worklist is refreshed explicitly at listing selection. An
--- old translation remains readable by publication ID in its pinned release.
+-- One task per selected original, even when several services share it.
+-- Prior releases retain the exact approved publication they selected.
 CREATE TABLE i18n.translation_update_requests (
     catalogue_id uuid NOT NULL,
-    listing_id uuid NOT NULL,
     content_id uuid NOT NULL REFERENCES i18n.content_units,
-    PRIMARY KEY (catalogue_id,listing_id,content_id)
+    PRIMARY KEY (catalogue_id,content_id)
 );
-CREATE INDEX translation_scope ON i18n.translation_update_requests(catalogue_id,content_id);
 CREATE TABLE i18n.translations (
     translation_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     catalogue_id uuid NOT NULL,
     content_id uuid NOT NULL REFERENCES i18n.content_units,
     language text NOT NULL REFERENCES i18n.languages,
     translated text NOT NULL CHECK(access.has_text(translated)),
-    origin text NOT NULL CHECK(origin IN ('human','ai')),
+    origin text NOT NULL CHECK(origin IN ('human','ai','ai_verified')),
     model text,
+    previous_id uuid,
     actor_id uuid NOT NULL REFERENCES access.actors,
     reason text NOT NULL CHECK(access.has_text(reason)),
     created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
     UNIQUE (catalogue_id,content_id,language,translation_id),
-    CHECK ((origin='human' AND model IS NULL) OR (origin='ai' AND access.has_text(model)))
+    FOREIGN KEY (catalogue_id,content_id,language,previous_id)
+        REFERENCES i18n.translations(catalogue_id,content_id,language,translation_id),
+    CHECK (origin<>'ai_verified' OR previous_id IS NOT NULL),
+    CHECK ((origin='human' AND model IS NULL) OR (origin IN ('ai','ai_verified') AND access.has_text(model)))
 );
 CREATE TABLE i18n.translation_reviews (
     review_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -904,10 +915,11 @@ CREATE FUNCTION i18n.unit(entity uuid,path text,lang text,value text) RETURNS uu
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 DECLARE result uuid; fingerprint text:=access.digest(to_jsonb(value));
 BEGIN
-    INSERT INTO i18n.content_units(entity_id,field,language,original,digest)
-        VALUES(entity,path,lang,value,fingerprint) ON CONFLICT DO NOTHING;
+    INSERT INTO i18n.content_units(entity_id,term_id,field,language,original,digest)
+        VALUES(CASE WHEN path<>'term_label' THEN entity END,CASE WHEN path='term_label' THEN entity END,
+            path,lang,value,fingerprint) ON CONFLICT DO NOTHING;
     SELECT content_id INTO result FROM i18n.content_units
-        WHERE entity_id=entity AND field=path AND language=lang AND digest=fingerprint AND original=value;
+        WHERE coalesce(entity_id,term_id)=entity AND field=path AND language=lang AND digest=fingerprint AND original=value;
     PERFORM access.check_version(result IS NOT NULL);
     RETURN result;
 END $$;
@@ -921,15 +933,26 @@ BEGIN
 END $$;
 
 CREATE FUNCTION api.translation_propose(p_catalogue uuid,p_content uuid,p_language text,p_text text,
-    p_origin text,p_model text,p_reason text) RETURNS uuid
+    p_origin text,p_model text,p_reason text,p_previous uuid DEFAULT NULL) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
 DECLARE who uuid:=access.need('catalogue',p_catalogue,'edit'); result uuid;
 BEGIN
     PERFORM i18n.require_target(p_catalogue,p_content);
     PERFORM access.check_input(EXISTS(SELECT FROM i18n.content_units WHERE content_id=p_content
         AND language<>p_language),'same_language');
-    INSERT INTO i18n.translations(catalogue_id,content_id,language,translated,origin,model,actor_id,reason)
-        VALUES(p_catalogue,p_content,p_language,p_text,p_origin,p_model,who,p_reason)
+    IF p_origin='ai_verified' THEN
+        PERFORM access.need('catalogue',p_catalogue,'verify');
+        PERFORM access.check_input(EXISTS(SELECT FROM i18n.translations t
+            WHERE t.translation_id=p_previous AND t.catalogue_id=p_catalogue AND t.content_id=p_content
+                AND t.language=p_language AND t.origin IN ('ai','ai_verified') AND t.model=p_model),
+            'verified_ai_requires_origin');
+    ELSIF p_previous IS NOT NULL THEN
+        PERFORM access.check_version(EXISTS(SELECT FROM i18n.translations t
+            WHERE t.translation_id=p_previous AND t.catalogue_id=p_catalogue AND t.content_id=p_content
+                AND t.language=p_language));
+    END IF;
+    INSERT INTO i18n.translations(catalogue_id,content_id,language,translated,origin,model,previous_id,actor_id,reason)
+        VALUES(p_catalogue,p_content,p_language,p_text,p_origin,p_model,p_previous,who,p_reason)
         RETURNING translation_id INTO result;
     RETURN result;
 END $$;
@@ -988,12 +1011,13 @@ BEGIN
     PERFORM access.check_input(p_limit BETWEEN 1 AND 500 AND p_offset>=0 AND
         EXISTS(SELECT FROM i18n.languages WHERE code=p_language),'invalid_translation_page');
     RETURN QUERY
-        SELECT jsonb_build_object('content_id',u.content_id,'entity_id',u.entity_id,'field',u.field,
+        SELECT jsonb_build_object('content_id',u.content_id,'entity_id',u.entity_id,'term_id',u.term_id,'field',u.field,
             'original',u.original,'language',u.language,'target',p_language,'published',h.publication_id,
             'value',i18n.resolve(p_catalogue,u.content_id,p_language,h.publication_id),
             'status',CASE WHEN h.publication_id IS NOT NULL THEN 'complete'
                 WHEN EXISTS(SELECT FROM i18n.content_units v JOIN i18n.translation_heads prev USING(content_id)
-                    WHERE v.entity_id=u.entity_id AND v.field=u.field AND prev.language=p_language
+                    WHERE coalesce(v.entity_id,v.term_id)=coalesce(u.entity_id,u.term_id)
+                    AND v.field=u.field AND prev.language=p_language
                     AND prev.catalogue_id=p_catalogue) THEN 'stale' ELSE 'open' END,
             'proposals',coalesce((SELECT jsonb_agg(to_jsonb(t)||jsonb_build_object('review',to_jsonb(r))
                 ORDER BY t.created_at,t.translation_id) FROM i18n.translations t
@@ -1003,7 +1027,7 @@ BEGIN
             AND h.language=p_language AND h.content_id=u.content_id
         WHERE u.language<>p_language AND EXISTS(SELECT FROM i18n.translation_update_requests q
             WHERE q.catalogue_id=p_catalogue AND q.content_id=u.content_id)
-        ORDER BY u.entity_id,u.field,u.content_id LIMIT p_limit OFFSET p_offset;
+        ORDER BY coalesce(u.entity_id,u.term_id),u.field,u.content_id LIMIT p_limit OFFSET p_offset;
 END $$;
 
 GRANT EXECUTE ON FUNCTION api.register_language TO egi_reference_writer,egi_app_editor;
@@ -1116,6 +1140,7 @@ COMMENT ON COLUMN taxonomy.term_revisions.release_id IS 'Immutable vocabulary ed
 COMMENT ON COLUMN taxonomy.term_revisions.axis_id IS 'Exact classification dimension within a vocabulary.';
 COMMENT ON COLUMN taxonomy.term_revisions.term_id IS 'Stable term identifier within an axis.';
 COMMENT ON COLUMN taxonomy.term_revisions.label IS 'Human-readable label as supplied.';
+COMMENT ON COLUMN taxonomy.term_revisions.label_content_id IS 'Exact original term label. Null for a bundle without a declared source language.';
 COMMENT ON COLUMN taxonomy.term_revisions.definition IS 'Optional definition of the term in this edition.';
 COMMENT ON COLUMN taxonomy.term_revisions.valid_from IS 'Inclusive first effective date. Null for an open start.';
 COMMENT ON COLUMN taxonomy.term_revisions.valid_to IS 'Exclusive upper date. Null for an open end.';
@@ -1137,16 +1162,16 @@ COMMENT ON COLUMN i18n.languages.native_name IS 'Language name in its own script
 COMMENT ON COLUMN i18n.languages.english_name IS 'Language name in English.';
 COMMENT ON COLUMN i18n.languages.direction IS 'Reading direction for displaying the resolved text.';
 COMMENT ON COLUMN i18n.languages.actor_id IS 'Human or registered service actor responsible for this action.';
-COMMENT ON TABLE i18n.content_units IS 'One original version of a field in one language for one entity.';
+COMMENT ON TABLE i18n.content_units IS 'One exact original in its source language for an entity field or a term label.';
 COMMENT ON COLUMN i18n.content_units.content_id IS 'Original wording identity shared by unchanged revisions of one field.';
-COMMENT ON COLUMN i18n.content_units.entity_id IS 'Stable typed entity, independent of the selected revision.';
+COMMENT ON COLUMN i18n.content_units.entity_id IS 'Stable typed entity independently of its revision. Null for a term label.';
+COMMENT ON COLUMN i18n.content_units.term_id IS 'Stable vocabulary term. Null for entity text. Exactly one of term_id and entity_id identifies the original.';
 COMMENT ON COLUMN i18n.content_units.field IS 'Field path within the described entity.';
 COMMENT ON COLUMN i18n.content_units.language IS 'Registered language code for the wording.';
 COMMENT ON COLUMN i18n.content_units.original IS 'Untranslated original field value.';
 COMMENT ON COLUMN i18n.content_units.digest IS 'SHA-256 of canonical JSONB text in UTF-8.';
-COMMENT ON TABLE i18n.translation_update_requests IS 'Current listing fields to check for missing or stale translations.';
+COMMENT ON TABLE i18n.translation_update_requests IS 'Selected entity fields and adopted term labels with translation work in this catalogue.';
 COMMENT ON COLUMN i18n.translation_update_requests.catalogue_id IS 'Local catalogue identity. A reference does not confer access.';
-COMMENT ON COLUMN i18n.translation_update_requests.listing_id IS 'Catalogue-local identity with its own selection history.';
 COMMENT ON COLUMN i18n.translation_update_requests.content_id IS 'Original wording identity shared by unchanged revisions of one field.';
 COMMENT ON TABLE i18n.translations IS 'A human or machine candidate for an exact original in one catalogue.';
 COMMENT ON COLUMN i18n.translations.translation_id IS 'Exact proposed wording in the target language.';
@@ -1154,7 +1179,8 @@ COMMENT ON COLUMN i18n.translations.catalogue_id IS 'Local catalogue identity. A
 COMMENT ON COLUMN i18n.translations.content_id IS 'Original wording identity shared by unchanged revisions of one field.';
 COMMENT ON COLUMN i18n.translations.language IS 'Registered language code for the wording.';
 COMMENT ON COLUMN i18n.translations.translated IS 'Exact proposed translation.';
-COMMENT ON COLUMN i18n.translations.origin IS 'Declared human or AI production. Review never changes origin.';
+COMMENT ON COLUMN i18n.translations.origin IS 'Human, AI or linguistically verified AI wording. Editorial approval alone never changes this class.';
+COMMENT ON COLUMN i18n.translations.previous_id IS 'Preceding candidate for the same catalogue, original and language. Required for linguistic verification of AI wording.';
 COMMENT ON COLUMN i18n.translations.model IS 'Provider model identifier for machine work. Absent for human authorship.';
 COMMENT ON COLUMN i18n.translations.actor_id IS 'Human or registered service actor responsible for this action.';
 COMMENT ON COLUMN i18n.translations.reason IS 'Rationale supplied by the responsible actor.';

@@ -250,10 +250,18 @@ CREATE FUNCTION catalogue.taxonomy(ctx jsonb,rev uuid) RETURNS jsonb
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
     WITH at(day) AS (SELECT ((ctx->>'instant')::timestamptz AT TIME ZONE 'Europe/Rome')::date)
     SELECT coalesce(jsonb_agg(jsonb_build_object('axis_id',t.axis_id,'axis',a.code,'term_id',t.term_id,
-        'code',k.code,'label',t.label,'release_id',t.release_id) ORDER BY a.code,k.code),'[]')
+        'code',k.code,'label',coalesce(w.wording->>'text',t.label),'wording',w.wording,
+        'release_id',t.release_id) ORDER BY a.code,k.code),'[]')
         FROM taxonomy.assignments x JOIN taxonomy.term_revisions t USING(release_id,axis_id,term_id)
         JOIN taxonomy.terms k USING(axis_id,term_id) JOIN taxonomy.axes a ON a.axis_id=t.axis_id
-        JOIN catalogue.taxonomy_adoptions p ON p.axis_id=t.axis_id AND p.release_id=t.release_id CROSS JOIN at
+        JOIN catalogue.taxonomy_adoptions p ON p.axis_id=t.axis_id AND p.release_id=t.release_id
+        LEFT JOIN catalogue.release_translations frozen ON frozen.release_id=(ctx->>'release_id')::uuid
+            AND frozen.content_id=t.label_content_id AND frozen.language=ctx->>'language'
+        LEFT JOIN i18n.translation_heads working ON ctx->>'release_id' IS NULL
+            AND working.catalogue_id=(ctx->>'catalogue_id')::uuid
+            AND working.content_id=t.label_content_id AND working.language=ctx->>'language'
+        CROSS JOIN LATERAL (SELECT i18n.resolve((ctx->>'catalogue_id')::uuid,t.label_content_id,ctx->>'language',
+            coalesce(frozen.publication_id,working.publication_id)) AS wording) w CROSS JOIN at
         WHERE x.revision_id=rev AND p.configuration_id=(ctx->>'configuration_id')::uuid
             AND p.valid_from<=day AND p.valid_to>day AND (t.valid_from IS NULL OR t.valid_from<=day)
             AND (t.valid_to IS NULL OR t.valid_to>day)

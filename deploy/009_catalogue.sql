@@ -135,8 +135,8 @@ CREATE TABLE catalogue.listing_versions (
 );
 ALTER TABLE catalogue.listings ADD CONSTRAINT listing_head FOREIGN KEY(listing_id,head)
     REFERENCES catalogue.listing_versions(listing_id,listing_version) DEFERRABLE INITIALLY DEFERRED;
-ALTER TABLE i18n.translation_update_requests ADD CONSTRAINT requested_listing FOREIGN KEY(catalogue_id,listing_id)
-    REFERENCES catalogue.listings(catalogue_id,listing_id) DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE i18n.translation_update_requests ADD CONSTRAINT requested_catalogue FOREIGN KEY(catalogue_id)
+    REFERENCES catalogue.catalogues DEFERRABLE INITIALLY DEFERRED;
 
 CREATE TABLE catalogue.support (
     listing_version uuid NOT NULL REFERENCES catalogue.listing_versions,
@@ -361,6 +361,7 @@ BEGIN
         WHERE configuration_id=config AND a.valid_from<b.valid_from AND a.valid_to>b.valid_from),
         'overlapping_axis_releases');
     UPDATE catalogue.catalogues SET configuration_id=config WHERE catalogue_id=p_catalogue;
+    PERFORM catalogue.refresh_requests(p_catalogue);
     RETURN catalogue.log(p_catalogue,who,'settings',p_reason,jsonb_build_object('configuration_id',config));
 END $$;
 
@@ -884,10 +885,14 @@ CREATE FUNCTION catalogue.refresh_requests(cid uuid) RETURNS void
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
 BEGIN
     DELETE FROM i18n.translation_update_requests WHERE catalogue_id=cid;
-    INSERT INTO i18n.translation_update_requests
-        SELECT DISTINCT cid,x.listing_id,u.content_id FROM catalogue.shared_entities x
-        JOIN i18n.revision_content_links u USING(revision_id)
-        WHERE x.catalogue_id=cid AND x.listing_id IS NOT NULL;
+    INSERT INTO i18n.translation_update_requests(catalogue_id,content_id)
+        SELECT cid,u.content_id FROM catalogue.shared_entities x
+        JOIN i18n.revision_content_links u USING(revision_id) WHERE x.catalogue_id=cid
+        UNION
+        SELECT cid,t.label_content_id FROM catalogue.catalogues c
+        JOIN catalogue.taxonomy_adoptions a USING(configuration_id)
+        JOIN taxonomy.term_revisions t USING(axis_id,release_id)
+        WHERE c.catalogue_id=cid AND t.label_content_id IS NOT NULL;
 END $$;
 
 CREATE FUNCTION catalogue.install_group(cid uuid,who uuid,lid uuid,rev uuid,pins uuid[],former uuid[],note text)

@@ -23,8 +23,9 @@ A candidate text remains private until reviewed, published and selected for the 
 | `content_id` | `uuid` | no |  | Original wording identity shared by unchanged revisions of one field. |
 | `language` | `text` | no |  | Registered language code for the wording. |
 | `translated` | `text` | no |  | Exact proposed translation. |
-| `origin` | `text` | no |  | Declared human or AI production. Review never changes origin. |
+| `origin` | `text` | no |  | Human, AI or linguistically verified AI wording. Editorial approval alone never changes this class. |
 | `model` | `text` | yes |  | Provider model identifier for machine work. Absent for human authorship. |
+| `previous_id` | `uuid` | yes |  | Preceding candidate for the same catalogue, original and language. Required for linguistic verification of AI wording. |
 | `actor_id` | `uuid` | no |  | Human or registered service actor responsible for this action. |
 | `reason` | `text` | no |  | Rationale supplied by the responsible actor. |
 | `created_at` | `timestamp with time zone` | no | clock_timestamp() | Time the row was recorded, as an absolute instant. |
@@ -35,13 +36,16 @@ A candidate text remains private until reviewed, published and selected for the 
   - 0..many children to 1 parent · [`table:catalogue.catalogues`](table-catalogue-catalogues.md)
 - `translations_actor_id_fkey` · `FOREIGN KEY (actor_id) REFERENCES access.actors(actor_id)`
   - 0..many children to 1 parent · [`table:access.actors`](table-access-actors.md)
+- `translations_catalogue_id_content_id_language_previous_id_fkey` · `FOREIGN KEY (catalogue_id, content_id, language, previous_id) REFERENCES i18n.translations(catalogue_id, content_id, language, translation_id)`
+  - 0..many children to 0..1 parent · [`table:i18n.translations`](table-i18n-translations.md)
 - `translations_catalogue_id_content_id_language_translation_i_key` · `UNIQUE (catalogue_id, content_id, language, translation_id)`
-- `translations_check` · `CHECK ((((origin = 'human'::text) AND (model IS NULL)) OR ((origin = 'ai'::text) AND access.has_text(model))))`
+- `translations_check` · `CHECK (((origin <> 'ai_verified'::text) OR (previous_id IS NOT NULL)))`
+- `translations_check1` · `CHECK ((((origin = 'human'::text) AND (model IS NULL)) OR ((origin = ANY (ARRAY['ai'::text, 'ai_verified'::text])) AND access.has_text(model))))`
 - `translations_content_id_fkey` · `FOREIGN KEY (content_id) REFERENCES i18n.content_units(content_id)`
   - 0..many children to 1 parent · [`table:i18n.content_units`](table-i18n-content-units.md)
 - `translations_language_fkey` · `FOREIGN KEY (language) REFERENCES i18n.languages(code)`
   - 0..many children to 1 parent · [`table:i18n.languages`](table-i18n-languages.md)
-- `translations_origin_check` · `CHECK ((origin = ANY (ARRAY['human'::text, 'ai'::text])))`
+- `translations_origin_check` · `CHECK ((origin = ANY (ARRAY['human'::text, 'ai'::text, 'ai_verified'::text])))`
 - `translations_pkey` · `PRIMARY KEY (translation_id)`
 - `translations_reason_check` · `CHECK (access.has_text(reason))`
 - `translations_translated_check` · `CHECK (access.has_text(translated))`
@@ -54,12 +58,12 @@ A candidate text remains private until reviewed, published and selected for the 
 
 Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
 
-- Read · [`routine:api.catalogue_detail(jsonb,uuid,uuid,jsonb)`](routine-api-catalogue-detail-0904ebb713.md), [`routine:api.catalogue_export(jsonb,jsonb)`](routine-api-catalogue-export-123e863524.md), [`routine:api.catalogue_facets(jsonb,jsonb)`](routine-api-catalogue-facets-d8714f2ac9.md), [`routine:api.catalogue_field_evidence(jsonb,uuid,uuid,uuid,text)`](routine-api-catalogue-field-evidence-6559d6c911.md), [`routine:api.catalogue_header(jsonb,jsonb)`](routine-api-catalogue-header-eabdbb425e.md), [`routine:api.catalogue_lineage(jsonb,uuid,uuid)`](routine-api-catalogue-lineage-e1838fccba.md), [`routine:api.catalogue_opening(jsonb,uuid,uuid,text,uuid,boolean)`](routine-api-catalogue-opening-5c683427c9.md), [`routine:api.catalogue_rows(jsonb,jsonb,integer,integer,text)`](routine-api-catalogue-rows-646098cfdf.md), [`routine:api.catalogue_supplements(jsonb,uuid[])`](routine-api-catalogue-supplements-7d05067a97.md), [`routine:api.hsds_rows(jsonb,text,integer,integer)`](routine-api-hsds-rows-7539d9c7e7.md), [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md)
-- Write · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text)`](routine-api-translation-propose-50523310fb.md)
+- Read · [`routine:api.catalogue_detail(jsonb,uuid,uuid,jsonb)`](routine-api-catalogue-detail-0904ebb713.md), [`routine:api.catalogue_export(jsonb,jsonb)`](routine-api-catalogue-export-123e863524.md), [`routine:api.catalogue_facets(jsonb,jsonb)`](routine-api-catalogue-facets-d8714f2ac9.md), [`routine:api.catalogue_field_evidence(jsonb,uuid,uuid,uuid,text)`](routine-api-catalogue-field-evidence-6559d6c911.md), [`routine:api.catalogue_header(jsonb,jsonb)`](routine-api-catalogue-header-eabdbb425e.md), [`routine:api.catalogue_lineage(jsonb,uuid,uuid)`](routine-api-catalogue-lineage-e1838fccba.md), [`routine:api.catalogue_opening(jsonb,uuid,uuid,text,uuid,boolean)`](routine-api-catalogue-opening-5c683427c9.md), [`routine:api.catalogue_rows(jsonb,jsonb,integer,integer,text)`](routine-api-catalogue-rows-646098cfdf.md), [`routine:api.catalogue_supplements(jsonb,uuid[])`](routine-api-catalogue-supplements-7d05067a97.md), [`routine:api.hsds_rows(jsonb,text,integer,integer)`](routine-api-hsds-rows-7539d9c7e7.md), [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)`](routine-api-translation-propose-84ada4752a.md), [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md)
+- Write · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)`](routine-api-translation-propose-84ada4752a.md)
 
 ## Connections
 
 - Target of mentions (inferred) · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md)
-- Target of reads (inferred) · [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md), [`routine:i18n.resolve(uuid,uuid,text,uuid)`](routine-i18n-resolve-0544ae124f.md)
-- Target of references (catalogue) · [`constraint:i18n.translation_publications.translation_publications_catalogue_id_content_id_language__fkey`](table-i18n-translation-publications.md), [`constraint:i18n.translation_reviews.translation_reviews_translation_id_fkey`](table-i18n-translation-reviews.md)
-- Target of writes (inferred) · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text)`](routine-api-translation-propose-50523310fb.md)
+- Target of reads (inferred) · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)`](routine-api-translation-propose-84ada4752a.md), [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md), [`routine:api.translation_worklist(uuid,text,integer,integer)`](routine-api-translation-worklist-7582d229b7.md), [`routine:i18n.resolve(uuid,uuid,text,uuid)`](routine-i18n-resolve-0544ae124f.md)
+- Target of references (catalogue) · [`constraint:i18n.translation_publications.translation_publications_catalogue_id_content_id_language__fkey`](table-i18n-translation-publications.md), [`constraint:i18n.translation_reviews.translation_reviews_translation_id_fkey`](table-i18n-translation-reviews.md), [`constraint:i18n.translations.translations_catalogue_id_content_id_language_previous_id_fkey`](table-i18n-translations.md)
+- Target of writes (inferred) · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)`](routine-api-translation-propose-84ada4752a.md)

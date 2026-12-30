@@ -61,7 +61,8 @@ and identify filtering, projection and estimated coordinates downstream.
 ## Vocabulary versions
 
 ```sql
-SELECT api.vocabulary_release('needs','1','{"name":"Needs","axes":[
+SELECT api.register_language('it','Italiano','Italian','ltr');
+SELECT api.vocabulary_release('needs','1','{"name":"Needs","original_language":"it","axes":[
   {"code":"needs","label":"Needs","terms":[{"code":"care","label":"Cura"},
     {"code":"food","label":"Pasti","broader":["care"]}]}]}');
 SELECT * FROM api.vocabulary_axes(:release);
@@ -101,3 +102,36 @@ review and the expected publication UUID, initially null. An unauthorized
 review fails with `42501`. A stale target or publication fails with
 `40001`. The worklist reports `open`, `complete` or `stale` per field.
 The selected wording enters the next pinned release.
+
+Before adopting a vocabulary with translatable labels, register its
+original language and set `original_language` in the bundle. This covers
+every term label on its axes. Older bundles without that field remain
+readable with the original label and no translation task. Do not infer
+a source language from the editor's preferences. An unregistered language
+fails with `22023`. Each selected catalogue opens work once per distinct
+original, including unused terms in adopted axes and standalone entities.
+Each worklist row names its owner with either `term_id` or `entity_id`.
+A change of wording opens stale work without mutating earlier releases.
+The public classification keeps its stable `term_id`, display `label`
+and a `wording` object with language, direction, class and fallback.
+An untagged label has null `wording`.
+
+### Linguistic verification
+
+An editorial approval preserves an AI candidate's `ai` class. For an
+independent linguistic check use a new candidate on the same original,
+catalogue, language and model. The optional final `p_previous` is the
+exact prior translation ID. The verifier needs both `edit` and `verify`.
+An administrator can give this capability separately. An absent, human
+or mismatched predecessor fails with `22023`. A verified candidate
+must still pass editorial review and publication.
+
+```sql
+SELECT api.translation_propose(:catalogue,:content,'en','Dish','ai','model-v1','Draft');
+SELECT api.translation_propose(:catalogue,:content,'en','Meal','ai_verified','model-v1',
+    'Checked by a translator',:candidate);
+```
+
+Read the worklist for candidate IDs. After publication, refresh the
+working revision before freezing. Old public wording remains in place
+until the next release is activated.

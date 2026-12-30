@@ -11,7 +11,7 @@ ALTER TABLE access.automation_policies DROP CONSTRAINT automation_catalogue;
 ALTER TABLE access.visibility_policies DROP CONSTRAINT visibility_catalogue;
 ALTER TABLE access.contact_protections DROP CONSTRAINT protection_catalogue;
 ALTER TABLE i18n.translations DROP CONSTRAINT translation_catalogue;
-ALTER TABLE i18n.translation_update_requests DROP CONSTRAINT requested_listing;
+ALTER TABLE i18n.translation_update_requests DROP CONSTRAINT requested_catalogue;
 DROP FUNCTION
     api.catalogue_history,
     api.catalogue_overview,

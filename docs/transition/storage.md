@@ -70,12 +70,12 @@ choice. Only [the API](../contracts/README.md) is a consumer contract.
 | `taxonomy.release_terms` | 005 | [`taxonomy.term_revisions`](../database/inventory/table-taxonomy-term-revisions.md) | A revision already identifies its release and axis, so it establishes membership. |
 | `taxonomy.source_mappings` | 005 | [`taxonomy.source_mappings`](../database/inventory/table-taxonomy-source-mappings.md) | Original producer label mapped to an exact released term. |
 | `i18n.languages` | 005 | [`i18n.languages`](../database/inventory/table-i18n-languages.md) | Available language and writing direction, separate from service delivery. |
-| `i18n.content_units` | 005 | [`i18n.content_units`](../database/inventory/table-i18n-content-units.md) | One original version of a field in one language for one entity. |
+| `i18n.content_units` | 005 | [`i18n.content_units`](../database/inventory/table-i18n-content-units.md) | One exact original in its source language for an entity field or a term label. |
 | `i18n.translations` | 005 | [`i18n.translations`](../database/inventory/table-i18n-translations.md) | A human or machine candidate for an exact original in one catalogue. |
 | `i18n.translation_heads` | 005 | [`i18n.translation_heads`](../database/inventory/table-i18n-translation-heads.md) | Current approved wording per catalogue, original text and target language. |
 | `i18n.translation_reviews` | 005 | [`i18n.translation_reviews`](../database/inventory/table-i18n-translation-reviews.md) | One accountable review per translation proposal. |
 | `i18n.translation_publications` | 005 | [`i18n.translation_publications`](../database/inventory/table-i18n-translation-publications.md) | Approved wording eligible for the next frozen catalogue selection. |
-| `i18n.translation_update_requests` | 005 | [`i18n.translation_update_requests`](../database/inventory/table-i18n-translation-update-requests.md) | Current listing fields to check for missing or stale translations. |
+| `i18n.translation_update_requests` | 005 | [`i18n.translation_update_requests`](../database/inventory/table-i18n-translation-update-requests.md) | Selected entity fields and adopted term labels with translation work in this catalogue. |
 | `cards.entities` | 006 | [`cards.entities`](../database/inventory/table-cards-entities.md) | One stable typed entity identity with no global current head. |
 | `cards.entity_revisions` | 006 | [`cards.entity_revisions`](../database/inventory/table-cards-entity-revisions.md) | One immutable description in its owning scope, with exact prior and attributed reason. |
 | `cards.organizations` | 006 | [`cards.entities`](../database/inventory/table-cards-entities.md), [`cards.organization_revisions`](../database/inventory/table-cards-organization-revisions.md) | Stable identity is typed in the common registry. Each organization revision has its own subtype. |

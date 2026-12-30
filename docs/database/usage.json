@@ -745,7 +745,7 @@
       "planned",
       "Save a named territory and optional boundary against its expected revision."
     ],
-    "routine:api.translation_propose(uuid,uuid,text,text,text,text,text)": [
+    "routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)": [
       "planned",
       "Record a human or AI wording for the currently selected original."
     ],
@@ -1831,7 +1831,7 @@
     ],
     "table:i18n.content_units": [
       "internal",
-      "One original version of a field in one language for one entity."
+      "One exact original in its source language for an entity field or a term label."
     ],
     "table:i18n.languages": [
       "internal",
@@ -1855,7 +1855,7 @@
     ],
     "table:i18n.translation_update_requests": [
       "internal",
-      "Current listing fields to check for missing or stale translations."
+      "Selected entity fields and adopted term labels with translation work in this catalogue."
     ],
     "table:i18n.translations": [
       "internal",

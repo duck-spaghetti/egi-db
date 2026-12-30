@@ -195,10 +195,9 @@ BEGIN
         SELECT r.release_id,d.revision_id,bool_or(d.listing_id IS NULL) FROM catalogue.shared_entities d
         WHERE d.catalogue_id=r.catalogue_id GROUP BY d.revision_id;
     INSERT INTO catalogue.release_translations
-        SELECT DISTINCT r.release_id,r.catalogue_id,h.content_id,h.language,h.publication_id
-        FROM catalogue.release_dependencies d JOIN i18n.revision_content_links x USING(revision_id)
-        JOIN i18n.translation_heads h ON h.content_id=x.content_id AND h.catalogue_id=r.catalogue_id
-        WHERE d.release_id=r.release_id;
+        SELECT r.release_id,r.catalogue_id,h.content_id,h.language,h.publication_id
+        FROM i18n.translation_update_requests q JOIN i18n.translation_heads h USING(catalogue_id,content_id)
+        WHERE q.catalogue_id=r.catalogue_id;
     -- Resolve chains only against the working identities at freeze time.
     WITH RECURSIVE replacements(old_id,listing_id) AS (
         SELECT a.old_id,a.listing_id FROM catalogue.identity_aliases a JOIN catalogue.release_entries e

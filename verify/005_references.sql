@@ -89,6 +89,11 @@ BEGIN
     IF NOT has_function_privilege('egi_map_reader','api.address_lookup'::regproc,'EXECUTE') THEN
         RAISE EXCEPTION 'Missing egi_map_reader grant for api.address_lookup';
     END IF;
+    IF to_regprocedure('api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)') IS NULL
+        OR NOT EXISTS(SELECT FROM pg_attribute WHERE attrelid='taxonomy.term_revisions'::regclass
+            AND attname='label_content_id' AND atttypid='uuid'::regtype AND NOT attisdropped) THEN
+        RAISE EXCEPTION 'Missing AI verification lineage or vocabulary label reference';
+    END IF;
     IF geo.search_key('V.le Màrconi')<>'viale marconi' OR geo.civic_key('12/A')<>'12a'
         OR NOT EXISTS(SELECT FROM pg_trigger WHERE tgrelid='geo.address_builds'::regclass
             AND tgname='complete_build' AND tgdeferrable AND tginitdeferred) THEN

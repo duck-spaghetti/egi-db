@@ -27,5 +27,7 @@ For example, an upstream `pasto` may map to the concept `food` in
 version 2 of one source mapping. A recipe pins that mapping. A service
 assignment references the exact term revision. A catalogue explicitly
 adopts the axis before publication. Changing a label or mapping requires
-review of affected assignments. Only authorized [source](sources.md)
+review of affected assignments. A bundle with a registered original language opens [translation work](i18n.md)
+for each label when the axis is adopted. The released label can change
+language without changing the filter identifier. Only authorized [source](sources.md)
 readers see the producer labels.

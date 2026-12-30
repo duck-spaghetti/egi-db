@@ -16,4 +16,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 - Calls (inferred) · [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md)
 - Reads (inferred) · [`table:i18n.translation_update_requests`](table-i18n-translation-update-requests.md)
-- Target of calls (inferred) · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text)`](routine-api-translation-propose-50523310fb.md), [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md)
+- Target of calls (inferred) · [`routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)`](routine-api-translation-propose-84ada4752a.md), [`routine:api.translation_publish(uuid,uuid,uuid,uuid)`](routine-api-translation-publish-27420a46c9.md), [`routine:api.translation_review(uuid,uuid,boolean,text)`](routine-api-translation-review-e5cb9bb2ca.md)
