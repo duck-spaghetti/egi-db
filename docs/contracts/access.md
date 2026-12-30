@@ -95,7 +95,7 @@ Require exactly one row with these text fields in order.
 
 | project | terminal_change | change_id |
 | --- | --- | --- |
-| egi_catalogue | 017_review_fixes | ad9ae9e16250894b8fe54c94eefd75ec04107a27 |
+| egi_catalogue | 018_editorial_safeguards | d047d404b86bc34dc0c9aaa15a6657201a48bea5 |
 
 Pin this tuple alongside the reviewed provider Git revision. Use the exact
 commit to read the plan and inventory, even when the working copy advances.
@@ -107,10 +107,10 @@ Keep each endpoint on its own single approved tuple until coordinated cutover.
 
 Verify the Sqitch change ID with `sqitch plan --format oneline` on the
 reviewed provider revision.
-The function checks all 17 ordered names and IDs for the project in
+The function checks all 18 ordered names and IDs for the project in
 `sqitch.changes`. This attests registry state only. It cannot detect edits
 to deployed SQL, module contents, or a privileged operator changing the
-registry. Use the [module guard](../sql-modules.md) and Sqitch verify
+registry. Compare [installed definitions](../operations/build.md) and use the [module guard](../sql-modules.md) and Sqitch verify
 separately. Never use a structural probe or a local trial as a deployment pin.
 
 | Condition | Consumer behavior |

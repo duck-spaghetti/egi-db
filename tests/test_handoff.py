@@ -18,4 +18,4 @@ class HandoffTests(unittest.TestCase):
 
     def test_dispositions(self):
         """Check storage coverage, grants, fixture cases and generated scenario navigation."""
-        self.assertEqual(check(), (172, 169))
+        self.assertEqual(check(), (172, 170))

@@ -18,8 +18,8 @@ RESET SESSION AUTHORIZATION;
 SELECT intake_id AS intake FROM catalogue.catalogues WHERE catalogue_id=:'cat' \gset
 SELECT latest_version AS init FROM preparation.preparations WHERE preparation_id=:'intake' \gset
 SELECT actor_id AS importer FROM access.actors WHERE database_role='fixture_importer' \gset
-SELECT pg_temp.offer(:'pa',:'importer','1','{"name":"Help Desk","original_language":"it"}') AS f1,
-    pg_temp.offer(:'pa',:'admin','2','{"name":"Help Desk","original_language":"it"}') AS f2,
+SELECT pg_temp.offer(:'pa',:'importer','1','{"name":"Help Desk","original_language":"it"}','ready','sync') AS f1,
+    pg_temp.offer(:'pa',:'admin','2','{"name":"Help Desk","original_language":"it"}','ready','sync') AS f2,
     pg_temp.offer(:'pa',:'admin','3','{"name":"Partial"}','partial') AS f3,
     pg_temp.offer(:'pb',:'admin','B','{"name":"Help desk","original_language":"it","description":"First floor"}') AS g1 \gset
 SELECT preparation.freeze(:'pa',:'admin','Test') AS va,preparation.freeze(:'pb',:'admin','Test') AS vb \gset

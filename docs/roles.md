@@ -8,7 +8,7 @@ Register every service login as a machine except the human editor pool and sessi
 
 | Group | Responsibility | Functions |
 | --- | --- | --- |
-| [`egi_app_editor`](database/inventory/role-egi-app-editor.md) | App · verified human, purpose and resource grants. | 113 |
+| [`egi_app_editor`](database/inventory/role-egi-app-editor.md) | App · verified human, purpose and resource grants. | 115 |
 | [`egi_session_broker`](database/inventory/role-egi-session-broker.md) | App · trusted credential validation and session issuance only. | 7 |
 | [`egi_map_reader`](database/inventory/role-egi-map-reader.md) | App · public catalogue, reference and Map projections. | 18 |
 | [`egi_intake`](database/inventory/role-egi-intake.md) | App · accept submissions when enabled. No inbox access. | 6 |
@@ -39,6 +39,7 @@ A public reader receives only currently released and allowed service facts. A mo
 - [012_readers](contracts/readers.md) · [activity](database/inventory/routine-api-activity-5662a8bfe1.md), [catalogue_check](database/inventory/routine-api-catalogue-check-5a86184c54.md), [catalogue_detail](database/inventory/routine-api-catalogue-detail-0904ebb713.md), [catalogue_export](database/inventory/routine-api-catalogue-export-123e863524.md), [catalogue_facets](database/inventory/routine-api-catalogue-facets-d8714f2ac9.md), [catalogue_field_evidence](database/inventory/routine-api-catalogue-field-evidence-6559d6c911.md), [catalogue_header](database/inventory/routine-api-catalogue-header-eabdbb425e.md), [catalogue_lineage](database/inventory/routine-api-catalogue-lineage-e1838fccba.md), [catalogue_opening](database/inventory/routine-api-catalogue-opening-5c683427c9.md), [catalogue_rows](database/inventory/routine-api-catalogue-rows-646098cfdf.md), [catalogue_snapshot](database/inventory/routine-api-catalogue-snapshot-7483e7b875.md), [catalogue_supplements](database/inventory/routine-api-catalogue-supplements-7d05067a97.md), [catalogues](database/inventory/routine-api-catalogues-e00ed06cc9.md), [contributions](database/inventory/routine-api-contributions-d596488500.md), [hsds_rows](database/inventory/routine-api-hsds-rows-7539d9c7e7.md)
 - [014_adapter_baseline](contracts/access.md) · [adapter_baseline](database/inventory/routine-api-adapter-baseline-ddfd4492ab.md)
 - [016_visitor_contributions](contracts/moderation.md) · [visitor_admit](database/inventory/routine-api-visitor-admit-f43ee4b863.md), [visitor_configure](database/inventory/routine-api-visitor-configure-b274a0477b.md), [visitor_evidence](database/inventory/routine-api-visitor-evidence-b5805c9518.md), [visitor_policy](database/inventory/routine-api-visitor-policy-81f2dd745e.md), [visitor_route](database/inventory/routine-api-visitor-route-2331e249fb.md)
+- [018_editorial_safeguards](contracts/editorial.md) · [preparation_rename](database/inventory/routine-api-preparation-rename-0822e78e83.md), [report_prepare](database/inventory/routine-api-report-prepare-f6458f51be.md)
 
 ## egi_session_broker
 

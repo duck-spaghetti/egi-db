@@ -4,7 +4,7 @@
 
 Bind the secondary pending marker to this permission transaction.
 
-**routine** · installed, consumer migration planned · `004_sources`
+**routine** · installed, consumer migration planned · `004_sources` → `018_editorial_safeguards`
 
 `(p_nonce uuid) → void`
 
@@ -38,6 +38,6 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.actor(boolean,uuid,uuid,boolean)`](routine-access-actor-5eefcded15.md)
+- Calls (inferred) · [`routine:access.actor(boolean,uuid,uuid,boolean)`](routine-access-actor-5eefcded15.md), [`routine:sources.try_registry(boolean)`](routine-sources-try-registry-10286ff403.md)
 - Reads (inferred) · [`table:sources.registry_events`](table-sources-registry-events.md), [`table:sources.registry_fences`](table-sources-registry-fences.md)
 - Writes (inferred) · [`table:sources.registry_fences`](table-sources-registry-fences.md)

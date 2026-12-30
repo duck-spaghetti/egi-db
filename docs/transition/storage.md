@@ -218,3 +218,4 @@ choice. Only [the API](../contracts/README.md) is a consumer contract.
 | [`catalogue.visitor_receipts`](../database/inventory/table-catalogue-visitor-receipts.md) | 016 | Private status credentials and parent-child resolution. |
 | [`catalogue.visitor_settings`](../database/inventory/table-catalogue-visitor-settings.md) | 016 | Catalogue limits and unique reserved origin. |
 | [`sources.visitor_uploads`](../database/inventory/table-sources-visitor-uploads.md) | 016 | Scope untrusted uploads separately from admitted acquisitions. |
+| [`catalogue.prepared_reports`](../database/inventory/view-catalogue-prepared-reports.md) | 018 | Resolve the private working item through the attributed preparation decision without a second copy of the receipt. |

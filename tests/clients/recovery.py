@@ -159,7 +159,13 @@ def exercise():
     check_target()
     binary = Path(command()[0]).parent
     source, acq, prep, cat, listing, version, phone, importer, other = prepare()
+    # The independent registry does not encode the intake policy. Keep
+    # one otherwise unchanged catalogue enabled across the backup.
+    intake = scalar(ADMIN + "SELECT api.catalogue_create(gen_random_uuid(),'restore-intake','Recovery'); COMMIT;",
+                    'fixture_editor').splitlines()[-1]
+    scalar(ADMIN + f"SELECT api.intake_setting('{intake}',true,'Open'); COMMIT;", 'fixture_editor')
     backup, frozen, dump = freeze(binary)
+    scalar(ADMIN + f"SELECT api.intake_setting('{intake}',false,'Closed'); COMMIT;", 'fixture_editor')
     protect = f"SELECT api.contact_protect('{cat}','{listing}','{version}','{phone}',0,'after backup');"
     scalar(ADMIN + protect, 'fixture_editor', '55000')
     scalar(ADMIN + f"""
@@ -260,6 +266,10 @@ def exercise():
             'Recovered rights or exposure exceeded the secondary ceiling')
     require(restored("SELECT bool_and(x->>'region'='recovery') FROM jsonb_array_elements(sources.content_manifest()) x;")
             == 't', 'Primary locations still used')
+    policy = json.loads(restored(f"SELECT api.visitor_policy('{intake}');", 'fixture_submitter'))
+    require(not any(policy[key] for key in ('enabled', 'general', 'new_service', 'attachments'))
+            and policy['max_files'] == policy['max_bytes'] == policy['reports_hour'] == 1,
+            'Restored visitor collection must remain closed')
     published = json.loads(checked('SELECT api.registry_export();'))
     require(published['nonce'] == nonce and published['registry']['high'] == head['registry']['high'] + 1,
             'Registry high-water mark lost')

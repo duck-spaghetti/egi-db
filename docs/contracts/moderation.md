@@ -53,9 +53,11 @@ with [all relevant grants](catalogue.md#who-may-review-a-comparison).
 
 Resume a deferred entry before acting. Record `dismiss` with a reason,
 `reopen` if evidence appears, and `resolve` after handling a report.
-A `correction` records an independently saved revision. For new services
-save a complete typed body against the original item and pass the new item
-version to `accept`. Freeze and adopt that version separately. Raw intake
+A `correction` records an independently saved revision. Use the
+[private working sheet](editorial.md) to start with an incomplete new
+service. Once prepared, edit and accept only its exact working pin.
+For an unprepared report the existing direct path can complete the
+original intake item and submit its new version to `accept`. Freeze and adopt that version separately. Raw intake
 and later unapproved edits cannot enter a release.
 
 A changed source supporting an autonomous listing opens a case in every

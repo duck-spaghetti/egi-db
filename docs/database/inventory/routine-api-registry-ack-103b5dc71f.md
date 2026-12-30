@@ -4,7 +4,7 @@
 
 Confirm publication of the exact registry digest to the secondary.
 
-**routine** · installed, consumer migration planned · `004_sources`
+**routine** · installed, consumer migration planned · `004_sources` → `018_editorial_safeguards`
 
 `(p_nonce uuid, p_digest text) → void`
 
@@ -37,6 +37,6 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.digest(jsonb)`](routine-access-digest-a7a7251e6c.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.require_write()`](routine-access-require-write-e264367f67.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
+- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.check_version(boolean)`](routine-access-check-version-52c8aafd62.md), [`routine:access.digest(jsonb)`](routine-access-digest-a7a7251e6c.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.require_write()`](routine-access-require-write-e264367f67.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md), [`routine:sources.try_registry(boolean)`](routine-sources-try-registry-10286ff403.md)
 - Reads (inferred) · [`table:sources.registry_fences`](table-sources-registry-fences.md)
 - Writes (inferred) · [`table:sources.registry_fences`](table-sources-registry-fences.md)

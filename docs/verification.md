@@ -2,6 +2,7 @@
 
 [Home](README.md) · [Setup](development.md) · [Scenarios](transition/scenarios.md) · [Vault checks](documentation-map.md)
 
+Start with [cluster preflight and installed-build comparison](operations/build.md).
 Run the [configured commands](development.md) from the root of a clean
 checkout. Keep the Git revision, tool versions, platform, elapsed time
 and status of each check with the review. Include failures and skipped

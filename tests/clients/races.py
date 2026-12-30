@@ -15,6 +15,46 @@ def assert_result(actual, expected):
         raise AssertionError(f'Expected {expected!r}, got {actual!r}')
 
 
+def evidence_fence():
+    """Both acquisition orders use a controlled retry without losing the intent."""
+    writer = 'fixture_evidence'
+    src = literal({'name': 'Fence fixture', 'source_kind': 'fixture'})
+    source = scalar(f"SELECT api.source_register(gen_random_uuid(),{src});", writer)
+    actor = scalar("SELECT actor_id FROM access.actors WHERE database_role='fixture_evidence';")
+    acquire = "SELECT api.registry_begin(gen_random_uuid());"
+    revoke = f"SELECT api.set_grants('source','{source}','{actor}','{{read}}');"
+    for action in ('ROLLBACK', 'COMMIT'):
+        body = literal(dict(operation='original', resource=action, sha256='d' * 64, byte_length=2,
+                            media_type='text/plain', acquired_at=None, provenance={}))
+        op = scalar(f"SELECT api.evidence_begin('{source}',gen_random_uuid(),{body});", writer)
+        desc = literal(dict(region='test', bucket='test', key=op, sha256='d' * 64, size=2, media_type='text/plain'))
+        finish = f"SELECT api.evidence_finish('{op}',{desc});"
+        with pair(EDITOR, writer) as (admin, producer):
+            admin.query(ADMIN + acquire)
+            producer.start(finish)
+            if 'registry_busy' not in producer.finish('40001'):
+                raise AssertionError('Writer must not wait behind the registry')
+            admin.query(revoke + action + ';')
+        assert_result(json.loads(scalar(f"SELECT api.evidence_status('{op}');", writer))['status']
+                      if action == 'ROLLBACK' else scalar(
+                          f"SELECT status FROM sources.intents WHERE operation_id='{op}';"), 'pending')
+        if action == 'ROLLBACK':
+            with pair(EDITOR, writer) as (admin, producer):
+                original = producer.query('BEGIN; ' + finish)
+                admin.start(ADMIN + acquire)
+                if 'registry_busy' not in admin.finish('40001'):
+                    raise AssertionError('Coordinator must retry in a fresh transaction')
+                producer.query('COMMIT;')
+            assert_result(scalar(finish, writer), original)
+        else:
+            head = json.loads(scalar('SELECT api.registry_export();', 'fixture_backup'))
+            scalar(f"SELECT api.registry_ack('{head['nonce']}','{head['digest']}');", 'fixture_backup')
+            scalar(finish, writer, '42501')
+        assert_result(scalar(f"SELECT count(*) FROM sources.acquisitions WHERE operation_id='{op}';"),
+                      '1' if action == 'ROLLBACK' else '0')
+    print('PASS registry first, writer first, committed and rolled back revocation')
+
+
 def visitor_retries():
     """Overlapping retries share the report and its tracking receipt."""
     cat = scalar("SELECT catalogue_id FROM catalogue.catalogues WHERE slug='visitor16';")
@@ -305,6 +345,7 @@ if __name__ == '__main__':
     visitor_retries()
     visitor_limits()
     visitor_fence()
+    evidence_fence()
     expired_file()
     invitations()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()

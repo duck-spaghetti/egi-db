@@ -15,6 +15,7 @@
 - [`routine:catalogue.authorize(uuid,text,boolean,uuid,boolean)`](routine-catalogue-authorize-969da21c08.md)
 - [`routine:catalogue.automated(uuid,uuid,uuid,text)`](routine-catalogue-automated-5e424dc598.md)
 - [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md)
+- [`routine:catalogue.check_selection(catalogue.releases,uuid)`](routine-catalogue-check-selection-3214e4f231.md)
 - [`routine:catalogue.check_visitor_release()`](routine-catalogue-check-visitor-release-98e5c40a5c.md)
 - [`routine:catalogue.check_visitor_report()`](routine-catalogue-check-visitor-report-aaf1d54d54.md)
 - [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)
@@ -48,6 +49,7 @@
 - [`routine:catalogue.provision_visitor(uuid,uuid)`](routine-catalogue-provision-visitor-8f7c398629.md)
 - [`routine:catalogue.record_withdrawal()`](routine-catalogue-record-withdrawal-2651de1870.md)
 - [`routine:catalogue.refresh_requests(uuid)`](routine-catalogue-refresh-requests-3e1608131c.md)
+- [`routine:catalogue.release_evidence(uuid)`](routine-catalogue-release-evidence-56d6f82e66.md)
 - [`routine:catalogue.release_origins(uuid)`](routine-catalogue-release-origins-78af6e0918.md)
 - [`routine:catalogue.report_access(uuid,uuid,boolean)`](routine-catalogue-report-access-1abb09a723.md)
 - [`routine:catalogue.report_log(catalogue.reports,uuid,uuid,text,text,jsonb)`](routine-catalogue-report-log-6e2a8e7c6e.md)
@@ -129,4 +131,5 @@
 
 ## View
 
+- [`view:catalogue.prepared_reports`](view-catalogue-prepared-reports.md)
 - [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)

@@ -20,10 +20,10 @@ INSERT INTO expected VALUES
         'preparation_ingest','preparation_inputs','preparation_link','preparation_list',
         'preparation_original','preparation_passage','preparation_read','preparation_recover',
         'preparation_recovery_preview','preparation_relate','preparation_relations','preparation_run',
-        'preparation_save','preparation_trash','public_sequence','register_language',
+        'preparation_rename','preparation_save','preparation_trash','public_sequence','register_language',
         'registry_begin','reinstate_listing','reissue_invitation','release_activate',
         'release_compare','release_freeze','release_history','release_review',
-        'report_action','report_detail','report_inbox','report_relocate',
+        'report_action','report_detail','report_inbox','report_prepare','report_relocate',
         'report_submit','revise_listing','revoke_session','service_area',
         'set_grants','source_admit','source_list','source_register',
         'sync_history','territories','territory_save','translation_propose',
@@ -87,7 +87,7 @@ DO $$
 DECLARE m record; p record; visible boolean; applications text[]:=ARRAY[
     'api','access','transports','sources','cards','preparation','ai','geo','taxonomy','i18n','catalogue','hsds'];
 BEGIN
-    IF (SELECT count(*) FROM pg_proc WHERE pronamespace='api'::regnamespace)<>163 THEN
+    IF (SELECT count(*) FROM pg_proc WHERE pronamespace='api'::regnamespace)<>165 THEN
         RAISE EXCEPTION 'Unexpected routine count';
     END IF;
     FOR m IN SELECT * FROM expected LOOP
@@ -130,6 +130,6 @@ BEGIN
         EXCEPTION WHEN insufficient_privilege THEN denied:=denied+1;
         END;
     END LOOP;
-    IF denied<>163 THEN RAISE EXCEPTION 'Missing denial coverage'; END IF;
+    IF denied<>165 THEN RAISE EXCEPTION 'Missing denial coverage'; END IF;
 END $$;
 ROLLBACK;

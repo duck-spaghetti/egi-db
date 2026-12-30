@@ -2,7 +2,28 @@
 
 [Catalogue](../domains/catalogue.md) · [Adoption](catalogue.md) · [Review](moderation.md) · [Access](access.md)
 
-[Visitor evidence](visitors.md) must also be public, available and admitted for this catalogue. Activation checks the individual acquisitions behind supporting assertions and selected proposals.
+### Evidence selected for activation
+
+Freeze and approval require source admission. Both human and machine
+activation check the same frozen graph again under the shared registry
+fence. The entry and dependency revisions select present field decisions,
+their inherited or recovered bases, supporting assertions, chosen
+interpretations and AI proposals. A retained equal value cannot shed
+its basis through an editorial relabel. Draft ancestry covers a partial
+import later completed by an editor. The only synchronization receipt
+that establishes origin is an `applied` entry for the exact version.
+A compared, skipped, rejected or unchanged row may carry the old pin.
+It never adds its candidate acquisition. A supporting membership alone
+does not select every field of a merged service.
+
+An unresolved applied observation, unavailable acquisition, or a visitor
+origin without a matching admitted upload, explicit public permission and
+the same catalogue blocks activation (`42501`). No activation, selector,
+public change, counter or cache generation is committed on refusal.
+Earlier releases go through these checks again when restored. A later
+suppression prevents reuse. To remove an already published result use
+the live withdrawal and replacement protocol. Review [moderated pins](editorial.md)
+and [contention handling](sources.md) before retrying.
 
 ### From working selection to visitors
 

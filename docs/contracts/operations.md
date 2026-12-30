@@ -82,6 +82,45 @@ must be reissued deliberately. All public selectors are cleared and
 cached projections invalidated. Use [publication](publication.md) to
 review what may return to Map. A structural restore publishes nothing.
 
+## Restore visitor collection separately
+
+From 018 every successful `restore_open` turns off intake on every
+catalogue and sets `new_service`, `general` and `attachments` to false.
+All five ceilings reset to 1. The revision advances and the recovery
+actor is recorded on existing intake settings. This applies even to a
+current independent head and to an otherwise unchanged enabled catalogue.
+`policy_version` and the independent registry do not encode these settings.
+Old status codes are invalid. Unsettled files enter quarantine.
+Reconcile them separately. An admitted acquisition remains subject to
+availability and disclosure checks. No prior public release is activated.
+
+For a 013–017 backup restore offline on a new isolated target. Verify
+the recorded prefix, restore the reviewed bindings, upgrade through 018
+and compare [the installed build](../operations/build.md) before calling
+the 018 close/open protocol. Keep consumers disconnected throughout.
+Rehearse with the original manifest and the current independent head.
+Never fabricate missing registry entries for newer resources. Stop if
+lease, identity, manifest, current policy or copy checks fail. Preserve
+the old target for rollback. An already opened pre-018 restore needs a
+fresh isolated recovery under 018 before traffic.
+
+After a durable acknowledgement, audit and operator approval, open a
+new broker session. A verified catalogue manager reviews the current
+`visitor_policy`, chooses explicit new ceilings and records a reason.
+For example, to enable general reports without uploads, in one write transaction
+
+```sql
+SELECT api.visitor_configure(:catalogue,:revision,
+  '{"general":true,"reports_hour":10}'::jsonb,'Reviewed after recovery');
+SELECT api.intake_setting(:catalogue,true,'Reopen general reports');
+```
+
+Enabling intake also permits eligible listing reports. Keep the master
+switch closed if these are unwelcome. New services, uploads and all other
+limits require separate explicit review. Check the actor, reason and
+post-change policy. Users need new sessions. See [return values](receipts.md)
+and [registry contention](sources.md).
+
 ## Inspect and retire expired data
 
 Use a separate registered `egi_maintenance` login. Start in dry-run mode.

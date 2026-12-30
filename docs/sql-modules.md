@@ -99,7 +99,7 @@ Local trials never advance that pin.
    name. Create the three matching scripts in the same commit.
 
 ```sh
-"$EGI_SQITCH" add 018_trip_reader -r 017_review_fixes \
+"$EGI_SQITCH" add 019_trip_reader -r 018_editorial_safeguards \
   --without deploy --without revert --without verify \
   -n 'Revise the exact trip reader'
 ```
@@ -123,10 +123,10 @@ COMMIT;
 ```sh
 "$EGI_SQITCH" tag reader_v2 -n 'Freeze the released trip reader'
 # Later, once a new revision is needed
-"$EGI_SQITCH" rework 018_trip_reader -n 'Revise the trip reader again'
+"$EGI_SQITCH" rework 019_trip_reader -n 'Revise the trip reader again'
 ```
 
-5. Keep the three `018_trip_reader@reader_v2.sql` files and their included
+5. Keep the three `019_trip_reader@reader_v2.sql` files and their included
    modules byte-identical to the release. Edit the unsuffixed wrappers.
    Point deploy to a new snapshot such as `trips_v3.sql` and revert to
    `trips_v2.sql`. Preserve the revision-specific verify assertions.

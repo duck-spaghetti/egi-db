@@ -162,3 +162,5 @@ visitor_admit	write	:catalogue,:report,:upload,:revision,:policy,:reason	Promote
 visitor_cleanup	write	100,false	Preview or apply a bounded pass over expiring codes, contacts and attachments.	contract/16-visitors.sql
 visitor_disposal	read	100	List this authorized writer’s pending removals from the quarantine namespace.	contract/16-visitors.sql
 visitor_disposed	write	:upload,:receipt	Confirm verified absence of one expired quarantine key after storage deletion.	contract/16-visitors.sql
+preparation_rename	write	:preparation,:request,:revision,'Roma Nord',:reason	Keep the same request and original revision on retry. Requires edit.	contract/18-editorial.sql
+report_prepare	write	:catalogue,:report,:entry,:revision,:request,:reason	Open one independent private draft for this report. Final acceptance requires a ready version.	contract/18-editorial.sql

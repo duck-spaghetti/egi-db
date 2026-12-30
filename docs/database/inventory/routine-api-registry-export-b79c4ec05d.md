@@ -4,7 +4,7 @@
 
 Export the effective rights ceiling and suppressions for encrypted storage.
 
-**routine** · installed, consumer migration planned · `004_sources`
+**routine** · installed, consumer migration planned · `004_sources` → `018_editorial_safeguards`
 
 `() → jsonb`
 
@@ -36,5 +36,5 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.digest(jsonb)`](routine-access-digest-a7a7251e6c.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
+- Calls (inferred) · [`routine:access.digest(jsonb)`](routine-access-digest-a7a7251e6c.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md), [`routine:sources.try_registry(boolean)`](routine-sources-try-registry-10286ff403.md)
 - Reads (inferred) · [`table:sources.registry_events`](table-sources-registry-events.md), [`table:sources.registry_fences`](table-sources-registry-fences.md)

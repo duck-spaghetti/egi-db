@@ -61,6 +61,38 @@ finalize with the derived descriptor. Record only a safe failure code,
 for example `api.evidence_step(:operation,'failed','parsing')`.
 Retry a failed attempt with a new UUID on the same acquisition.
 
+## Registry ordering and retry
+
+Use [typed receipts](receipts.md). A writer can handle a
+[direct editorial original](editorial.md) without invoking an importer job.
+Separate human moderation, producer, storage, backup and maintenance logins.
+
+Acquire the registry fence before a coordinated privilege loss. Begin
+with the correct verified session or registered principal. Touch one scope
+per command. For bulk work acquire resource locks in a stable order.
+Never make an external request while holding SQL row locks. Commit the
+intent before the external write. Keep the same request and descriptor
+until the outcome has been reconciled.
+
+Every acquisition of the transaction fence `(704,1)` is nonblocking in
+018. Exclusive callers are registry begin and acknowledgement, revocation
+and policy-loss triggers, backup start and recovery close/open. Shared
+callers include export, retention planning, evidence completion, visitor
+admission and release activation. This avoids waiting on a coordinator
+that needs an already locked identity, grant, catalogue or intent.
+
+On `40001 registry_busy` roll back the **entire** transaction, release locks,
+check the independent pending marker and retry with bounded backoff in a
+new transaction. Reverify session, target, grants and current revision.
+A coordinator must reconcile any durable pending marker before replacing
+its nonce. On writer retry inspect `evidence_status`. A pending operation
+can finish against the existing verified object. A completed operation
+must match the original descriptor. A committed revocation can produce
+`42501`, which stops the attempt. A rolled-back revocation leaves authority
+unchanged. Do not equate `40001 stale_version` with contention or handle
+`40P01` as the expected path. Escalate an unexpected deadlock with the
+transaction order and sanitized diagnostics.
+
 ## Resolve, retain or suppress
 
 - `api.evidence_read(:source,:observation)` returns the **original**.

@@ -19,6 +19,7 @@
 - [`routine:sources.recovery_identity()`](routine-sources-recovery-identity-35d3139762.md)
 - [`routine:sources.registry_policy()`](routine-sources-registry-policy-6a0d384119.md)
 - [`routine:sources.registry_snapshot()`](routine-sources-registry-snapshot-c66898badb.md)
+- [`routine:sources.try_registry(boolean)`](routine-sources-try-registry-10286ff403.md)
 - [`routine:sources.validate_descriptor(jsonb)`](routine-sources-validate-descriptor-5a7bc55c50.md)
 - [`routine:sources.visitor_writer(uuid)`](routine-sources-visitor-writer-a08b2d313d.md)
 

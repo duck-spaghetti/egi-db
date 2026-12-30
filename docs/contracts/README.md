@@ -7,6 +7,9 @@ deployment. Domain notes describe workflows, payloads and transaction
 boundaries. Call functions by their qualified names and bind values.
 Do not put a private schema in an application search path.
 
+- [Rename, attach originals and prepare submitted services](editorial.md)
+- [Sync input, preview, confirmation and replay](sync-json.md)
+- [Result shapes from editing through recovery](receipts.md)
 - [Identity, session and capability checks](access.md)
 - [Scheduled transport feeds](transports.md)
 - [Sources, acquisition, retention and backup](sources.md)

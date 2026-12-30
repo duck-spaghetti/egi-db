@@ -4,7 +4,7 @@
 
 Promote a single reviewed attachment into a retained source acquisition.
 
-**routine** · installed, consumer migration planned · `016_visitor_contributions` → `017_review_fixes`
+**routine** · installed, consumer migration planned · `016_visitor_contributions` → `017_review_fixes` → `018_editorial_safeguards`
 
 `(p_catalogue uuid, p_report uuid, p_upload uuid, p_expected bigint, p_policy jsonb, p_reason text) → uuid`
 

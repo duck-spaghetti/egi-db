@@ -4,7 +4,7 @@
 
 Establish a protective fence for a bounded backup.
 
-**routine** · installed, consumer migration planned · `004_sources`
+**routine** · installed, consumer migration planned · `004_sources` → `018_editorial_safeguards`
 
 `(p_expires timestamp with time zone) → uuid`
 
@@ -37,5 +37,5 @@ Possible paths inferred through calls and triggers. Branches depend on the input
 
 ## Connections
 
-- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.require_write()`](routine-access-require-write-e264367f67.md)
+- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.require_write()`](routine-access-require-write-e264367f67.md), [`routine:sources.try_registry(boolean)`](routine-sources-try-registry-10286ff403.md)
 - Writes (inferred) · [`table:sources.backup_sets`](table-sources-backup-sets.md)

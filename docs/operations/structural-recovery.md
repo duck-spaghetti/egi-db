@@ -100,9 +100,10 @@ Return to the recorded branch even on test failure if the checkout is unchanged.
 ```
 
 The [historical record](../history.md) separates the earlier project from
-`egi_catalogue`. The latter began with 13 changes and now has 17. On a
+`egi_catalogue`. The latter began with 13 changes and now has 18. Check the
+[cluster and exact artifact](build.md) before granting any traffic. On a
 verified 016 copy, pause writers for the transactional stop index build
-and check free disk space. Deploy and verify 017 before starting consumers
+and check free disk space. Deploy and verify both 017 and 018 before starting consumers
 pinned to [the new tuple](../contracts/access.md#adapter-preflight).
 A missing visitor trigger blocks deployment. Investigate the drift before
 retrying. Keep the original target with its matching consumers available.

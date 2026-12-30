@@ -4,6 +4,8 @@
 
 [Visitor suggestions](visitors.md) enter Segnalazioni as partial items. Review and reconcile them before adoption.
 
+See [rename, original files and moderated work](editorial.md) and [JSON results](receipts.md).
+
 ## 1. Create a workspace
 
 Use a verified `egi_app_editor` or registered `egi_importer`. Call
@@ -123,6 +125,8 @@ workspace events. Recovery compares presence separately from value. The
 creates one new private version and retains field origins.
 
 ## 4. Synchronize by producer key
+
+Use the [complete batch, preview, receipt and error reference](sync-json.md).
 
 Only `egi_importer` stages and confirms. Give it `edit`, `read`, `run`
 and `evidence` plus source-specific rights. Use one immutable capture and

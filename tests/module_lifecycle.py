@@ -146,13 +146,16 @@ def exercise(cluster, root):
     registry('deploy', '--verify', '--to', '016_visitor_contributions')
     if command(*preflight).strip() != 'egi_catalogue|016_visitor_contributions|1d3502181654b935a7c12d9d74713369f36e1748':
         raise AssertionError('Visitor prefix did not attest')
+    registry('deploy', '--verify', '--to', '017_review_fixes')
+    if command(*preflight).strip() != 'egi_catalogue|017_review_fixes|ad9ae9e16250894b8fe54c94eefd75ec04107a27':
+        raise AssertionError('Review prefix did not attest')
     registry('deploy', '--verify')
     if run(cluster, "SELECT count(*) FROM catalogue.catalogues JOIN catalogue.visitor_settings "
                     "USING(catalogue_id) WHERE slug='existing';") != '1':
         raise AssertionError('Visitor policy missing for existing catalogue')
     if command(*copy_check) != command(*preflight):
         raise AssertionError('Upgraded 014 dump differs from live upgrade')
-    if command(*preflight).strip() != 'egi_catalogue|017_review_fixes|ad9ae9e16250894b8fe54c94eefd75ec04107a27':
+    if command(*preflight).strip() != 'egi_catalogue|018_editorial_safeguards|d047d404b86bc34dc0c9aaa15a6657201a48bea5':
         raise AssertionError('Upgrade did not attest')
     # Provisioning the new source must never reinstate lost catalogue grants.
     if run(cluster, """
@@ -167,7 +170,7 @@ def exercise(cluster, root):
             '-d', DATABASE, '-U', 'legacy_editor', '-c',
             f"BEGIN; SELECT api.verify_session(repeat('a',64),'read','{cat}'); "
             f"SELECT api.visitor_policy('{cat}');", refusal='42501')
-    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 017 pins')
+    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 018 pins')
     verify('West')
     original = (root / MODULE).read_text()
     trial = [sys.executable, 'scripts/modules.py', 'trial', MODULE, '--database', DATABASE,
@@ -193,7 +196,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '017_review_fixes', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '018_editorial_safeguards', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -236,7 +239,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '017_review_fixes')
+    registry('revert', '-y', '--to', '018_editorial_safeguards')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')

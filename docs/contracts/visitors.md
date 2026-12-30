@@ -6,6 +6,10 @@ A visitor can suggest a service, correct a listing or send a general
 message. A private receipt tracks the outcome. A moderator decides whether
 to use a particular attachment. Publication still needs a reviewed catalogue
 release. The executable examples start in `tests/contract/16-visitors.sql`.
+For a new service use the [private preparation workflow](editorial.md).
+Recovery invalidates codes and [disables all collection](operations.md)
+until a manager explicitly reopens it. See [result shapes](receipts.md).
+
 Change 017 checks the seven visitor triggers on deployment and verification,
 including on an empty database. It preserves all SQL signatures and roles.
 

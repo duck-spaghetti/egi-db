@@ -601,6 +601,10 @@
       "planned",
       "List the latest scoped assertions about producer identity pairs."
     ],
+    "routine:api.preparation_rename(uuid,uuid,bigint,text,text)": [
+      "planned",
+      "Rename a private preparation while keeping its original creation receipt."
+    ],
     "routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)": [
       "planned",
       "Pin a recipe and parameters for an attributed run."
@@ -676,6 +680,10 @@
     "routine:api.report_inbox(uuid,boolean,uuid,boolean,integer,integer)": [
       "planned",
       "List routed receipts under the appropriate catalogue or private preparation permission."
+    ],
+    "routine:api.report_prepare(uuid,uuid,uuid,bigint,uuid,text)": [
+      "planned",
+      "Open a private working sheet before the final moderation decision."
     ],
     "routine:api.report_relocate(uuid,uuid,bigint,double precision,double precision,text)": [
       "planned",
@@ -981,6 +989,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.check_selection(catalogue.releases,uuid)": [
+      "internal",
+      "Verify current release authority and frozen memberships at every transition."
+    ],
     "routine:catalogue.check_visitor_release()": [
       "internal",
       "Refuse private, foreign or suppressed visitor evidence before activation."
@@ -1112,6 +1124,10 @@
     "routine:catalogue.refresh_requests(uuid)": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.release_evidence(uuid)": [
+      "internal",
+      "Resolve applied acquisitions for a frozen release."
     ],
     "routine:catalogue.release_origins(uuid)": [
       "internal",
@@ -1436,6 +1452,10 @@
     "routine:sources.registry_snapshot()": [
       "internal",
       "Internal operation under the domain owner"
+    ],
+    "routine:sources.try_registry(boolean)": [
+      "internal",
+      "Acquire the registry fence without waiting."
     ],
     "routine:sources.validate_descriptor(jsonb)": [
       "internal",
@@ -2192,6 +2212,10 @@
     "table:transports.versions": [
       "internal",
       "One captured feed edition. Totals declared at begin become verified counts on successful finish."
+    ],
+    "view:catalogue.prepared_reports": [
+      "internal",
+      "Resolve the one private working item of a moderated report."
     ],
     "view:catalogue.shared_entities": [
       "internal",
