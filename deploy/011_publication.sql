@@ -449,27 +449,6 @@ GRANT EXECUTE ON FUNCTION api.release_freeze,api.release_review,api.release_acti
 
 CREATE INDEX alias_destinations ON catalogue.identity_aliases(catalogue_id,listing_id);
 CREATE INDEX protection_origin ON access.contact_protections(catalogue_id,origin_id,origin_revision);
-CREATE FUNCTION catalogue.identity_group(cid uuid,lid uuid) RETURNS TABLE(subject_id uuid)
-LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
-    WITH RECURSIVE linked(id) AS (
-        SELECT lid UNION
-        SELECT CASE WHEN a.old_id=l.id THEN a.listing_id ELSE a.old_id END
-        FROM linked l JOIN catalogue.identity_aliases a ON a.catalogue_id=cid
-            AND l.id IN (a.old_id,a.listing_id)
-    )
-    SELECT id FROM linked
-$$;
-
--- Evaluate these against current policy even for a historical snapshot.
-CREATE FUNCTION catalogue.visible(cid uuid,lid uuid) RETURNS boolean
-LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
-    SELECT CASE WHEN NOT EXISTS(SELECT FROM access.visibility_policies WHERE catalogue_id=cid AND kind='listing')
-        AND NOT EXISTS(SELECT FROM catalogue.moderation_withdrawals WHERE catalogue_id=cid AND reinstated_at IS NULL)
-        THEN true ELSE NOT EXISTS(SELECT FROM catalogue.identity_group(cid,lid) x
-            WHERE access.hidden(cid,'listing',x.subject_id) OR EXISTS(SELECT FROM catalogue.moderation_withdrawals w
-            WHERE w.listing_id=x.subject_id AND w.reinstated_at IS NULL)) END
-$$;
-
 CREATE FUNCTION catalogue.contact_visible(cid uuid,lid uuid,channel text,val text,label text)
 RETURNS boolean LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
     SELECT CASE WHEN NOT EXISTS(SELECT FROM access.contact_protections WHERE catalogue_id=cid)

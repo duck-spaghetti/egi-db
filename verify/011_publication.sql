@@ -35,8 +35,6 @@ BEGIN
         'api.release_activate',
         'api.release_history',
         'api.release_compare',
-        'catalogue.identity_group',
-        'catalogue.visible',
         'catalogue.contact_visible',
         'api.visibility_set',
         'api.contact_protect',

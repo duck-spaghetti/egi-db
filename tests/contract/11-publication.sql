@@ -5,6 +5,28 @@ SELECT pg_temp.assert_true(:activated=1 AND api.release_freeze(:'cat',:'freeze_k
     'freeze retries do not duplicate');
 SELECT pg_temp.assert_true((SELECT count(*) FROM api.release_compare(:'cat',NULL,:'r1'))=2,'first public set');
 SELECT api.intake_setting(:'cat',true,'Accept reports');
+SELECT api.report_submit(:'prep',gen_random_uuid(),'preparation','[{"change":"entrance"}]',
+    (:'a'::jsonb->>'item_version')::uuid,:'first_site') AS contextual \gset
+SELECT pg_temp.assert_true(api.report_detail(:'prep',:'contextual')->>'binding_id'=:'first_site',
+    'contextual private report pins exact site');
+SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''preparation'',''[{"x":1}]'',%L,%L)',
+    :'prep',:'web'::jsonb->>'item_version',:'first_site'),'42501');
+SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''new_service'',''[{"x":1}]'',NULL,%L)',
+    :'cat',:'first_site'),'22023');
+SAVEPOINT site_visibility;
+SELECT api.visibility_set(:'cat','location',:'n_id',true,0,'Protected site');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''listing'',''[{"x":1}]'',%L,%L)',
+    :'cat',:'version',:'first_site'),'42501');
+SELECT api.report_submit(:'cat',gen_random_uuid(),'listing','[{"change":"allowed"}]',:'version',:'last_site');
+RESET SESSION AUTHORIZATION;
+SELECT entity_id AS south_id FROM cards.entity_revisions WHERE revision_id=:'south' \gset
+SET LOCAL SESSION AUTHORIZATION fixture_editor;
+SELECT api.visibility_set(:'cat','location',:'south_id',true,1,'Second protected site');
+SET LOCAL SESSION AUTHORIZATION fixture_submitter;
+SELECT pg_temp.expect_error(format('SELECT api.report_submit(%L,gen_random_uuid(),''listing'',''[{"x":1}]'',%L)',
+    :'cat',:'version'),'42501');
+ROLLBACK TO SAVEPOINT site_visibility;
 SELECT api.public_sequence(:'cat') AS previous \gset
 SET LOCAL SESSION AUTHORIZATION fixture_submitter;
 SELECT api.report_submit(:'cat',gen_random_uuid(),'listing','[{"change":"phone"}]',:'version',:'first_site') AS receipt \gset

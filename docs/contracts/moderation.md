@@ -21,7 +21,13 @@ SELECT api.report_action(:catalogue,:receipt,:entry,0,'defer','Await telephone c
 A new service needs a destination catalogue and exactly one entry. Staff
 and public submissions both create a private partial item in Segnalazioni.
 A listing report uses an active listing version and an optional binding.
+The public target must still be visible, including restrictions on linked
+identities. A hidden location cannot receive a report. A service whose
+every physical site is hidden also rejects a report without a binding.
 A private report uses its preparation as scope and an exact item version.
+For example, pass `'preparation', :entries, :item_version, :binding`.
+The optional binding must belong to that revision. Passing another site's
+ID or supplying any binding on a new service fails before insertion.
 Each change has its own entry. Entries, geographical routing points and
 submitter contacts stay outside the release. Email and other identifying
 details belong only in the final private argument. Contact retrieval needs

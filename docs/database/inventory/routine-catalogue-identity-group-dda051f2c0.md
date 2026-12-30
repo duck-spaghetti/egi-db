@@ -1,10 +1,10 @@
 # catalogue.identity_group(uuid,uuid)
 
-[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/publication.md) · [Index](inventory-catalogue.md)
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
 
 Internal operation under the domain owner
 
-**routine** · internal · `011_publication`
+**routine** · internal · `010_moderation`
 
 `(cid uuid, lid uuid) → TABLE(subject_id uuid)`
 

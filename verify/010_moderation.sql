@@ -36,6 +36,8 @@ BEGIN
         'catalogue.route',
         'catalogue.route_new',
         'api.intake_setting',
+        'catalogue.identity_group',
+        'catalogue.visible',
         'api.report_submit',
         'catalogue.report_access',
         'api.report_inbox',

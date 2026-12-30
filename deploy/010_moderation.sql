@@ -198,6 +198,27 @@ BEGIN
         WHERE s.catalogue_id=p_catalogue AND c.enabled AND s.enabled);
 END $$;
 
+CREATE FUNCTION catalogue.identity_group(cid uuid,lid uuid) RETURNS TABLE(subject_id uuid)
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+    WITH RECURSIVE linked(id) AS (
+        SELECT lid UNION
+        SELECT CASE WHEN a.old_id=l.id THEN a.listing_id ELSE a.old_id END
+        FROM linked l JOIN catalogue.identity_aliases a ON a.catalogue_id=cid
+            AND l.id IN (a.old_id,a.listing_id)
+    )
+    SELECT id FROM linked
+$$;
+
+-- Evaluate these against current policy even for a historical snapshot.
+CREATE FUNCTION catalogue.visible(cid uuid,lid uuid) RETURNS boolean
+LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
+    SELECT CASE WHEN NOT EXISTS(SELECT FROM access.visibility_policies WHERE catalogue_id=cid AND kind='listing')
+        AND NOT EXISTS(SELECT FROM catalogue.moderation_withdrawals WHERE catalogue_id=cid AND reinstated_at IS NULL)
+        THEN true ELSE NOT EXISTS(SELECT FROM catalogue.identity_group(cid,lid) x
+            WHERE access.hidden(cid,'listing',x.subject_id) OR EXISTS(SELECT FROM catalogue.moderation_withdrawals w
+            WHERE w.listing_id=x.subject_id AND w.reinstated_at IS NULL)) END
+$$;
+
 CREATE FUNCTION api.report_submit(p_scope uuid,p_request uuid,p_kind text,p_entries jsonb,
     p_version uuid DEFAULT NULL,p_binding uuid DEFAULT NULL,p_lon double precision DEFAULT NULL,
     p_lat double precision DEFAULT NULL,p_private jsonb DEFAULT '{}') RETURNS uuid
@@ -211,7 +232,7 @@ BEGIN
         AND NOT EXISTS(SELECT FROM jsonb_array_elements(p_entries) x WHERE jsonb_typeof(x)<>'object'
             OR x='{}' OR octet_length(x::text)>131072)
         AND (p_kind<>'new_service' OR (jsonb_array_length(p_entries)=1 AND p_version IS NULL))
-        AND (p_kind='listing' OR p_binding IS NULL),'invalid_report');
+        AND (p_kind<>'new_service' OR p_binding IS NULL),'invalid_report');
     IF p_kind='preparation' THEN
         pid:=p_scope;
         PERFORM access.authorize(access.member('egi_app_editor'));
@@ -245,18 +266,22 @@ BEGIN
     ELSIF p_kind='listing' THEN
         SELECT t.listing_id,t.listing_version INTO target,version FROM catalogue.active_targets t
             JOIN catalogue.listing_versions v USING(listing_version)
+            JOIN cards.service_revisions s ON s.revision_id=v.revision_id
             WHERE t.catalogue_id=cid AND t.listing_version=p_version
-            AND NOT access.hidden(cid,'listing',t.listing_id)
-            AND NOT EXISTS(SELECT FROM catalogue.moderation_withdrawals w
-                WHERE w.listing_id=t.listing_id AND w.reinstated_at IS NULL)
-            AND (p_binding IS NULL OR EXISTS(SELECT FROM cards.service_at_location b
+            AND catalogue.visible(cid,t.listing_id)
+            AND ((p_binding IS NULL AND (s.delivery_mode IN ('online','telephone') OR
+                NOT EXISTS(SELECT FROM cards.service_at_location b WHERE b.revision_id=v.revision_id)))
+              OR (s.delivery_mode NOT IN ('online','telephone') AND EXISTS(
+                SELECT FROM cards.service_at_location b
                 JOIN cards.entity_revisions e ON e.revision_id=b.location_revision
-                WHERE b.revision_id=v.revision_id AND b.binding_id=p_binding
-                AND NOT access.hidden(cid,'location',e.entity_id)));
+                WHERE b.revision_id=v.revision_id AND (p_binding IS NULL OR b.binding_id=p_binding)
+                AND NOT access.hidden(cid,'location',e.entity_id))));
         PERFORM access.authorize(FOUND);
     ELSE
-        SELECT item_id,item_version INTO item,pin FROM preparation.item_versions
-            WHERE item_version=p_version AND preparation_id=pid;
+        SELECT v.item_id,v.item_version INTO item,pin FROM preparation.item_versions v
+            WHERE v.item_version=p_version AND v.preparation_id=pid
+                AND (p_binding IS NULL OR EXISTS(SELECT FROM cards.service_at_location b
+                    WHERE b.revision_id=v.revision_id AND b.binding_id=p_binding));
         PERFORM access.authorize(FOUND);
     END IF;
     INSERT INTO catalogue.reports(report_id,actor_id,request_key,request_digest,kind,catalogue_id,preparation_id,

@@ -16,8 +16,6 @@ DROP FUNCTION
     api.contact_protect,
     api.visibility_set,
     catalogue.contact_visible,
-    catalogue.visible,
-    catalogue.identity_group,
     api.release_compare,
     api.release_history,
     api.release_activate,

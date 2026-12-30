@@ -39,6 +39,8 @@ DROP FUNCTION
     api.report_inbox,
     catalogue.report_access,
     api.report_submit,
+    catalogue.visible,
+    catalogue.identity_group,
     api.intake_setting,
     catalogue.route_new,
     catalogue.route,
