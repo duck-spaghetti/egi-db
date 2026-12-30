@@ -112,23 +112,10 @@ A database handoff can be ready before the integrated result. Its deliverable
 is a reproducible build with tests and an exact revision. A live shared
 development database would need its own target, lifetime and access agreement.
 
-## Decisions for the next discussion
+## Next decision
 
-- Confirm the proposed progression, default Map catalogue selection and
-  [transport interface](transports-plan.md). Decide whether to defer the
-  reserved `api.export_manifests` table, the only proposed change here to
-  the M2.3 KEEP set. Retain the [other retirement gates](schema-transition.md).
-- Define pass criteria for every provider scenario, permitted intentional
-  differences and performance limits using measured fixture sizes. Choose
-  the HSDS version and scope before promising conformance. Define which
-  failures block provider handoff and which need later consumer integration.
-- Agree the local task set, review checkpoints and execution authority.
-  Suggested checkpoints are 001–003, 004–008, 009–011 and 012–013.
-  Persist only within approved work. Start with **one 90-minute window
-  total**, one disposable cluster at a time, at most two full suite runs
-  and at most three failed attempts on the same blocker. Use focused tests
-  between full runs. Stop at the first limit, scope decision or unsafe
-  target. Never relax checks to fit the budget.
-- Save the revision, checks, failures, elapsed time and next task at each
-  stop. Do not restart automatically. This is a work limit, not a guaranteed
-  spending or token ceiling. No persistent run has started.
+Review the [proposed definition of done](baseline-done.md) for the database
+handoff, local merge proposal, documentation, consumer tickets and revised
+300-minute budget. The [consumer assessment](baseline-consumers.md) and
+[transport interface](transports-plan.md) supply the scenarios for that review.
+Implementation and publication remain separate decisions.
