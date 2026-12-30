@@ -15,5 +15,5 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 ## Connections
 
 - Reads (inferred) · [`table:i18n.revision_content_links`](table-i18n-revision-content-links.md), [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
-- Target of calls (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)`](routine-api-revise-listing-59d4b2c406.md)
+- Target of calls (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.reinstate_listing(uuid,uuid,text)`](routine-api-reinstate-listing-2959fe6530.md), [`routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)`](routine-api-revise-listing-59d4b2c406.md), [`routine:api.withdraw_listing(uuid,uuid,uuid,text)`](routine-api-withdraw-listing-a4955ce5e8.md)
 - Writes (inferred) · [`table:i18n.translation_update_requests`](table-i18n-translation-update-requests.md)

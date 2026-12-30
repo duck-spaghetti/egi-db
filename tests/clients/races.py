@@ -115,9 +115,63 @@ def competing_edits(prep, acq, run):
     print('PASS competing edits and stale importer confirmation')
 
 
+def competing_adoptions(other):
+    """Two moderators cannot install the same candidate or create extra listings."""
+    data = scalar(ADMIN + """
+        SELECT api.catalogue_create(gen_random_uuid(),'concurrent','Concurrent'),
+            api.preparation_create(gen_random_uuid(),'Shared');
+        COMMIT;""", EDITOR)
+    cat, prep = data.splitlines()[-1].split('|')
+    body = [{'key': 'where', 'kind': 'location', 'expected': None, 'state': 'ready',
+             'body': {'name': 'West', 'original_language': 'it',
+                      'addresses': [{'line1': 'First', 'address_id': 'a0000000-0000-0000-0000-000000000001'}]}}]
+    data = scalar(ADMIN + f"""
+        SELECT api.set_grants('catalogue','{cat}','{other}','{{read,adopt,moderate,publish,approve}}');
+        SELECT api.set_grants('preparation','{prep}','{other}','{{read,edit,verify,adopt}}');
+        SELECT api.preparation_save('{prep}',gen_random_uuid(),{literal(body)},'shared');
+        SELECT api.preparation_freeze('{prep}',gen_random_uuid(),1,'first');
+        COMMIT;""", EDITOR)
+    item, version = data.splitlines()[-2:]
+    location = json.loads(item)['items'][0]
+    stage = f"SELECT api.adoption_stage('{cat}','{prep}','{version}',gen_random_uuid(),0);"
+    with pair(EDITOR, EDITOR) as (first, second):
+        selected = json.loads(first.query(ADMIN + stage).splitlines()[-1])
+        second.start(OTHER + stage)
+        first.wait_for(second)
+        first.query('COMMIT;')
+        second.finish('40001')
+    apply = f"SELECT api.adoption_apply('{cat}','{selected['adoption_id']}','{selected['token']}','select');"
+    with pair(EDITOR, EDITOR) as (first, second):
+        first.query(ADMIN + apply)
+        second.start(OTHER + apply)
+        first.wait_for(second)
+        first.query('COMMIT;')
+        second.finish('40001')
+    assert_result(scalar(f"SELECT revision FROM catalogue.catalogues WHERE catalogue_id='{cat}';"), '1')
+    assert_result(scalar(f"SELECT count(*) FROM catalogue.adoptions WHERE preparation_id='{prep}';"), '1')
+    print('PASS competing selection and installation')
+    addr = body[0]['body']['addresses'][0]
+    req = f"""SELECT api.position_request('preparation','{prep}','{location['item_id']}',
+        '{location['item_version']}',NULL,'{addr['address_id']}','v1',NULL,gen_random_uuid())->>'job_id';"""
+    job = scalar(OTHER + req + ' COMMIT;', EDITOR).splitlines()[-1]
+    addr['line1'] = 'Moved'
+    body[0]['expected'] = location['item_version']
+    with pair(EDITOR, EDITOR) as (first, second):
+        first.query(ADMIN + f"SELECT api.preparation_save('{prep}',gen_random_uuid(),{literal(body)},'moved');")
+        second.start(OTHER + f"""SELECT api.position_observe('{prep}','{location['item_id']}',
+                      '{job}',12.5,41.9,'entrance','too late');""")
+        first.wait_for(second)
+        first.query('COMMIT;')
+        second.finish('40001')
+    assert_result(scalar(f"SELECT count(*) FROM geo.observations WHERE job_id='{job}';"), '0')
+    print('PASS late observation lost to changed address')
+    return cat
+
+
 if __name__ == '__main__':
     check_target()
     workspace, capture, batch_run, first_fact, second_fact, third_fact, principal, moderator = setup()
     budget(workspace, first_fact, second_fact)
     revoke(workspace, third_fact, principal)
     competing_edits(workspace, capture, batch_run)
+    catalogue = competing_adoptions(moderator)

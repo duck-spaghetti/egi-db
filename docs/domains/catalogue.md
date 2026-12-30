@@ -38,3 +38,9 @@ A catalogue starts with one protected private intake and no public
 release. Read [the selection workflow](../contracts/catalogue.md) and
 [the worked example](../workflows/journey.md) to follow the decisions.
 Working changes and public activations have separate counters.
+## Reports and decisions
+
+[Moderate a report](../contracts/moderation.md) in one or more inboxes.
+The receipt owns entries and a single review history. A decision about a
+report and a saved correction have different identifiers and can be traced
+independently. Publication is a separate operation.

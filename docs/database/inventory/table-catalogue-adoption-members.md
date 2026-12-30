@@ -31,9 +31,11 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `adoption_members_pkey` · `CREATE UNIQUE INDEX adoption_members_pkey ON catalogue.adoption_members USING btree (adoption_id, item_id)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON catalogue.adoption_members FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+- `reviewed_intake` · `CREATE TRIGGER reviewed_intake BEFORE INSERT ON catalogue.adoption_members FOR EACH ROW EXECUTE FUNCTION catalogue.intake_guard()`
+  - [`routine:catalogue.intake_guard()`](routine-catalogue-intake-guard-792cc804c7.md)
 
 ## Connections
 
 - Target of reads (catalogue) · [`view:catalogue.shared_entities`](view-catalogue-shared-entities.md)
-- Target of reads (inferred) · [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md), [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md), [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
+- Target of reads (inferred) · [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:api.reinstate_listing(uuid,uuid,text)`](routine-api-reinstate-listing-2959fe6530.md), [`routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)`](routine-catalogue-advance-simple-f0e2d2cc38.md), [`routine:catalogue.check_machine(catalogue.adoptions,uuid,text)`](routine-catalogue-check-machine-cee818641b.md), [`routine:catalogue.proposed(uuid)`](routine-catalogue-proposed-039e4d4933.md), [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
 - Target of writes (inferred) · [`routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)`](routine-api-adoption-stage-daecdbc7ce.md)

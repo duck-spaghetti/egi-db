@@ -29,5 +29,5 @@ Protect credentials and identities. Retain decision history separately from expi
 ## Connections
 
 - Target of reads (inferred) · [`routine:api.set_grants(text,uuid,uuid,text[])`](routine-api-set-grants-d36334733a.md)
-- Target of references (catalogue) · [`constraint:access.grants.grants_kind_resource_id_fkey`](table-access-grants.md), [`constraint:cards.entity_revisions.entity_revisions_domain_resource_id_fkey`](table-cards-entity-revisions.md)
+- Target of references (catalogue) · [`constraint:access.grants.grants_kind_resource_id_fkey`](table-access-grants.md), [`constraint:cards.entity_revisions.entity_revisions_domain_resource_id_fkey`](table-cards-entity-revisions.md), [`constraint:geo.geocoding_cache.geocoding_cache_domain_resource_id_fkey`](table-geo-geocoding-cache.md), [`constraint:geo.position_jobs.position_jobs_domain_resource_id_fkey`](table-geo-position-jobs.md)
 - Target of writes (inferred) · [`routine:access.open_scope(text,uuid,uuid,text[])`](routine-access-open-scope-42e4d85b5a.md)

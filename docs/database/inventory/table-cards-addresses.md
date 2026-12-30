@@ -49,4 +49,6 @@ Immutable revisions preserve explicit clears, sites and evidence for older relea
 
 ## Connections
 
+- Target of reads (inferred) · [`routine:geo.current_target(text,uuid,uuid,uuid,uuid,uuid,boolean)`](routine-geo-current-target-7f48b1b633.md)
+- Target of references (catalogue) · [`constraint:geo.position_jobs.position_jobs_location_revision_address_id_fkey`](table-geo-position-jobs.md)
 - Target of writes (inferred) · [`routine:cards.save_addresses(uuid,jsonb)`](routine-cards-save-addresses-926b959028.md)

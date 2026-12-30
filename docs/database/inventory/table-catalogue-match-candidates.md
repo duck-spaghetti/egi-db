@@ -51,8 +51,11 @@ Keep historical selection and decisions. Recheck current visibility on every out
 - `decision_comparisons` · `CREATE INDEX decision_comparisons ON catalogue.match_candidates USING btree (fingerprint, decision_id)`
 - `match_candidates_adoption_id_fingerprint_key` · `CREATE UNIQUE INDEX match_candidates_adoption_id_fingerprint_key ON catalogue.match_candidates USING btree (adoption_id, fingerprint)`
 - `match_candidates_pkey` · `CREATE UNIQUE INDEX match_candidates_pkey ON catalogue.match_candidates USING btree (candidate_id)`
+- `new_comparison` · `CREATE TRIGGER new_comparison AFTER INSERT ON catalogue.match_candidates FOR EACH ROW EXECUTE FUNCTION catalogue.signal_candidate()`
+  - [`routine:catalogue.signal_candidate()`](routine-catalogue-signal-candidate-13e8db23bc.md)
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md), [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
+- Target of reads (inferred) · [`routine:api.adoption_apply(uuid,uuid,uuid,text)`](routine-api-adoption-apply-70afd92bc1.md), [`routine:api.adoption_preview(uuid,uuid,integer,integer)`](routine-api-adoption-preview-504089cf2f.md), [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md), [`routine:catalogue.settle_comparison()`](routine-catalogue-settle-comparison-ed6f224118.md), [`routine:catalogue.stage_result(catalogue.adoptions)`](routine-catalogue-stage-result-b4619e3647.md)
+- Target of references (catalogue) · [`constraint:catalogue.reports.reports_candidate_id_fkey`](table-catalogue-reports.md)
 - Target of writes (inferred) · [`routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid)`](routine-api-adoption-resolve-5ddf10c61d.md), [`routine:catalogue.compare(uuid,jsonb)`](routine-catalogue-compare-01ee8a08ae.md)

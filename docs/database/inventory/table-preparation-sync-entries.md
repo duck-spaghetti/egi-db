@@ -31,6 +31,8 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 - `sync_entries_pkey` · `CREATE UNIQUE INDEX sync_entries_pkey ON preparation.sync_entries USING btree (sync_version, item_key)`
 - `immutable` · `CREATE TRIGGER immutable BEFORE DELETE OR UPDATE ON preparation.sync_entries FOR EACH ROW EXECUTE FUNCTION access.immutable()`
   - [`routine:access.immutable()`](routine-access-immutable-9af70e72ec.md)
+- `sync_discrepancy` · `CREATE TRIGGER sync_discrepancy AFTER INSERT ON preparation.sync_entries FOR EACH ROW WHEN ((new.status = ANY (ARRAY['missing'::text, 'conflict'::text, 'rejected'::text]))) EXECUTE FUNCTION catalogue.signal_gap()`
+  - [`routine:catalogue.signal_gap()`](routine-catalogue-signal-gap-af1d18cdfd.md)
 
 ## Connections
 

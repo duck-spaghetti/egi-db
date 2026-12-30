@@ -26,3 +26,9 @@ catalogue and its language choices. The [Map interface](../contracts/references.
 checks an expected active UUID. It can return `12/A` when the user types
 `12a`. The base `12` cannot borrow this coordinate. The private position
 workflow must recheck the original address before applying any result.
+## Position review
+
+A [position job](../contracts/moderation.md) fixes the address, method and
+binding versions. An attributed observation may receive a human review.
+Only approved points can enter a release. One site can serve many offers.
+Geographic eligibility belongs to each service version separately.

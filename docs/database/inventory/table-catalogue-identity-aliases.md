@@ -36,4 +36,5 @@ Keep historical selection and decisions. Recheck current visibility on every out
 
 ## Connections
 
+- Target of reads (inferred) · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md)
 - Target of writes (inferred) · [`routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)`](routine-catalogue-install-group-1f2b69d619.md)

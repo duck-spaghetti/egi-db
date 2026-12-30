@@ -15,6 +15,7 @@ Do not put a private schema in an application search path.
 - [Private work, recovery and importer confirmation](preparation.md)
 - [AI jobs, budget and selection](ai.md)
 - [Catalogue selection and reconciliation](catalogue.md)
+- [Intake, reports, withdrawal and position review](moderation.md)
 
 ## Errors and transactions
 

@@ -409,6 +409,10 @@
       "planned",
       "Place or release an operational use or retention hold."
     ],
+    "routine:api.intake_setting(uuid,boolean,text)": [
+      "planned",
+      "Inspect or explicitly change whether visitors can submit reports to a catalogue."
+    ],
     "routine:api.languages()": [
       "planned",
       "List registered languages and text directions."
@@ -432,6 +436,22 @@
     "routine:api.password_material(text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.position_impacts(uuid,uuid)": [
+      "planned",
+      "Identify every working use of a shared location in this catalogue."
+    ],
+    "routine:api.position_observe(uuid,uuid,uuid,double precision,double precision,text,text,numeric)": [
+      "planned",
+      "Record a successful or missing point with precision, attribution and optional confidence."
+    ],
+    "routine:api.position_request(text,uuid,uuid,uuid,uuid,uuid,text,uuid,uuid)": [
+      "planned",
+      "Register a version-bound position request and inspect any approved matching cache entry."
+    ],
+    "routine:api.position_review(uuid,uuid,uuid,uuid,boolean,text)": [
+      "planned",
+      "Review a position against the current item, address and site binding."
     ],
     "routine:api.preparation_compare(uuid,uuid,uuid)": [
       "planned",
@@ -525,9 +545,33 @@
       "planned",
       "Export the effective rights ceiling and suppressions for encrypted storage."
     ],
+    "routine:api.reinstate_listing(uuid,uuid,text)": [
+      "planned",
+      "Reverse a specific moderation exclusion only while the same support remains eligible."
+    ],
     "routine:api.reissue_invitation(uuid,text)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)": [
+      "planned",
+      "Review an entry, attach an independent correction or defer and resume a decision."
+    ],
+    "routine:api.report_detail(uuid,uuid,boolean)": [
+      "planned",
+      "Read a receipt, entries and decisions. Submitter data requires separate authority."
+    ],
+    "routine:api.report_inbox(uuid,boolean,uuid,boolean,integer,integer)": [
+      "planned",
+      "List routed receipts under the appropriate catalogue or private preparation permission."
+    ],
+    "routine:api.report_relocate(uuid,uuid,bigint,double precision,double precision,text)": [
+      "planned",
+      "Recompute every destination while retaining the original assignment history."
+    ],
+    "routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)": [
+      "planned",
+      "Save a private submission against an exact target or create a draft in Segnalazioni."
     ],
     "routine:api.retention_plan()": [
       "planned",
@@ -540,6 +584,10 @@
     "routine:api.revoke_session(uuid)": [
       "planned",
       "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.service_area(uuid,uuid,uuid,uuid,boolean,text)": [
+      "planned",
+      "Decide geographic eligibility for a listing independently from a physical position."
     ],
     "routine:api.set_grants(text,uuid,uuid,text[])": [
       "planned",
@@ -617,6 +665,10 @@
       "planned",
       "Probe one completed version by exact pair. Empty means unavailable."
     ],
+    "routine:api.verify_listing(uuid,uuid,uuid,text,text,text,timestamp with time zone)": [
+      "planned",
+      "Attach a dated verification fact to the expected working listing version."
+    ],
     "routine:api.verify_session(text,text,uuid,uuid)": [
       "planned",
       "Scoped SQL interface for updated consumers"
@@ -636,6 +688,14 @@
     "routine:api.vocabulary_terms(uuid,uuid,text,date,integer,integer)": [
       "planned",
       "Find effective concepts and their broader terms in a single release."
+    ],
+    "routine:api.withdraw_listing(uuid,uuid,uuid,text)": [
+      "planned",
+      "Remove a listing from selection and immediately prevent public reuse."
+    ],
+    "routine:api.withdrawal_status(uuid,uuid,text[])": [
+      "planned",
+      "Resolve current assignments and moderation holds for permitted preparation keys."
     ],
     "routine:cards.capture_components(uuid,uuid,jsonb)": [
       "internal",
@@ -741,6 +801,18 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.intake_guard()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.intake_ready(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.invalidate(uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)": [
       "internal",
       "Internal operation under the domain owner"
@@ -757,7 +829,43 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:catalogue.record_withdrawal()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:catalogue.refresh_requests(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.report_access(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.report_log(catalogue.reports,uuid,uuid,text,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.route(catalogue.reports)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.route_new()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.settle_comparison()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.signal_candidate()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.signal_change()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.signal_gap()": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -801,6 +909,10 @@
       "internal",
       "Internal operation under the domain owner"
     ],
+    "routine:geo.current_target(text,uuid,uuid,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
     "routine:geo.load_accesses(uuid,jsonb)": [
       "internal",
       "Internal operation under the domain owner"
@@ -814,6 +926,14 @@
       "Internal operation under the domain owner"
     ],
     "routine:geo.pin(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.point(double precision,double precision)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.require_job(uuid,uuid,uuid)": [
       "internal",
       "Internal operation under the domain owner"
     ],
@@ -1241,6 +1361,10 @@
       "internal",
       "Original assertion or selected source item supporting or disputing a choice."
     ],
+    "table:catalogue.active_targets": [
+      "internal",
+      "Current release targets used to validate incoming listing reports."
+    ],
     "table:catalogue.adoption_members": [
       "internal",
       "One ready member from the selected version, including non-service records."
@@ -1249,6 +1373,10 @@
       "internal",
       "Versioned selection from one preparation into one catalogue. Keep old and rejected choices."
     ],
+    "table:catalogue.assignments": [
+      "internal",
+      "One territorial destination or the general fallback during a routing interval."
+    ],
     "table:catalogue.catalogues": [
       "internal",
       "One local editorial boundary, its intake and independent working and public pointers."
@@ -1256,6 +1384,18 @@
     "table:catalogue.configurations": [
       "internal",
       "Territory, language and vocabulary selection authored at one point in time."
+    ],
+    "table:catalogue.corrections": [
+      "internal",
+      "Exact revision saved independently of the associated review decision."
+    ],
+    "table:catalogue.decisions": [
+      "internal",
+      "Immutable relocation or entry decision with actor, reason and before and after context."
+    ],
+    "table:catalogue.entries": [
+      "internal",
+      "One proposed change and its review status. Raw entries never become public fields."
     ],
     "table:catalogue.events": [
       "internal",
@@ -1268,6 +1408,10 @@
     "table:catalogue.identity_aliases": [
       "internal",
       "One reviewed link from an earlier listing to its replacement in the same catalogue."
+    ],
+    "table:catalogue.intake_settings": [
+      "internal",
+      "Explicit enablement of public intake for one catalogue. Defaults to closed."
     ],
     "table:catalogue.language_priorities": [
       "internal",
@@ -1285,9 +1429,21 @@
       "internal",
       "Required review of a possible duplicate, missing input, changed source or lost site."
     ],
+    "table:catalogue.moderation_withdrawals": [
+      "internal",
+      "Explicit withdrawal of a version and any separately authorized reinstatement."
+    ],
     "table:catalogue.offer_assignments": [
       "internal",
       "Unique current catalogue destination for one source item."
+    ],
+    "table:catalogue.public_state": [
+      "internal",
+      "Global cache generation. The empty installation has an implicit generation of zero."
+    ],
+    "table:catalogue.reports": [
+      "internal",
+      "Private receipt and target for one submission, discrepancy or adoption case."
     ],
     "table:catalogue.resolution_decisions": [
       "internal",
@@ -1296,6 +1452,10 @@
     "table:catalogue.resolution_members": [
       "internal",
       "One included or removed comparison item at decision time."
+    ],
+    "table:catalogue.submissions": [
+      "internal",
+      "Separately expiring personal data for a receipt."
     ],
     "table:catalogue.support": [
       "internal",
@@ -1309,6 +1469,10 @@
       "internal",
       "One exact coverage boundary for a catalogue configuration."
     ],
+    "table:catalogue.verifications": [
+      "internal",
+      "One attributed assessment of a listing version, optionally expiring."
+    ],
     "table:geo.active_address_builds": [
       "internal",
       "Compare-and-swap pointer for the Rome reference dataset."
@@ -1320,6 +1484,26 @@
     "table:geo.civic_numbers": [
       "internal",
       "Source civic entry including incomplete and unlocated addresses."
+    ],
+    "table:geo.geocoding_cache": [
+      "internal",
+      "Last approved result for identical scoped coordinates input, method and reference build."
+    ],
+    "table:geo.observations": [
+      "internal",
+      "Attributed position result. A recorded observation is not permission to publish."
+    ],
+    "table:geo.position_jobs": [
+      "internal",
+      "Requested position for a pinned, scoped address and optional site binding."
+    ],
+    "table:geo.reviews": [
+      "internal",
+      "One human decision on one exact position candidate."
+    ],
+    "table:geo.service_coverage": [
+      "internal",
+      "Reviewed geographic eligibility, independent of physical site location."
     ],
     "table:geo.streets": [
       "internal",

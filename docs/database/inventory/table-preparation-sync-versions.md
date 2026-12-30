@@ -44,7 +44,7 @@ Keep frozen members and their evidence while referenced. Recovery creates new wo
 
 ## Connections
 
-- Target of mentions (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)
-- Target of reads (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md), [`routine:api.sync_history(uuid,uuid,integer)`](routine-api-sync-history-e4446ca785.md), [`routine:preparation.sync_result(uuid)`](routine-preparation-sync-result-5f8948742d.md)
-- Target of references (catalogue) · [`constraint:preparation.sync_entries.sync_entries_sync_version_fkey`](table-preparation-sync-entries.md)
+- Target of mentions (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md), [`routine:catalogue.signal_gap()`](routine-catalogue-signal-gap-af1d18cdfd.md)
+- Target of reads (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md), [`routine:api.sync_history(uuid,uuid,integer)`](routine-api-sync-history-e4446ca785.md), [`routine:catalogue.signal_gap()`](routine-catalogue-signal-gap-af1d18cdfd.md), [`routine:preparation.sync_result(uuid)`](routine-preparation-sync-result-5f8948742d.md)
+- Target of references (catalogue) · [`constraint:catalogue.reports.reports_sync_version_fkey`](table-catalogue-reports.md), [`constraint:preparation.sync_entries.sync_entries_sync_version_fkey`](table-preparation-sync-entries.md)
 - Target of writes (inferred) · [`routine:api.sync_confirm(uuid,uuid,text[])`](routine-api-sync-confirm-ab0de2733c.md)

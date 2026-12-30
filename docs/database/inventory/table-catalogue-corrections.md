@@ -1,0 +1,35 @@
+# catalogue.corrections
+
+[Home](../../README.md) · [Domain](../../domains/catalogue.md) · [Contract](../../contracts/moderation.md) · [Index](inventory-catalogue.md)
+
+Exact revision saved independently of the associated review decision.
+
+**table** · internal · `010_moderation`
+
+Owner `egi_core_owner` · egi_core_owner DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+Keep historical selection and decisions. Recheck current visibility on every outward read.
+
+## Fields
+
+| Column | Type | Nullable | Default or identity | Meaning |
+| --- | --- | --- | --- | --- |
+| `decision_id` | `uuid` | no |  | Attributed field-level decision. |
+| `listing_version` | `uuid` | yes |  | Exact listing revision identifier. |
+| `item_version` | `uuid` | yes |  | Immutable exact version of a source item. |
+
+## Keys and rules
+
+- `corrections_check` · `CHECK ((num_nonnulls(listing_version, item_version) = 1))`
+- `corrections_decision_id_fkey` · `FOREIGN KEY (decision_id) REFERENCES catalogue.decisions(decision_id)`
+  - 0..1 children to 1 parent · [`table:catalogue.decisions`](table-catalogue-decisions.md)
+- `corrections_item_version_fkey` · `FOREIGN KEY (item_version) REFERENCES preparation.item_versions(item_version)`
+  - 0..many children to 0..1 parent · [`table:preparation.item_versions`](table-preparation-item-versions.md)
+- `corrections_listing_version_fkey` · `FOREIGN KEY (listing_version) REFERENCES catalogue.listing_versions(listing_version)`
+  - 0..many children to 0..1 parent · [`table:catalogue.listing_versions`](table-catalogue-listing-versions.md)
+- `corrections_pkey` · `PRIMARY KEY (decision_id)`
+- `corrections_pkey` · `CREATE UNIQUE INDEX corrections_pkey ON catalogue.corrections USING btree (decision_id)`
+
+## Connections
+
+- Target of writes (inferred) · [`routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)`](routine-api-report-action-3a848db00f.md)

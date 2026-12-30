@@ -11,3 +11,4 @@
 007_preparation [006_cards] 2026-12-30T00:06:00Z Marco <mfederici@proton.me> # Versioned preparation, evidence, replay, sync and recovery
 008_ai [007_preparation] 2026-12-30T00:07:00Z Marco <mfederici@proton.me> # Authorized leases, budgets and proposals
 009_catalogue [007_preparation] 2026-12-30T00:08:00Z Marco <mfederici@proton.me> # Selected adoptions, identity resolution and catalogue support
+010_moderation [008_ai 009_catalogue] 2026-12-30T00:09:00Z Marco <mfederici@proton.me> # Reports, decisions, geographic review and withdrawal
