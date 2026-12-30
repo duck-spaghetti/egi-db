@@ -14,6 +14,7 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 ## Connections
 
-- Calls (inferred) · [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
-- Reads (inferred) · [`table:geo.streets`](table-geo-streets.md)
+- Calls (inferred) · [`routine:geo.address(text,text,uuid,boolean)`](routine-geo-address-6d29135c65.md), [`routine:geo.civic_key(text)`](routine-geo-civic-key-da32d4205f.md), [`routine:geo.civic_label(text,text,text,text,text)`](routine-geo-civic-label-3687684137.md), [`routine:geo.pin(uuid)`](routine-geo-pin-90c6475ca2.md), [`routine:geo.search_key(text)`](routine-geo-search-key-4c5eee6c7b.md), [`routine:geo.split_civic(text)`](routine-geo-split-civic-c1576cb91d.md), [`routine:geo.status()`](routine-geo-status-5aa2238e32.md), [`routine:geo.street_candidates(uuid,text)`](routine-geo-street-candidates-45610f03c1.md)
+- Mentions (inferred) · [`table:geo.streets`](table-geo-streets.md)
+- Reads (inferred) · [`table:geo.civic_numbers`](table-geo-civic-numbers.md), [`table:geo.streets`](table-geo-streets.md)
 - Target of calls (inferred) · [`routine:api.address_suggest(text,text,uuid,boolean,text)`](routine-api-address-suggest-5f46ee2f23.md)

@@ -103,3 +103,22 @@ elements, empty IDs and null required lists. Group order is unspecified.
 Example failure path — an active pointer without SQL data needs an exact
 backfill from that capture or a pointer rollback. Never choose a different
 edition by sorting versions. See [recovery](../operations/structural-recovery.md).
+
+## Lookup cost and client setup
+
+The loader resolves each pattern in its edition before inserting trips
+and departures. Both tables retain the three display fields. This spends
+space to avoid scanning unrelated direction labels on each stop or
+prediction lookup. Unknown patterns fail during append. The source of
+these values is always the edition's pattern row. A replay compares the
+resolved values, even when the local integers differ.
+
+Reuse the app's reader connection with prepared statements, bound text
+arrays and typed binary results. At startup, check `transport_version`
+and issue the two data calls with empty ID arrays using the same prepared
+statements. This prepares generic plans and verifies the selected pair.
+If a realtime batch already exists, resolve its first 500 trip IDs during
+readiness. Subsequent requests may contain a different set. A cold pool
+can take longer than opening a local file, especially on the first batch.
+Keep the connection idle outside requests. A missing version makes that
+root unavailable. No readiness step selects a different edition.

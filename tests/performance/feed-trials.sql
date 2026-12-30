@@ -1,0 +1,18 @@
+BEGIN;
+SELECT pg_temp.feed_trial(:'root',1,'created');
+ROLLBACK;
+BEGIN;
+SELECT pg_temp.feed_trial(:'root',2,'created');
+ROLLBACK;
+BEGIN;
+SELECT pg_temp.feed_trial(:'root',3,'created');
+COMMIT;
+BEGIN;
+SELECT pg_temp.feed_trial(:'root',1,'replayed');
+ROLLBACK;
+BEGIN;
+SELECT pg_temp.feed_trial(:'root',2,'replayed');
+ROLLBACK;
+BEGIN;
+SELECT pg_temp.feed_trial(:'root',3,'replayed');
+COMMIT;

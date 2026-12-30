@@ -32,7 +32,6 @@ DROP FUNCTION
     api.address_begin,
     geo.complete_build,
     geo.suggest,
-    geo.search_results,
     geo.street_candidates,
     geo.map_address,
     geo.address,

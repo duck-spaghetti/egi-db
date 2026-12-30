@@ -1177,10 +1177,6 @@
       "internal",
       "Internal operation under the domain owner"
     ],
-    "routine:geo.search_results(text,text,uuid,boolean,text)": [
-      "internal",
-      "Internal operation under the domain owner"
-    ],
     "routine:geo.split_civic(text)": [
       "internal",
       "Internal operation under the domain owner"

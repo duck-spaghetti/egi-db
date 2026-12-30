@@ -5,7 +5,15 @@ SELECT pg_temp.catalogue_fixture('2026-12-01',10000) AS snap \gset
 SELECT address_catalog.activate(:'snap');
 ANALYZE;
 \i ../tests/performance/measure.sql
+ALTER ROLE egi_catalog_reader LOGIN;
+GRANT EXECUTE ON FUNCTION pg_temp.measure(text,text,int) TO egi_catalog_reader;
+SET SESSION AUTHORIZATION egi_catalog_reader;
 SELECT pg_temp.measure('address', $q$SELECT address_catalog.suggest('ostiense')$q$);
+SELECT pg_temp.measure('address-civic', $q$SELECT address_catalog.address('1','9100')$q$);
+RESET SESSION AUTHORIZATION;
+SELECT count(*),pg_total_relation_size('address_catalog.accesses') FROM address_catalog.accesses;
+EXPLAIN (ANALYZE,BUFFERS,COSTS OFF)
+SELECT * FROM address_catalog.accesses WHERE snapshot_id=:'snap' AND street_id='1' AND match_key='9100';
 ALTER ROLE egi_lane_b_preview_reader LOGIN;
 GRANT egi_library_operator TO egi_lane_b_preview_reader;
 GRANT EXECUTE ON FUNCTION pg_temp.measure(text,text,int) TO egi_lane_b_preview_reader;

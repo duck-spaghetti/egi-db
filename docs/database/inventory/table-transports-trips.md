@@ -17,6 +17,9 @@ Sealed editions survive manifest rollback. There is no automatic SQL pruning.
 | `version_key` | `uuid` | no |  | Internal edition key. The public identity is feed and version. |
 | `trip_id` | `text` | no |  | Opaque journey key used by realtime predictions. |
 | `pattern` | `integer` | no |  | Positive code local to this edition. Replays may renumber patterns consistently. |
+| `route_id` | `text` | no |  | Immutable copy of the exact pattern route_id supplied by the feed. |
+| `direction_id` | `text` | no |  | Immutable copy of the exact pattern direction_id supplied by the feed. |
+| `headsign` | `text` | no |  | Immutable copy of the exact pattern headsign supplied by the feed. |
 
 ## Keys and rules
 

@@ -16,4 +16,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 - Calls (inferred) · [`routine:geo.search_key(text)`](routine-geo-search-key-4c5eee6c7b.md), [`routine:geo.split_civic(text)`](routine-geo-split-civic-c1576cb91d.md)
 - Reads (inferred) · [`table:geo.streets`](table-geo-streets.md)
-- Target of calls (inferred) · [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
+- Target of calls (inferred) · [`routine:geo.suggest(text,text,uuid,boolean,text)`](routine-geo-suggest-61579bb3ac.md)

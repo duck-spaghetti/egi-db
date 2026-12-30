@@ -81,6 +81,8 @@ SELECT pg_temp.assert_true((SELECT minutes[2]=1511 FROM api.transport_departures
 SELECT pg_temp.assert_true(NOT EXISTS(SELECT FROM api.transport_departures('roma_mobilita',:'v','{001}','{}'))
     AND NOT EXISTS(SELECT FROM api.transport_departures('roma_mobilita',:'v','{001}','{7}'))
     AND NOT EXISTS(SELECT FROM api.transport_departures('roma_mobilita',:'v','{1}')),'valid empty result');
+SELECT pg_temp.expect_error(format('SELECT * FROM api.transport_departures(''roma_mobilita'',%L,ARRAY[[''s'']])',:'v'),'22023');
+SELECT pg_temp.expect_error(format('SELECT * FROM api.transport_trip_patterns(''roma_mobilita'',%L,NULL)',:'v'),'22023');
 SELECT pg_temp.expect_error(format('SELECT * FROM api.transport_departures(''roma_mobilita'',%L,ARRAY[NULL]::text[])',:'v'),'22023');
 SELECT pg_temp.assert_true((SELECT count(*)=2 FROM api.transport_trip_patterns('roma_mobilita',:'v',
     ARRAY['01','01','0002','002'])),'trip IDs are a set');

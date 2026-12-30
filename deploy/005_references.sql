@@ -468,10 +468,12 @@ CREATE FUNCTION geo.street_candidates(identifier uuid, query text)
 RETURNS TABLE(street_id text,tier integer,score real)
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp SET pg_trgm.word_similarity_threshold='0.5' AS $$
  -- Materialize tiny normalized keys once, rather than evaluating regexes per street.
- WITH keys AS MATERIALIZED (
-  SELECT DISTINCT geo.search_key(value) AS key FROM unnest(ARRAY[query,
+ WITH normalized AS MATERIALIZED (
+  SELECT geo.search_key(value) AS key FROM unnest(ARRAY[query,
     (geo.split_civic(query))[1]]) value
-  WHERE value IS NOT NULL AND length(geo.search_key(value))>=3
+  WHERE value IS NOT NULL
+ ), keys AS MATERIALIZED (
+  SELECT DISTINCT key FROM normalized WHERE length(key)>=3
  ), matches AS (
   SELECT s.street_id,CASE WHEN s.search_name=k.key OR s.search_body=k.key THEN 0
    WHEN s.search_name LIKE k.key||'%' OR s.search_body LIKE k.key||'%' OR s.search_body LIKE '% '||k.key||'%' THEN 1 ELSE 2 END AS tier,
@@ -484,11 +486,11 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp SET pg_trgm.word_similari
  ) SELECT * FROM distinct_roads ORDER BY tier,score DESC,street_id LIMIT 30
 $$;
 
-CREATE FUNCTION geo.search_results(query text, street text DEFAULT NULL, snapshot uuid DEFAULT NULL,
+CREATE FUNCTION geo.suggest(query text, street text DEFAULT NULL, snapshot uuid DEFAULT NULL,
  allow_approximate_coordinates boolean DEFAULT false, input_revision text DEFAULT NULL) RETURNS jsonb
 LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp AS $$
 DECLARE identifier uuid:=geo.pin(snapshot); q text:=btrim(query); key text; candidate record;
- results jsonb:='[]'; item jsonb; parsed text[]; road geo.streets; outcome text:='no_match';
+ results jsonb:='[]'; item jsonb; parsed text[]; road geo.streets; display text; outcome text:='no_match';
 BEGIN
  IF query IS NULL OR length(query)>200 OR length(coalesce(input_revision,''))>200 OR allow_approximate_coordinates IS NULL THEN
   RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_catalogue_query';
@@ -520,8 +522,12 @@ BEGIN
    WHERE snapshot_id=identifier AND search_name LIKE key||'%' AND position(' ' IN key)=0
    ORDER BY name LIMIT 3
   LOOP
+   SELECT split_part(s.display_name,' ',1) INTO display FROM geo.streets s
+   WHERE s.snapshot_id=identifier AND s.display_name IS NOT NULL AND s.search_name LIKE candidate.name||' %'
+   ORDER BY (s.display_name IS DISTINCT FROM s.name) DESC,s.street_id LIMIT 1;
    results:=results||jsonb_build_array(jsonb_build_object('id','type:'||candidate.name,'kind','street_type',
-    'label',upper(candidate.name),'refinement',candidate.name||' ','snapshot_id',identifier));
+    'label',upper(candidate.name),'display_label',coalesce(display,upper(candidate.name)),
+    'refinement',candidate.name||' ','snapshot_id',identifier));
   END LOOP;
   parsed:=geo.split_civic(q);
   FOR candidate IN SELECT * FROM geo.street_candidates(identifier,q) LOOP
@@ -538,25 +544,6 @@ BEGIN
  IF jsonb_array_length(results)>0 THEN outcome:='found'; END IF;
  RETURN jsonb_build_object('schema_version',1,'outcome',outcome,'suggestions',results,'snapshot_id',identifier,'original',query,
   'input_revision',input_revision,'catalogue',geo.status());
-END $$;
-
-CREATE FUNCTION geo.suggest(query text, street text DEFAULT NULL, snapshot uuid DEFAULT NULL,
- allow_approximate_coordinates boolean DEFAULT false, input_revision text DEFAULT NULL) RETURNS jsonb
-LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp AS $$
-DECLARE result jsonb; item jsonb; display text; items jsonb:='[]';
-BEGIN
- result:=geo.search_results(query,street,snapshot,allow_approximate_coordinates,input_revision);
- FOR item IN SELECT value FROM jsonb_array_elements(result->'suggestions') LOOP
-  IF item->>'kind'='street_type' THEN
-   SELECT split_part(display_name,' ',1) INTO display FROM geo.streets
-   WHERE snapshot_id=(result->>'snapshot_id')::uuid AND display_name IS NOT NULL
-    AND search_name LIKE lower(item->>'label')||' %'
-   ORDER BY (display_name IS DISTINCT FROM name) DESC,street_id LIMIT 1;
-   item:=item||jsonb_build_object('display_label',coalesce(display,item->>'label'));
-  END IF;
-  items:=items||jsonb_build_array(item);
- END LOOP;
- RETURN jsonb_set(result,'{suggestions}',items);
 END $$;
 
 CREATE FUNCTION geo.complete_build() RETURNS trigger

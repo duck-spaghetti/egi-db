@@ -16,4 +16,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 - Calls (inferred) · [`routine:geo.address_source(text,text,uuid,boolean)`](routine-geo-address-source-a7056f890f.md)
 - Reads (inferred) · [`table:geo.streets`](table-geo-streets.md)
-- Target of calls (inferred) · [`routine:geo.map_address(text,text,uuid,boolean)`](routine-geo-map-address-04707a4cec.md), [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
+- Target of calls (inferred) · [`routine:geo.map_address(text,text,uuid,boolean)`](routine-geo-map-address-04707a4cec.md), [`routine:geo.suggest(text,text,uuid,boolean,text)`](routine-geo-suggest-61579bb3ac.md)

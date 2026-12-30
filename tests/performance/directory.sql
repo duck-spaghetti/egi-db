@@ -21,3 +21,20 @@ EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT revision_id FROM catalogue.release_ent
     WHERE release_id=:'release' AND listing_id=:'target';
 EXPLAIN(ANALYZE,BUFFERS,COSTS OFF) SELECT listing_id FROM catalogue.release_entries
     WHERE release_id=:'release' AND sort_name LIKE '%009995%';
+-- Inspect the real nested plans as the actual login, independently of timing.
+\echo inspect_release_plans
+LOAD 'auto_explain';
+SET auto_explain.log_nested_statements=on;
+SET auto_explain.log_level='notice';
+SET auto_explain.log_analyze=on;
+SET auto_explain.log_format='json';
+SET auto_explain.log_buffers=on;
+SET auto_explain.log_timing=off;
+SET auto_explain.log_min_duration=0;
+BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+SET LOCAL SESSION AUTHORIZATION fixture_map;
+SELECT api.catalogue_snapshot(:'cat') AS browser \gset
+SELECT count(*) FROM api.catalogue_rows(:'browser','{}',40);
+SELECT count(*) FROM api.catalogue_rows(:'browser','{"search":"009995"}',40);
+SELECT api.catalogue_detail(:'browser',:'target') IS NOT NULL;
+ROLLBACK;

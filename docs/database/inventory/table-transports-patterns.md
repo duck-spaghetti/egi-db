@@ -31,6 +31,6 @@ Sealed editions survive manifest rollback. There is no automatic SQL pruning.
 
 ## Connections
 
-- Target of reads (inferred) · [`routine:api.transport_departures(text,text,text[],text[])`](routine-api-transport-departures-818cf6f693.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md), [`routine:api.transport_trip_patterns(text,text,text[])`](routine-api-transport-trip-patterns-eaca4d6c19.md), [`routine:transports.same_export(uuid,uuid)`](routine-transports-same-export-f9901c6c53.md)
+- Target of reads (inferred) · [`routine:api.transport_append(uuid,text,jsonb)`](routine-api-transport-append-647a79bbfe.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)
 - Target of references (catalogue) · [`constraint:transports.departures.departures_version_key_pattern_fkey`](table-transports-departures.md), [`constraint:transports.trips.trips_version_key_pattern_fkey`](table-transports-trips.md)
 - Target of writes (inferred) · [`routine:api.transport_append(uuid,text,jsonb)`](routine-api-transport-append-647a79bbfe.md), [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)

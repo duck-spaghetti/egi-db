@@ -18,6 +18,9 @@ Sealed editions survive manifest rollback. There is no automatic SQL pruning.
 | `stop_id` | `text` | no |  | Opaque GTFS stop code. Preserve case and leading zeroes. |
 | `pattern` | `integer` | no |  | Positive code local to this edition. Replays may renumber patterns consistently. |
 | `service_id` | `text` | no |  | Opaque calendar key resolved by the network manifest. |
+| `route_id` | `text` | no |  | Immutable copy of the exact pattern route_id supplied by the feed. |
+| `direction_id` | `text` | no |  | Immutable copy of the exact pattern direction_id supplied by the feed. |
+| `headsign` | `text` | no |  | Immutable copy of the exact pattern headsign supplied by the feed. |
 | `minutes` | `integer[]` | no |  | Distinct GTFS service-day minutes from midnight inclusive, 0 to 2879. No calendar filtering. |
 
 ## Keys and rules

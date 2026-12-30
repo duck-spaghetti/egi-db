@@ -14,5 +14,5 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 ## Connections
 
-- Reads (inferred) · [`table:transports.departures`](table-transports-departures.md), [`table:transports.patterns`](table-transports-patterns.md), [`table:transports.trips`](table-transports-trips.md)
+- Reads (inferred) · [`table:transports.departures`](table-transports-departures.md), [`table:transports.trips`](table-transports-trips.md)
 - Target of calls (inferred) · [`routine:api.transport_finish(uuid)`](routine-api-transport-finish-60150a86c8.md)

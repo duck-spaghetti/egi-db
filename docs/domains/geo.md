@@ -32,3 +32,8 @@ A [position job](../contracts/moderation.md) fixes the address, method and
 binding versions. An attributed observation may receive a human review.
 Only approved points can enter a release. One site can serve many offers.
 Geographic eligibility belongs to each service version separately.
+
+Street suggestions normalize each candidate query once. A type label is
+selected from the prepared display spelling of the active street build.
+The response contains the original text so a later geocoding decision
+can detect an edit.

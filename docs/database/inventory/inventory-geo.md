@@ -23,7 +23,6 @@
 - [`routine:geo.require_job(uuid,uuid,uuid)`](routine-geo-require-job-7f53ea347b.md)
 - [`routine:geo.require_staging(uuid)`](routine-geo-require-staging-4b55644912.md)
 - [`routine:geo.search_key(text)`](routine-geo-search-key-4c5eee6c7b.md)
-- [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md)
 - [`routine:geo.split_civic(text)`](routine-geo-split-civic-c1576cb91d.md)
 - [`routine:geo.status()`](routine-geo-status-5aa2238e32.md)
 - [`routine:geo.street_candidates(uuid,text)`](routine-geo-street-candidates-45610f03c1.md)

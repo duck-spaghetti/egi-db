@@ -33,10 +33,16 @@ CREATE TABLE transports.patterns (
     headsign text COLLATE "C" NOT NULL,
     PRIMARY KEY (version_key,pattern)
 );
+-- A destination is immutable for a sealed export. Copy the three display
+-- fields from the authoritative pattern on insert. This avoids building
+-- a hash of the entire pattern set for a single stop or a few predictions.
 CREATE TABLE transports.trips (
     version_key uuid NOT NULL,
     trip_id text COLLATE "C" NOT NULL CHECK (trip_id<>''),
     pattern integer NOT NULL,
+    route_id text COLLATE "C" NOT NULL,
+    direction_id text COLLATE "C" NOT NULL,
+    headsign text COLLATE "C" NOT NULL,
     PRIMARY KEY (version_key,trip_id),
     FOREIGN KEY (version_key,pattern) REFERENCES transports.patterns
 );
@@ -58,6 +64,9 @@ CREATE TABLE transports.departures (
     stop_id text COLLATE "C" NOT NULL CHECK (stop_id<>''),
     pattern integer NOT NULL,
     service_id text COLLATE "C" NOT NULL CHECK (service_id<>''),
+    route_id text COLLATE "C" NOT NULL,
+    direction_id text COLLATE "C" NOT NULL,
+    headsign text COLLATE "C" NOT NULL,
     minutes integer[] NOT NULL CHECK (transports.sorted_minutes(minutes)),
     PRIMARY KEY (version_key,stop_id,pattern,service_id),
     FOREIGN KEY (version_key,pattern) REFERENCES transports.patterns
@@ -88,9 +97,12 @@ CREATE CONSTRAINT TRIGGER finish_required AFTER INSERT ON transports.versions
     DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION transports.require_finish();
 
 CREATE FUNCTION transports.validate_identity(p_feed text,p_version text) RETURNS void
-LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
-    SELECT access.check_input(p_feed IN ('roma_mobilita','trenitalia') AND p_version<>'','invalid_transport_identity')
-$$;
+LANGUAGE plpgsql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+BEGIN
+    IF (p_feed IN ('roma_mobilita','trenitalia') AND p_version<>'') IS NOT TRUE THEN
+        RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_transport_identity';
+    END IF;
+END $$;
 
 CREATE FUNCTION transports.loading(p_load uuid) RETURNS transports.versions
 LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
@@ -164,11 +176,14 @@ BEGIN
             FROM jsonb_to_recordset(p_rows) r(pattern integer,route_id text,direction_id text,headsign text);
         WHEN 'trips' THEN
             INSERT INTO transports.trips
-            SELECT p_load,trip_id,pattern FROM jsonb_to_recordset(p_rows) r(trip_id text,pattern integer);
+            SELECT p_load,r.trip_id,r.pattern,p.route_id,p.direction_id,p.headsign
+            FROM jsonb_to_recordset(p_rows) r(trip_id text,pattern integer)
+            LEFT JOIN transports.patterns p ON p.version_key=p_load AND p.pattern=r.pattern;
         ELSE
             INSERT INTO transports.departures
-            SELECT p_load,stop_id,pattern,service_id,minutes
-            FROM jsonb_to_recordset(p_rows) r(stop_id text,pattern integer,service_id text,minutes integer[]);
+            SELECT p_load,r.stop_id,r.pattern,r.service_id,p.route_id,p.direction_id,p.headsign,r.minutes
+            FROM jsonb_to_recordset(p_rows) r(stop_id text,pattern integer,service_id text,minutes integer[])
+            LEFT JOIN transports.patterns p ON p.version_key=p_load AND p.pattern=r.pattern;
     END CASE;
     GET DIAGNOSTICS amount=ROW_COUNT;
     RETURN amount;
@@ -181,15 +196,13 @@ END $$;
 -- mapping of tuples to local handles rule out multiplicity differences.
 CREATE FUNCTION transports.same_export(a uuid,b uuid) RETURNS boolean
 LANGUAGE sql STABLE SET search_path=pg_catalog,pg_temp AS $$
-    WITH patterns AS MATERIALIZED (
-        SELECT * FROM transports.patterns WHERE version_key IN (a,b)
-    ), journeys AS MATERIALIZED (
+    WITH journeys AS MATERIALIZED (
         SELECT version_key,trip_id,route_id,direction_id,headsign
-        FROM transports.trips JOIN patterns USING(version_key,pattern)
+        FROM transports.trips
         WHERE version_key IN (a,b)
     ), groups AS MATERIALIZED (
         SELECT version_key,stop_id,route_id,direction_id,headsign,service_id,minutes
-        FROM transports.departures JOIN patterns USING(version_key,pattern)
+        FROM transports.departures
         WHERE version_key IN (a,b)
     )
     SELECT NOT EXISTS (SELECT FROM journeys GROUP BY trip_id,route_id,direction_id,headsign
@@ -256,34 +269,41 @@ BEGIN
 END $$;
 
 CREATE FUNCTION transports.check_ids(ids text[]) RETURNS void
-LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
-    SELECT access.check_input(ids IS NOT NULL AND coalesce(array_ndims(ids),1)=1
-        AND NOT EXISTS(SELECT FROM unnest(ids) i WHERE i IS NULL OR i=''),'invalid_transport_ids')
-$$;
+LANGUAGE plpgsql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+BEGIN
+    IF ids IS NULL OR coalesce(array_ndims(ids),1)<>1 THEN
+        RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_transport_ids';
+    END IF;
+    IF array_position(ids,NULL) IS NOT NULL OR array_position(ids,'') IS NOT NULL THEN
+        RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='invalid_transport_ids';
+    END IF;
+END $$;
 
 CREATE FUNCTION api.transport_departures(p_feed text,p_version text,p_stop_ids text[],p_route_ids text[] DEFAULT NULL)
 RETURNS TABLE(stop_id text,route_id text,direction_id text,headsign text,service_id text,minutes integer[])
-LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+LANGUAGE plpgsql STABLE SECURITY DEFINER
+SET plan_cache_mode=force_generic_plan SET search_path=pg_catalog,pg_temp AS $$
 DECLARE key uuid:=transports.exact(p_feed,p_version);
 BEGIN
     PERFORM transports.check_ids(p_stop_ids);
     IF p_route_ids IS NOT NULL THEN PERFORM transports.check_ids(p_route_ids); END IF;
     RETURN QUERY
-        SELECT d.stop_id,p.route_id,p.direction_id,p.headsign,d.service_id,d.minutes
-        FROM transports.departures d JOIN transports.patterns p USING(version_key,pattern)
+        SELECT d.stop_id,d.route_id,d.direction_id,d.headsign,d.service_id,d.minutes
+        FROM transports.departures d
         WHERE d.version_key=key AND d.stop_id=ANY(p_stop_ids)
-          AND (p_route_ids IS NULL OR p.route_id=ANY(p_route_ids));
+          AND (p_route_ids IS NULL OR d.route_id=ANY(p_route_ids));
 END $$;
 
 CREATE FUNCTION api.transport_trip_patterns(p_feed text,p_version text,p_trip_ids text[])
 RETURNS TABLE(trip_id text,route_id text,direction_id text,headsign text)
-LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+LANGUAGE plpgsql STABLE SECURITY DEFINER
+SET plan_cache_mode=force_generic_plan SET search_path=pg_catalog,pg_temp AS $$
 DECLARE key uuid:=transports.exact(p_feed,p_version);
 BEGIN
     PERFORM transports.check_ids(p_trip_ids);
     RETURN QUERY
-        SELECT t.trip_id,p.route_id,p.direction_id,p.headsign
-        FROM transports.trips t JOIN transports.patterns p USING(version_key,pattern)
+        SELECT t.trip_id,t.route_id,t.direction_id,t.headsign
+        FROM transports.trips t
         WHERE t.version_key=key AND t.trip_id=ANY(p_trip_ids);
 END $$;
 
@@ -321,5 +341,11 @@ COMMENT ON COLUMN transports.departures.version_key IS 'Internal edition key. Th
 COMMENT ON COLUMN transports.departures.stop_id IS 'Opaque GTFS stop code. Preserve case and leading zeroes.';
 COMMENT ON COLUMN transports.departures.pattern IS 'Positive code local to this edition. Replays may renumber patterns consistently.';
 COMMENT ON COLUMN transports.departures.service_id IS 'Opaque calendar key resolved by the network manifest.';
+COMMENT ON COLUMN transports.trips.route_id IS 'Immutable copy of the exact pattern route_id supplied by the feed.';
+COMMENT ON COLUMN transports.trips.direction_id IS 'Immutable copy of the exact pattern direction_id supplied by the feed.';
+COMMENT ON COLUMN transports.trips.headsign IS 'Immutable copy of the exact pattern headsign supplied by the feed.';
+COMMENT ON COLUMN transports.departures.route_id IS 'Immutable copy of the exact pattern route_id supplied by the feed.';
+COMMENT ON COLUMN transports.departures.direction_id IS 'Immutable copy of the exact pattern direction_id supplied by the feed.';
+COMMENT ON COLUMN transports.departures.headsign IS 'Immutable copy of the exact pattern headsign supplied by the feed.';
 
 COMMIT;

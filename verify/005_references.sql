@@ -54,7 +54,6 @@ BEGIN
         'geo.address',
         'geo.map_address',
         'geo.street_candidates',
-        'geo.search_results',
         'geo.suggest',
         'geo.complete_build',
         'api.address_begin',

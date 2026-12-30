@@ -14,4 +14,4 @@ Owner `egi_core_owner` · egi_core_owner EXECUTE
 
 ## Connections
 
-- Target of calls (inferred) · [`routine:geo.search_results(text,text,uuid,boolean,text)`](routine-geo-search-results-567ce9f0d0.md), [`routine:geo.street_candidates(uuid,text)`](routine-geo-street-candidates-45610f03c1.md)
+- Target of calls (inferred) · [`routine:geo.street_candidates(uuid,text)`](routine-geo-street-candidates-45610f03c1.md), [`routine:geo.suggest(text,text,uuid,boolean,text)`](routine-geo-suggest-61579bb3ac.md)

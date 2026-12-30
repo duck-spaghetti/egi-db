@@ -1,4 +1,5 @@
 """Run selected SQL against a single isolated cluster for development checks."""
+import json
 import os
 import subprocess
 import sys
@@ -16,6 +17,33 @@ from devchecks.resources import OwnedCluster
 PG = Path(os.environ.get('EGI_PG_BIN', '/Library/PostgreSQL/18/bin'))
 
 
+def release_plans(log):
+    """Show the real nested Map selections and fail a selective sequential scan."""
+    def walk(node):
+        yield node
+        for child in node.get('Plans', ()):
+            yield from walk(child)
+
+    count = 0
+    for part in log.split(' ms  plan:\n')[1:]:
+        data, _ = json.JSONDecoder().raw_decode(part.lstrip())
+        if 'FROM catalogue.release_entries e JOIN cards.service_revisions' not in data.get('Query Text', ''):
+            continue
+        count += 1
+        scans = []
+        for node in walk(data['Plan']):
+            if 'Relation Name' not in node:
+                continue
+            relation = node['Relation Name']
+            scans.append([relation, node['Node Type'], node.get('Index Name'),
+                          node['Actual Rows'], node['Actual Loops']])
+            if relation in ('service_revisions', 'release_entries') and node['Node Type'] == 'Seq Scan':
+                raise AssertionError(f'Unbounded release scan {scans}')
+        print(json.dumps(dict(case='release-plan', ordinal=count, scans=scans)))
+    if count < 3:
+        raise AssertionError(f'Expected page, search and point plans. Found {count}')
+
+
 def run(cluster, sql, directory=ROOT):
     """Stop at the first SQL failure with file and line information."""
     result = subprocess.run([PG / 'psql', '-XqAt', '-v', 'ON_ERROR_STOP=1', '-f', '-'],
@@ -24,6 +52,8 @@ def run(cluster, sql, directory=ROOT):
     if result.returncode:
         print(result.stdout[-1000:], result.stderr[-3000:], file=sys.stderr)
         raise SystemExit(result.returncode)
+    if 'inspect_release_plans' in result.stdout:
+        release_plans(result.stderr)
     if 'WARNING:' in result.stderr:
         print(result.stderr[-600:], file=sys.stderr)
     return result.stdout.strip()
@@ -66,7 +96,7 @@ def main(args):
             else:
                 output = run(cluster, r'\i ' + str(Path(path).resolve()), directory)
                 if 'performance' in Path(path).parts:
-                    print(output)
+                    print(output, flush=True)
                 print('pass', path)
     if cluster.path.exists():
         raise RuntimeError('Test target was not removed')
