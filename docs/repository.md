@@ -59,6 +59,7 @@ Source loading, actor registration and content publication are separate.
 | [`018_editorial_safeguards`](contracts/editorial.md) | 017 | Rename a private preparation, prepare a report and enforce registry, restore and release checks. |
 | [`019_editorial_lineage`](contracts/publication.md#evidence-selected-for-activation) | 018 | Preserve selected origins through corrections and detachment, recheck report decisions and validate new editorial, sync and evidence requests. |
 | [`020_retained_decisions`](contracts/catalogue.md#automation) | 019 | Recover equal field decisions for automated checks and editorial readers. Recheck direct intake after detachment and validate visible titles. |
+| [`021_preparation_purge`](contracts/preparation.md#1-create-a-workspace) | 020 | Permanently retire a reviewed trashed preparation and preserve original acquisitions, audit history and published selections. |
 
 ## Choose a path
 

@@ -21,6 +21,11 @@ The owner must remain enabled for ordinary writes. A manager with
 editor login can call `api.preparation_trash(:workspace,:revision,true,:reason)`.
 Use false for restoration within 30 days. Trash blocks all ordinary reads
 and writes. Segnalazioni and expired workspaces cannot be trashed.
+Starting with 021, pass SQL `NULL` for `p_remove` to permanently retire a
+specific trashed preparation at its reviewed revision. This removes the
+preparation from the library and prevents restoration. The operation retains
+its audit history and any shared original acquisitions. It does not erase
+archived bytes or published selections.
 An existing selection remains in its catalogue until an authorized
 [detachment](catalogue.md#who-may-review-a-comparison).
 

@@ -5,6 +5,7 @@ from fixture import check_target, scalar
 
 READ = "BEGIN READ ONLY; SELECT * FROM api.adapter_baseline(); COMMIT;"
 EXPECTED = "egi_catalogue|020_retained_decisions|4d472cb80eb825efc35ae5030dea3bd6b4de8e5c"
+EDITOR_EXPECTED = "egi_catalogue|021_preparation_purge|2aac7ffe6c3095d423b3f14806472863a7a1351f"
 
 
 def exercise():
@@ -17,7 +18,7 @@ def exercise():
                    'map', 'submitter', 'worker', 'read', 'backup', 'ops'):
         login = 'fixture_' + suffix
         if installed:
-            if scalar(READ, login) != EXPECTED:
+            if scalar(READ, login) != (EDITOR_EXPECTED if suffix == "editor" else EXPECTED):
                 raise AssertionError(login)
             scalar("SELECT change_id FROM sqitch.changes;", login, '42501')
         else:
@@ -32,7 +33,7 @@ def exercise():
     if installed:
         # Simulate damaged registry rows only inside transactions that abort.
         for mutation, code in [
-            ("DELETE FROM sqitch.changes WHERE change='020_retained_decisions'", '55000'),
+            ("DELETE FROM sqitch.changes WHERE change='021_preparation_purge'", '55000'),
             ("UPDATE sqitch.changes SET change='unexpected' WHERE change='002_access'", '0A000'),
         ]:
             scalar(f"BEGIN; {mutation}; SET LOCAL SESSION AUTHORIZATION fixture_importer; "

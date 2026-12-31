@@ -161,13 +161,19 @@ def exercise(cluster, root):
         raise AssertionError('Lineage prefix did not attest')
     run(cluster, "\\set editor legacy_editor\n\\set submitter legacy_intake\n\\set legacy_title true\n"
                  "\\i tests/contract/retained-empty.sql")
-    registry('deploy', '--verify')
+    editor_preflight = ['legacy_editor' if arg == 'fixture_load' else arg for arg in preflight]
+    registry('deploy', '--verify', '--to', '020_retained_decisions')
+    if command(*editor_preflight).strip() != 'egi_catalogue|020_retained_decisions|4d472cb80eb825efc35ae5030dea3bd6b4de8e5c':
+        raise AssertionError('Previous editorial baseline did not attest')
     run(cluster, "\\set editor legacy_editor\n\\set legacy_title true\n\\i tests/contract/recheck-empty.sql")
     print('PASS 019 repeated empty decisions after upgrade to 020')
     for slug in ('prior-correction', 'prior-resolution'):
         run(cluster, f"\\set slug {slug}\n\\i tests/contract/retained-after-019.sql")
     run(cluster, r'\i tests/contract/retained-replay.sql')
     print('PASS retained 018 field origins, detached reports, restoration and receipt replay')
+    registry('deploy', '--verify')
+    if command(*editor_preflight).strip() != 'egi_catalogue|021_preparation_purge|2aac7ffe6c3095d423b3f14806472863a7a1351f':
+        raise AssertionError('Upgraded editorial baseline did not attest')
     if run(cluster, "SELECT count(*) FROM catalogue.catalogues JOIN catalogue.visitor_settings "
                     "USING(catalogue_id) WHERE slug='existing';") != '1':
         raise AssertionError('Visitor policy missing for existing catalogue')
@@ -188,7 +194,7 @@ def exercise(cluster, root):
             '-d', DATABASE, '-U', 'legacy_editor', '-c',
             f"BEGIN; SELECT api.verify_session(repeat('a',64),'read','{cat}'); "
             f"SELECT api.visitor_policy('{cat}');", refusal='42501')
-    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 020 pins')
+    print('PASS trigger faults, existing origin, lost catalogue rights and exact 014 through 021 pins')
     verify('West')
     original = (root / MODULE).read_text()
     trial = [sys.executable, 'scripts/modules.py', 'trial', MODULE, '--database', DATABASE,
@@ -214,7 +220,7 @@ def exercise(cluster, root):
     verify('West')
 
     rendered = command(sys.executable, 'scripts/modules.py', 'render', MODULE)
-    command(sqitch, 'add', NAME, '-r', '020_retained_decisions', '--without', 'deploy', '--without', 'revert',
+    command(sqitch, 'add', NAME, '-r', '021_preparation_purge', '--without', 'deploy', '--without', 'revert',
             '--without', 'verify', '-n', 'Exercise a reversible module')
     (root / 'sql/example').mkdir()
     (root / 'sql/example/original.sql').write_text(rendered)
@@ -257,7 +263,7 @@ def exercise(cluster, root):
     command(*trial[:3], active, *trial[4:], cluster.data)
     registry('revert', '-y', '--to', '@module_v1')
     verify('Westfirst')
-    registry('revert', '-y', '--to', '020_retained_decisions')
+    registry('revert', '-y', '--to', '021_preparation_purge')
     verify('West')
     registry('deploy', '--verify')
     verify('Westsecond')

@@ -97,6 +97,11 @@ Require exactly one row with these text fields in order.
 | --- | --- | --- |
 | egi_catalogue | 020_retained_decisions | 4d472cb80eb825efc35ae5030dea3bd6b4de8e5c |
 
+On a 021 installation, `egi_app_editor` receives
+`(egi_catalogue, 021_preparation_purge, 2aac7ffe6c3095d423b3f14806472863a7a1351f)`.
+The function verifies the entire 21-change registry on that installation
+and reports the unchanged 020 contract to the other profiles.
+
 Pin this tuple alongside the reviewed provider Git revision. Use the exact
 commit to read the plan and inventory, even when the working copy advances.
 For example, use `git rev-parse --verify "$pin^{commit}"`, compare the output
@@ -107,7 +112,7 @@ Keep each endpoint on its own single approved tuple until coordinated cutover.
 
 Verify the Sqitch change ID with `sqitch plan --format oneline` on the
 reviewed provider revision.
-The function checks all 20 ordered names and IDs for the project in
+The function checks all ordered names and IDs for the project in
 `sqitch.changes`. This attests registry state only. It cannot detect edits
 to deployed SQL, module contents, or a privileged operator changing the
 registry. Compare [installed definitions](../operations/build.md) and use the [module guard](../sql-modules.md) and Sqitch verify
