@@ -1,68 +1,116 @@
-# Database development and verification
+# Build and verify a clean database
 
-Use a clean task worktree from fetched origin/dev and the assignment's approved
-scope. Local operating instructions are [AGENTS](../AGENTS.md); technical conventions
-are [contributing](contributing.md). Promotion to master needs separate authority.
+[Home](README.md) · [Change order](repository.md) · [Recovery](operations/structural-recovery.md) · [Contributing](contributing.md)
+
+Use a clean checkout and a private, disposable PostgreSQL cluster.
+Never point a verification command, fixture or the new baseline at an
+existing application database. The test runners create and tear down
+their own socket-only targets. No active transport file, source archive,
+provider credential or working consumer repository is required.
 
 ## Prerequisites
 
-The native lifecycle uses the selected PostgreSQL 18/PostGIS toolchain and Sqitch.
-Inspect script/configuration for declared versions; historical exact installations
-are in the [retained setup record](archive/initial-database/setup.md). A clone does
-not contain those installed binaries or any private fixture.
-
-Shared developer tools are consumed from the exact app revision declared in
-[tool-source configuration](../.checks/tool-source.json). Set EGI_DEVTOOLS_SOURCE to
-that matching source checkout if the historical default path is unavailable. The
-loader verifies source bytes before importing; missing/mismatched sources block
-execution. This pin is tooling, not adoption of the owner's current application.
-No automatic fetch, installation or hook activation occurs by reading this guide.
-
-Select EGI_PG_BIN and EGI_SQITCH for the chosen binaries; contained Perl installations
-may also require PERL5LIB. Application/retained connection variables are not a grant
-to use an existing database. Read the owning runner before executing a lifecycle.
-
-## Owning check profiles
-
-From the repository root, using the selected Python environment:
+- Python 3, PostgreSQL 18 with `psql`, `pg_dump`, `pg_restore`, PostGIS
+  and `pg_trgm`, plus Sqitch with its PostgreSQL engine. The reviewed
+  local combination is PostgreSQL 18.3, PostGIS 3.6.0 and Sqitch 1.6.1.
+- The developer tooling pin in `.checks/tool-source.json` is
+  `23b9bff88448b03bb27fad05675da0305108f3a2`. Use an existing Git
+  checkout of that revision of the shared app tools. Set
+  `EGI_DEVTOOLS_SOURCE` to its root. The loader checks the imported files
+  against that commit. This source is independent of the app adapter pin.
+- Set `EGI_PG_BIN` to the directory containing the selected binaries
+  and `EGI_SQITCH` to the executable. If the selected Perl installation
+  needs it, supply `PERL5LIB`. Missing prerequisites are reported as blocked.
+  The runners do not install dependencies or configure hooks.
+- The owned resource manager uses `/private/tmp` as its temporary base
+  on the configured hosts. Its disk preflight warns below 30 GiB and
+  blocks below 15 GiB. Keep one disposable cluster active at a time.
 
 ```sh
+export EGI_DEVTOOLS_SOURCE=/path/to/pinned-tools
+export EGI_PG_BIN=/path/to/postgresql-18/bin
+export EGI_SQITCH=/path/to/sqitch
 python3 scripts/check.py --profile quick --json
-python3 scripts/check.py --profile complete --json
 python3 scripts/check.py --profile integration --json
 ```
 
-Quick checks plan triplets. Complete/Integration discover resource-command
-regressions, native SQL/permission/concurrency/deploy-revert-redeploy and a distinct
-Sqitch registry lifecycle. Missing tool/runtime prerequisites remain blocked.
-JSON schema1 records source/profile, checks, reasons and timings; exit0 means passed,
-1 failed, 2 blocked. Configuration does not prove a successful check.
-Native logs are owned runtime artifacts, not product release acceptance by themselves.
+`quick` checks the plan and presence of triplets. `complete` and
+`integration` currently select the same non-quick checks. The JSON report
+records status, timings and reasons. Exit codes 0, 1 and 2 mean passed,
+failed and blocked. Read [CI boundaries](development-ci.md) for the distinction
+between a local report and a required remote check.
 
-The resource owner verifies an isolated socket-only cluster and tracks its exact
-identity. Warning/blocking disk preflight and positive shutdown/teardown checks
-remain in the pinned tooling. Existing databases, previews and private outputs are
-not disposable targets. Individual native tests have explicit opt-in environment
-selectors; use the relevant [contract](contracts/README.md) and its prerequisites.
+## Run an isolated build
 
-## Structure and fixtures
+```sh
+python3 scripts/probe.py --cycle tests/contract/actors.sql tests/contract/03-transports.sql tests/clients/transport.py
+python3 scripts/sqitch_disposable.py
+```
 
-sqitch.plan is dependency order, including repeated numeric prefixes. Do not sort
-by prefix or equate psql success with Sqitch registry success. Synthetic contract
-checks and concurrent sessions use only the generated test target. Some concurrent
-fixtures commit within that target; never run them against a populated retained DB.
-The verify-disposable.sh entrypoint delegates to the current sqitch_disposable.py
-registry lifecycle. Historical setup descriptions of a four-change checkpoint
-belong to the archived setup record; the configured profiles select current checks.
+The first command deploys and verifies prefixes with native SQL, then
+reverts the empty structure, redeploys, registers synthetic logins and
+runs the timetable contract. The second runs the **actual Sqitch**
+registry lifecycle, including the complete SQL and client cases. The
+shell entrypoint `scripts/verify-disposable.sh` delegates to that runner.
+Each invocation exits with no retained database. The integration profile
+also runs the independent native lifecycle and inventory verification.
+Inspect `.local/native-last.log` and the command report for the evidence.
 
-## Commit and CI boundaries
+## Keep a new development target for a consumer
 
-Use Conventional Commits for new local messages; no AI attribution. The canonical
-validator and hook installer are pinned developer-tool consumers and may implement
-older title rules. Their enforcement is not changed by this documentation policy.
-Install hooks only when assigned/authorized, preserving other worktrees' configuration.
-See [declared CI](development-ci.md) for the required-check identity and the separate
-evidence necessary to claim remote enforcement.
+Only use these commands inside an already provisioned, authorized,
+isolated development cluster. Select its private socket, port and owner
+explicitly. Use a fresh database name. The cluster must be suitable for
+creating the non-login groups. Never reuse the previous project's URI.
 
-This reorganization runs document/link/diff checks only. It starts no cluster,
-executes no SQL/Sqitch, installs no tools and reruns no product suite.
+```sh
+: "${PGHOST:?set the private socket directory}"
+: "${PGPORT:?set the private port}"
+: "${PGUSER:?set the administrator on the disposable cluster}"
+"$EGI_PG_BIN/createdb" --template=template0 egi_adapter_example
+"$EGI_SQITCH" deploy --verify --db-client "$EGI_PG_BIN/psql" db:pg:egi_adapter_example
+"$EGI_SQITCH" verify --db-client "$EGI_PG_BIN/psql" db:pg:egi_adapter_example
+```
+
+This creates empty application tables. It does not create login secrets
+or load reference data. An operator provisions the [separate logins](roles.md)
+and [initial identities](contracts/access.md) before the importer can
+register evidence or load a feed. Do not copy fixture credentials or run
+the fixture cleanup against a persistent environment. Use [the consumer
+examples](transition/scenarios.md) to choose the required roles.
+
+## Update a function on a private copy
+
+Follow the [module workflow](sql-modules.md) for a reversible trial,
+permanent delivery, tagged revisions and historical byte checks.
+
+## Inventory
+
+```sh
+python3 scripts/inventory.py --check
+python3 scripts/vault.py
+python3 scripts/transition.py
+python3 scripts/handoff.py
+```
+
+Only the first command allocates a cluster. It compares all generated bytes,
+including the PostgreSQL metadata, function definitions by digest, ACLs,
+indexes and triggers, while ignoring varying internal addresses. The other
+commands inspect the vault, retained matrix and example index. To verify the
+actual old caller files include `--workspace /path/to/project_egi` on both
+`transition.py` and `handoff.py`. The active application checkout need not be
+changed to the inspected revision.
+
+After a structural or contract change, review the [inventory guide](database/README.md)
+and update the reviewed metadata. Run the following in order.
+
+```sh
+python3 scripts/inventory.py --write
+python3 scripts/vault.py --write
+python3 scripts/inventory.py --check
+python3 scripts/vault.py
+```
+
+Regeneration never removes an obsolete object page. Review removals and
+their callers explicitly. See [verification](verification.md) for
+performance probes, test coverage and limitations.

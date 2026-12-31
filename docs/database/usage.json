@@ -1,0 +1,2249 @@
+{
+  "calls": {},
+  "decisions": {
+    "extension:pg_trgm": [
+      "internal",
+      "Native PostgreSQL prerequisite"
+    ],
+    "extension:postgis": [
+      "internal",
+      "Native PostgreSQL prerequisite"
+    ],
+    "role:egi_ai_worker": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_app_editor": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_core_owner": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_evidence_backup": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_evidence_writer": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_importer": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_intake": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_maintenance": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_map_reader": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_reference_writer": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_session_broker": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_transport_loader": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "role:egi_transport_reader": [
+      "internal",
+      "Non-login privilege boundary"
+    ],
+    "routine:access.actor(boolean,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.allowed(uuid,text,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.audit_roles()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.authorize(boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.bootstrap_admin(text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.check_input(boolean,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.check_version(boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.contact_allowed(uuid,uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.create_invitation(uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.create_person(text,text,text,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.digest(jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.guard_revert()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.has_text(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.hidden(uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.immutable()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.login_group(name,oid)": [
+      "internal",
+      "Check effective role separation and recorded service identity"
+    ],
+    "routine:access.machine()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.member(name)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.need(text,uuid,text,boolean,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.open_scope(text,uuid,uuid,text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_contact_keys(text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_phone_key(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_phone_keys(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_phone_labelled(text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_phone_text(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_phone_uncertain(text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.protection_phone_whitespace(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.register_machine(name,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.require_admin()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.require_write()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.shape(jsonb,text[],text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:access.visible_text(text)": [
+      "internal",
+      "Reject blank editorial, sync and acquisition input without modifying stored text."
+    ],
+    "routine:ai.cancel_trashed()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.cost(ai.configurations,integer,integer,integer)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.eligible(ai.jobs)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.input(uuid,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.leased(uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.mask(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.settle(ai.jobs,jsonb,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.valid_result(ai.jobs,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:ai.worker()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:api.accept_invitation(text,text,text,text,text,text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.activity(timestamp with time zone,integer,integer)": [
+      "planned",
+      "Page operator event identifiers across domains without revealing credentials or original documents."
+    ],
+    "routine:api.adapter_baseline()": [
+      "planned",
+      "Verify the effective login and installed Sqitch prefix before adapter work."
+    ],
+    "routine:api.address_activate(uuid,uuid)": [
+      "planned",
+      "Validate totals, compute metric positions and atomically switch the active build."
+    ],
+    "routine:api.address_begin(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)": [
+      "planned",
+      "Verify ANNCSU receipts and reserve or reuse a build."
+    ],
+    "routine:api.address_load_civics(uuid,jsonb)": [
+      "planned",
+      "Append civic records and original coordinates to a staging build."
+    ],
+    "routine:api.address_load_streets(uuid,jsonb)": [
+      "planned",
+      "Append up to ten thousand streets to a staging build."
+    ],
+    "routine:api.address_lookup(text,text,uuid,boolean)": [
+      "planned",
+      "Resolve one exact or free civic with optional estimates and an explicit map point."
+    ],
+    "routine:api.address_status()": [
+      "planned",
+      "Read active source hashes, licensing and transformation metadata."
+    ],
+    "routine:api.address_suggest(text,text,uuid,boolean,text)": [
+      "planned",
+      "Return bounded normalized street or civic suggestions for the active build."
+    ],
+    "routine:api.adoption_apply(uuid,uuid,uuid,text)": [
+      "planned",
+      "Install a complete checked selection in the working catalogue without changing public data."
+    ],
+    "routine:api.adoption_cancel(uuid,uuid,uuid,text)": [
+      "planned",
+      "Retire a pending comparison, preserving all decisions and earlier assignments."
+    ],
+    "routine:api.adoption_preview(uuid,uuid,integer,integer)": [
+      "planned",
+      "Inspect one selected comparison page including proposed changes and unresolved pairs."
+    ],
+    "routine:api.adoption_resolve(uuid,uuid,uuid,text,uuid[],jsonb,jsonb,text,uuid,uuid[])": [
+      "planned",
+      "Reconcile a complete selection, explicitly pinning any additional unsupported identities. Return the next comparison token."
+    ],
+    "routine:api.adoption_stage(uuid,uuid,uuid,uuid,bigint,uuid[],boolean,jsonb,uuid)": [
+      "planned",
+      "Compare a frozen selection with existing catalogue assignments, returning a token and counts."
+    ],
+    "routine:api.ai_budget()": [
+      "planned",
+      "Report the current UTC month totals and selected non-secret configuration."
+    ],
+    "routine:api.ai_cancel(uuid,uuid)": [
+      "planned",
+      "Mark an outstanding job cancelled without releasing an uncertain reservation."
+    ],
+    "routine:api.ai_claim(uuid)": [
+      "planned",
+      "Lease one eligible job without exposing raw storage metadata."
+    ],
+    "routine:api.ai_configure(uuid,text,text,jsonb,boolean)": [
+      "planned",
+      "Install and select reviewed token ceilings and rates against the previous configuration."
+    ],
+    "routine:api.ai_dispatch(uuid,uuid)": [
+      "planned",
+      "Revalidate authority and atomically reserve the worst-case cost before sending."
+    ],
+    "routine:api.ai_fail(uuid,uuid,uuid,text)": [
+      "planned",
+      "Record a bounded failure code and retain uncertain post-dispatch costs."
+    ],
+    "routine:api.ai_finish(uuid,uuid,uuid,jsonb,jsonb)": [
+      "planned",
+      "Settle known usage once and accept only eligible, verified proposals."
+    ],
+    "routine:api.ai_heartbeat(uuid,uuid,uuid)": [
+      "planned",
+      "Extend a current lease if eligibility and cancellation still permit."
+    ],
+    "routine:api.ai_read(uuid,uuid,integer)": [
+      "planned",
+      "Show workspace job state and eligible proposals without worker credentials."
+    ],
+    "routine:api.ai_reconcile(uuid,jsonb,text)": [
+      "planned",
+      "Settle one uncertain charge from attributable, verified usage evidence."
+    ],
+    "routine:api.ai_request(uuid,uuid,uuid)": [
+      "planned",
+      "Queue a verified public passage or reuse an identical eligible job."
+    ],
+    "routine:api.ai_select(uuid,uuid,uuid,text,uuid,text,text)": [
+      "planned",
+      "Explicitly select a suggestion as held private work and retain existing values."
+    ],
+    "routine:api.automation_grant(uuid,uuid,uuid,uuid,text,boolean,text)": [
+      "planned",
+      "Version a source, actor, operation and area authorization for clean changes."
+    ],
+    "routine:api.backup_begin(timestamp with time zone)": [
+      "planned",
+      "Establish a protective fence for a bounded backup."
+    ],
+    "routine:api.backup_finish(uuid,jsonb,text)": [
+      "planned",
+      "Record evidence of secondary backup against the frozen manifest."
+    ],
+    "routine:api.backup_manifest(uuid)": [
+      "planned",
+      "Pin all content in the repeatable-read dump snapshot."
+    ],
+    "routine:api.calendar_publish(text,uuid,uuid,jsonb,text)": [
+      "planned",
+      "Publish one complete attributed exception calendar against the expected version."
+    ],
+    "routine:api.calendars(uuid)": [
+      "planned",
+      "List current exception calendars or an exact historical edition."
+    ],
+    "routine:api.catalogue_check(jsonb)": [
+      "planned",
+      "Revalidate the cache identity in a fresh consistent transaction without authorizing the old token."
+    ],
+    "routine:api.catalogue_create(uuid,text,text,uuid[])": [
+      "planned",
+      "Create an empty catalogue with its protected intake and first empty adoption."
+    ],
+    "routine:api.catalogue_detail(jsonb,uuid,uuid,jsonb)": [
+      "planned",
+      "Resolve an authorized exact listing, identity alias or trial item with current redactions."
+    ],
+    "routine:api.catalogue_export(jsonb,jsonb)": [
+      "planned",
+      "Resolve exact service and binding selections for a consumer-owned CSV serializer."
+    ],
+    "routine:api.catalogue_facets(jsonb,jsonb)": [
+      "planned",
+      "Count distinct matching services for each effective fact, term, language and delivery mode."
+    ],
+    "routine:api.catalogue_field_evidence(jsonb,uuid,uuid,uuid,text)": [
+      "planned",
+      "Discover authorized version-bound evidence and retrieve a bounded private fragment separately."
+    ],
+    "routine:api.catalogue_header(jsonb,jsonb)": [
+      "planned",
+      "Count distinct services and matching places and compute a digest of listing and version pairs."
+    ],
+    "routine:api.catalogue_history(uuid,bigint,integer)": [
+      "planned",
+      "Page attributed working events by descending event key."
+    ],
+    "routine:api.catalogue_lineage(jsonb,uuid,uuid)": [
+      "planned",
+      "Inspect the current or historical authorized support and decision identities for one listing."
+    ],
+    "routine:api.catalogue_opening(jsonb,uuid,uuid,text,uuid,boolean)": [
+      "planned",
+      "Resolve approved weekly or exception-aware opening status at the snapshot instant."
+    ],
+    "routine:api.catalogue_overview(uuid)": [
+      "planned",
+      "Show the authorized working selection, coverage, priorities, permissions-filtered inputs and counters."
+    ],
+    "routine:api.catalogue_rows(jsonb,jsonb,integer,integer,text)": [
+      "planned",
+      "Page distinct matching offers with thin markers or richer summaries."
+    ],
+    "routine:api.catalogue_settings(uuid,bigint,text[],jsonb,uuid[],text)": [
+      "planned",
+      "Replace the pinned language, vocabulary and territory choices against a working revision."
+    ],
+    "routine:api.catalogue_snapshot(uuid,text,uuid,uuid,uuid,text,timestamp with time zone,uuid)": [
+      "planned",
+      "Bind one read mode, catalogue, version, actor, policy, language and instant to this transaction."
+    ],
+    "routine:api.catalogue_supplements(jsonb,uuid[])": [
+      "planned",
+      "Read fresh provider and visible linked contact data for a bounded set."
+    ],
+    "routine:api.catalogues(boolean)": [
+      "planned",
+      "List visible catalogue choices and their exact territory options without inferring a default."
+    ],
+    "routine:api.close_session(text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.contact_protect(uuid,uuid,uuid,uuid,bigint,text)": [
+      "planned",
+      "Hold the normalized number or uncertain phone family at a specific listing version."
+    ],
+    "routine:api.contact_resolve(uuid,uuid,bigint,text)": [
+      "planned",
+      "Lift one precise hold without affecting newer or independent protections."
+    ],
+    "routine:api.contributions(uuid,uuid,uuid,integer,integer)": [
+      "planned",
+      "Resolve exact adopted preparation members and visible assignments in a named release."
+    ],
+    "routine:api.create_account(text,text,text,text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.deactivate_account(uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.edition_receipts(uuid,uuid)": [
+      "planned",
+      "List complete receipts visible under current rights."
+    ],
+    "routine:api.edition_seal(uuid,uuid,uuid,jsonb)": [
+      "planned",
+      "Pin verified parsed members and counts into one idempotent delivery receipt."
+    ],
+    "routine:api.edition_value(uuid,uuid,text,text,jsonb)": [
+      "planned",
+      "Resolve a typed JSON or CSV selector against the exact captured record."
+    ],
+    "routine:api.evidence_alias(uuid,text,text,uuid,uuid)": [
+      "planned",
+      "Resolve a historical reference or pin it exactly once."
+    ],
+    "routine:api.evidence_begin(uuid,uuid,jsonb)": [
+      "planned",
+      "Reserve a retryable acquisition or extraction intent before I/O."
+    ],
+    "routine:api.evidence_finish(uuid,jsonb)": [
+      "planned",
+      "Verify a committed intent against an object descriptor and seal its receipt."
+    ],
+    "routine:api.evidence_read(uuid,uuid,uuid)": [
+      "planned",
+      "Resolve authorized private storage for the original or an exact extraction."
+    ],
+    "routine:api.evidence_status(uuid)": [
+      "planned",
+      "Read the initiating actor’s intent, state, safe failure and receipt."
+    ],
+    "routine:api.evidence_step(uuid,text,text)": [
+      "planned",
+      "Record extraction start or an authorized safe failure."
+    ],
+    "routine:api.evidence_suppress(uuid,uuid,text)": [
+      "planned",
+      "Block use of an acquisition without erasing any retained bytes."
+    ],
+    "routine:api.evidence_use(uuid,uuid,text,text,boolean)": [
+      "planned",
+      "Place or release an operational use or retention hold."
+    ],
+    "routine:api.hsds_rows(jsonb,text,integer,integer)": [
+      "planned",
+      "Page one read-only release projection or inspect exclusions with no private values."
+    ],
+    "routine:api.intake_setting(uuid,boolean,text)": [
+      "planned",
+      "Inspect or explicitly change whether visitors can submit reports to a catalogue."
+    ],
+    "routine:api.languages()": [
+      "planned",
+      "List registered languages and text directions."
+    ],
+    "routine:api.list_accounts()": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.list_sessions(uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.maintenance_sweep(integer,boolean)": [
+      "planned",
+      "Inspect or retire bounded batches of expired private data and uncertain work."
+    ],
+    "routine:api.oidc_account(text,text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.open_session(uuid,text,text,boolean)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.operations_queue(integer,integer)": [
+      "planned",
+      "List identifiers of outstanding operations without evidence, contacts or inputs."
+    ],
+    "routine:api.password_material(text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.position_impacts(uuid,uuid)": [
+      "planned",
+      "Identify every working use of a shared location in this catalogue."
+    ],
+    "routine:api.position_observe(uuid,uuid,uuid,double precision,double precision,text,text,numeric)": [
+      "planned",
+      "Record a successful or missing point with precision, attribution and optional confidence."
+    ],
+    "routine:api.position_request(text,uuid,uuid,uuid,uuid,uuid,text,uuid,uuid)": [
+      "planned",
+      "Register a version-bound position request and inspect any approved matching cache entry."
+    ],
+    "routine:api.position_review(uuid,uuid,uuid,uuid,boolean,text)": [
+      "planned",
+      "Review a position against the current item, address and site binding."
+    ],
+    "routine:api.preparation_compare(uuid,uuid,uuid)": [
+      "planned",
+      "Compare two frozen selections by stable item identity."
+    ],
+    "routine:api.preparation_create(uuid,text,timestamp with time zone)": [
+      "planned",
+      "Create or replay an empty preparation and grant its creator scoped capabilities."
+    ],
+    "routine:api.preparation_freeze(uuid,uuid,bigint,text,uuid[])": [
+      "planned",
+      "Pin the requested working versions, including non-service items."
+    ],
+    "routine:api.preparation_history(uuid,uuid,integer,integer)": [
+      "planned",
+      "Read attributed actions or the exact versions of one item."
+    ],
+    "routine:api.preparation_ingest(uuid,uuid,uuid,uuid,uuid,bytea,jsonb)": [
+      "planned",
+      "Verify transient bytes, passages and assertions before storing observations and proposals."
+    ],
+    "routine:api.preparation_inputs(uuid,uuid,integer,integer)": [
+      "planned",
+      "Inspect authorized acquisitions and runs or exact observations and proposals."
+    ],
+    "routine:api.preparation_link(uuid,uuid,bigint,uuid)": [
+      "planned",
+      "Link a verified original under separate workspace and source evidence grants."
+    ],
+    "routine:api.preparation_list(boolean)": [
+      "planned",
+      "List live workspaces accessible to the verified caller, optionally including recoverable trash."
+    ],
+    "routine:api.preparation_original(uuid,uuid,uuid)": [
+      "planned",
+      "Read an authorized original or exact named derivative from this workspace."
+    ],
+    "routine:api.preparation_passage(uuid,uuid)": [
+      "planned",
+      "Retrieve one authorized assertion with exact record, source and recipe context."
+    ],
+    "routine:api.preparation_read(uuid,uuid,integer,integer)": [
+      "planned",
+      "Page through a private workspace or one exact selection."
+    ],
+    "routine:api.preparation_recover(uuid,uuid,text)": [
+      "planned",
+      "Create one new private version from a still-current preview."
+    ],
+    "routine:api.preparation_recovery_preview(uuid,uuid,uuid,text[])": [
+      "planned",
+      "Compare selected historical fields on the same item before restoration."
+    ],
+    "routine:api.preparation_relate(uuid,uuid,uuid,text,bigint,text)": [
+      "planned",
+      "Record a source-level pair decision against the expected revision."
+    ],
+    "routine:api.preparation_relations(uuid)": [
+      "planned",
+      "List the latest scoped assertions about producer identity pairs."
+    ],
+    "routine:api.preparation_rename(uuid,uuid,bigint,text,text)": [
+      "planned",
+      "Rename a private preparation while keeping its original creation receipt."
+    ],
+    "routine:api.preparation_run(uuid,uuid,text,text,jsonb,jsonb)": [
+      "planned",
+      "Pin a recipe and parameters for an attributed run."
+    ],
+    "routine:api.preparation_save(uuid,uuid,jsonb,text)": [
+      "planned",
+      "Save an atomic batch of selected typed or partial items against exact heads."
+    ],
+    "routine:api.preparation_trash(uuid,bigint,boolean,text)": [
+      "planned",
+      "Trash or restore a managed ordinary workspace against an expected revision."
+    ],
+    "routine:api.public_sequence(uuid)": [
+      "planned",
+      "Read the current global cache generation or exact catalogue public state."
+    ],
+    "routine:api.read_invitation(text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.register_language(text,text,text,text)": [
+      "planned",
+      "Register a language name and writing direction without replacing an earlier definition."
+    ],
+    "routine:api.registry_ack(uuid,text)": [
+      "planned",
+      "Confirm publication of the exact registry digest to the secondary."
+    ],
+    "routine:api.registry_begin(uuid)": [
+      "planned",
+      "Bind the secondary pending marker to this permission transaction."
+    ],
+    "routine:api.registry_export()": [
+      "planned",
+      "Export the effective rights ceiling and suppressions for encrypted storage."
+    ],
+    "routine:api.reinstate_listing(uuid,uuid,text)": [
+      "planned",
+      "Reverse a specific moderation exclusion only while the same support remains eligible."
+    ],
+    "routine:api.reissue_invitation(uuid,text)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.release_activate(uuid,uuid,uuid,uuid,text)": [
+      "planned",
+      "Switch the public selection once against exact approval, working, privacy and published state."
+    ],
+    "routine:api.release_compare(uuid,uuid,uuid,integer,integer)": [
+      "planned",
+      "Compare listing versions and verification pins across two exact candidates."
+    ],
+    "routine:api.release_freeze(uuid,uuid,bigint,uuid,text,uuid)": [
+      "planned",
+      "Freeze all inputs under a request key or copy an earlier activated release for fresh review."
+    ],
+    "routine:api.release_history(uuid,integer,integer)": [
+      "planned",
+      "Inspect release candidates, decisions and activation facts under catalogue read permission."
+    ],
+    "routine:api.release_review(uuid,uuid,boolean,text,uuid)": [
+      "planned",
+      "Approve or refuse one candidate against the previous decision."
+    ],
+    "routine:api.report_action(uuid,uuid,uuid,bigint,text,text,uuid)": [
+      "planned",
+      "Review an entry, attach an independent correction or defer and resume a decision."
+    ],
+    "routine:api.report_detail(uuid,uuid,boolean)": [
+      "planned",
+      "Read a receipt, entries and decisions. Submitter data requires separate authority."
+    ],
+    "routine:api.report_inbox(uuid,boolean,uuid,boolean,integer,integer)": [
+      "planned",
+      "List routed receipts under the appropriate catalogue or private preparation permission."
+    ],
+    "routine:api.report_prepare(uuid,uuid,uuid,bigint,uuid,text)": [
+      "planned",
+      "Open a private working sheet before the final moderation decision."
+    ],
+    "routine:api.report_relocate(uuid,uuid,bigint,double precision,double precision,text)": [
+      "planned",
+      "Recompute every destination while retaining the original assignment history."
+    ],
+    "routine:api.report_submit(uuid,uuid,text,jsonb,uuid,uuid,double precision,double precision,jsonb)": [
+      "planned",
+      "Save a private submission against an exact target or create a draft in Segnalazioni."
+    ],
+    "routine:api.restore_close(uuid,uuid,text,timestamp with time zone)": [
+      "planned",
+      "Close all normal entrypoints against a trusted secondary digest and retire outstanding sessions."
+    ],
+    "routine:api.restore_open(uuid,jsonb,text,jsonb,jsonb)": [
+      "planned",
+      "Validate the leased registry, manifest and copies, then reduce recovered authority and invalidate releases."
+    ],
+    "routine:api.retention_plan()": [
+      "planned",
+      "Inspect conservative 90-day eligibility and blockers without deleting bytes."
+    ],
+    "routine:api.revise_listing(uuid,uuid,uuid,jsonb,jsonb,text)": [
+      "planned",
+      "Save an independent editorial correction against an expected listing version."
+    ],
+    "routine:api.revoke_session(uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.role_audit()": [
+      "planned",
+      "Identify indirect mixed or privileged logins and unintended relation grants."
+    ],
+    "routine:api.service_area(uuid,uuid,uuid,uuid,boolean,text)": [
+      "planned",
+      "Decide geographic eligibility for a listing independently from a physical position."
+    ],
+    "routine:api.set_grants(text,uuid,uuid,text[])": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.source_admit(uuid,text)": [
+      "planned",
+      "Record the first authorized publication admission for this origin."
+    ],
+    "routine:api.source_list()": [
+      "planned",
+      "List visible sources and current admission decisions."
+    ],
+    "routine:api.source_register(uuid,jsonb)": [
+      "planned",
+      "Register descriptive metadata once per actor and request key, without admitting it."
+    ],
+    "routine:api.sync_confirm(uuid,uuid,text[])": [
+      "planned",
+      "Confirm a live comparison once, recording individual input errors without discarding valid rows."
+    ],
+    "routine:api.sync_history(uuid,uuid,integer)": [
+      "planned",
+      "Inspect confirmed batches, retained discrepancies and selective retries."
+    ],
+    "routine:api.sync_stage(uuid,uuid,jsonb)": [
+      "planned",
+      "Stage an importer comparison of source keys and exact prior heads."
+    ],
+    "routine:api.territories()": [
+      "planned",
+      "List current territory names and their exact revision identifiers."
+    ],
+    "routine:api.territory_save(text,uuid,text,jsonb)": [
+      "planned",
+      "Save a named territory and optional boundary against its expected revision."
+    ],
+    "routine:api.translation_propose(uuid,uuid,text,text,text,text,text,uuid)": [
+      "planned",
+      "Record a human or AI wording for the currently selected original."
+    ],
+    "routine:api.translation_publish(uuid,uuid,uuid,uuid)": [
+      "planned",
+      "Advance the approved translation pointer after review and a version check."
+    ],
+    "routine:api.translation_review(uuid,uuid,boolean,text)": [
+      "planned",
+      "Approve or refuse one exact candidate with attribution."
+    ],
+    "routine:api.translation_worklist(uuid,text,integer,integer)": [
+      "planned",
+      "Inspect current original fields, proposals and fallback by catalogue and language."
+    ],
+    "routine:api.transport_append(uuid,text,jsonb)": [
+      "planned",
+      "Append one of three typed JSON sections in chunks of at most 5,000 rows."
+    ],
+    "routine:api.transport_begin_load(text,text,text,text,jsonb)": [
+      "planned",
+      "Reserve one exact edition for a single transaction using the capture manifest and normalized totals."
+    ],
+    "routine:api.transport_departures(text,text,text[],text[])": [
+      "planned",
+      "Return boarding times grouped by stop, pattern and service for a specific feed edition."
+    ],
+    "routine:api.transport_finish(uuid)": [
+      "planned",
+      "Check totals and complete trip coverage, then seal a new edition or verify exact semantic replay."
+    ],
+    "routine:api.transport_trip_patterns(text,text,text[])": [
+      "planned",
+      "Resolve exported trips to route, direction and headsign, including trips with no boardings."
+    ],
+    "routine:api.transport_version(text,text)": [
+      "planned",
+      "Probe one completed version by exact pair. Empty means unavailable."
+    ],
+    "routine:api.verify_listing(uuid,uuid,uuid,text,text,text,timestamp with time zone)": [
+      "planned",
+      "Attach a dated verification fact to the expected working listing version."
+    ],
+    "routine:api.verify_session(text,text,uuid,uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:api.visibility_set(uuid,text,uuid,boolean,bigint,text)": [
+      "planned",
+      "Apply or lift a current restriction on a listing, location, address or point."
+    ],
+    "routine:api.visitor_admit(uuid,uuid,uuid,bigint,jsonb,text)": [
+      "planned",
+      "Promote a single reviewed attachment into a retained source acquisition."
+    ],
+    "routine:api.visitor_cleanup(integer,boolean)": [
+      "planned",
+      "Preview or apply a bounded pass over expiring codes, contacts and attachments."
+    ],
+    "routine:api.visitor_configure(uuid,bigint,jsonb,text)": [
+      "planned",
+      "Apply a checked policy patch with a reason and expected revision."
+    ],
+    "routine:api.visitor_disposal(integer)": [
+      "planned",
+      "List this authorized writer’s pending removals from the quarantine namespace."
+    ],
+    "routine:api.visitor_disposed(uuid,jsonb)": [
+      "planned",
+      "Confirm verified absence of one expired quarantine key after storage deletion."
+    ],
+    "routine:api.visitor_evidence(uuid,uuid)": [
+      "planned",
+      "Read authorized attachment descriptors for private review without exposing them to visitors."
+    ],
+    "routine:api.visitor_policy(uuid)": [
+      "planned",
+      "Read public limits and, as verified staff, the dedicated source identity."
+    ],
+    "routine:api.visitor_route(uuid,uuid,bigint,uuid,jsonb,text)": [
+      "planned",
+      "Resolve an untargeted report by linking a single reviewed destination."
+    ],
+    "routine:api.visitor_status(text)": [
+      "planned",
+      "Return only the public status for one unexpired tracking capability."
+    ],
+    "routine:api.visitor_submit(uuid,uuid,text,jsonb,uuid[])": [
+      "planned",
+      "Bind all selected clean files and issue one private report using stable retry keys."
+    ],
+    "routine:api.visitor_upload_begin(uuid,uuid,integer,jsonb)": [
+      "planned",
+      "Reserve one private slot before storage I/O and commit the intent."
+    ],
+    "routine:api.visitor_upload_finish(uuid,jsonb,text)": [
+      "planned",
+      "Record a verified storage descriptor and trusted scan verdict for the same writer."
+    ],
+    "routine:api.vocabulary_axes(uuid)": [
+      "planned",
+      "List exact release and axis identifiers."
+    ],
+    "routine:api.vocabulary_mapping(uuid,uuid,uuid)": [
+      "planned",
+      "Resolve authorized source labels using a versioned mapping."
+    ],
+    "routine:api.vocabulary_release(text,text,jsonb,uuid)": [
+      "planned",
+      "Install a complete vocabulary version or fork one earlier release."
+    ],
+    "routine:api.vocabulary_terms(uuid,uuid,text,date,integer,integer)": [
+      "planned",
+      "Find effective concepts and their broader terms in a single release."
+    ],
+    "routine:api.withdraw_listing(uuid,uuid,uuid,text)": [
+      "planned",
+      "Remove a listing from selection and immediately prevent public reuse."
+    ],
+    "routine:api.withdrawal_status(uuid,uuid,text[])": [
+      "planned",
+      "Resolve current assignments and moderation holds for permitted preparation keys."
+    ],
+    "routine:cards.capture_components(uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.civil_occurrences(timestamp without time zone,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.clock_changes(text,timestamp with time zone,timestamp with time zone)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.closure(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.decide(uuid,uuid,uuid,text,jsonb,uuid[],uuid,text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.elements(jsonb,integer)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.eligible(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.fields(jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.hours(uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.one_subtype()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.open_state(uuid,uuid,timestamp with time zone,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.opening(uuid,uuid,timestamp with time zone,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.require_reference(uuid,text,uuid,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.save(text,uuid,uuid,text,uuid,jsonb,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.save_addresses(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.save_locations(uuid,uuid,uuid,text,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:cards.schedule_set(uuid,uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.\"position\"(jsonb,uuid,uuid,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.addresses(jsonb,uuid,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.advance_simple(catalogue.adoptions,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.area_allowed(jsonb,uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.assert_releasable(catalogue.releases,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.assert_snapshot(jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.attribution(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.authorize(uuid,text,boolean,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.automated(uuid,uuid,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.check_machine(catalogue.adoptions,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.check_selection(catalogue.releases,uuid)": [
+      "internal",
+      "Verify current release authority and frozen memberships at every transition."
+    ],
+    "routine:catalogue.check_visitor_release()": [
+      "internal",
+      "Refuse private, foreign or suppressed visitor evidence before activation."
+    ],
+    "routine:catalogue.check_visitor_report()": [
+      "internal",
+      "Enforce intake policy on both direct and tracked visitor reports."
+    ],
+    "routine:catalogue.compare(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.connected(uuid,uuid[],uuid[])": [
+      "internal",
+      "Validate a connected comparison before a catalogue merge"
+    ],
+    "routine:catalogue.contact_visible(uuid,uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.contacts(jsonb,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.copy_release(catalogue.releases)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.corrected(uuid,uuid,uuid,jsonb,jsonb,uuid[],text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.coverage(uuid,uuid,uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.details(jsonb,uuid,uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.field_history(uuid[],boolean)": [
+      "internal",
+      "Resolve selected decisions and equal predecessors for publication, automation and readers."
+    ],
+    "routine:catalogue.filters(jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.identity_group(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.input_access(uuid,uuid,boolean,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.install_group(uuid,uuid,uuid,uuid,uuid[],uuid[],text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.input_history(uuid[])": [
+      "internal",
+      "Resolve selected inputs and draft predecessors for publication and automation."
+    ],
+    "routine:catalogue.intake_guard()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.intake_ready(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.invalidate(uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.isolate_visitor_restore()": [
+      "internal",
+      "Invalidate restored tracking codes and quarantine unverified temporary objects."
+    ],
+    "routine:catalogue.label(jsonb,uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.log(uuid,uuid,text,text,jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.matching(jsonb,uuid,uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.new_visitor_origin()": [
+      "internal",
+      "Initialize the dedicated origin when creating a catalogue."
+    ],
+    "routine:catalogue.organizations(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pairable(uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pending(uuid,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pick(jsonb,uuid,jsonb,integer,integer)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.pin_work(catalogue.releases)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.places(jsonb,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.present(jsonb,uuid,uuid,uuid,uuid,uuid[],text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.proposed(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.provision_visitor(uuid,uuid)": [
+      "internal",
+      "Create the scoped source and default policy for a single catalogue."
+    ],
+    "routine:catalogue.record_withdrawal()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.refresh_requests(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.release_evidence(uuid)": [
+      "internal",
+      "Resolve applied acquisitions for a frozen release."
+    ],
+    "routine:catalogue.release_origins(uuid)": [
+      "internal",
+      "Check publication rights on all contributing sources"
+    ],
+    "routine:catalogue.report_access(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.report_log(catalogue.reports,uuid,uuid,text,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.review_inputs(catalogue.adoptions,uuid,boolean,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.route(catalogue.reports)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.route_new()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.same_site(jsonb,jsonb,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.settle_comparison()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.signal_candidate()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.signal_change()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.signal_gap()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.stage_result(catalogue.adoptions)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.subject(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.taxonomy(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.trace_release(uuid,boolean)": [
+      "internal",
+      "Recover selected field ancestry and exact moderated pins across catalogue revisions."
+    ],
+    "routine:catalogue.track_public_change()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.translation_changed()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.trial_allowed(uuid,uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.visible(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.visitor_closed()": [
+      "internal",
+      "Recompute closure and expiry after a parent or linked entry changes state."
+    ],
+    "routine:catalogue.visitor_limits(uuid,text)": [
+      "internal",
+      "Serialize the catalogue intake checks and apply the rolling hourly quota."
+    ],
+    "routine:catalogue.weekly(uuid,uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:catalogue.wording(jsonb,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.activate(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.address(text,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.address_source(text,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.begin_build(date,jsonb,jsonb,bigint,bigint,text,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.build_key(date,text,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.check_receipt(jsonb,date)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.civic_key(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.civic_label(text,text,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.complete_build()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.current_target(text,uuid,uuid,uuid,uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.load_accesses(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.load_streets(uuid,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.map_address(text,text,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.pin(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.point(double precision,double precision)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.require_job(uuid,uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.require_staging(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.search_key(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.split_civic(text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.status()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.street_candidates(uuid,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:geo.suggest(text,text,uuid,boolean,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:hsds.graph(jsonb)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:hsds.project(jsonb,text,uuid,uuid,uuid,uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:hsds.related_id(uuid,uuid)": [
+      "planned",
+      "Scoped SQL interface for updated consumers"
+    ],
+    "routine:i18n.require_target(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:i18n.resolve(uuid,uuid,text,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:i18n.unit(uuid,text,text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.\"freeze\"(uuid,uuid,text,uuid[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.assertion_source(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.authorize(uuid,text,boolean,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.body(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.check_pin(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.create_private(uuid,uuid,text,timestamp with time zone,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.csv_fields(text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.edition_receipt(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.live(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.note(uuid,uuid,text,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.observe(uuid,uuid,uuid,uuid,uuid,uuid,integer,jsonb,bytea,text,text,jsonb,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.remember(uuid,uuid,uuid,text,jsonb,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.replayed(uuid,uuid,uuid,text,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.require_acquisition(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.resolve_path(jsonb,jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.sync_result(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:preparation.write_item(uuid,uuid,jsonb,text,text,uuid,uuid,text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.add_location(uuid,jsonb,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.assert_evidence(uuid,uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.available(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.check_visitor_key()": [
+      "internal",
+      "Prevent normal storage paths from claiming a reserved quarantine key."
+    ],
+    "routine:sources.check_visitor_origin()": [
+      "internal",
+      "Prevent direct original acquisition in a visitor origin."
+    ],
+    "routine:sources.content_manifest()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.describe_object(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.own_intent(uuid,boolean)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.policy_loss()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.record_revocation()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.recovery_actor()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.recovery_identity()": [
+      "internal",
+      "Check the registered recovery identity for preflight and write guards."
+    ],
+    "routine:sources.registry_policy()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.registry_snapshot()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.try_registry(boolean)": [
+      "internal",
+      "Acquire the registry fence without waiting."
+    ],
+    "routine:sources.validate_descriptor(jsonb)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:sources.visitor_writer(uuid)": [
+      "internal",
+      "Require the current writer’s source edit and evidence grants."
+    ],
+    "routine:transports.check_ids(text[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:transports.exact(text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:transports.loading(uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:transports.require_finish()": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:transports.same_export(uuid,uuid)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:transports.sorted_minutes(integer[])": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "routine:transports.validate_identity(text,text)": [
+      "internal",
+      "Internal operation under the domain owner"
+    ],
+    "schema:access": [
+      "internal",
+      "Verified principals, capabilities and effective visibility restrictions."
+    ],
+    "schema:ai": [
+      "internal",
+      "Authorized interpretation jobs, one-time dispatch and UTC monthly cost accounting."
+    ],
+    "schema:api": [
+      "internal",
+      "Only supported entry points for application and importer operations."
+    ],
+    "schema:cards": [
+      "internal",
+      "Typed immutable descriptions and their exact relationships. An aggregate card has no extra identity."
+    ],
+    "schema:catalogue": [
+      "internal",
+      "Local adoptions, reconciliation, decisions and release selections shared by Map and Community."
+    ],
+    "schema:geo": [
+      "internal",
+      "Territories, frozen ANNCSU reference builds and separately reviewed geocoding."
+    ],
+    "schema:hsds": [
+      "internal",
+      "Read-only release projections and exclusions reached through api.hsds_rows. No canonical state."
+    ],
+    "schema:i18n": [
+      "internal",
+      "Original texts, exact translations and review history independent of delivery languages."
+    ],
+    "schema:preparation": [
+      "internal",
+      "Private workspaces, exact evidence, versioned selections, recovery and importer confirmation."
+    ],
+    "schema:sources": [
+      "internal",
+      "Private acquisition receipts, retained content, use and recovery fences."
+    ],
+    "schema:taxonomy": [
+      "internal",
+      "Release-scoped terms, hierarchy, original mapping labels and reviewed assignments."
+    ],
+    "schema:transports": [
+      "internal",
+      "Immutable scheduled departures for one exact manifest version in one feed."
+    ],
+    "table:access.accounts": [
+      "internal",
+      "Editorial account invited by an administrator. The person behind a shared login is an actor."
+    ],
+    "table:access.actors": [
+      "internal",
+      "One human or service principal. A machine login must match both its name and its original role OID."
+    ],
+    "table:access.automation_policies": [
+      "internal",
+      "Versioned, explicit delegation for one machine, source, catalogue, operation and territory."
+    ],
+    "table:access.contact_protection_resolutions": [
+      "internal",
+      "An accountable release of one protection application only."
+    ],
+    "table:access.contact_protection_scopes": [
+      "internal",
+      "Sticky propagation of a protection to an affected service identity."
+    ],
+    "table:access.contact_protections": [
+      "internal",
+      "One normalized private number or an uncertainty hold on behalf of one origin."
+    ],
+    "table:access.events": [
+      "internal",
+      "Append-only identity and permission change history without credentials."
+    ],
+    "table:access.grants": [
+      "internal",
+      "One current capability for one actor at a registered scope. Absence denies access."
+    ],
+    "table:access.identities": [
+      "internal",
+      "Password material or OIDC identity and optional second factor. Broker only."
+    ],
+    "table:access.invitations": [
+      "internal",
+      "Single-use, 48-hour invitation with only a token hash. Reissue revokes earlier invitations."
+    ],
+    "table:access.request_actors": [
+      "internal",
+      "One verified session binding per transaction. A request cannot switch user, purpose or target."
+    ],
+    "table:access.restore_gate": [
+      "internal",
+      "Recovery interlock. Absence means a new installation. A closed gate denies normal callers."
+    ],
+    "table:access.scopes": [
+      "internal",
+      "Registered authorization boundaries. A UUID alone never grants access."
+    ],
+    "table:access.sessions": [
+      "internal",
+      "One broker-authenticated sign-in, idle for at most 8 hours, hard expiry after 14 days."
+    ],
+    "table:access.source_admissions": [
+      "internal",
+      "Current publication authorization for a source, distinct from its registration."
+    ],
+    "table:access.visibility_policies": [
+      "internal",
+      "Immediate masking decisions applied to current and historical presentations."
+    ],
+    "table:ai.budget_periods": [
+      "internal",
+      "Global UTC calendar month ledger with separate outstanding and settled amounts."
+    ],
+    "table:ai.budget_reservations": [
+      "internal",
+      "Exactly one worst-case reservation for a dispatched job."
+    ],
+    "table:ai.charges": [
+      "internal",
+      "At most one known actual charge per reservation, including unusable results."
+    ],
+    "table:ai.configurations": [
+      "internal",
+      "Immutable operator-approved model, token bounds and price schedule. No credentials."
+    ],
+    "table:ai.events": [
+      "internal",
+      "Attributed lifecycle and configuration transitions without original text."
+    ],
+    "table:ai.jobs": [
+      "internal",
+      "One authorized interpretation input, bounded claim and eventual outcome."
+    ],
+    "table:ai.requests": [
+      "internal",
+      "Retry key for a request or explicitly reused eligible job."
+    ],
+    "table:ai.settings": [
+      "internal",
+      "Single active configuration pointer and dispatch enablement."
+    ],
+    "table:cards.access_conditions": [
+      "internal",
+      "A typed admission or audience condition."
+    ],
+    "table:cards.addresses": [
+      "internal",
+      "One structured location address and optional reference match."
+    ],
+    "table:cards.calendar_event_versions": [
+      "internal",
+      "Exact advisory or confirmed event and inclusive dates."
+    ],
+    "table:cards.calendar_versions": [
+      "internal",
+      "One complete approved calendar publication."
+    ],
+    "table:cards.components": [
+      "internal",
+      "Stable common or site-specific fact identity and position."
+    ],
+    "table:cards.contact_entries": [
+      "internal",
+      "One channel and value with explicit visibility intent."
+    ],
+    "table:cards.costs": [
+      "internal",
+      "One structured cost fact and optional monetary amount."
+    ],
+    "table:cards.directions": [
+      "internal",
+      "One instruction on how to reach or use the service."
+    ],
+    "table:cards.entities": [
+      "internal",
+      "One stable typed entity identity with no global current head."
+    ],
+    "table:cards.entity_revisions": [
+      "internal",
+      "One immutable description in its owning scope, with exact prior and attributed reason."
+    ],
+    "table:cards.exception_calendars": [
+      "internal",
+      "Shared calendar, optionally bounded to one territory."
+    ],
+    "table:cards.exception_intervals": [
+      "internal",
+      "Additional or replacement civil-clock interval on an event day."
+    ],
+    "table:cards.location_revisions": [
+      "internal",
+      "Facility fields, independent of addresses or reviewed coordinates."
+    ],
+    "table:cards.offering_facts": [
+      "internal",
+      "Declared prestation and namespace-preserving source codes."
+    ],
+    "table:cards.organization_links": [
+      "internal",
+      "Ordered provider, host or other organization association."
+    ],
+    "table:cards.organization_revisions": [
+      "internal",
+      "Organization-only fields for one typed revision."
+    ],
+    "table:cards.revision_territories": [
+      "internal",
+      "Declared scope of this entity revision. Separate from catalogue coverage."
+    ],
+    "table:cards.schedule_calendar_links": [
+      "internal",
+      "Exact shared calendar version adopted by a schedule."
+    ],
+    "table:cards.schedule_days": [
+      "internal",
+      "Coverage and certainty for one declared weekday."
+    ],
+    "table:cards.schedule_exception_effects": [
+      "internal",
+      "Interpreted effect of a confirmed event on one schedule."
+    ],
+    "table:cards.schedule_intervals": [
+      "internal",
+      "Half-open interval on a declared start day, including overnight periods."
+    ],
+    "table:cards.schedules": [
+      "internal",
+      "Local-clock rule for a service, intake, facility, organization or contact."
+    ],
+    "table:cards.service_at_location": [
+      "internal",
+      "Versioned site relationship and override keys. No primary site is implied."
+    ],
+    "table:cards.service_contact_links": [
+      "internal",
+      "Explicit reuse of a contact belonging to a linked organization."
+    ],
+    "table:cards.service_languages": [
+      "internal",
+      "Language in which the service is delivered."
+    ],
+    "table:cards.service_revisions": [
+      "internal",
+      "Delivery, declared status and editorial fields of a service revision."
+    ],
+    "table:cards.value_decisions": [
+      "internal",
+      "Field-level choice, including the basis for unchanged or recovered values."
+    ],
+    "table:cards.value_evidence": [
+      "internal",
+      "Original assertion or selected source item supporting or disputing a choice."
+    ],
+    "table:catalogue.activations": [
+      "internal",
+      "Atomic public selection. Each release can be activated only once."
+    ],
+    "table:catalogue.active_targets": [
+      "internal",
+      "Current release targets used to validate incoming listing reports."
+    ],
+    "table:catalogue.adoption_members": [
+      "internal",
+      "One ready member from the selected version, including non-service records."
+    ],
+    "table:catalogue.adoptions": [
+      "internal",
+      "Versioned selection from one preparation into one catalogue. Keep old and rejected choices."
+    ],
+    "table:catalogue.assignments": [
+      "internal",
+      "One territorial destination or the general fallback during a routing interval."
+    ],
+    "table:catalogue.catalogues": [
+      "internal",
+      "One local editorial boundary, its intake and independent working and public pointers."
+    ],
+    "table:catalogue.configurations": [
+      "internal",
+      "Territory, language and vocabulary selection authored at one point in time."
+    ],
+    "table:catalogue.corrections": [
+      "internal",
+      "Exact revision saved independently of the associated review decision."
+    ],
+    "table:catalogue.decisions": [
+      "internal",
+      "Immutable relocation or entry decision with actor, reason and before and after context."
+    ],
+    "table:catalogue.entries": [
+      "internal",
+      "One proposed change and its review status. Raw entries never become public fields."
+    ],
+    "table:catalogue.events": [
+      "internal",
+      "Attributed decisions in the catalogue, including staging, cancellation and settings."
+    ],
+    "table:catalogue.exclusions": [
+      "internal",
+      "Explicit withdrawal prevents an import from restoring an offer without review."
+    ],
+    "table:catalogue.identity_aliases": [
+      "internal",
+      "One reviewed link from an earlier listing to its replacement in the same catalogue."
+    ],
+    "table:catalogue.intake_settings": [
+      "internal",
+      "Explicit enablement of public intake for one catalogue. Defaults to closed."
+    ],
+    "table:catalogue.language_priorities": [
+      "internal",
+      "One language priority in a pinned configuration."
+    ],
+    "table:catalogue.listing_versions": [
+      "internal",
+      "Immutable service revision selected for one version of a listing."
+    ],
+    "table:catalogue.listings": [
+      "internal",
+      "Stable identity for one offer in one catalogue. Autonomous listings outlive their inputs."
+    ],
+    "table:catalogue.match_candidates": [
+      "internal",
+      "Required review of a possible duplicate, missing input, changed source or lost site."
+    ],
+    "table:catalogue.moderation_withdrawals": [
+      "internal",
+      "Explicit withdrawal of a version and any separately authorized reinstatement."
+    ],
+    "table:catalogue.offer_assignments": [
+      "internal",
+      "Unique current catalogue destination for one source item."
+    ],
+    "table:catalogue.public_changes": [
+      "internal",
+      "One committed cache invalidation for publication, withdrawal, intake or privacy."
+    ],
+    "table:catalogue.public_state": [
+      "internal",
+      "Global cache generation. The empty installation has an implicit generation of zero."
+    ],
+    "table:catalogue.release_aliases": [
+      "internal",
+      "Historical identifier resolved to a listing selected in this exact release."
+    ],
+    "table:catalogue.release_approvals": [
+      "internal",
+      "Explicit approval or refusal. Only the latest decision can authorize activation."
+    ],
+    "table:catalogue.release_coverage": [
+      "internal",
+      "Selected eligibility decision for the release and exact boundary."
+    ],
+    "table:catalogue.release_dependencies": [
+      "internal",
+      "Closed set of selected immutable revisions, including providers, hosts and locations."
+    ],
+    "table:catalogue.release_entries": [
+      "internal",
+      "One public candidate service version per catalogue identity."
+    ],
+    "table:catalogue.release_inputs": [
+      "internal",
+      "One adopted preparation and exact selection per release."
+    ],
+    "table:catalogue.release_positions": [
+      "internal",
+      "Reviewed address position per selected site binding."
+    ],
+    "table:catalogue.release_translations": [
+      "internal",
+      "Exact published translation per selected original and target language."
+    ],
+    "table:catalogue.releases": [
+      "internal",
+      "Immutable release candidate and its precise working and policy preconditions."
+    ],
+    "table:catalogue.reports": [
+      "internal",
+      "Private receipt and target for one submission, discrepancy or adoption case."
+    ],
+    "table:catalogue.resolution_decisions": [
+      "internal",
+      "Moderator decision on the exact candidate set, kept even after cancellation."
+    ],
+    "table:catalogue.resolution_members": [
+      "internal",
+      "One included or removed comparison item at decision time."
+    ],
+    "table:catalogue.submissions": [
+      "internal",
+      "Separately expiring personal data for a receipt."
+    ],
+    "table:catalogue.support": [
+      "internal",
+      "One contributing item version for a listing version. Sources have equal standing."
+    ],
+    "table:catalogue.taxonomy_adoptions": [
+      "internal",
+      "Selected axis release during a half-open date interval for one configuration."
+    ],
+    "table:catalogue.territories": [
+      "internal",
+      "One exact coverage boundary for a catalogue configuration."
+    ],
+    "table:catalogue.verifications": [
+      "internal",
+      "One attributed assessment of a listing version, optionally expiring."
+    ],
+    "table:catalogue.visitor_receipts": [
+      "internal",
+      "Private capability and linked moderation outcome for an anonymous report."
+    ],
+    "table:catalogue.visitor_settings": [
+      "internal",
+      "One catalogue’s reserved origin and effective visitor policy."
+    ],
+    "table:geo.active_address_builds": [
+      "internal",
+      "Compare-and-swap pointer for the Rome reference dataset."
+    ],
+    "table:geo.address_builds": [
+      "internal",
+      "One Rome ANNCSU build, source receipts and transformation versions."
+    ],
+    "table:geo.civic_numbers": [
+      "internal",
+      "Source civic entry including incomplete and unlocated addresses."
+    ],
+    "table:geo.geocoding_cache": [
+      "internal",
+      "Last approved result for identical scoped coordinates input, method and reference build."
+    ],
+    "table:geo.observations": [
+      "internal",
+      "Attributed position result. A recorded observation is not permission to publish."
+    ],
+    "table:geo.position_jobs": [
+      "internal",
+      "Requested position for a pinned, scoped address and optional site binding."
+    ],
+    "table:geo.reviews": [
+      "internal",
+      "One human decision on one exact position candidate."
+    ],
+    "table:geo.service_coverage": [
+      "internal",
+      "Reviewed geographic eligibility, independent of physical site location."
+    ],
+    "table:geo.streets": [
+      "internal",
+      "One official street and its optional representative entrance."
+    ],
+    "table:geo.territories": [
+      "internal",
+      "Named area with a pointer to its currently selected shape."
+    ],
+    "table:geo.territory_revisions": [
+      "internal",
+      "One name and optional boundary at an exact version."
+    ],
+    "table:i18n.content_units": [
+      "internal",
+      "One exact original in its source language for an entity field or a term label."
+    ],
+    "table:i18n.languages": [
+      "internal",
+      "Available language and writing direction, separate from service delivery."
+    ],
+    "table:i18n.revision_content_links": [
+      "internal",
+      "Field-to-original mapping for exact translation reuse."
+    ],
+    "table:i18n.translation_heads": [
+      "internal",
+      "Current approved wording per catalogue, original text and target language."
+    ],
+    "table:i18n.translation_publications": [
+      "internal",
+      "Approved wording eligible for the next frozen catalogue selection."
+    ],
+    "table:i18n.translation_reviews": [
+      "internal",
+      "One accountable review per translation proposal."
+    ],
+    "table:i18n.translation_update_requests": [
+      "internal",
+      "Selected entity fields and adopted term labels with translation work in this catalogue."
+    ],
+    "table:i18n.translations": [
+      "internal",
+      "A human or machine candidate for an exact original in one catalogue."
+    ],
+    "table:preparation.acquisition_links": [
+      "internal",
+      "Authorized reuse of an original, independent of all other workspaces."
+    ],
+    "table:preparation.acquisition_records": [
+      "internal",
+      "Exact original or named extraction used for an observation."
+    ],
+    "table:preparation.assertions": [
+      "internal",
+      "One literal claim supported by a precise passage."
+    ],
+    "table:preparation.edition_members": [
+      "internal",
+      "A parsed acquisition and exact index run within a delivery."
+    ],
+    "table:preparation.editions": [
+      "internal",
+      "Complete receipt for a verified ordered delivery in one preparation."
+    ],
+    "table:preparation.history": [
+      "internal",
+      "Attributed workspace events in revision order, without original documents."
+    ],
+    "table:preparation.interpretations": [
+      "internal",
+      "An attributed, version-specific reading of a normalized claim."
+    ],
+    "table:preparation.item_versions": [
+      "internal",
+      "One immutable work version, with a private draft or exact typed revision."
+    ],
+    "table:preparation.items": [
+      "internal",
+      "Stable item and its working head. An item can precede a typed description."
+    ],
+    "table:preparation.locators": [
+      "internal",
+      "A verified byte range and optional typed JSON path in the observed file."
+    ],
+    "table:preparation.members": [
+      "internal",
+      "One item version per item included in a frozen preparation version."
+    ],
+    "table:preparation.normalized_subjects": [
+      "internal",
+      "One normalized subject from a source record. No entity is implied."
+    ],
+    "table:preparation.preparations": [
+      "internal",
+      "Flexible private container, possibly empty or limited to originals and partial records."
+    ],
+    "table:preparation.processing_runs": [
+      "internal",
+      "Attributed execution of a pinned recipe with its exact parameters."
+    ],
+    "table:preparation.proposals": [
+      "internal",
+      "A selectable suggestion from an interpretation or authorized job."
+    ],
+    "table:preparation.recipe_versions": [
+      "internal",
+      "Frozen parsing, normalization and mapping rules."
+    ],
+    "table:preparation.recipes": [
+      "internal",
+      "Stable code for a reusable processing recipe."
+    ],
+    "table:preparation.record_versions": [
+      "internal",
+      "Observed raw value of one record within one run."
+    ],
+    "table:preparation.records": [
+      "internal",
+      "Stable producer record identity in a workspace."
+    ],
+    "table:preparation.recovery_origins": [
+      "internal",
+      "Historical item version supplying a selectively restored field."
+    ],
+    "table:preparation.recovery_previews": [
+      "internal",
+      "Bounded field-level recovery comparison for one unchanged item head."
+    ],
+    "table:preparation.requests": [
+      "internal",
+      "Immutable request digests and receipts scoped to workspace and actor."
+    ],
+    "table:preparation.subject_links": [
+      "internal",
+      "Attributed source link, separation or removal of a link between two service items."
+    ],
+    "table:preparation.sync_entries": [
+      "internal",
+      "Outcome for one producer key, including missing and rejected observations."
+    ],
+    "table:preparation.sync_plans": [
+      "internal",
+      "Time-limited importer comparison bound to the current workspace revision."
+    ],
+    "table:preparation.sync_versions": [
+      "internal",
+      "Confirmed source input and exact optional key selection."
+    ],
+    "table:preparation.versions": [
+      "internal",
+      "One frozen selection in the preparation history."
+    ],
+    "table:sources.acquisitions": [
+      "internal",
+      "One observed copy of a resource. Equal bytes can have independent histories."
+    ],
+    "table:sources.backup_contents": [
+      "internal",
+      "Content membership frozen with the dump snapshot."
+    ],
+    "table:sources.backup_sets": [
+      "internal",
+      "Protective fence before export and verified secondary receipt after completion."
+    ],
+    "table:sources.cm_aliases": [
+      "internal",
+      "Immutable historical archive mapping to an acquisition and optional extraction."
+    ],
+    "table:sources.contents": [
+      "internal",
+      "Verified bytes identified by source and digest with a fixed size."
+    ],
+    "table:sources.extractions": [
+      "internal",
+      "One derived document version produced from an exact acquisition."
+    ],
+    "table:sources.intents": [
+      "internal",
+      "Durable original or extraction request with lifecycle and replay receipt."
+    ],
+    "table:sources.registry": [
+      "internal",
+      "Registered source metadata, separate from publication consent and private documents."
+    ],
+    "table:sources.registry_events": [
+      "internal",
+      "Irreversible history of revoked grants, disabled principals and suppressions."
+    ],
+    "table:sources.registry_fences": [
+      "internal",
+      "One secondary-first permission transaction and acknowledgement."
+    ],
+    "table:sources.resources": [
+      "internal",
+      "One monitored upstream document or stream belonging to a source."
+    ],
+    "table:sources.restore_attempts": [
+      "internal",
+      "One-use lease authorizing controlled recovery of a previously exported backup."
+    ],
+    "table:sources.storage_locations": [
+      "internal",
+      "Private location of verified bytes, including independent recovery locations."
+    ],
+    "table:sources.suppressions": [
+      "internal",
+      "Permanent denial of ordinary access to a specific acquisition."
+    ],
+    "table:sources.uses": [
+      "internal",
+      "Retention claim by a consumer or operator, with explicit release."
+    ],
+    "table:sources.visitor_uploads": [
+      "internal",
+      "Quarantine receipts and lifecycle for individual files before and after editorial review."
+    ],
+    "table:taxonomy.assignments": [
+      "internal",
+      "One term from a precise vocabulary release applied to a service revision."
+    ],
+    "table:taxonomy.axes": [
+      "internal",
+      "One dimension within a vocabulary."
+    ],
+    "table:taxonomy.broader_links": [
+      "internal",
+      "One directed edge to a broader term in the same edition. Cycles are rejected."
+    ],
+    "table:taxonomy.release_axes": [
+      "internal",
+      "Exact membership and label of an axis in a release."
+    ],
+    "table:taxonomy.releases": [
+      "internal",
+      "One sealed vocabulary release and its immutable producer inputs."
+    ],
+    "table:taxonomy.source_mappings": [
+      "internal",
+      "Original producer label mapped to an exact released term."
+    ],
+    "table:taxonomy.term_revisions": [
+      "internal",
+      "One term definition and effective interval in a release."
+    ],
+    "table:taxonomy.terms": [
+      "internal",
+      "Stable concept code within one axis."
+    ],
+    "table:taxonomy.vocabularies": [
+      "internal",
+      "Stable vocabulary independent of publication."
+    ],
+    "table:transports.departures": [
+      "internal",
+      "One sorted boarding list for an edition, stop, pattern and service day identifier."
+    ],
+    "table:transports.patterns": [
+      "internal",
+      "One route, direction and destination tuple in one edition. Empty labels are significant."
+    ],
+    "table:transports.trips": [
+      "internal",
+      "One exported GTFS trip including trips with no departures, for realtime direction lookup."
+    ],
+    "table:transports.versions": [
+      "internal",
+      "One captured feed edition. Totals declared at begin become verified counts on successful finish."
+    ],
+    "view:catalogue.prepared_reports": [
+      "internal",
+      "Resolve the one private working item of a moderated report."
+    ],
+    "view:catalogue.shared_entities": [
+      "internal",
+      "Current typed dependency closure. Null listing means an independently selected entity."
+    ]
+  },
+  "gaps": [
+    "The app and importer adapters have independent cutover tickets. Consumer operations are marked planned until those revisions call them.",
+    "Legacy production samples are assessed separately. Tests are evidence of provider behaviour, not deployed usage.",
+    "Routine body links are inferred. Dynamic SQL, external callers and operational scripts require explicit review."
+  ],
+  "sources": {
+    "provider": "egi-db · executable acceptance examples on this revision"
+  }
+}

@@ -1,0 +1,41 @@
+# api.backup_begin(timestamp with time zone)
+
+[Home](../../README.md) · [Domain](../../domains/api.md) · [Contract](../../contracts/sources.md) · [Index](inventory-api.md)
+
+Establish a protective fence for a bounded backup.
+
+**routine** · installed, consumer migration planned · `004_sources` → `018_editorial_safeguards`
+
+`(p_expires timestamp with time zone) → uuid`
+
+plpgsql · definer · `search_path=pg_catalog, pg_temp`
+
+Owner `egi_core_owner` · egi_core_owner EXECUTE · egi_evidence_backup EXECUTE
+
+## Caller contract
+
+Connect through `egi_evidence_backup`. Use the [role matrix](../../roles.md) for identity and scope requirements. An unauthorized call fails with `42501`.
+
+Use `READ COMMITTED`. Commit before advancing the caller’s state.
+
+Commit this UUID before exporting the snapshot. Record it durably. A failed transfer leaves an unfinished protective set.
+
+### Example
+
+```sql
+SELECT * FROM api.backup_begin(now()+interval '2 days');
+```
+
+Bind the named parameters to the types in the signature above. The provider exercises this operation in `tests/contract/04-sources.sql`. See the [example conventions](../README.md#examples) for request keys and version pins.
+
+## Affected relations
+
+Possible paths inferred through calls and triggers. Branches depend on the input. These links do not confer permission.
+
+- Read · [`table:access.actors`](table-access-actors.md), [`table:access.restore_gate`](table-access-restore-gate.md)
+- Write · [`table:sources.backup_sets`](table-sources-backup-sets.md)
+
+## Connections
+
+- Calls (inferred) · [`routine:access.check_input(boolean,text)`](routine-access-check-input-6d8a1595db.md), [`routine:access.machine()`](routine-access-machine-b10234dd39.md), [`routine:access.require_write()`](routine-access-require-write-e264367f67.md), [`routine:sources.try_registry(boolean)`](routine-sources-try-registry-10286ff403.md)
+- Writes (inferred) · [`table:sources.backup_sets`](table-sources-backup-sets.md)

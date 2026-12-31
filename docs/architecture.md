@@ -1,93 +1,94 @@
-# Database architecture
+# How EGI keeps a directory
 
-This overview describes source at database base 34ce935 on 2026-12-18. It is not a
-fresh runtime, migration or product acceptance result. Detailed responsibilities
-remain in the [contract catalogue](contracts/README.md).
+[Home](README.md) · [Italiano](architecture.it.md) · [Glossary](glossary.md) · [Repository map](repository.md)
 
-## Information and authority
+A social service may have two sites, a telephone contact and different
+opening hours at each site. A second source can describe the same offer.
+EGI keeps the originals, the differences and a separate editorial decision
+about what visitors should see. A catalogue is the unit of that decision.
 
-PostgreSQL/PostGIS is the authoritative persistent store. Canonical identities,
-typed revisions, original text, source assertions and explicit editorial selections
-remain distinct. Working and published heads identify different states. Review and
-publication operate on exact revisions; restoration creates new history instead of
-rewriting retained versions. See [canonical operations](contracts/operations.md),
-[directory](contracts/directory.md) and [sync](contracts/sync.md).
+A [visitor contribution](contracts/visitors.md) starts as a private
+report. The catalogue tracks its outcome. Sources keeps each file in
+quarantine until an editor admits it individually.
 
-The database supplies restricted read/write functions to importer and app. The
-app owns transport, user journeys, interpretation and worker orchestration; it does
-not acquire SQL authority from an arbitrary actor parameter. Moderator sessions,
-local library sessions, intake, worker and retention identities have different
-contracts. See [access](contracts/access.md), [local sessions](contracts/local-preparation-sessions.md)
-and [visitor contributions](contracts/editorial.md).
+```mermaid
+flowchart LR
+    S[sources] --> P[preparation]
+    P --> AI[ai]
+    AI --> P
+    P --> C[cards]
+    C --> L[catalogue]
+    G[geo] --> L
+    T[taxonomy] --> L
+    I[i18n] --> L
+    L --> H[hsds]
+    L --> Q[api]
+    H --> Q
+    A[access] --> Q
+    R[transports] --> Q
+```
 
-## Private work and published data
+Arrows show how information reaches a consumer. The login always enters
+through [api](domains/api.md). [Access](domains/access.md) checks identity
+and scope throughout the request. The diagram groups related responsibilities.
+For installation dependencies use the [change order](repository.md).
 
-Private Community workspaces preserve original material, item versions, named
-read/edit rights and selective editorial snapshots. Acceptance into canonical data
-creates a draft, not a publication. Library roots and independent derived work
-have separate references, capabilities and ancestry. A parent relationship neither
-grants access to a parent nor records publication contribution.
+## From observation to publication
 
-Jobs and workbench plans preserve frozen requests, versions, receipts, budgets and
-human acceptance boundaries. The database supplies eligibility/accounting/lifecycle;
-provider credentials and dispatch stay with the application worker. See
-[preparations](contracts/preparations.md), [acceptance](contracts/community-acceptance.md),
-[library](contracts/preparation-library.md), [jobs](contracts/preparation-jobs.md) and
-[workbench plans](contracts/workbench-plans.md).
+1. **Keep the evidence.** The importer records an intent, verifies the
+   external bytes and commits a receipt in [sources](domains/sources.md).
+   Two observations of identical bytes remain separate acquisitions.
+2. **Prepare the material.** A [preparation](domains/preparation.md)
+   can start empty. A run pins the recipe, inputs and assertions.
+   An [AI proposal](domains/ai.md) requires authorization, a budget and
+   subsequent human selection. A draft can also be wholly editorial.
+3. **Describe a service.** [Cards](domains/cards.md) owns typed versions of
+   organizations, locations, addresses and services. A site binding can
+   override service facts. An explicit empty list clears an inherited list.
+   A telephone service may have no physical address.
+4. **Select and compare.** Each [catalogue](domains/catalogue.md) adopts
+   an exact subset of a preparation version. It checks duplicates against
+   that selection. A confirmed merge gets its own listing and field choices.
+   A later source change creates review work. A moderator can retain a
+   value, select another source or write an independent correction.
+5. **Publish deliberately.** Freeze dependencies, review and activate a
+   [release](contracts/publication.md). Map and public Community requests
+   use the same selector. Preview, history and private trials have separate
+   authority. Current protections also apply to restored releases.
 
-Public directory reads use approved heads and privacy-aware projections. Local
-trial/published catalogue readers require their scoped session and coherent
-REPEATABLE READ snapshot; a context token is never a grant. Geographical evidence,
-factual display state, publication readiness and actual publication are distinct.
-Read [catalogue](contracts/catalogue-reads.md), [geography](contracts/geographic-reviews.md)
-and [Map projection](contracts/map-projections.md). M2b's remaining publication and
-readiness work stays paused.
+[Geography](domains/geo.md) keeps territory versions, address builds and
+reviewed positions. [Taxonomy](domains/taxonomy.md) supplies adopted axes
+and source mappings. [Wording](domains/i18n.md) connects translations to
+exact text. These inputs are versioned independently. [HSDS](domains/hsds.md)
+projects selected records with closed references and explicit exclusions.
+The serializer and its certification belong to a later deliverable.
+
+## Three different kinds of version
+
+| Object | Identity | What changes the visible result? |
+| --- | --- | --- |
+| Preparation | Workspace and frozen version, with exact item pins | A new adoption changes working material. Public selection remains independent. |
+| Catalogue | Catalogue and release UUID | Activation selects content. Current withdrawals and protections can restrict it immediately. |
+| Transport | Feed root and exact importer version | The caller selects an edition using its manifest and calendar. SQL never guesses a current version. |
+
+[Scheduled departures](domains/transports.md) share the PostgreSQL
+database while keeping an independent lifecycle. Service opening hours
+and transport calendars have separate meanings. A 25:10 departure still
+belongs to the previous service day.
 
 ## Evolution and compatibility
 
-The approved initial design described one delivery place/area per service. It is
-preserved in the [initial design archive](archive/initial-database/README.md).
-The later approved B115 provider introduces explicit owned service-site bindings:
-zero or multiple bindings, no primary site, independent location revisions and
-site-specific facts. Existing legacy single-place bodies remain readable; zero-site
-and single-site bodies without owned details preserve their compatible body shape.
-Owned details and multiple sites use the places array. Read
-[owned sites](contracts/preparation-sites.md) for exact identities and boundaries.
+The [SQL modules](sql-modules.md) group definitions by responsibility.
+Sqitch orders the changes. Each change executes its modules in one transaction.
 
-This is an approved contract evolution, not a retrospective rewrite of source
-identity. Similar offers at distinct places do not automatically become one service;
-a shared address or coordinate does not establish identity. The glossary records
-the current explicit-cardinality meaning. Original aggregate descriptions are read
-with their later extensions, not as a prohibition of multisite input.
+The active Sqitch project is `egi_catalogue`. Build it on an empty database.
+The [earlier installation](history.md) keeps its original registry and
+consumer versions. The unified Community workflow replaces the old
+workbench and union routes. The importer prepares data and can perform
+explicitly delegated operations. Public traffic changes only through an
+authorized release decision. An offline distribution remains a derived
+read-only copy.
 
-Owned private history/recovery, B117 identity normalization and B118 detachment
-extend these fences without copying civic verification or publishing. B113/B116
-preserve same-site filter semantics; B120 compacts summaries without changing the
-complete detail contract; B121 adds thin private Map reads. The current source
-includes these changes in dependency order. A retained target's installed plan must
-be checked separately; documentation is not execution evidence.
-
-The adopted future source → EGI Standard → EGI Canonical → HSDS direction and newer
-taxonomy remain product decisions. Private prototype outputs and HSDS validity do
-not silently replace installed SQL or establish publication approval.
-
-## Structure, data and recovery
-
-Sqitch deploy/verify/revert governs schema structure. Data bootstrap and publishing
-are separately authorized operations. Released migrations are immutable, with new
-changes in dependency order; numeric prefixes alone are not plan order.
-Native SQL lifecycle and Sqitch registry lifecycle prove different properties.
-Revert may refuse retained data and is not an editorial undo command. See
-[development](development.md) and [structural recovery](operations/structural-recovery.md).
-
-## Cross-component references
-
-App owns the project ADR collection and general domain vocabulary. Its accepted
-local documentation commit is da2986a in duck-spaghetti/egi-app; it is not an
-already-published remote reference. Importer owns acquisition/packages/sync callers
-and reference/cartographic builders. This database owns the SQL interfaces they
-consume. Exact tool-source revisions are recorded in .checks/tool-source.json;
-fixture providers may intentionally select historical revisions for compatibility.
-A standalone clone needs declared external fixtures/tools to execute some checks,
-but its operating instructions are local. Private workspace evidence stays retained
-and classified; no full source corpus or credentials are part of these guides.
+Start with [North and South](workflows/journey.md) to trace an entire
+change, then use the [consumer matrix](transition/scenarios.md) to find
+the calls and the [role matrix](roles.md) to check permissions.

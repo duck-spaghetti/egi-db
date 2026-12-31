@@ -1,103 +1,150 @@
-# Revision operations — canonical revision contract
+# Recover a snapshot and run maintenance
 
-> Layered contract: original single-place aggregate descriptions below are extended by
-> [owned service sites](preparation-sites.md). Read that extension for current multisite
-> bodies and compatibility; the initial per-place design is retained in the archive.
+[Home](../README.md) · [Backup protocol](sources.md) · [Operator guide](../operations/structural-recovery.md) · [Permissions](access.md)
 
-## Aggregate input and stored data
+Reopening invalidates [visitor codes and temporary evidence](visitors.md). Reconcile quarantine storage separately. Audit grants on newly provisioned sources before resuming uploads.
 
-`governance.save_revision(kind, entity, expected_work, expected_public, body, reason)`
-returns a saved revision UUID. Null entity creates a new identity; existing edits
-provide the exact working and public heads observed by the caller. The body is a
-transaction input object; canonical content is stored in typed relational tables,
-not a JSON canonical record. Unknown top-level fields and non-string text fields
-fail rather than being silently discarded.
+## Who may reopen a database?
 
-All entity kinds accept name, original_language, contacts, territories and evidence.
-Organization additionally accepts description, organization_type and website.
-Location accepts location_kind, latitude/longitude, coordinate_state,
-selected_geocoding_result_id, parent_location_id, addresses and organizations.
-Service accepts description, delivery_mode, operational_status, cost_state/cost_note,
-validity/closure fields, place, organizations, conditions, contact_links, languages
-and coverage. Territory accepts code, timezone_name, country_code and boundary_wkt.
+The designated `egi_evidence_backup` login must still be a direct,
+unprivileged member and match the registered name, OID and group. Restore
+into an isolated, disconnected database. Keep network access closed
+throughout the procedure. A rebuild on a different cluster needs an
+explicitly reviewed operator reconciliation of identities offline before
+first access. An unrecognized login fails closed. Never equate two actors
+by a reused role name.
 
-Contact entries include channel_type/value, optional normalization/purpose/label,
-sort order, public flag and an optional stable component_id. Service contact links
-identify an explicit target entity/contact component, with optional local label and
-purpose. Organizations have organization_id/role_code; access conditions have kind,
-required/not_required/conditional/unknown state and original details. Place is one
-location_id or an area_description with optional territory_id. Coverage is separate
-from map membership and access requirements. Territory lists define editorial scope;
-for services they also populate explicit map membership. Shared entities retain
-independent content and approvals. Creating a territory requires a global grant.
+Use the current **independent** secondary head. The secondary store must
+prevent concurrent updates while it issues a one-use lease. Require its
+receipt, backup identity, registry and digest. Refuse an unavailable,
+stale or pending head. SQL checks the digest and high-water mark supplied
+by this trusted operator. It cannot observe a newer external head by itself.
 
-Supply existing component IDs to retain logical ownership across revisions. A
-component cannot transfer to another entity or change kind. Original text is reused
-by owner/field/component/language/value; explicit revision bindings preserve
-unchanged translation applicability for the later translation slice.
+Starting with 015, attest on each new operator connection in a separate
+read-only transaction before writing on that connection. Commit closure
+and reconnect for reopening. Only the exact registered actor of the
+closed attempt can attest. All ordinary preflights and registry exports
+stay denied. No live lease can be replaced. On expiry reacquire exclusive
+secondary authority and close again for the same backup and actor with a
+fresh nonce. A changed identity needs offline review. A failed open leaves
+the gate closed. Keep external traffic disabled even after SQL opens until
+publication, independent verification, acknowledgement and audit complete.
 
-Evidence is an object keyed by scalar field; `record` is an explicit fallback for
-fields supported by one whole-record assertion. Each evidence array identifies
-assertion_id and supporting/contradicting/context role. Components can override with
-their own evidence array. Every supplied scalar/component receives a traceable
-manual selection decision and reason; absent/default unknown values do not claim
-verification. This interface does not execute automatic matching/selection policy.
-Raw source assertions, captures and processor versions remain immutable evidence.
+For a 014 snapshot verify its original 014 prefix, roles, manifest and dump
+on a disconnected copy. Restoring to a separately created database without
+--create does not restore its database ACL. Before access, revoke TEMPORARY
+and CREATE on that destination database from PUBLIC as in 001_platform,
+check identity mappings, and verify the corresponding prefix. Have the structural operator apply and verify the
+reviewed forward chain on that copy before running the new adapter. Keep
+the original archive unchanged. Never patch the registry or accept an old
+answer. A previously closed copy retains the gate and lease checks.
 
-## Review and publication
+1. Restore the exact exported database snapshot including the Sqitch
+   registry. Reconnect as the backup login. Use a fresh UUID and a finite
+   expiry of at most an hour. Commit this call alone.
+2. Copy secondary objects into a fresh namespace. Re-read all bytes and
+   compare SHA-256 and length against the frozen manifest. Report one
+   verified descriptor per distinct content. Keep old paths private.
+3. Reopen using the original frozen manifest, completion receipt and
+   independent head. SQL requires a different transaction. Check the
+   counters in the result. A failure rolls back every location and
+   preserves closure. Renew an expired lease using another nonce.
+4. Commit, publish the freshly exported high-water mark externally and
+   acknowledge it. Review effective grants, outstanding reservations
+   and quarantined catalogues before reconnecting consumers.
 
-`review_revision(revision, expected_public, outcome, reason)` returns a decision UUID.
-`publish_revision(revision, approved_decision, expected_public)` returns a publication
-UUID. Approval belongs to that exact saved revision/submission; a later negative
-review supersedes it. Both operations validate expected heads and current capabilities.
+```sql
+BEGIN;
+SELECT api.restore_close(:backup,:nonce,:head_digest,clock_timestamp()+interval '20 minutes');
+COMMIT;
+BEGIN;
+SELECT api.restore_open(:nonce,:manifest,:secondary_receipt,:registry,:verified_copies);
+COMMIT;
+SELECT api.registry_export();
+-- Persist and verify the returned head on secondary storage before acknowledging.
+SELECT api.registry_ack(:nonce,:new_digest);
+```
 
-The user confirmed that the same editor can propose/approve with both capabilities
-for every involved territory; proposal capability is rechecked on self-approval.
-All scopes include working/public territory declarations and affected approved
-services referencing shared data. Empty/unscoped work requires an explicit global
-capability. No role can authorize itself by selecting a UI territory.
+Pass the `registry` object of the export directly. Its `format` is
+`egi-registry/3`. It contains `high`, `enabled`, `grants`, `suppressed` and
+`policy`. The latter maps catalogues to their current restriction version
+and recoverable preparations to `true`. The digest covers this JSONB
+value. Each member of `verified_copies` is a receipt from the
+[storage protocol](sources.md) plus `content_id`. A missing copy fails
+with `22023`, mismatched bytes with `22000`, changed digest, stale lease
+or replay with `40001`.
 
-Service publication requires nonempty name/description, valid delivery mode,
-supporting evidence and usable access: a public direct or explicitly linked channel
-for remote offers, or an identifiable approved location/meaningful area context for
-physical offers. Unknown hours/provider/cost stay representable. Missing information
-remains in draft; structured diagnostics identify the field and failure code.
-Publishing shared content validates affected published consumers and rolls back if
-it would invalidate an existing contact/place reference. It never falls back to a
-pending shared revision. Heads, publication history, affected change sequence and
-audit advance in one transaction.
+Access can only shrink. Revocations and suppressions survive recovery.
+Sessions, invitations and outstanding AI work are retired. Removed work
+is trashed and mismatched catalogues are disabled until separately rebuilt
+and reviewed by an operator. Approval and publication grants for machines
+must be reissued deliberately. All public selectors are cleared and
+cached projections invalidated. Use [publication](publication.md) to
+review what may return to Map. A structural restore publishes nothing.
 
-Minimal approved service/contact/verification views demonstrate this checkpoint.
-Defunct services retain direct access and leave ordinary discovery. The user confirmed
-that temporarily_closed services stay discoverable with their explicit status.
-The full app projection, translation selection and future export lineage belong to #9.
+## Restore visitor collection separately
 
-## Restore and verification
+From 018 every successful `restore_open` turns off intake on every
+catalogue and sets `new_service`, `general` and `attachments` to false.
+All five ceilings reset to 1. The revision advances and the recovery
+actor is recorded on existing intake settings. This applies even to a
+current independent head and to an otherwise unchanged enabled catalogue.
+`policy_version` and the independent registry do not encode these settings.
+Old status codes are invalid. Unsettled files enter quarantine.
+Reconcile them separately. An admitted acquisition remains subject to
+availability and disclosure checks. No prior public release is activated.
 
-`restore_revision(source_revision, expected_work, expected_public, reason)` creates a
-new saved revision, copying its owned typed payload, original bindings, components,
-territorial declarations and evidence choices. It records restore origin and actor,
-retains intervening history and needs fresh review/publication. Shared identities
-remain linked to independently approved current heads. Verification is not copied
-as a fresh check. The first-group inventory is extended by the #5–#9 registry for hours, calendars
-and pinned classifications. Read [directory operations](directory.md). Translations
-remain attached to original units; unchanged/restored units reuse applicable history.
+For a 013–019 backup restore offline on a new isolated target. Verify
+the recorded prefix, restore the reviewed bindings, upgrade through 020
+and compare [the installed build](../operations/build.md) before calling
+the 018 close/open protocol. Keep consumers disconnected throughout.
+Rehearse with the original manifest and the current independent head.
+Never fabricate missing registry entries for newer resources. Stop if
+lease, identity, manifest, current policy or copy checks fail. Preserve
+the old target for rollback. An already opened pre-018 restore needs a
+fresh isolated recovery on the reviewed prefix before traffic.
 
-`verify_revision(revision, scope, field, component, checked_at, method, evidence, outcome)`
-records one page, field or component check on a saved revision. A component/field must
-exist in that revision. Checking a phone leaves hours unverified. Future-dated checks
-fail. Historical verification is retained. Public projections expose missing/old checks;
-numerical aging thresholds remain unselected caller policy.
+After a durable acknowledgement, audit and operator approval, open a
+new broker session. A verified catalogue manager reviews the current
+`visitor_policy`, chooses explicit new ceilings and records a reason.
+For example, to enable general reports without uploads, in one write transaction
 
-## Errors and boundaries
+```sql
+SELECT api.visitor_configure(:catalogue,:revision,
+  '{"general":true,"reports_hour":10}'::jsonb,'Reviewed after recovery');
+SELECT api.intake_setting(:catalogue,true,'Reopen general reports');
+```
 
-Expected-base conflicts use SQLSTATE 40001 with stale_base/stale_submission. Capability
-failures use 42501. Structural/completeness failures use 23514 and explicit diagnostic
-messages; immutable records use 55000. Unsupported input and unsupported write
-isolation use 22023. FK/unique errors identify their actual constraint.
+Enabling intake also permits eligible listing reports. Keep the master
+switch closed if these are unwelcome. New services, uploads and all other
+limits require separate explicit review. Check the actor, reason and
+post-change policy. Users need new sessions. See [return values](receipts.md)
+and [registry contention](sources.md).
 
-Do not retry a stale-base mutation blindly: reload the approved/draft state and review
-the conflict. A failed transaction leaves heads, audit and public sequence unchanged.
-The first group is delivered to dev; hours/calendar, taxonomy/translation and public
-reads are implemented in the subsequent local checkpoint. No automatic merge engine,
-live source loader, HTTP endpoint, exporter or SQLite file is delivered.
+## Inspect and retire expired data
+
+Use a separate registered `egi_maintenance` login. Start in dry-run mode.
+
+```sql
+SELECT * FROM api.role_audit();
+SELECT * FROM api.operations_queue(50,0);
+SELECT api.maintenance_sweep(100,false);
+SELECT api.maintenance_sweep(100,true);
+```
+
+An empty audit is expected. Investigate mixed, indirect, privileged or
+unbound or unregistered logins and direct table or column grants before opening access.
+The login test includes additional memberships outside EGI, even for
+editors and brokers, which do not have service registrations.
+The paged queue exposes identifiers for incomplete intents, backups,
+registry updates, budget reservations and quarantined catalogues. It
+contains no submitted contact details or evidence.
+
+The sweep applies the limit independently to each category, skips rows
+locked elsewhere and records applied counts. Recheck until the dry run is
+empty. Request bindings expire after a day. Intake contact details expire
+after 90 days. Geocoding cache entries use their individual expiry.
+Terminal AI inputs and redaction spans are cleared after 30 days.
+An expired dispatched job becomes uncertain and retains its budget
+reservation for [manual reconciliation](ai.md). A sweep never deletes
+original documents, financial events, observations or editorial history.

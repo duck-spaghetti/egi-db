@@ -1,78 +1,44 @@
-# Database documentation map
+# Maintain the documentation
 
-The human README, architecture, contract catalogue, development and recovery guides
-are the maintained entrypoints. Agent rules are local and identify their adopted
-baseline. Original design and governance records remain preserved in the archive.
+[Home](README.md) · [Repository map](repository.md) · [Contributing](contributing.md) · [History](history.md)
 
-| Original document | Disposition | Destination |
+The vault follows [Diátaxis](https://diataxis.fr/). Choose a document
+by what you need to do. External links provide optional reading.
+All EGI model definitions and examples are available in this vault.
+
+| Need | Start here | Maintenance |
 | --- | --- | --- |
-| `AGENTS.md` | maintained-entrypoint-or-domain-reference | [docs/archive/governance-20261125/AGENTS.md](archive/governance-20261125/AGENTS.md) |
-| `CLAUDE.md` | maintained-entrypoint-or-domain-reference | [docs/archive/governance-20261125/CLAUDE.md](archive/governance-20261125/CLAUDE.md) |
-| `GLOSSARY.md` | maintained-entrypoint-or-domain-reference | [docs/archive/initial-database/glossary.md](archive/initial-database/glossary.md) |
-| `README.md` | maintained-entrypoint-or-domain-reference | [docs/archive/database-readme-34ce935.md](archive/database-readme-34ce935.md) |
-| `docs/adr/0001-canonical-database-and-offline-distribution.md` | maintained-entrypoint-or-domain-reference | [docs/adr/0001-canonical-database-and-offline-distribution.md](adr/0001-canonical-database-and-offline-distribution.md) |
-| `docs/agents/context.md` | superseded-local-governance-history | [docs/archive/governance-20261125/context.md](archive/governance-20261125/context.md) |
-| `docs/agents/issue-tracker.md` | superseded-local-governance-history | [docs/archive/governance-20261125/issue-tracker.md](archive/governance-20261125/issue-tracker.md) |
-| `docs/agents/planning-and-collaboration.md` | superseded-local-governance-history | [docs/archive/governance-20261125/planning-and-collaboration.md](archive/governance-20261125/planning-and-collaboration.md) |
-| `docs/agents/standards.md` | superseded-local-governance-history | [docs/archive/governance-20261125/standards.md](archive/governance-20261125/standards.md) |
-| `docs/agents/workflow.md` | superseded-local-governance-history | [docs/archive/governance-20261125/workflow.md](archive/governance-20261125/workflow.md) |
-| `docs/agents/worktree-baseline.md` | superseded-local-governance-history | [docs/archive/governance-20261125/worktree-baseline.md](archive/governance-20261125/worktree-baseline.md) |
-| `docs/design/api-and-data-inventory.md` | approved-initial-design-history | [docs/archive/initial-database/api-and-data-inventory.md](archive/initial-database/api-and-data-inventory.md) |
-| `docs/design/canonical-database.md` | approved-initial-design-history | [docs/archive/initial-database/canonical-database.md](archive/initial-database/canonical-database.md) |
-| `docs/design/implementation-plan.md` | approved-initial-design-history | [docs/archive/initial-database/implementation-plan.md](archive/initial-database/implementation-plan.md) |
-| `docs/design/schema-proposal.md` | approved-initial-design-history | [docs/archive/initial-database/schema-proposal.md](archive/initial-database/schema-proposal.md) |
-| `docs/design/specification.md` | approved-initial-design-history | [docs/archive/initial-database/specification.md](archive/initial-database/specification.md) |
-| `docs/implementation/acceptance.md` | historical-record | [docs/archive/initial-database/acceptance.md](archive/initial-database/acceptance.md) |
-| `docs/implementation/access.md` | maintained-contract | [docs/contracts/access.md](contracts/access.md) |
-| `docs/implementation/address-catalogue.md` | maintained-contract | [docs/contracts/address-catalogue.md](contracts/address-catalogue.md) |
-| `docs/implementation/catalogue-compaction.md` | maintained-contract | [docs/contracts/catalogue-compaction.md](contracts/catalogue-compaction.md) |
-| `docs/implementation/catalogue-reads.md` | maintained-contract | [docs/contracts/catalogue-reads.md](contracts/catalogue-reads.md) |
-| `docs/implementation/catalogue-sites.md` | maintained-contract | [docs/contracts/catalogue-sites.md](contracts/catalogue-sites.md) |
-| `docs/implementation/community-acceptance.md` | maintained-contract | [docs/contracts/community-acceptance.md](contracts/community-acceptance.md) |
-| `docs/implementation/community-sources.md` | maintained-contract | [docs/contracts/community-sources.md](contracts/community-sources.md) |
-| `docs/implementation/community-submissions.md` | maintained-contract | [docs/contracts/community-submissions.md](contracts/community-submissions.md) |
-| `docs/implementation/development-ci.md` | maintained-verification-guide | [docs/development-ci.md](development-ci.md) |
-| `docs/implementation/directory.md` | maintained-contract | [docs/contracts/directory.md](contracts/directory.md) |
-| `docs/implementation/edition-receipts.md` | maintained-contract | [docs/contracts/edition-receipts.md](contracts/edition-receipts.md) |
-| `docs/implementation/editorial.md` | maintained-contract | [docs/contracts/editorial.md](contracts/editorial.md) |
-| `docs/implementation/geographic-reviews.md` | maintained-contract | [docs/contracts/geographic-reviews.md](contracts/geographic-reviews.md) |
-| `docs/implementation/local-preparation-sessions.md` | maintained-contract | [docs/contracts/local-preparation-sessions.md](contracts/local-preparation-sessions.md) |
-| `docs/implementation/map-projections.md` | maintained-contract | [docs/contracts/map-projections.md](contracts/map-projections.md) |
-| `docs/implementation/operations.md` | maintained-contract | [docs/contracts/operations.md](contracts/operations.md) |
-| `docs/implementation/preparation-derivation.md` | maintained-contract | [docs/contracts/preparation-derivation.md](contracts/preparation-derivation.md) |
-| `docs/implementation/preparation-history.md` | maintained-contract | [docs/contracts/preparation-history.md](contracts/preparation-history.md) |
-| `docs/implementation/preparation-jobs.md` | maintained-contract | [docs/contracts/preparation-jobs.md](contracts/preparation-jobs.md) |
-| `docs/implementation/preparation-library.md` | maintained-contract | [docs/contracts/preparation-library.md](contracts/preparation-library.md) |
-| `docs/implementation/preparation-sites.md` | maintained-contract | [docs/contracts/preparation-sites.md](contracts/preparation-sites.md) |
-| `docs/implementation/preparation-source-facts.md` | maintained-contract | [docs/contracts/preparation-source-facts.md](contracts/preparation-source-facts.md) |
-| `docs/implementation/preparations.md` | maintained-contract | [docs/contracts/preparations.md](contracts/preparations.md) |
-| `docs/implementation/private-item-reports.md` | maintained-contract | [docs/contracts/private-item-reports.md](contracts/private-item-reports.md) |
-| `docs/implementation/publication-contributors.md` | maintained-contract | [docs/contracts/publication-contributors.md](contracts/publication-contributors.md) |
-| `docs/implementation/reference-resolution.md` | maintained-contract | [docs/contracts/reference-resolution.md](contracts/reference-resolution.md) |
-| `docs/implementation/review.md` | historical-record | [docs/archive/initial-database/review.md](archive/initial-database/review.md) |
-| `docs/implementation/setup.md` | historical-record | [docs/archive/initial-database/setup.md](archive/initial-database/setup.md) |
-| `docs/implementation/sync.md` | maintained-contract | [docs/contracts/sync.md](contracts/sync.md) |
-| `docs/implementation/workbench-context.md` | maintained-contract | [docs/contracts/workbench-context.md](contracts/workbench-context.md) |
-| `docs/implementation/workbench-coverage.md` | maintained-contract | [docs/contracts/workbench-coverage.md](contracts/workbench-coverage.md) |
-| `docs/implementation/workbench-groups.md` | maintained-contract | [docs/contracts/workbench-groups.md](contracts/workbench-groups.md) |
-| `docs/implementation/workbench-interpretations.md` | maintained-contract | [docs/contracts/workbench-interpretations.md](contracts/workbench-interpretations.md) |
-| `docs/implementation/workbench-plans.md` | maintained-contract | [docs/contracts/workbench-plans.md](contracts/workbench-plans.md) |
-| `docs/implementation/workbench-proposals.md` | maintained-contract | [docs/contracts/workbench-proposals.md](contracts/workbench-proposals.md) |
-| `docs/implementation/worksheet-edits.md` | maintained-contract | [docs/contracts/worksheet-edits.md](contracts/worksheet-edits.md) |
+| Learn by example | [One help desk in two catalogues](workflows/journey.md) | Keep the example aligned with the connected SQL test. |
+| Perform a task | [Development](development.md), [navigation](workflows/navigation.md), [recovery](operations/structural-recovery.md) | Rehearse commands on a new disposable target. |
+| Find a definition | [Glossary](glossary.md), [SQL](contracts/README.md), [roles](roles.md), [dictionary](database/README.md) | Keep the root glossary authoritative. Review generated notes against SQL. |
+| Understand a decision | [Architecture](architecture.md), [domain map](README.md), [decisions](adr/decisions.md) | Explain invariants, trade-offs, owners and cross-domain dependencies. |
+| Compare releases | [Consumer scenarios](transition/scenarios.md), [table dispositions](transition/storage.md), [retirement](transition/decisions.md) | Pin the callers, report adverse cases and preserve historical evidence. |
 
-## Transition and retained work
+## Who edits which source?
 
-Old moved paths contain navigation stubs until sibling consumers and workspace
-references migrate. They introduce no second contract. Source code may still name
-old document paths; the stubs preserve those references without editing product files.
+- Change table, column and function meanings with PostgreSQL `COMMENT`
+  in the owning deployment. Review `docs/database/usage.json` and
+  `scripts/db_inventory/operations.tsv`. The latter holds one operation,
+  transaction convention, example, error or replay advice and fixture per
+  public signature. Run [inventory generation](development.md#inventory).
+- Edit `GLOSSARY.md` at the root and `tests/consumer-scenarios.csv` for
+  reviewed outcomes. Regenerate the vault with `python3 scripts/vault.py --write`.
+  A generation command never establishes a passed test. Check the actual
+  outcomes before editing the evidence. Run `python3 scripts/vault.py`.
+- Keep the paired README and architecture notes equivalent. Use relative
+  Markdown paths and fenced Mermaid diagrams with explanatory text.
+  Run the [five walkthroughs](workflows/navigation.md) after navigation
+  changes. Keep user-specific Obsidian configuration outside version control.
+- Preserve the original migration and test history under `legacy/`.
+  Earlier setup and contract names belong to [historical records](history.md).
+  The previous documentation map is retained at `legacy/docs/documentation-map.md`.
 
-M2b remains paused. Its owning retained workspace record is
-`.scratch/proposals/cabina-di-regia-r01/README.md` and its decisions record.
-Publication contribution/provenance and catalogue reads do not complete readiness,
-publication manifests or restore. D08 10,000-card timing acceptance stays deferred.
+## Development instructions
 
-The documentation milestone starts no server or database and performs no SQL,
-Sqitch, product suite or remote publication. Declared configuration and historical
-test results do not prove fresh behavior or runtime health. Source/private evidence
-locators in archives are prerequisites or historical references, not clone-local
-instructions. No additional repository or automatic synchronization is introduced.
+The development notes describe local responsibilities independently of
+the SQL contracts. Start with the [local adoption record](agents/baseline.md),
+[context](agents/context.md), [documentation ownership](agents/documentation.md),
+[standards](agents/standards.md), [workflow](agents/workflow.md),
+[collaboration](agents/planning-and-collaboration.md), [tracker](agents/issue-tracker.md)
+and [historical worktree pointer](agents/worktree-baseline.md).
+External project records require their own access and authority.

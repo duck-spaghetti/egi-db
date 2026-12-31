@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from devtools_source import source
+from plan import modules, plan_changes
 
 
 def main(argv=None):
@@ -26,10 +27,15 @@ def main(argv=None):
     from devchecks.report import Check, exit_code, report
     from devchecks.resources import run_check as run, preflight, PrerequisiteError
     checks = []
-    names = [line.split()[0] for line in (root / "sqitch.plan").read_text().splitlines() if line[:3].isdigit()]
-    missing = [str(Path(phase) / (name + ".sql")) for name in names for phase in ("deploy", "verify", "revert")
-               if not (root / phase / (name + ".sql")).is_file()]
-    checks.append(Check("plan-triplets", "failed" if missing or not names else "passed", ",".join(missing)))
+    try:
+        names = plan_changes(root)
+        modules(root, names)
+    except (OSError, ValueError) as error:
+        checks.append(Check("plan-triplets", "failed", str(error)))
+        result = report("database", args.profile, root, checks)
+        print(json.dumps(result, indent=2))
+        return exit_code(result)
+    checks.append(Check("plan-triplets", "passed", ""))
     if args.profile != "quick":
         try:
             capacity = preflight()
@@ -47,6 +53,8 @@ def main(argv=None):
         if native.status == "passed":
             native.reason = "Actual isolated SQL/concurrency/revert/redeploy; .local/native-last.log"
         checks.append(native)
+        checks.append(run("database-inventory", [sys.executable, root / "scripts/inventory.py", "--check"],
+                          root, timeout=600))
         sqitch = os.environ.get("EGI_SQITCH") or shutil.which("sqitch")
         probe = run("sqitch-prerequisite", [sqitch, "--version"], root) if sqitch else Check("sqitch-prerequisite", "blocked", "Set the selected EGI_SQITCH runtime")
         if probe.status != "passed":

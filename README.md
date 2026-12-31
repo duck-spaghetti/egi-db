@@ -1,52 +1,34 @@
 # EGI database
 
-[Italiano](README.it.md) | **English**
+[Italiano](README.it.md) · [Open the documentation](docs/README.md)
 
-EGI's canonical database keeps attributed service information, editorial work and
-controlled publication in PostgreSQL/PostGIS. Sqitch manages its structure.
-It is the persistent-data component of EGI; the application owns Map and Community,
-and the importer owns source acquisition, transformation and sync.
+EGI keeps source evidence, private preparation, catalogue decisions and
+public releases in PostgreSQL/PostGIS. The same database serves exact
+scheduled transport editions. Sqitch project `egi_catalogue` installs
+12 schemas through 17 ordered changes on an **empty target**.
 
-## What it provides
+An importer can prepare source material. Community reviewers choose
+what a catalogue adopts and publishes. Map and public Community read
+the same active selection with current restrictions applied. Timetable
+selection stays with the importer and app manifests and calendars.
 
-- Immutable source evidence, typed canonical revisions and explicit editorial decisions.
-- Controlled review, publication, restoration and contact-publication protections.
-- Moderator/session authorization and scoped private preparation workflows.
-- Versioned workbench jobs, proposals, source bindings, site history and recovery.
-- Owned service sites, geographic review and reference-address catalogue contracts.
-- Public directory projections and scoped local catalogue/Map readers.
+## Explore
 
-These are source-level capabilities with distinct configuration and data prerequisites.
-Their presence does not authorize running migrations on a retained target, publishing
-service data or starting a production deployment.
+Open `docs/` directly as an Obsidian vault. No plugins or database access
+are needed to follow the model.
 
-## Architecture in brief
+- [Follow one help desk through two catalogues](docs/workflows/journey.md)
+- [Understand the architecture](docs/architecture.md) and [vocabulary](GLOSSARY.md)
+- [Find a table, view or function](docs/database/inventory/README.md)
+- [Read roles](docs/roles.md), [SQL contracts](docs/contracts/README.md) and [consumer scenarios](docs/transition/scenarios.md)
+- [Edit a SQL module and try a function without rebuilding the database](docs/sql-modules.md)
+- [Build and test](docs/development.md), [recover](docs/operations/structural-recovery.md) or [contribute](docs/contributing.md)
 
-Source observations and editorial decisions remain attributable. Working revisions
-are distinct from published heads; private preparations are distinct from canonical
-drafts. A service may have explicit multiple site bindings, while locations and their
-revisions retain independent identity. Controlled SQL functions enforce the relevant
-session, permission, transaction and version boundaries.
+## Compatibility
 
-See [architecture](docs/architecture.md) for component boundaries and the evolution
-from the initial single-place model.
-
-## Read next
-
-- [Architecture](docs/architecture.md) and [vocabulary](GLOSSARY.md)
-- [Contract catalogue](docs/contracts/README.md)
-- [Development and verification](docs/development.md), [contributor conventions](docs/contributing.md)
-- [Structural recovery and target safety](docs/operations/structural-recovery.md)
-- [Documentation map and retained history](docs/documentation-map.md)
-- [Agent instructions](AGENTS.md)
-
-## Limits
-
-Schema deployment, source loading, draft acceptance, HSDS readiness and publication
-are separate stages. A future SQLite distribution is derived read-only data, not a
-second authoritative database. Revised product taxonomy/source-normalization plans
-do not replace current SQL contracts merely by being documented. M2b remains paused;
-10,000-card capacity acceptance remains deferred. Historical checks retain their
-original source, fixture and environment limits.
-
-Optional object storage: [archive contract](docs/contracts/object-archive.md) and [acquisition/extraction flows](docs/contracts/archive-flows.md).
+This branch defines the provider contract for new adapters. The app and
+importer must switch together after integrated acceptance. Keep the
+[previous 93-change project](docs/history.md) and its registry on their
+existing database. No in-place upgrade or automatic data conversion is
+provided. See [the transition](docs/transition/decisions.md) and
+[local operating rules](AGENTS.md).

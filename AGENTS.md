@@ -24,6 +24,12 @@ ends at a user gate; completing a phase does not authorize the next. Choose mode
 once per milestone when its tickets are approved: whole-set with one final in-depth
 review by default, stepwise for large or risky sets. Preserve existing agreements.
 
+Use the repository's main working copy for all project work, including new
+milestones, reviews and resumed tasks. Switch branches in that directory.
+Create or use a separate Git worktree only at the user's explicit request.
+Preserve existing worktrees and keep database tests on isolated targets.
+See [workspace establishment](docs/agents/planning-and-collaboration.md#workspace-establishment).
+
 Push, PR/MR publication, merge, deployment and destructive operations require
 explicit authorization for this assignment. Keep delivery separate from
 implementation approval. Ordinary local commits use Conventional Commits;
@@ -46,6 +52,14 @@ identity without AI co-author trailers or generated-by attribution.
 - Before selecting a verification/operational target, read
   [development](docs/development.md) and [structural recovery](docs/operations/structural-recovery.md).
   Retained targets require their own explicit scope.
+
+## Migration documentation
+
+Every migration must update the database documentation in the same change.
+Regenerate the inventory, review affected guides, diagrams and SQL contracts,
+and update them to reflect the resulting behavior. Record the review outcome
+when an artifact remains unchanged. A passing inventory check covers generated
+metadata only. Reviewers verify the explanations and examples.
 
 ## Completion
 
