@@ -22,3 +22,4 @@
 018_editorial_safeguards [017_review_fixes] 2026-12-30T00:17:00Z Marco <mfederici@proton.me> # Guard publication, recovery and registry access and prepare moderated contributions
 019_editorial_lineage [018_editorial_safeguards] 2026-12-30T18:34:50Z Marco <mfederici@proton.me> # Preserve selected origins and moderation across independent revisions and enforce input contracts
 020_retained_decisions [019_editorial_lineage] 2026-12-30T19:47:28Z Marco <mfederici@proton.me> # Recheck direct intake and historical field origins across publication, automation and editorial reads
+021_preparation_purge [020_retained_decisions] 2026-12-31T10:52:31Z Marco <mfederici@proton.me> # Permanently retire one trashed preparation while retaining shared evidence

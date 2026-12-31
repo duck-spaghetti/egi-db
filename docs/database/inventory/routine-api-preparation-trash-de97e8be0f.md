@@ -4,7 +4,7 @@
 
 Trash or restore a managed ordinary workspace against an expected revision.
 
-**routine** · installed, consumer migration planned · `007_preparation`
+**routine** · installed, consumer migration planned · `007_preparation` → `021_preparation_purge`
 
 `(p_preparation uuid, p_expected bigint, p_remove boolean, p_reason text) → bigint`
 
