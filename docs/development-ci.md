@@ -30,6 +30,14 @@ For local prerequisites and actual check semantics see [development](development
 
 ## Inventory drift
 
+The runner installs both the PostGIS binary and extension SQL packages at the
+same exact Ubuntu 24.04 build of PostGIS 3.6.0 from the signed
+[PGDG archive](https://apt-archive.postgresql.org/). The rolling package can
+change the extension version recorded by `database-inventory` without any SQL
+changes in this repository. An unavailable build must fail installation.
+When updating PostGIS, review the inventory and the local version together
+with `POSTGIS_PACKAGE_VERSION` in the workflow.
+
 Complete and integration run `database-inventory` with a separate owned cluster.
 The stage compares generated JSON and Markdown, including routine bodies and
 privileges, view options and view dependencies. It validates usage keys and

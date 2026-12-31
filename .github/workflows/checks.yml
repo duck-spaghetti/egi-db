@@ -33,12 +33,19 @@ jobs:
           path: .local/devtools
           persist-credentials: false
       - name: Install selected PostgreSQL18/PostGIS and Sqitch prerequisites
+        env:
+          # Match extension:postgis in the reviewed database inventory.
+          POSTGIS_PACKAGE_VERSION: '3.6.0+dfsg-3.pgdg24.04+1'
         run: |
           sudo install -d /usr/share/postgresql-common/pgdg
           sudo curl --fail --silent --show-error -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
           echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/pgdg.list
+          echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt-archive.postgresql.org/pub/repos/apt noble-pgdg-archive main' | sudo tee /etc/apt/sources.list.d/pgdg-archive.list
           sudo apt-get update -qq
-          sudo apt-get install -y postgresql-18 postgresql-18-postgis-3 sqitch libdbd-pg-perl ripgrep
+          sudo apt-get install -y postgresql-18 sqitch libdbd-pg-perl ripgrep \
+            "postgresql-18-postgis-3=$POSTGIS_PACKAGE_VERSION" \
+            "postgresql-18-postgis-3-scripts=$POSTGIS_PACKAGE_VERSION"
+          dpkg-query -W postgresql-18-postgis-3 postgresql-18-postgis-3-scripts
           sudo install -d -m 1777 /private/tmp
           echo 'EGI_PG_BIN=/usr/lib/postgresql/18/bin' >> "$GITHUB_ENV"
           echo 'EGI_SQITCH=/usr/bin/sqitch' >> "$GITHUB_ENV"
